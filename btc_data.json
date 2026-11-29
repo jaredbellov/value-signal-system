@@ -1,22 +1,22 @@
 {
-  "updated_at_utc": "2026-11-29T02:45:07.150302+00:00",
-  "precio_btc": 59271.42,
+  "updated_at_utc": "2026-11-29T03:15:07.318667+00:00",
+  "precio_btc": 59347.48,
   "precio_ibit": 33.86,
   "score_final": 83.7,
   "zona": "OPORTUNIDAD",
   "multiplicador": 2.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-11-29T02:45:07.120781+00:00",
-    "fear_greed": "2026-11-29T02:45:07.120781+00:00",
-    "pi_cycle": "2026-11-29T02:45:07.120781+00:00",
-    "halving_cycle": "2026-11-29T02:45:07.120781+00:00",
-    "momentum": "2026-11-29T02:45:07.120781+00:00",
-    "mvrv": "2026-11-29T02:45:07.120781+00:00"
+    "drawdown": "2026-11-29T03:15:07.291792+00:00",
+    "fear_greed": "2026-11-29T03:15:07.291792+00:00",
+    "pi_cycle": "2026-11-29T03:15:07.291792+00:00",
+    "halving_cycle": "2026-11-29T03:15:07.291792+00:00",
+    "momentum": "2026-11-29T03:15:07.291792+00:00",
+    "mvrv": "2026-11-29T03:15:07.291792+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
-    "drawdown": 87.5,
+    "drawdown": 87.4,
     "fear_greed": 89,
     "pi_cycle": 97.6,
     "halving_cycle": 85,
@@ -25,21 +25,21 @@
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -52.49,
+      "drawdown_pct": -52.43,
       "ath": 124752.53,
-      "precio_actual": 59271.42
+      "precio_actual": 59347.48
     },
     "fear_greed": {
       "fg_value": 11,
       "classification": "Extreme Fear"
     },
     "pi_cycle": {
-      "ma_111": 76030.1,
-      "ma_350_x2": 148440.44,
+      "ma_111": 76030.79,
+      "ma_350_x2": 148440.87,
       "ratio": 0.512
     },
     "halving_cycle": {
-      "meses_desde_halving": 31.3,
+      "meses_desde_halving": 31.4,
       "last_halving": "2024-04-19",
       "next_halving_aprox": "2028-04-01",
       "fase": "Acumulacion pre-halving"
@@ -7363,7 +7363,7 @@
     },
     {
       "fecha": "2026-11-29",
-      "precio": 59271.42
+      "precio": 59347.48
     }
   ]
 }
