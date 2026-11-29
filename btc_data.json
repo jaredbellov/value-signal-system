@@ -1,41 +1,41 @@
 {
-  "updated_at_utc": "2026-11-28T23:45:06.814292+00:00",
-  "precio_btc": 59317.05,
+  "updated_at_utc": "2026-11-29T00:15:07.049746+00:00",
+  "precio_btc": 59228.31,
   "precio_ibit": 33.86,
-  "score_final": 83.9,
+  "score_final": 83.7,
   "zona": "OPORTUNIDAD",
   "multiplicador": 2.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-11-28T23:45:06.785870+00:00",
-    "fear_greed": "2026-11-28T23:45:06.785870+00:00",
-    "pi_cycle": "2026-11-28T23:45:06.785870+00:00",
-    "halving_cycle": "2026-11-28T23:45:06.785870+00:00",
-    "momentum": "2026-11-28T23:45:06.785870+00:00",
-    "mvrv": "2026-11-28T23:45:06.785870+00:00"
+    "drawdown": "2026-11-29T00:15:07.019996+00:00",
+    "fear_greed": "2026-11-29T00:15:07.019996+00:00",
+    "pi_cycle": "2026-11-29T00:15:07.019996+00:00",
+    "halving_cycle": "2026-11-29T00:15:07.019996+00:00",
+    "momentum": "2026-11-29T00:15:07.019996+00:00",
+    "mvrv": "2026-11-29T00:15:07.019996+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
-    "drawdown": 87.4,
-    "fear_greed": 90,
+    "drawdown": 87.5,
+    "fear_greed": 89,
     "pi_cycle": 97.6,
     "halving_cycle": 85,
     "momentum": 52.5,
-    "mvrv": 86.6
+    "mvrv": 86.0
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -52.45,
+      "drawdown_pct": -52.52,
       "ath": 124752.53,
-      "precio_actual": 59317.05
+      "precio_actual": 59228.31
     },
     "fear_greed": {
-      "fg_value": 10,
+      "fg_value": 11,
       "classification": "Extreme Fear"
     },
     "pi_cycle": {
-      "ma_111": 76030.51,
-      "ma_350_x2": 148440.7,
+      "ma_111": 76029.71,
+      "ma_350_x2": 148440.19,
       "ratio": 0.512
     },
     "halving_cycle": {
@@ -48,8 +48,8 @@
       "ret_12_1_pct": 9.93
     },
     "mvrv": {
-      "z_score": 0.23,
-      "fecha": "2026-11-21"
+      "z_score": 0.264,
+      "fecha": "2026-11-22"
     }
   },
   "pesos": {
@@ -61,10 +61,6 @@
     "mvrv": 15
   },
   "historico_btc": [
-    {
-      "fecha": "2021-11-28",
-      "precio": 57248.46
-    },
     {
       "fecha": "2021-11-29",
       "precio": 57806.57
@@ -7366,8 +7362,8 @@
       "precio": 59866.37
     },
     {
-      "fecha": "2026-11-28",
-      "precio": 59317.05
+      "fecha": "2026-11-29",
+      "precio": 59228.31
     }
   ]
 }
