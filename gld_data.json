@@ -1,18 +1,18 @@
 {
-  "updated_at_utc": "2026-11-30T19:57:05.163107+00:00",
-  "precio_gld": 332.73,
-  "score_final": 63.3,
+  "updated_at_utc": "2026-11-30T20:27:05.111528+00:00",
+  "precio_gld": 332.51,
+  "score_final": 63.4,
   "zona": "ATRACTIVO",
   "multiplicador": 1.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-11-30T19:57:05.136276+00:00",
-    "momentum": "2026-11-30T19:57:05.136276+00:00",
-    "ratio_sp500": "2026-11-30T19:57:05.136276+00:00",
-    "ratio_silver": "2026-11-30T19:57:05.136276+00:00",
-    "dxy": "2026-11-30T19:57:05.136276+00:00",
-    "real_yield": "2026-11-30T19:57:05.136276+00:00",
-    "vix": "2026-11-30T19:57:05.136276+00:00"
+    "drawdown": "2026-11-30T20:27:05.079790+00:00",
+    "momentum": "2026-11-30T20:27:05.079790+00:00",
+    "ratio_sp500": "2026-11-30T20:27:05.079790+00:00",
+    "ratio_silver": "2026-11-30T20:27:05.079790+00:00",
+    "dxy": "2026-11-30T20:27:05.079790+00:00",
+    "real_yield": "2026-11-30T20:27:05.079790+00:00",
+    "vix": "2026-11-30T20:27:05.079790+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
@@ -22,19 +22,19 @@
     "ratio_silver": 44.2,
     "dxy": 86.9,
     "real_yield": 31.8,
-    "vix": 35.2
+    "vix": 35.7
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -32.9,
+      "drawdown_pct": -32.95,
       "max_52w": 495.9,
-      "precio_actual": 332.73
+      "precio_actual": 332.51
     },
     "momentum": {
       "ret_12_1_pct": -8.28
     },
     "ratio_sp500": {
-      "ratio_actual": 0.0453,
+      "ratio_actual": 0.0452,
       "percentil_2y": 12.0
     },
     "ratio_silver": {
@@ -42,14 +42,14 @@
       "percentil_2y": 55.8
     },
     "dxy": {
-      "dxy_actual": 104.39,
+      "dxy_actual": 104.41,
       "percentil_2y": 86.9
     },
     "real_yield": {
       "real_yield_pct": 2.73
     },
     "vix": {
-      "vix_actual": 22.04
+      "vix_actual": 22.15
     }
   },
   "pesos": {
@@ -5080,7 +5080,7 @@
     },
     {
       "fecha": "2026-11-30",
-      "precio": 332.73
+      "precio": 332.51
     }
   ]
 }
