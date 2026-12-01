@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-12-01T11:13:21.478246",
-  "duracion_segundos": 617.718487,
+  "fecha_actualizacion": "2026-12-01T11:36:51.583428",
+  "duracion_segundos": 227.702841,
   "n_acciones": 17,
   "acciones": [
     {
@@ -422,7 +422,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:04:45.554547"
+      "_fecha_dato": "2026-12-01T11:34:43.197363"
     },
     {
       "ticker": "ZOFRI",
@@ -843,7 +843,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:05:18.011718"
+      "_fecha_dato": "2026-12-01T11:35:15.349269"
     },
     {
       "ticker": "PEHUENCHE",
@@ -853,13 +853,13 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Generadora hidroelectrica del Maule. Filial de Enel Generacion. ROE 72%, payout >100% (paga mas que lo que gana, usa caja acumulada).",
-      "precio_actual_clp": 2559,
+      "precio_actual_clp": 2600,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.014615284783308757,
-      "cagr_5y": 0.17573463622182017,
-      "cagr_10y": -0.02056420213091159,
+      "cagr_3y": 0.020005283131651064,
+      "cagr_5y": 0.1794782174863392,
+      "cagr_10y": -0.01900616199896321,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -1125,7 +1125,7 @@
         },
         {
           "f": "2026-12",
-          "p": 2559
+          "p": 2600
         }
       ],
       "flujos_5y": [
@@ -1218,7 +1218,7 @@
           "bpa": 206.26
         }
       ],
-      "per": 12.4,
+      "per": 12.6,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -1264,7 +1264,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:05:50.172408"
+      "_fecha_dato": "2026-12-01T11:35:47.471630"
     },
     {
       "ticker": "TRICAHUE",
@@ -1683,7 +1683,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:06:22.193504"
+      "_fecha_dato": "2026-12-01T11:36:19.301349"
     },
     {
       "ticker": "COLBUN",
@@ -1693,13 +1693,13 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Segunda mayor generadora electrica de Chile. Diversificada en hidro, gas, eolica, solar. ROE 4%, payout 79%, G=1%.",
-      "precio_actual_clp": 155.9,
+      "precio_actual_clp": 155.98,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.03537534012902044,
-      "cagr_5y": 0.23167658462138396,
-      "cagr_10y": 0.018592937033677925,
+      "cagr_3y": 0.035552410608359564,
+      "cagr_5y": 0.23180296551670287,
+      "cagr_10y": 0.01864519400880349,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -1965,7 +1965,7 @@
         },
         {
           "f": "2026-12",
-          "p": 155.9
+          "p": 155.98
         }
       ],
       "flujos_5y": [
@@ -2106,7 +2106,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:06:54.347071"
+      "_fecha_dato": "2026-12-01T11:36:51.583428"
     },
     {
       "ticker": "ENELGXCH",
@@ -2529,7 +2529,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:07:26.608341"
+      "_fecha_dato": "2026-12-01T11:07:26.608341",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "LIPIGAS",
@@ -2950,7 +2952,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:07:58.915699"
+      "_fecha_dato": "2026-12-01T11:07:58.915699",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "NTGCLGAS",
@@ -3371,7 +3375,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:08:31.322087"
+      "_fecha_dato": "2026-12-01T11:08:31.322087",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "SOQUICOM",
@@ -3794,7 +3800,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:09:03.668382"
+      "_fecha_dato": "2026-12-01T11:09:03.668382",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "QUINENCO",
@@ -4218,7 +4226,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:09:35.947440"
+      "_fecha_dato": "2026-12-01T11:09:35.947440",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CENCOMALLS",
@@ -4641,7 +4651,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:10:08.035346"
+      "_fecha_dato": "2026-12-01T11:10:08.035346",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELAM",
@@ -5064,7 +5076,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:10:40.610345"
+      "_fecha_dato": "2026-12-01T11:10:40.610345",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "AGUAS-A",
@@ -5485,7 +5499,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:11:12.663359"
+      "_fecha_dato": "2026-12-01T11:11:12.663359",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "PARAUCO",
@@ -5908,7 +5924,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:11:45.085042"
+      "_fecha_dato": "2026-12-01T11:11:45.085042",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "MALLPLAZA",
@@ -6332,7 +6350,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:12:17.029199"
+      "_fecha_dato": "2026-12-01T11:12:17.029199",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CCU",
@@ -6755,7 +6775,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:12:49.477372"
+      "_fecha_dato": "2026-12-01T11:12:49.477372",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "OXIQUIM",
@@ -7168,10 +7190,12 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-01T11:13:21.347717"
+      "_fecha_dato": "2026-12-01T11:13:21.347717",
+      "stale": true,
+      "pendiente": true
     }
   ],
-  "parcial": false,
-  "frescas": 17,
+  "parcial": true,
+  "frescas": 5,
   "total": 17
 }
