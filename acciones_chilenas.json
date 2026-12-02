@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-12-02T15:51:24.574533",
-  "duracion_segundos": 437.036131,
+  "fecha_actualizacion": "2026-12-02T16:06:28.349087",
+  "duracion_segundos": 201.564446,
   "n_acciones": 17,
   "acciones": [
     {
@@ -11,13 +11,13 @@
       "benchmark_min_pct": 6.0,
       "benchmark_max_pct": 7.0,
       "descripcion": "Administradora de Fondos de Pensiones. Top 1 por AUM en Chile. ROE consistentemente alto (~45%), G=20% (tecnicamente Crecimiento pero paga dividendos altos).",
-      "precio_actual_clp": 1287,
+      "precio_actual_clp": 1288.6,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.20141670916710686,
-      "cagr_5y": 0.42483430407733835,
-      "cagr_10y": 0.11269467354563667,
+      "cagr_3y": 0.20191437057509898,
+      "cagr_5y": 0.425188399192135,
+      "cagr_10y": 0.11283292655905641,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -283,7 +283,7 @@
         },
         {
           "f": "2026-12",
-          "p": 1287
+          "p": 1288.6
         }
       ],
       "flujos_5y": [
@@ -422,7 +422,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:45:58.218353"
+      "_fecha_dato": "2026-12-02T16:04:50.854458"
     },
     {
       "ticker": "ZOFRI",
@@ -432,13 +432,13 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operadora de la zona franca de Iquique. Negocio estable y predecible. ROE 35%, payout 74%, G=9%.",
-      "precio_actual_clp": 987,
+      "precio_actual_clp": 985.7,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.17163972070109823,
-      "cagr_5y": 0.22788734351182427,
-      "cagr_10y": 0.06031509836530691,
+      "cagr_3y": 0.1711250969781346,
+      "cagr_5y": 0.22756371733220293,
+      "cagr_10y": 0.06017535902381255,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -704,7 +704,7 @@
         },
         {
           "f": "2026-12",
-          "p": 987
+          "p": 985.7
         }
       ],
       "flujos_5y": [
@@ -843,7 +843,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:46:30.430848"
+      "_fecha_dato": "2026-12-02T16:05:23.235130"
     },
     {
       "ticker": "PEHUENCHE",
@@ -1264,7 +1264,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:47:04.507685"
+      "_fecha_dato": "2026-12-02T16:05:55.489273"
     },
     {
       "ticker": "TRICAHUE",
@@ -1679,7 +1679,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:47:37.269993"
+      "_fecha_dato": "2026-12-02T16:06:28.349087"
     },
     {
       "ticker": "COLBUN",
@@ -2102,7 +2102,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:48:09.633085"
+      "_fecha_dato": "2026-12-02T15:48:09.633085",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELGXCH",
@@ -2525,7 +2527,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:48:42.279577"
+      "_fecha_dato": "2026-12-02T15:48:42.279577",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "LIPIGAS",
@@ -2946,7 +2950,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:49:14.884086"
+      "_fecha_dato": "2026-12-02T15:49:14.884086",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "NTGCLGAS",
@@ -3367,7 +3373,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:49:47.368504"
+      "_fecha_dato": "2026-12-02T15:49:47.368504",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "SOQUICOM",
@@ -3790,7 +3798,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:50:19.959954"
+      "_fecha_dato": "2026-12-02T15:50:19.959954",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "QUINENCO",
@@ -4214,7 +4224,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:50:52.363976"
+      "_fecha_dato": "2026-12-02T15:50:52.363976",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CENCOMALLS",
@@ -4637,7 +4649,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T15:51:24.574533"
+      "_fecha_dato": "2026-12-02T15:51:24.574533",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELAM",
@@ -4647,13 +4661,13 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Mayor electrica privada de Latam. Par regional de Enel Generacion Chile.",
-      "precio_actual_clp": 80.77,
+      "precio_actual_clp": 81.68,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": -0.07754560855892156,
-      "cagr_5y": -0.05377066464049374,
-      "cagr_10y": -0.030582645969343236,
+      "cagr_3y": -0.07409424224183336,
+      "cagr_5y": -0.05164805919431792,
+      "cagr_10y": -0.029495944360589332,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -4919,7 +4933,7 @@
         },
         {
           "f": "2026-12",
-          "p": 80.77
+          "p": 81.68
         }
       ],
       "flujos_5y": [
@@ -5012,7 +5026,7 @@
           "bpa": 8.39
         }
       ],
-      "per": 9.6,
+      "per": 9.7,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -5060,7 +5074,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T09:40:46.550830",
+      "_fecha_dato": "2026-12-02T15:51:57.508037",
       "stale": true,
       "pendiente": true
     },
@@ -5072,13 +5086,13 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Mayor sanitaria de Chile. Negocio regulado y muy estable, dividendos altos y predecibles. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 333.39,
+      "precio_actual_clp": 330.1,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.06785346801944403,
-      "cagr_5y": 0.133721841023984,
-      "cagr_10y": -0.024290199017334313,
+      "cagr_3y": 0.06432920886789506,
+      "cagr_5y": 0.13147536934833037,
+      "cagr_10y": -0.025257363644877295,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -5344,7 +5358,7 @@
         },
         {
           "f": "2026-12",
-          "p": 333.39
+          "p": 330.1
         }
       ],
       "flujos_5y": [
@@ -5437,7 +5451,7 @@
           "bpa": 24.06
         }
       ],
-      "per": 13.9,
+      "per": 13.7,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -5483,7 +5497,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T09:41:18.849686",
+      "_fecha_dato": "2026-12-02T15:52:29.925009",
       "stale": true,
       "pendiente": true
     },
@@ -5495,13 +5509,13 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operador de centros comerciales en Chile, Peru y Colombia. Dividendos estables. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 3713.5,
+      "precio_actual_clp": 3809,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.4142209287145875,
-      "cagr_5y": 0.3666244744989082,
-      "cagr_10y": 0.09215105411931579,
+      "cagr_3y": 0.4262416279161987,
+      "cagr_5y": 0.3735823541890233,
+      "cagr_10y": 0.09492775250178687,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -5767,7 +5781,7 @@
         },
         {
           "f": "2026-12",
-          "p": 3713.5
+          "p": 3809
         }
       ],
       "flujos_5y": [
@@ -5860,7 +5874,7 @@
           "bpa": 163.33
         }
       ],
-      "per": 22.7,
+      "per": 23.3,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": false,
@@ -5908,7 +5922,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T09:55:44.823896",
+      "_fecha_dato": "2026-12-02T15:53:02.356851",
       "stale": true,
       "pendiente": true
     },
@@ -5920,12 +5934,12 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operador de malls (grupo Falabella). Negocio inmobiliario de renta estable. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 3537.3,
+      "precio_actual_clp": 3550.7,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.42994534394797834,
-      "cagr_5y": 0.33989317494260596,
+      "cagr_3y": 0.4317487083624576,
+      "cagr_5y": 0.34090679685871894,
       "cagr_10y": null,
       "evaluacion": null,
       "cmf": {
@@ -6192,7 +6206,7 @@
         },
         {
           "f": "2026-12",
-          "p": 3537.3
+          "p": 3550.7
         }
       ],
       "flujos_5y": [
@@ -6334,7 +6348,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T09:56:19.091944",
+      "_fecha_dato": "2026-12-02T15:53:34.719664",
       "stale": true,
       "pendiente": true
     },
@@ -6346,13 +6360,13 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Mayor cervecera y embotelladora de Chile. Marcas lider, expansion regional. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 5107,
+      "precio_actual_clp": 5026,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": -0.02909392244135478,
-      "cagr_5y": -0.05533373375753248,
-      "cagr_10y": -0.02700916286717392,
+      "cagr_3y": -0.03425434746339562,
+      "cagr_5y": -0.05834951942501332,
+      "cagr_10y": -0.028563509406133836,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -6618,7 +6632,7 @@
         },
         {
           "f": "2026-12",
-          "p": 5107
+          "p": 5026
         }
       ],
       "flujos_5y": [
@@ -6711,7 +6725,7 @@
           "bpa": 317.05
         }
       ],
-      "per": 16.1,
+      "per": 15.9,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": false,
@@ -6759,7 +6773,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T09:56:51.599477",
+      "_fecha_dato": "2026-12-02T15:54:09.444379",
       "stale": true,
       "pendiente": true
     },
@@ -7174,12 +7188,12 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-02T09:57:23.746336",
+      "_fecha_dato": "2026-12-02T15:54:42.301819",
       "stale": true,
       "pendiente": true
     }
   ],
   "parcial": true,
-  "frescas": 11,
+  "frescas": 4,
   "total": 17
 }
