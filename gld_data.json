@@ -1,45 +1,45 @@
 {
-  "updated_at_utc": "2026-12-04T19:27:05.492080+00:00",
-  "precio_gld": 347.04,
+  "updated_at_utc": "2026-12-04T19:57:12.579263+00:00",
+  "precio_gld": 346.37,
   "score_final": 63.8,
   "zona": "ATRACTIVO",
   "multiplicador": 1.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-12-04T19:27:05.464874+00:00",
-    "momentum": "2026-12-04T19:27:05.464874+00:00",
-    "ratio_sp500": "2026-12-04T19:27:05.464874+00:00",
-    "ratio_silver": "2026-12-04T19:27:05.464874+00:00",
-    "dxy": "2026-12-04T19:27:05.464874+00:00",
-    "real_yield": "2026-12-04T19:27:05.464874+00:00",
-    "vix": "2026-12-04T19:27:05.464874+00:00"
+    "drawdown": "2026-12-04T19:57:12.543583+00:00",
+    "momentum": "2026-12-04T19:57:12.543583+00:00",
+    "ratio_sp500": "2026-12-04T19:57:12.543583+00:00",
+    "ratio_silver": "2026-12-04T19:57:12.543583+00:00",
+    "dxy": "2026-12-04T19:57:12.543583+00:00",
+    "real_yield": "2026-12-04T19:57:12.543583+00:00",
+    "vix": "2026-12-04T19:57:12.543583+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
     "drawdown": 100,
     "momentum": 42.5,
-    "ratio_sp500": 83.9,
-    "ratio_silver": 49.6,
+    "ratio_sp500": 84.1,
+    "ratio_silver": 50.4,
     "dxy": 87.3,
     "real_yield": 27.2,
-    "vix": 27.3
+    "vix": 25.9
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -30.02,
+      "drawdown_pct": -30.15,
       "max_52w": 495.9,
-      "precio_actual": 347.04
+      "precio_actual": 346.37
     },
     "momentum": {
       "ret_12_1_pct": -3.01
     },
     "ratio_sp500": {
       "ratio_actual": 0.0475,
-      "percentil_2y": 16.1
+      "percentil_2y": 15.9
     },
     "ratio_silver": {
-      "ratio_actual": 7.48,
-      "percentil_2y": 50.4
+      "ratio_actual": 7.44,
+      "percentil_2y": 49.6
     },
     "dxy": {
       "dxy_actual": 104.9,
@@ -49,7 +49,7 @@
       "real_yield_pct": 2.91
     },
     "vix": {
-      "vix_actual": 20.47
+      "vix_actual": 20.18
     }
   },
   "pesos": {
@@ -5080,7 +5080,7 @@
     },
     {
       "fecha": "2026-12-04",
-      "precio": 347.04
+      "precio": 346.37
     }
   ]
 }
