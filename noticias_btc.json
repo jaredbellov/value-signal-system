@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-04T11:34:04.764167+00:00",
+  "updated_at_utc": "2026-12-04T12:39:31.270693+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "precio": {
@@ -28,32 +28,458 @@
     }
   },
   "noticias_por_categoria": {
-    "precio": [],
-    "etf_flows": [],
-    "regulacion": [],
-    "adopcion": [],
-    "fed_macro": [],
-    "sentimiento_onchain": []
+    "precio": [
+      {
+        "title": "Precio del dólar hoy 4 de diciembre 2026: tipo de cambio en México",
+        "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOb0pSU1hzcEQ1bURVMmdUNC1MOHBabjBjeUpmc3RjNk9ubGNsblZOdTRHeTZFSWtjLVM1NEljVjZVTTkwTk9MLXduR1BJQWFtc21MUDBlTWVpMDRVbEFEbEl4eGhMRW5UOGVna29RdnNZZTZ3aTNPMUZadVlOTFFHRkVwNTR3OTRBTFRIaldyeXF4YU1QcXdmYmUzdDdBRFpMd1d5c2UyRlhzZWdrQlFqZzFVdDJXbGdGZDk1d3RxWEk2Z0RRNndYMmJxZzZnQkl5TFl3dkZjQ2JuLXNOdjJiRw?oc=5",
+        "source": "TV Azteca",
+        "pubdate": "Fri, 04 Dec 2026 12:19:00 GMT",
+        "pubdate_iso": "2026-12-04T12:19:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Criptomonedas hoy: cotización de las principales divisas digitales al 4 de diciembre",
+        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQNGhuYzJZamdkRmZ1cDhhU1VzMl9NVU5scFpIUWZSOGFyaTB3R3NlYUlNS3ZENUh6a2lYcVlrRUJmT21CdHNWLTJ1QjV0ck10MzE1eWZYSmdtcnNfdFNFQWotZ0l0SXRGZDhzT2RXcl92RTJRNVM1RHZqWU9hRE43bnlONWFOaVBIN3hnT0xZbTloVjhDSy1nY3ZhejdhZ25FcFZkQlBZVkFTMUljRUUxd05xdm5fbktDM051QzZ0WkdiNERqSDFhUTFXYUdqcm1tZnc?oc=5",
+        "source": "La Nación",
+        "pubdate": "Fri, 04 Dec 2026 11:00:00 GMT",
+        "pubdate_iso": "2026-12-04T11:00:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Precio de Bitcoin y dólar cripto hoy, viernes 4 de diciembre de 2026",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVU82Q29ld1gzd1duSkdCZG1fb1huWkprTVpTWThIVUQxVVJrTHRLb2dEX1FaNjJ3LVVtVjRyVkxIQVJ1di10Y1VLeTFYdGs1dkJBSmJkWmJhMzJfd3A5R25sZ2VtbzlZcGxTT0ZkSjZiZ0hSazQyY0pYRjluYzdfTmVMSU5kMVZKTjlsVl9aWlU1Q05ydnEyWG9BcWpBeDItRy02bEpVX0dXQng1ZTBCb3J0ZWxBUdIBuwFBVV95cUxOd2RqX2MtV2ZyWVZpWHE1ZDVyV1lNT3BuUTctTEg2ZGU0bEx0WF85TUk3dzVwWlNIdklpZ3lTc1hQMi1TdHdDaGNsZDRGZjAzMUpvN29PT1hVOFhZbWV4cDZxNHphRlNkSEJlemdVQ29DektOWGR5cWppY0dNRU1OLU14eWllMHBXQjVndnF0UzhGb0NzWUkxR0pzZ0VCeG5XZzJlSjE4enlwQWNpR2ZwWXBIZm92WWhUNFNj?oc=5",
+        "source": "iProUP",
+        "pubdate": "Fri, 04 Dec 2026 10:01:12 GMT",
+        "pubdate_iso": "2026-12-04T10:01:12+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin no levanta cabeza: cae a mínimos desde 2024 por el 'pánico cuántico'",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPYWtXSHpHTDI1VnNrU1VKQnZjYVFzUk4yV3V6YkRWM2ltZkxjSlJ6d25DTUpQdkJxaHZuM0NIelB0OTJ4bnhncDB6MWUzVnQ0TjFCWHJvYTNkUldrOWNwMGEtNFNHLWpsOThXNFZhTGFnRmFJQ1JrVFozNm9TTnJSZENfWGUtNW84X0JDRFN0X05FYVRpa1gxbjVxNkJ2Q0wtbTFGSzZKQUFzZm9aX3k0eFlFSXhOTTEwSnM4WlF5dF8wQ3RlUFE?oc=5",
+        "source": "Finect",
+        "pubdate": "Fri, 04 Dec 2026 09:32:14 GMT",
+        "pubdate_iso": "2026-12-04T09:32:14+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "¿Qué nos revela el reciente desplome del precio de Bitcoin?",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNbVN1WXJyWWVkcHllMktLNUVuRmQwOGRRbXdVRTJHbXBjRGdOODJ0alA4a1d1QkU5T0w0aUlMM2dNbWpQQUdweEZUc29GUGlvbEtTYUJvZlp0Z0FGVzhBYXZ3ZVI3cWxWX0xXVUlUcXNrWU5yMGdTTnpUMW43cGRYdW5sYnBNOUhjdGo4NHpBQUsxZnp0bnNncS1JVEFhT0dlcEN5UEI0ZnpObG5uLWdnTjNYSDJYa2lXTVRBT0VaSnIyZUhxTXJlVtIBnwFBVV95cUxPM2FILUFOZ0thNXo5SmxwZE9LcmZKZEFiYjZrVkZiYmhXUndJU1JmZkFLUnd1ZzB5bVQ3LTJIVHFoQXdMbkNveUl6dVE0b0lGMTJ5MjZEaUtZRGhIRnJzUUdZcUZBWUhyWGJzVVlqUGhSc214anpxaEFQZGNDMlozTTYyYldSbzhaQ1I4cTdtRDdNNnFuX3ZQTnRPakF4M0k?oc=5",
+        "source": "Estrategias de Inversión",
+        "pubdate": "Fri, 04 Dec 2026 06:50:00 GMT",
+        "pubdate_iso": "2026-12-04T06:50:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "etf_flows": [
+      {
+        "title": "IBIT de BlackRock movió USD $3.700 millones en 60 minutos en plena la caída de Bitcoin",
+        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQRUpCcnZsWXFfdWdjNDRSWW5ZVzJ2ZVdxVFBmbTRUdkdDd2NlaGRjaVpydmptcy02b09sc0xHeFdkZmZXNFBkaTdlc0x4a3pGS01US3dnTDg2aVhpNHNzVktCeFNtNTZTMkZFY2J4eTBoUm9oSXRxTE9KMlN2eTF2ZFlvMnVjSmR4Zjd1akVhdGQybWdNZ2dLSDFaVk9qNHB4UXZNdlBPVWpPaFI1bVNGX2hjYzU4Z3p3T0lnWnZtMUI4OVB6U0ROQjdFOA?oc=5",
+        "source": "DiarioBitcoin",
+        "pubdate": "Fri, 04 Dec 2026 05:04:59 GMT",
+        "pubdate_iso": "2026-12-04T05:04:59+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin falls below $51,000 after BlackRock-led ETF inflow",
+        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQS3I4b25SaEllWVB4NVBhbmVjQXFIc0YyWW1tZk1ZYmN3QXR1cUFzVWZNVzM0NVVYQzNIODN6dGc4SUx4eGtJLW5fRXJhM1psSTZZLUhoZnVlUkhlYkVBWjhOVEsyQmpFeG4yQkdSM3B2SFdxT2N4aWEyRXBxMkN0Uzc5SFlqWHc0NmNzNGdxYU9WZGxhQV9lSVVrR1NqdGZnWjVBVWxsbzBVT0FQMV9oQ2Y4NW0wbXdXTG9GdWRB?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 17:11:34 GMT",
+        "pubdate_iso": "2026-12-03T17:11:34+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "BTC a la baja"
+        }
+      },
+      {
+        "title": "Key facts: Bitcoin falls, rebounds; ETF inflows end outflow streak",
+        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTU5kczRlaWxzTXRtaHlVVFhSSjBETl9FYTBrcGJOUzVfZlhPblNXWHhmcVItZHlUenBNQVVwTTdGMV82djFBV0FEcFdHdGVUZHhxQlU4cWNTQU4tbUk0S1VHR1hmNmVVQjlLTkFOYWRjcG1mUUNfZE5OdDBfX093YmFuMnMyVnlhQkxJT1lLWWROOEoyc094VWtfVVVUSDI5amFsdlhxNHNZMDI1cmJmSVdTMDBRSU9zU3NCd1lZWDF3Zw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 12:00:00 GMT",
+        "pubdate_iso": "2026-12-03T12:00:00+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Flujos institucionales hacia ETF: muy positivo"
+        }
+      },
+      {
+        "title": "Why Is Bitcoin Price Falling Today? 5 Key Reasons Behind the Crypto Market Sell-Off",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNRnQyX1JwTVBJMENyVnljSW5qTzFnU2VHU3h4c1lISm5SY0JCM1Qzcm8zRnV0UDN6T254dVhBVzV6S05YREVLZEszOGVqUVBkLWkwbUhVUEJjRUN4a2FPaDJIZEtzaHVVVDlIUXdPMExOYVFXSW1ONDA0TkpESTc2eGpIZ1hZekpHdkF6dkxzVENwcVJDQU00Nmx3QS1EUlZkR3Zhdlhab0FqcTd5dmhncGk5M0htOGxYckh1bkxvMWx5WktuVGZpaHVPZ3c3YzBJUVB0c3JBdFk?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 10:19:59 GMT",
+        "pubdate_iso": "2026-12-03T10:19:59+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Selloff: presion vendedora"
+        }
+      },
+      {
+        "title": "Bitcoin’s Four-Year Cycle: Is a 53% Crash Enough to End the Bear Market?",
+        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOakJVZnBNY0VLQnRYa3ppYkpDaUNkX2ZuNVdKdWxoQWE5ajlUcHpTNGtsaHZFX0FMcU5kQVN0ZUdGMnVJak05ZTFTZW90X3JkcEZyWlBNelFteFBWa0ZTbkFOYmdjTWZXWlJ1VFcwSmNrZHg0Vzk4TUxUZzNUYWh4Z1ZmWWdPaUdJVGxkYnpPRXFEaTdsSy1OV2JiR3VhLXU0YjZsLXhEd1diZHlMVkxRc0ZTX2pnSUc1ZmRTV1daMVBac19t?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 02 Dec 2026 13:48:01 GMT",
+        "pubdate_iso": "2026-12-02T13:48:01+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Bear market cripto"
+        }
+      }
+    ],
+    "regulacion": [
+      {
+        "title": "Ripple Turns to SEC After CLARITY Act Stalls: 'Crypto Rules Can’t Be Torn Up'",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOZkplMEkwQ1BKYnNDM0dMc2ZTV0R5eVhUUTZEQjU3NGktVGF6ZjhveHBrY2NOZXo2cnVTQVE3TjRqV2xFeDlnZVFvM3hHbF9jWTJTb1RSak1tOW55VkRkUXBzY2hyVzFlaFp3eGUwRGcxck9YRFZwX3ZkQ2Z4VHVocV9QM0lhMzlWbHVuNDRTeHhRWkFJSmJsY1J5anNxN2NDMEd6WjlVZGoyVHJ0Q3RDbFBMMmdYSEJOWEJxODdKVGp4a21UaXlQSXpDZ2o?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 20:00:06 GMT",
+        "pubdate_iso": "2026-12-03T20:00:06+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin falls to 28-month low of $52K on quantum, AI security fears",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNTHp0LWFFTjVTVTQ5d2l2UmNKWFZUcTRTN1Y2clh3OWVScmlVY3YxcnBOclRKSXdxV1QtLVA4Tk1kakFab3hCaUhabktiN1NOWExGb0NRX2JCdVAwWmJObzNPRkVZUlRTcnBpQWNfSzBTQzZkazAtTF9FbnNoQUhMX29zSGt5ZE9IZEpERUdEQTJESUxJdUpXTnozdXRfdlo3eGRXOUZ1MjdKM0xnRGxJMkVJOFRsOGd1T1F1cXNBaDFxVHIycks4?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 12:02:13 GMT",
+        "pubdate_iso": "2026-12-03T12:02:13+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "BTC a la baja"
+        }
+      },
+      {
+        "title": "Bitcoin breaks below $56K after NSA urges quantum security upgrade",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQS29QWlktUVNRT01ScXhDc0EtS1ZzWFhYbFQtdWNwY0VMWThQc1UteVlCRzZ0RkdKNzByVEdRUVhTaFhhSjI0WmVDZjZGRTNQTUNSSWdyZmpqSlN5aGRadWZiTldIZ2dJTVNXU0E2SzdQa2NhMlhZblRpcjFObmlUb3lSWmhCWDlYUC1TUEc4c0VUYXJyODRiQzRLQzhfTUF2TnZINU5IMW1iSlFrUXVrXzZPUnQxdzRJQVE1b3F2UWMyTjU1RWFV?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 08:21:03 GMT",
+        "pubdate_iso": "2026-12-03T08:21:03+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "«No voy a rendirme»: CEO de AMC lleva tokenización de Robinhood a SEC",
+        "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdElPZDFVcE9oTmFmeWdvalNjQlE4X1hfWmMwenVzaU5DR3ZoZVE5ZWNhb3FiUTFuUDhtblRWQlVlU2w5NXlWeUo5b0JoZ01fdFo2cTRqMmRvMGdzUS12U0JvcVdaQjduYWZ2RXRQVkFCdmZDVkZmTWEwTnNhWG1sOUVUaVBBT0c2OVdZYnY1VFhfRlR5NkwyTDd0WTh2R2ZWcUcycy1Rb1BuV2s?oc=5",
+        "source": "Bitcoin News",
+        "pubdate": "Thu, 03 Dec 2026 02:46:45 GMT",
+        "pubdate_iso": "2026-12-03T02:46:45+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Ripple ve pocas opciones para una gran ley cripto y pone el foco en los reguladores",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNYkQxTGNRUmR0Zlo5WTVYdjh0U2JhSmZhNTREcERCMTJ1Y3VHZHotcGk5cnp6Rk1aVGNDR1RpOXVXbnVuaVd1TlByOVprcjdEaXFZR3NHS0xlcHRnblhOeGU5QzJPLXlRcmdBYzdwaDR4bDloN1A0b1RMT2xLaElER2paMTBVeDN4TldSTDNQd3VFQlM5RGg4MjVjQkMwUElQWG5lSGdtNXYxZ1ZZQ0F3UThWTXFEeG9uWlV1TGdQSVBsbUE?oc=5",
+        "source": "DiarioBitcoin",
+        "pubdate": "Wed, 02 Dec 2026 22:20:33 GMT",
+        "pubdate_iso": "2026-12-02T22:20:33+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "adopcion": [
+      {
+        "title": "Metaplanet podría vender 6,600 Bitcoin: ¿Sigue el plan estratégico o está entrando en pánico?",
+        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1jbUtLSzMwVTc3d3lWbjRfc1I0UWFCcVoxZk9vSy1CMEw5VnlkdUJkVXY3NmN4c3pqTkFldFJIcnRJcktaQlZMVk9NY09fYmg4dmJLX3Y3ZERmRE5vemVEN2JwUDg1V0psZDIyVGVZMEtPRWxjVkJGZHRn?oc=5",
+        "source": "BeInCrypto",
+        "pubdate": "Fri, 04 Dec 2026 06:42:00 GMT",
+        "pubdate_iso": "2026-12-04T06:42:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Crash de Bitcoin: aquí está la tesis alcista contraria para MSTR",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMFZHWFRSSTM4YVk4NzhDd2JUbmpnYm1mM285RURuVks3Vm81SGhvQXg1ME1yWmZGTjZjTXZzUE9fR2VYaTVnMlc0UVZZMlIxcVNyTUtyU2ZoR2VBM1AwQ2s2YWNEUjE4MGY3a01mU2FJblVaQjc0SXZpUGdFRmx2NDhtUjlzVlZ6RW5fQ1NhRDJBc19fOHdWSEdtSklobVI0NWRRNWJxRTUzZw?oc=5",
+        "source": "Invezz",
+        "pubdate": "Thu, 03 Dec 2026 15:57:14 GMT",
+        "pubdate_iso": "2026-12-03T15:57:14+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Las acciones de Microstrategy acusan el desplome de Bitcoin",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOU2l4VURGRnItX0s2NEU2Z2tyTFJCUkRKclhtVHdUNXV4NjVpLTBXYTljU2FJMkVEVTJlVGVmbEppQlZ4bUhrdUhjZXI0eTBSNF9RX2V3bTNBMVRvcjhpaWthLUdLU0lpNlU2VDBMWEszRy1yQkN1a2RxaU5OYmlCbUdYTExzTTc4eWdTYTU5cVI?oc=5",
+        "source": "XTB.com",
+        "pubdate": "Thu, 03 Dec 2026 14:06:17 GMT",
+        "pubdate_iso": "2026-12-03T14:06:17+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Metaplanet transfers 2,100 BTC and $2.5M to Superplanet as it debuts on Nasdaq",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOekdxX0NKbWsxeEEyYnZYLW82VnlsUEFzWlMwSzRUazloX3FyOEM1dVE2N0R6akpNUnhqTkE4LWZyYnM4d3hqUS1MVWhIYXdCWWZiWWdNVzhjRnVSMUFFbkt1Vmg2ZVR0cjdSVjgxZHRReVA0Zl9KZlRkNFBrcDZtR0QyQlI3RDZrOVE5RDBSaEtUOE9ubHJhOV9SVS1XQXRiUXJzOWJGQUVqdEJhSE1FbGlwODhhOS1FcnNCUVJNM1U2ZDhRRVJaQ0FtdWtxU2VqUWE1LVNUd0E?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 13:54:28 GMT",
+        "pubdate_iso": "2026-12-03T13:54:28+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "MicroStrategy se desploma un 16% y Bitcoin desata las alarmas",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU3VWZm1XeFF4cXZXU3ZhblZVaGR1TXNsRkxRUFdzeHZvaEpRQjI1U3BCa3NMak01SGIyYUkyMl9XamtFYUV0NC1qSmd0RFBQY3NSeEwxWl9PWGtaTThHRVZhQzZ6d1J1ZllZYWZVUzV3Nk52a2NfOG5kWVRPSFdLdmh4dDlPWjlkTjdOMDJzMXJnVUtuQWs3b25TZE1QQkRsRE92OFlETE9LaDg0Rk9uRnFYLVUybnPSAbwBQVVfeXFMUG1OM2hxa1JyTmZmRDJuLVc5YnVWZDFHV3M2bTE0TUdtTWZBQ2hHLVlOSnhQeU5yb2padW83b2wyOGZhckdCUlZPdFU5SFowa1BWUU9OUUVwZ0hmczJaZHVrWHBoanc3ck1TTHlxTlhJVWlIbFBFbWJQbFJheWtfa2RpdDdMTGVwQlJKQ0VtSmVZdEhyNFBLeXpuMXV0eXBOaTFsQVEwMnlqSlZ2Smg4OUoxMW5LaE0wdUlzZUw?oc=5",
+        "source": "Negocios.com",
+        "pubdate": "Thu, 03 Dec 2026 12:49:22 GMT",
+        "pubdate_iso": "2026-12-03T12:49:22+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Desplome: muy negativo"
+        }
+      }
+    ],
+    "fed_macro": [
+      {
+        "title": "Bitcoin vs Gold Outlook: BTC extends losses and XAU drops below $3,650 ahead of US NFP",
+        "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNbURWSlJBcXNmeU14Nzc3UFFYamd2Y3BnT3lrczNhbWpXREZMa3BIMlEwZFdJaV8wNmlIekk5Y3Q5OEJyWl9PcnNjRmtPWjZsZExYUjNaRV81WkFTVFl1aF94TTNoX053b2FLYlpBaDVoUk9WUW9TZHBhQmVaYUxBYjVQLWNyWXVxVGotTTJiRms0bFdUc1FsNk9KZ3ByT2hvRmloRzY2WE9XUS1DalVXNlN3YkpXekRuVXJjcFJMMVlQR2ZVSm9IcGQ3TjJEYlA2Ujd0ZUpkU3FWN19IYWN6dWRHWDM?oc=5",
+        "source": "tmgm.com",
+        "pubdate": "Fri, 04 Dec 2026 10:22:58 GMT",
+        "pubdate_iso": "2026-12-04T10:22:58+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Noticias de CNBC TV18 en TradingView, de fecha 2026-12-04 — cnbctv:c0ef6795d094b:0",
+        "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1XN1FwUlA0Uml0ZXlGXzctenlQVVZYTmZuZUZHRHM0MDVad0ZOcFB0b1kzOTNPckVyYkhlaU1Tak45MnR5RGkxeTQwblFvUWZ3X2FJZHBtbDJwYXNVX29qWTBiVzJITUdrbmMtdWQ2aHAyWWlienRMdTVLN2RYUEk?oc=5",
+        "source": "TradingView",
+        "pubdate": "Fri, 04 Dec 2026 02:40:00 GMT",
+        "pubdate_iso": "2026-12-04T02:40:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "El Bitcoin se hunde 10% y toca mínimos de más de dos años en medio de una fuerte ola de ventas de criptomonedas",
+        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQZ0JMdkwzMk90S0ZGUVVTZXU2RHpKcjJGMkpzUWtPMjNXS2lWYXl1ZXJTTlRZYmtNRlRZQWhHYlNMZnNZMGp2X19OQ3ZoSkxFX3ExV0t0WW93T28wSnBYczJJMXpDS2E2RXprSUQyckZLT2hWbTRENGtEOHdBajZiYjZiNGRZVzFvOE1NazN6d2liZEo2VjdwLUxGR2NOWFVhNU1uSGlBWk1FXzdGNlVSV2xhWnLSAboBQVVfeXFMT2Z5czJ3a1paZXZfU2tHSHZ2SW9ReF9Sb1VXSmlVeDY3OVE3bzJzSkFwUWpLWEhQSXp5aFlqWDVhbWMza0lDOFRLV0xEeTcyT2VIenNmUEkzU0w1VGVDSnF1XzIxMmV0cHBOYjNXaFIxVVp5MlNaZGI0SF81UE5RMUtybmZNdVlDcFhNSWJGcUdCVWU0cGJaWjRaaF9UT1VKYnBodzZGWXdOMXlPUVp5aEJ2cjdoTm8wZVJB?oc=5",
+        "source": "Ambito",
+        "pubdate": "Fri, 04 Dec 2026 01:19:56 GMT",
+        "pubdate_iso": "2026-12-04T01:19:56+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "El oro se dispara mientras el Bitcoin se desploma un 11 % y el USD alcanza un nuevo máximo de 20 meses",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVTBobVlVZ2xkZjk1UG94cnJQUXg0ZW5IZnRPWjBSREw1dlFEQXJCY2pNb0RjMjhHY3JFTEdFZHYxcnF5NDRzbEs0dFJWdXE1YjZGUTROWll6UTJ5YlB3c2Z5WFhTUUFER2hBb2swWUtjR1Vud2YxWE0xeUlBeGZWaFBqWUVxQlozWGQ1eXRPSGhxT3pJLVJqdU5KS0hrOEtCRGhYSkx2QWJ5ZFA4UE5xbklxVHkydWxKd0IyeVpoVmZxUkU?oc=5",
+        "source": "www.tmgm.com",
+        "pubdate": "Thu, 03 Dec 2026 20:36:17 GMT",
+        "pubdate_iso": "2026-12-03T20:36:17+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Desplome: muy negativo"
+        }
+      },
+      {
+        "title": "'Crypto Is Fighting the Fed': Solana Co-Founder Calls Panic an Opportunity for Upgrades",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPZGI5Q1BQRkhzdmFvRk9qeG1ZQXozRWVvZUtVMzJhR0dubXJLNzM3NnRmeWFWT0hMcXR1TENBSERJQnhVeG9jelFxaXFRQzlCRUJHUkVhWmVkb1pxN0F6TlBCR1hFUk1mZjJCM056NFhSX2NuRkY3cXhKeEdyQXpZMkhBcGE0ZGZiVWE1Q3JEY3JHcFNYV3pwN1FURWxFbVhfWlVnN0QtdUxUZkJlcDJJRDduT1JNVEhuY25KOTF2Yk9nUVlMbk1NcXlrcVJNRUd0QVRYd2xSX1Q?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 16:26:10 GMT",
+        "pubdate_iso": "2026-12-03T16:26:10+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "sentimiento_onchain": [
+      {
+        "title": "Bitcoin slides as NSA quantum warning and Satoshi-era wallet moves spark sell-off",
+        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQRnpzWDRTT1dNNHZFNFFfR3ZpRVdtd3h3Q0VpUHU1ZEZOd29TR01UNHZTV25CcTdxeTdCYUQwTVd6Mk1kUHduNHkwT0hzRUFrWjg0RU5KSlVQUFhQOEhQS0tYck1NMFJYVk4xZXNFd1B2T2VLYXpJdnVCb3FGSC1jTEhtaFg3UEtreVNhLXAwWUtwck9yMUZCa3NJU3IwaGhQN2prQ1dvMndpcHM3eGtKUDkyVjJRWmIwYmtETUJNMHdVNzVXbzdOSkJoMHV0T19ydkwxbzNiMVdaWXFZMlE?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 10:05:49 GMT",
+        "pubdate_iso": "2026-12-03T10:05:49+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Selloff: presion vendedora"
+        }
+      },
+      {
+        "title": "Why Bitcoin's encryption fears could trigger a crash below $55,000",
+        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBoQkxMRHlrTnZDSnVxVXNQVUJYTEM2aXI5b1FUZ3VQZ0J4bzJ5T09vYjE0TDRjNU85dmZ3b1Q0ckZMVVpveHk2VlRUaGJ0cmhuckt3S2ZhcFVub3lUSTFwb3p5QUU?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 08:40:57 GMT",
+        "pubdate_iso": "2026-12-03T08:40:57+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Noticias de Brave New Coin en TradingView, de fecha 2026-12-03 — bravenewcoin:2d471b2a6094b:0",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9qbEtiMS1xTW1rOFJ2cG1uQVk2WXVKNW90dU1iRTlNckd4VTRLZkh2M2lLN25RTFY0RDVLNlJkTHBWTnVYemFuSEt0Y3NZSkdBUEJ6RmNhVkUwQUxQNXBrb1NYMG95T2JmZW9oa25n?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 03 Dec 2026 04:23:00 GMT",
+        "pubdate_iso": "2026-12-03T04:23:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin struggles to reclaim $60K as crypto market faces pressure",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNdklaQmNnWDVueGUtSmsxMms5QlBSd2N4TW9CUjZaSGxIZWdDMTlsamR0dTk2aTBoZVZVTzQzVXZUOFdvLTEtc0NCT3FNQzRMSGx6Mk1lUUpCV0ExaEYtcWUxWlZyUi01R1lqVGxYek9hNGZvM0tGZngxM1d6N2wtN1hucjFPS0RDUHZUSjBZSU1ZejNHXzdtTEROVkdCMTR4VXJlX1VXTDR0Vmx3dzU0X0lialg1Y3FuSmhhc096TDA5WGFRbzUw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 02 Dec 2026 22:30:27 GMT",
+        "pubdate_iso": "2026-12-02T22:30:27+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin Price Recovery Hits a Wall as Whales Shed 1.04% of Their Holdings: What Happens Next?",
+        "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPOG5YZzBkVVlXUlMwZUVaQTN2N016TWVhSHlOS2JBbjZXaEpLTVg1MlVUbTBWcUZ4R1B2QlBVT3dvbzkyWldPUlg2NGF4d09BWlBqZkxkSU1JOWJNR1FiRWtVZzlGa0Z3Y0lZOE14V2xfdHE1RXlCemw1VEFrbXpfX0ZybUFMSmVJLWR1S0MzdTlsa3RuWXllcjVzaGd0Vi1OZ3JGeFVJN3h4eHdTQlJlWFJXeDZXcVZVVDg4WFB2QkFsZU9YOXRpUEJaTTFFTmxtcG8tR01zYXpOVU5wQVpBOXdxUQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 02 Dec 2026 06:47:00 GMT",
+        "pubdate_iso": "2026-12-02T06:47:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ]
   },
   "stats": {
-    "total_noticias": 0,
+    "total_noticias": 30,
     "por_categoria": {
-      "precio": 0,
-      "etf_flows": 0,
-      "regulacion": 0,
-      "adopcion": 0,
-      "fed_macro": 0,
-      "sentimiento_onchain": 0
+      "precio": 5,
+      "etf_flows": 5,
+      "regulacion": 5,
+      "adopcion": 5,
+      "fed_macro": 5,
+      "sentimiento_onchain": 5
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "neutral",
-    "score_neto": 0,
-    "n_positivas": 0,
-    "n_negativas": 0,
-    "n_neutrales": 0,
-    "narrativa": "Sin senales direccionales claras en las noticias de las ultimas 72 horas.",
+    "sentimiento": "bajista",
+    "score_neto": -16,
+    "n_positivas": 1,
+    "n_negativas": 7,
+    "n_neutrales": 22,
+    "narrativa": "El feed muestra 1 senales positivas y 7 negativas (neto -16). Factores dominantes: Selloff: presion vendedora; Desplome: muy negativo.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "NEUTRAL - sin sesgo dominante"
+    "veredicto": "BAJISTA a corto plazo"
   }
 }
