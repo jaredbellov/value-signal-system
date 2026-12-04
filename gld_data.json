@@ -1,18 +1,18 @@
 {
-  "updated_at_utc": "2026-12-04T16:27:06.770594+00:00",
-  "precio_gld": 344.11,
-  "score_final": 64.1,
+  "updated_at_utc": "2026-12-04T16:57:06.384514+00:00",
+  "precio_gld": 344.89,
+  "score_final": 63.8,
   "zona": "ATRACTIVO",
   "multiplicador": 1.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-12-04T16:27:06.727560+00:00",
-    "momentum": "2026-12-04T16:27:06.727560+00:00",
-    "ratio_sp500": "2026-12-04T16:27:06.727560+00:00",
-    "ratio_silver": "2026-12-04T16:27:06.727560+00:00",
-    "dxy": "2026-12-04T16:27:06.727560+00:00",
-    "real_yield": "2026-12-04T16:27:06.727560+00:00",
-    "vix": "2026-12-04T16:27:06.727560+00:00"
+    "drawdown": "2026-12-04T16:57:06.302955+00:00",
+    "momentum": "2026-12-04T16:57:06.302955+00:00",
+    "ratio_sp500": "2026-12-04T16:57:06.302955+00:00",
+    "ratio_silver": "2026-12-04T16:57:06.302955+00:00",
+    "dxy": "2026-12-04T16:57:06.302955+00:00",
+    "real_yield": "2026-12-04T16:57:06.302955+00:00",
+    "vix": "2026-12-04T16:57:06.302955+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
@@ -22,13 +22,13 @@
     "ratio_silver": 49.4,
     "dxy": 87.1,
     "real_yield": 27.2,
-    "vix": 29.0
+    "vix": 26.3
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -30.61,
+      "drawdown_pct": -30.45,
       "max_52w": 495.9,
-      "precio_actual": 344.11
+      "precio_actual": 344.89
     },
     "momentum": {
       "ret_12_1_pct": -3.01
@@ -38,18 +38,18 @@
       "percentil_2y": 15.1
     },
     "ratio_silver": {
-      "ratio_actual": 7.48,
+      "ratio_actual": 7.5,
       "percentil_2y": 50.6
     },
     "dxy": {
-      "dxy_actual": 104.82,
+      "dxy_actual": 104.84,
       "percentil_2y": 87.1
     },
     "real_yield": {
       "real_yield_pct": 2.91
     },
     "vix": {
-      "vix_actual": 20.79
+      "vix_actual": 20.26
     }
   },
   "pesos": {
@@ -5080,7 +5080,7 @@
     },
     {
       "fecha": "2026-12-04",
-      "precio": 344.11
+      "precio": 344.89
     }
   ]
 }
