@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-07T15:25:25.651202+00:00",
+  "updated_at_utc": "2026-12-07T15:33:50.932599+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "bcch_tpm": {
@@ -55,6 +55,20 @@
     ],
     "dolar_cobre": [
       {
+        "title": "Inflación en Chile: ¿puede el dólar volver a los $1.061?",
+        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNcTJtZXBQMHJhd051SktGQl9xd1hxY3JYUlYxVFNreEkzVEVDR1ZVdGc3eFpwUTZhUWlhN2ozblJJUnQ2eTVHd2hmSmlaZ1ZlWjl1Vm5Ed0pFcmJWVjlobXBuYmJhNUltYjZjTXJ5Nmo3anNQcDRlSVAzTTQwMGMwWDdaWWhNVjhTY3FxOTJfNHhMME5NUUc2THNwMS1oYWdXRVpWSXpKTmNJeVdjSk9KcC1wdXctZmFISGI0a3R2NmVBWWsxajlnWjRrUXZaRlc2dTVOeVQ0MXhxejNWYm9WT0xn?oc=5",
+        "source": "XTB.com",
+        "pubdate": "Mon, 07 Dec 2026 15:29:46 GMT",
+        "pubdate_iso": "2026-12-07T15:29:46+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
         "title": "Dólar cede en el mercado de Chile tras la sorpresa del IPC",
         "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNUkZRV2Vob0phV2cwaEtBRXliQzAzakg2cnJKZFFNLUVZdVlHVFRZZjVvUVhMR2NHOVAtdS1ZOThwaEJCV1M3RHVITTlTU2JBUWs5XzB4UV8xYmxzckpDUW5FeDMydE5BSzctZUZNRXZJMmxvdFFBUk1leU9vN2pOYS1UOUZwelJ2bzdqS0hWUUlXZWsxdkRHQURkQ3Vjb3p1WU91NkNyS2pFYnI2QlBfMUx2djZlR1k?oc=5",
         "source": "Portal Innova",
@@ -109,13 +123,15 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
-      },
+      }
+    ],
+    "economia_chile": [
       {
-        "title": "Dólar sobre $1.000: impacto en el bolsillo en Chile",
-        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOUnV6Vzh3LWZGT0l0dFEwZ1c0a0o0Wk9hRHYyQk81aU55SXJsTFpyd2lwLUtpT3lEMGt6T3hGcjNua3lnVTNNTG5kU3g5Nks0Z2pjcTZFd2tBWndqWHREYjhqaU1ud2RqbVo5ZEtnOGs4UlF6c2NUc2NUTDIyM3VpRExPcHNNa0s5NGVwbFJoZnM?oc=5",
-        "source": "DUPLOS.CL",
-        "pubdate": "Sat, 05 Dec 2026 14:06:00 GMT",
-        "pubdate_iso": "2026-12-05T14:06:00+00:00",
+        "title": "IPC de noviembre sube más de lo esperado: inflación anual llega al 4,8% y se aleja de la meta del Banco Central",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQQ2stdWpaVnpfdzNhVE1DMzdQY1pBLUhWc0xGVDB4UXVjWFJMcU1DQ1lGc19reVktSVJLNkVmX2VjNHo4Q2tmWjdHaVNFd20wdm0yZUhUdXdwUnhTSXZjeDJRQVpUWUJLWTF2NUhhNDRoSDdFUDdYRnRwYTZMMmpMSWZPTWNUaW1qZGQ2b3dhd2djT3JfSDF2bC16N0x5ZEJSam4xN1BhLXY2RGZvRXc?oc=5",
+        "source": "Radio Canal 95",
+        "pubdate": "Mon, 07 Dec 2026 15:12:11 GMT",
+        "pubdate_iso": "2026-12-07T15:12:11+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -123,13 +139,25 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
-      }
-    ],
-    "economia_chile": [
+      },
       {
         "title": "Alza sorpresa en el IPC de noviembre: La inflación escala al 4,8% anual impulsada por el gas, la gasolina y la carne",
         "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPeG5LaFNOazZLSHd3d05LQmpNTlpkVjRobHBDWTZIYkVzcjNydEp3emU1NXRydlpzVl9KRUphMDg2cU5UdnFFWEN4NU83d2ZoNm9WcnpodldDTHotRXNGc19rNDNqVlpGVWRrcWRVUkZEVkJSZXN3YmgzazFCNkIyaGJzMDVHTkcxNy1ydTYxelNGb1BtM3BJcU9BeFE5VDJoVmhqTHBDa09HTzF0U1BZdmN0eEY5ZFV6bHM2QkFWWHFmaUVLREhJT2FBZ2ZOckM4WC1yVGxxTUt1OTBnZFhpM0ppekVHZFBXOG0xR2JGeHU?oc=5",
         "source": "Publimetro",
+        "pubdate": "Mon, 07 Dec 2026 14:34:29 GMT",
+        "pubdate_iso": "2026-12-07T14:34:29+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "IPC de noviembre: inflación anual sube al 4,8% por gas, gasolina y carne",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMWVvckpsT3FsY005VENaYmt1X3lQeHotdW9iRTVsd3EtWGx3bXM5RUJweTRTQ2lsQnE4MlVrclduNnpRU280b3FWOF93ellnTWw1V0ZZcVp4MXZZSklBR2xTVG53LXRzWEtVYUd4aVFmVVllNmRJUWM1STQ4NmV2S0lwZUdJSHYyVlU4NE45YnJ4VUtQMHd0ZTRZV0RfUQ?oc=5",
+        "source": "FM Plus",
         "pubdate": "Mon, 07 Dec 2026 14:34:29 GMT",
         "pubdate_iso": "2026-12-07T14:34:29+00:00",
         "impacto": {
@@ -166,34 +194,6 @@
           "intensidad_label": "moderado",
           "emoji": "🔴",
           "razonamiento": "IPC sube: aleja recortes de TPM"
-        }
-      },
-      {
-        "title": "La inflación en Chile se acelera más de lo esperado en noviembre y llega a un 4,8% anual",
-        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQcnJlS1V0bzY1Zl9tTHVTZWhQdG92NHFLbmFfUjU2dm5EemVvS1BfXzA5S2d2VU9pa0ZSeGJEQXZhSHlsZEU5S194U2VTYk1NNWhiR1kxWnJWbHFiZGpBQ0JIcVZlR2hOUFo3SFhOM1FmZndsVlZHSWFwM1d4NnRoaWdVdDJXNmdtTktMWVE2eDNqUnhDeXR3YVJjY1dTZXFpY1FFRFVoaG12VkVZWmx6dHFvNjY4aUs5am9XYU5iQ0x0Nl9rdm9UNFl1WHU4RGRpVElfYWFhbE1KUdIB2gFBVV95cUxQcnJlS1V0bzY1Zl9tTHVTZWhQdG92NHFLbmFfUjU2dm5EemVvS1BfXzA5S2d2VU9pa0ZSeGJEQXZhSHlsZEU5S194U2VTYk1NNWhiR1kxWnJWbHFiZGpBQ0JIcVZlR2hOUFo3SFhOM1FmZndsVlZHSWFwM1d4NnRoaWdVdDJXNmdtTktMWVE2eDNqUnhDeXR3YVJjY1dTZXFpY1FFRFVoaG12VkVZWmx6dHFvNjY4aUs5am9XYU5iQ0x0Nl9rdm9UNFl1WHU4RGRpVElfYWFhbE1KUQ?oc=5",
-        "source": "EL PAÍS",
-        "pubdate": "Mon, 07 Dec 2026 14:10:30 GMT",
-        "pubdate_iso": "2026-12-07T14:10:30+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "IPC noviembre 2026: inflación anual sube a 4,8% en Chile",
-        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1DREp6RnpIdl9uYklPd3FwSVEwM1Q1bGdMcDcyRG0talRmWmxoUDRuR0xUd3BJTkFxMVpGRVo4a0JzT2ZrOUluLUN5TktMYlRWOUFpOC1DbHZYeFk3ZXdPdzlMQW50RFFwMjZZa0NwYWtnZ0dGSlBlMk1LSGY?oc=5",
-        "source": "Portal Innova",
-        "pubdate": "Mon, 07 Dec 2026 14:00:18 GMT",
-        "pubdate_iso": "2026-12-07T14:00:18+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
         }
       }
     ],
@@ -277,7 +277,7 @@
     "QUINENCO": [
       {
         "title": "QUIÑENCO S.A.: Reparto de utilidades (pago de dividendos)",
-        "link": "https://www.cmfchile.cl/sitio/aplic/serdoc/ver_sgd.php?s567=96077bc55e271ea9d02b8ad84ca09112VFdwQmVVNXFSWGxOUkdNeFRsUlpNVTVSUFQwPQ==&secuencia=-1&t=1796657101",
+        "link": "https://www.cmfchile.cl/sitio/aplic/serdoc/ver_sgd.php?s567=96077bc55e271ea9d02b8ad84ca09112VFdwQmVVNXFSWGxOUkdNeFRsUlpNVTVSUFQwPQ==&secuencia=-1&t=1796657402",
         "pubdate": "3 dic 2026 12:29",
         "source": "CMF (Hecho Esencial)",
         "es_hecho_esencial": true,
