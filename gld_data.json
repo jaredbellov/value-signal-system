@@ -1,49 +1,49 @@
 {
-  "updated_at_utc": "2026-12-08T01:57:05.767330+00:00",
-  "precio_gld": 346.91,
-  "score_final": 64.5,
+  "updated_at_utc": "2026-12-08T02:27:05.571635+00:00",
+  "precio_gld": 346.38,
+  "score_final": 64.6,
   "zona": "ATRACTIVO",
   "multiplicador": 1.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-12-08T01:57:05.737232+00:00",
-    "momentum": "2026-12-08T01:57:05.737232+00:00",
-    "ratio_sp500": "2026-12-08T01:57:05.737232+00:00",
-    "ratio_silver": "2026-12-08T01:57:05.737232+00:00",
-    "dxy": "2026-12-08T01:57:05.737232+00:00",
-    "real_yield": "2026-12-08T01:57:05.737232+00:00",
-    "vix": "2026-12-08T01:57:05.737232+00:00"
+    "drawdown": "2026-12-08T02:27:05.537552+00:00",
+    "momentum": "2026-12-08T02:27:05.537552+00:00",
+    "ratio_sp500": "2026-12-08T02:27:05.537552+00:00",
+    "ratio_silver": "2026-12-08T02:27:05.537552+00:00",
+    "dxy": "2026-12-08T02:27:05.537552+00:00",
+    "real_yield": "2026-12-08T02:27:05.537552+00:00",
+    "vix": "2026-12-08T02:27:05.537552+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
     "drawdown": 100,
-    "momentum": 42.5,
-    "ratio_sp500": 81.4,
-    "ratio_silver": 45.5,
-    "dxy": 87.3,
+    "momentum": 41.0,
+    "ratio_sp500": 81.8,
+    "ratio_silver": 48.4,
+    "dxy": 87.5,
     "real_yield": 27.5,
     "vix": 41.3
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -30.04,
+      "drawdown_pct": -30.15,
       "max_52w": 495.9,
-      "precio_actual": 346.91
+      "precio_actual": 346.38
     },
     "momentum": {
-      "ret_12_1_pct": -3.01
+      "ret_12_1_pct": -3.6
     },
     "ratio_sp500": {
       "ratio_actual": 0.048,
-      "percentil_2y": 18.6
+      "percentil_2y": 18.2
     },
     "ratio_silver": {
-      "ratio_actual": 7.62,
-      "percentil_2y": 54.5
+      "ratio_actual": 7.52,
+      "percentil_2y": 51.6
     },
     "dxy": {
-      "dxy_actual": 104.65,
-      "percentil_2y": 87.3
+      "dxy_actual": 104.73,
+      "percentil_2y": 87.5
     },
     "real_yield": {
       "real_yield_pct": 2.9
@@ -5073,6 +5073,10 @@
     {
       "fecha": "2026-12-04",
       "precio": 346.91
+    },
+    {
+      "fecha": "2026-12-07",
+      "precio": 346.38
     }
   ]
 }
