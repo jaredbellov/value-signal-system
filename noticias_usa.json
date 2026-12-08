@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-08T15:03:25.905675+00:00",
+  "updated_at_utc": "2026-12-08T15:33:25.530938+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -166,20 +166,6 @@
     ],
     "ia_semis": [
       {
-        "title": "GE Vernova cut at J.P. Morgan as AI capex seen peaking",
-        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUll4T1p0YURReC00S3hLOVFpS3FuQ216TUVxa09TQmRWUDk0QS10bkRFWFpCTl9LR2RENy13aFhTWHdKR0dnSElNWEVrNm5XaWtybndmX1hUWjQ1VV91dGFrRU5IU0E1NlgzUG9jZjJYVzZOMWcwOUEtVllyTjZCQ0FLekIzSDc4T0xwSHV0SE9FN2pkOVlHRC01d1U4MjRFVlZ4YWtnYWxMV1g3S0l4Si1UWEMzZw?oc=5",
-        "source": "TradingView",
-        "pubdate": "Mon, 07 Dec 2026 20:39:05 GMT",
-        "pubdate_iso": "2026-12-07T20:39:05+00:00",
-        "impacto": {
-          "direccion": "positivo",
-          "intensidad": 2,
-          "intensidad_label": "moderado",
-          "emoji": "🟢",
-          "razonamiento": "Capex en IA: demanda estructural de GPUs"
-        }
-      },
-      {
         "title": "Anthropic CEO Sends Blunt Warning on AI Pause",
         "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTElBMFMxRVVPaWJaZ2ppN050SWFHbVJLWkc3a3JxMzdoWF9DbUVncWhxcWUzckJwSkxwd0gtNkZrSHVmdURSVGllWTREU29HdE1LWVpYeWV2b1VqUXVydUVENFFCVE1IUzlhVDFZMk5xdzZyUkdUa2N3dExNdktXZ3dQX1NXc1pYNGZ3VTU0WURqaXVPeFVJOEM5TXUwdmlSaUZYYzd4VQ?oc=5",
         "source": "TradingView",
@@ -227,6 +213,20 @@
         "source": "TradingView",
         "pubdate": "Mon, 07 Dec 2026 08:00:00 GMT",
         "pubdate_iso": "2026-12-07T08:00:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Why Taiwan stocks are crashing 5% as Nvidia’s crisis takes a dangerous turn",
+        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQV1Jib2tSQWQ4NEVSdWVsWE8xejREZ3lUSFpGdENXRU40amxpamk1QXpkbWdtcUk2MzR5Z2pFT2NUYXlhNmpOenBHT3FlRHRYQUttano1ZjhrcUFKNEhnRFVEM2Z0c3Q5Y254NDJlMFFhQ0haYTd4b1VnQTJXMm9hNVVPNW9QTVl0YW9NazdyMG02MzYxQ2RTM1hUVjlxM21INlY0NlpsNWpRNnppYV9mRjNQNnZnNkF0WVBDMFdZX2h1Y05jay01bkZR?oc=5",
+        "source": "TradingView",
+        "pubdate": "Mon, 07 Dec 2026 06:01:00 GMT",
+        "pubdate_iso": "2026-12-07T06:01:00+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -319,13 +319,13 @@
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "alcista",
-    "score_neto": 5,
-    "n_positivas": 3,
+    "sentimiento": "levemente alcista",
+    "score_neto": 3,
+    "n_positivas": 2,
     "n_negativas": 0,
-    "n_neutrales": 17,
-    "narrativa": "El feed muestra 3 senales positivas y 0 negativas (neto +5). Factores dominantes: Proxima arquitectura Rubin: roadmap fuerte; Capex en IA: demanda estructural de GPUs.",
+    "n_neutrales": 18,
+    "narrativa": "El feed muestra 2 senales positivas y 0 negativas (neto +3). Factores dominantes: Proxima arquitectura Rubin: roadmap fuerte; Avances en Optimus: opcionalidad Tesla.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "ALCISTA a corto plazo"
+    "veredicto": "Levemente ALCISTA"
   }
 }
