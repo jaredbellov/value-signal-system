@@ -1,12 +1,15 @@
 {
-  "updated_at_utc": "2026-12-08T23:10:13.301242+00:00",
-  "updated_at_local": "2026-12-08T20:10:13.301264",
+  "updated_at_utc": "2026-12-09T00:06:34.105499+00:00",
+  "updated_at_local": "2026-12-08T21:06:34.105540",
   "tickers_solicitados": [
     "CFISPETF",
     "CFINASDAQ",
     "CFIETFBTC"
   ],
-  "errores": [],
+  "errores": [
+    "CFINASDAQ: sin precio",
+    "CFIETFBTC: sin precio"
+  ],
   "prices": {
     "CFISPETF": {
       "ticker": "CFISPETF",
@@ -16,7 +19,7 @@
       "moneda": "CLP",
       "variacion_pct": null,
       "monto_transado": null,
-      "fecha_dato": "2026-12-08T20:06:58.662398",
+      "fecha_dato": "2026-12-08T20:34:45.491487",
       "fuente": "bcs_api",
       "error": null,
       "stale": false
@@ -32,7 +35,7 @@
       "fecha_dato": "2026-12-08T20:08:36.136705",
       "fuente": "bcs_api",
       "error": null,
-      "stale": false
+      "stale": true
     },
     "CFIETFBTC": {
       "ticker": "CFIETFBTC",
@@ -45,7 +48,7 @@
       "fecha_dato": "2026-12-08T20:10:13.300714",
       "fuente": "bcs_api",
       "error": null,
-      "stale": false
+      "stale": true
     }
   }
 }
