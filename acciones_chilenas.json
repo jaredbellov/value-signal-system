@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-12-09T10:13:19.484067",
-  "duracion_segundos": 616.076518,
+  "fecha_actualizacion": "2026-12-09T10:36:52.465077",
+  "duracion_segundos": 228.929879,
   "n_acciones": 17,
   "acciones": [
     {
@@ -11,13 +11,13 @@
       "benchmark_min_pct": 6.0,
       "benchmark_max_pct": 7.0,
       "descripcion": "Administradora de Fondos de Pensiones. Top 1 por AUM en Chile. ROE consistentemente alto (~45%), G=20% (tecnicamente Crecimiento pero paga dividendos altos).",
-      "precio_actual_clp": 1284.5,
+      "precio_actual_clp": 1278.1,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.19738808419113374,
-      "cagr_5y": 0.3928265928631791,
-      "cagr_10y": 0.11121885085686478,
+      "cagr_3y": 0.19539611676383117,
+      "cagr_5y": 0.39143587130405333,
+      "cagr_10y": 0.1106639425938678,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -283,7 +283,7 @@
         },
         {
           "f": "2026-12",
-          "p": 1284.5
+          "p": 1278.1
         }
       ],
       "flujos_5y": [
@@ -422,7 +422,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:04:42.939003"
+      "_fecha_dato": "2026-12-09T10:34:42.586414"
     },
     {
       "ticker": "ZOFRI",
@@ -432,13 +432,13 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operadora de la zona franca de Iquique. Negocio estable y predecible. ROE 35%, payout 74%, G=9%.",
-      "precio_actual_clp": 991,
+      "precio_actual_clp": 969.34,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.16476602067215973,
-      "cagr_5y": 0.22313112216280673,
-      "cagr_10y": 0.05968812385997513,
+      "cagr_3y": 0.15621744906934998,
+      "cagr_5y": 0.21773703034777525,
+      "cagr_10y": 0.057348893455861916,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -704,7 +704,7 @@
         },
         {
           "f": "2026-12",
-          "p": 991
+          "p": 969.34
         }
       ],
       "flujos_5y": [
@@ -797,7 +797,7 @@
           "bpa": 90.48
         }
       ],
-      "per": 11.0,
+      "per": 10.7,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -843,7 +843,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:05:14.885571"
+      "_fecha_dato": "2026-12-09T10:35:15.150672"
     },
     {
       "ticker": "PEHUENCHE",
@@ -1264,7 +1264,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:05:47.010677"
+      "_fecha_dato": "2026-12-09T10:35:47.703454"
     },
     {
       "ticker": "TRICAHUE",
@@ -1679,7 +1679,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:06:19.455329"
+      "_fecha_dato": "2026-12-09T10:36:19.944942"
     },
     {
       "ticker": "COLBUN",
@@ -1689,13 +1689,13 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Segunda mayor generadora electrica de Chile. Diversificada en hidro, gas, eolica, solar. ROE 4%, payout 79%, G=1%.",
-      "precio_actual_clp": 152.7,
+      "precio_actual_clp": 152.54,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.03182982963458758,
-      "cagr_5y": 0.20421586622234877,
-      "cagr_10y": 0.014420629294800147,
+      "cagr_3y": 0.03146931780731865,
+      "cagr_5y": 0.20396340342781216,
+      "cagr_10y": 0.014314287525660108,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -1961,7 +1961,7 @@
         },
         {
           "f": "2026-12",
-          "p": 152.7
+          "p": 152.54
         }
       ],
       "flujos_5y": [
@@ -2102,7 +2102,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:06:52.255666"
+      "_fecha_dato": "2026-12-09T10:36:52.465077"
     },
     {
       "ticker": "ENELGXCH",
@@ -2525,7 +2525,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:07:24.501664"
+      "_fecha_dato": "2026-12-09T10:07:24.501664",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "LIPIGAS",
@@ -2946,7 +2948,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:07:56.947668"
+      "_fecha_dato": "2026-12-09T10:07:56.947668",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "NTGCLGAS",
@@ -3367,7 +3371,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:08:29.010059"
+      "_fecha_dato": "2026-12-09T10:08:29.010059",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "SOQUICOM",
@@ -3790,7 +3796,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:09:01.314464"
+      "_fecha_dato": "2026-12-09T10:09:01.314464",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "QUINENCO",
@@ -4214,7 +4222,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:09:33.511889"
+      "_fecha_dato": "2026-12-09T10:09:33.511889",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CENCOMALLS",
@@ -4637,7 +4647,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:10:05.456006"
+      "_fecha_dato": "2026-12-09T10:10:05.456006",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELAM",
@@ -5060,7 +5072,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:10:37.754955"
+      "_fecha_dato": "2026-12-09T10:10:37.754955",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "AGUAS-A",
@@ -5481,7 +5495,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:11:09.730479"
+      "_fecha_dato": "2026-12-09T10:11:09.730479",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "PARAUCO",
@@ -5904,7 +5920,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:11:42.227215"
+      "_fecha_dato": "2026-12-09T10:11:42.227215",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "MALLPLAZA",
@@ -6328,7 +6346,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:12:14.436342"
+      "_fecha_dato": "2026-12-09T10:12:14.436342",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CCU",
@@ -6751,7 +6771,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:12:46.779549"
+      "_fecha_dato": "2026-12-09T10:12:46.779549",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "OXIQUIM",
@@ -7164,10 +7186,12 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-09T10:13:19.307087"
+      "_fecha_dato": "2026-12-09T10:13:19.307087",
+      "stale": true,
+      "pendiente": true
     }
   ],
-  "parcial": false,
-  "frescas": 17,
+  "parcial": true,
+  "frescas": 5,
   "total": 17
 }
