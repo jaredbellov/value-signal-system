@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-12-10T13:13:18.180276",
-  "duracion_segundos": 614.574093,
+  "fecha_actualizacion": "2026-12-10T13:36:51.491045",
+  "duracion_segundos": 227.839208,
   "n_acciones": 17,
   "acciones": [
     {
@@ -11,13 +11,13 @@
       "benchmark_min_pct": 6.0,
       "benchmark_max_pct": 7.0,
       "descripcion": "Administradora de Fondos de Pensiones. Top 1 por AUM en Chile. ROE consistentemente alto (~45%), G=20% (tecnicamente Crecimiento pero paga dividendos altos).",
-      "precio_actual_clp": 1290,
+      "precio_actual_clp": 1285,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.2009540732244901,
-      "cagr_5y": 0.3940173222411969,
-      "cagr_10y": 0.11169374064777271,
+      "cagr_3y": 0.19940044396963086,
+      "cagr_5y": 0.39293500935027637,
+      "cagr_10y": 0.11126209820025523,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -283,7 +283,7 @@
         },
         {
           "f": "2026-12",
-          "p": 1290
+          "p": 1285
         }
       ],
       "flujos_5y": [
@@ -422,7 +422,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:04:42.229302"
+      "_fecha_dato": "2026-12-10T13:34:42.837332"
     },
     {
       "ticker": "ZOFRI",
@@ -843,7 +843,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:05:14.574942"
+      "_fecha_dato": "2026-12-10T13:35:15.016104"
     },
     {
       "ticker": "PEHUENCHE",
@@ -1264,7 +1264,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:05:46.624634"
+      "_fecha_dato": "2026-12-10T13:35:47.103498"
     },
     {
       "ticker": "TRICAHUE",
@@ -1679,7 +1679,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:06:18.787863"
+      "_fecha_dato": "2026-12-10T13:36:19.280883"
     },
     {
       "ticker": "COLBUN",
@@ -1689,13 +1689,13 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Segunda mayor generadora electrica de Chile. Diversificada en hidro, gas, eolica, solar. ROE 4%, payout 79%, G=1%.",
-      "precio_actual_clp": 150.01,
+      "precio_actual_clp": 150.27,
       "razon_social": null,
       "variacion_pct": null,
       "dy": null,
-      "cagr_3y": 0.03963202341152727,
-      "cagr_5y": 0.199942898359718,
-      "cagr_10y": 0.01378207165770462,
+      "cagr_3y": 0.04023231297191909,
+      "cagr_5y": 0.20035856275935315,
+      "cagr_10y": 0.013957645274607966,
       "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
@@ -1961,7 +1961,7 @@
         },
         {
           "f": "2026-12",
-          "p": 150.01
+          "p": 150.27
         }
       ],
       "flujos_5y": [
@@ -2102,7 +2102,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:06:50.897968"
+      "_fecha_dato": "2026-12-10T13:36:51.491045"
     },
     {
       "ticker": "ENELGXCH",
@@ -2525,7 +2525,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:07:23.121078"
+      "_fecha_dato": "2026-12-10T13:07:23.121078",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "LIPIGAS",
@@ -2946,7 +2948,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:07:55.296928"
+      "_fecha_dato": "2026-12-10T13:07:55.296928",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "NTGCLGAS",
@@ -3367,7 +3371,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:08:27.349182"
+      "_fecha_dato": "2026-12-10T13:08:27.349182",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "SOQUICOM",
@@ -3790,7 +3796,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:08:59.462491"
+      "_fecha_dato": "2026-12-10T13:08:59.462491",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "QUINENCO",
@@ -4214,7 +4222,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:09:31.618283"
+      "_fecha_dato": "2026-12-10T13:09:31.618283",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CENCOMALLS",
@@ -4637,7 +4647,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:10:03.833730"
+      "_fecha_dato": "2026-12-10T13:10:03.833730",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELAM",
@@ -5060,7 +5072,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:10:36.711874"
+      "_fecha_dato": "2026-12-10T13:10:36.711874",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "AGUAS-A",
@@ -5481,7 +5495,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:11:08.746020"
+      "_fecha_dato": "2026-12-10T13:11:08.746020",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "PARAUCO",
@@ -5904,7 +5920,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:11:40.942730"
+      "_fecha_dato": "2026-12-10T13:11:40.942730",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "MALLPLAZA",
@@ -6328,7 +6346,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:12:13.780229"
+      "_fecha_dato": "2026-12-10T13:12:13.780229",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CCU",
@@ -6751,7 +6771,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:12:46.122551"
+      "_fecha_dato": "2026-12-10T13:12:46.122551",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "OXIQUIM",
@@ -7164,10 +7186,12 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T13:13:18.061484"
+      "_fecha_dato": "2026-12-10T13:13:18.061484",
+      "stale": true,
+      "pendiente": true
     }
   ],
-  "parcial": false,
-  "frescas": 17,
+  "parcial": true,
+  "frescas": 5,
   "total": 17
 }
