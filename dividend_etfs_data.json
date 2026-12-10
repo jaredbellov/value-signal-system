@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-10T02:25:06.805772+00:00",
+  "updated_at_utc": "2026-12-10T12:10:55.881679+00:00",
   "etfs": {
     "SCHD": {
       "ticker": "SCHD",
@@ -10,38 +10,34 @@
       "inception": "2011-10-20",
       "expense_ratio": 0.0006,
       "frequency": "Trimestral",
-      "precio_usd": 35.57,
+      "precio_usd": 35.18,
       "precio_clp": null,
       "usd_clp": null,
-      "dy_actual_pct": 2.97,
-      "dy_historico_3y_pct": 3.27,
-      "drawdown_pct": -1.77,
-      "cagr_precio_3y_pct": 13.4,
-      "cagr_precio_5y_pct": 6.62,
-      "dgr_3y_pct": 5.98,
-      "dgr_confiable": true,
-      "momentum_pct": 27.52,
+      "dy_actual_pct": 3.79,
+      "dy_historico_3y_pct": 3.56,
+      "drawdown_pct": -2.84,
+      "cagr_precio_3y_pct": 12.97,
+      "cagr_precio_5y_pct": 6.16,
+      "dgr_3y_pct": 14.63,
+      "dgr_confiable": false,
+      "momentum_pct": 29.83,
       "componentes": {
-        "dy_vs_historico": 40.62616382752245,
-        "drawdown": 4.418664773750837,
+        "dy_vs_historico": 56.56504512716367,
+        "drawdown": 7.111286974172783,
         "balance_cagr": 100.0,
         "momentum": 100.0,
-        "dgr": 75.0
+        "dgr": 50.0
       },
-      "score": 51.6,
+      "score": 54.8,
       "zona": "ATRACTIVO",
       "multiplicador": 1.5,
       "emoji": "🟢",
       "aporte_base_usd": 140,
       "aporte_sugerido_usd": 210.0,
       "aporte_sugerido_clp": null,
-      "fecha_analisis": "2026-12-09T23:25:04.628236",
-      "ultima_fecha_dato": "2026-12-08",
+      "fecha_analisis": "2026-12-10T09:10:54.248554",
+      "ultima_fecha_dato": "2026-12-09",
       "historico": [
-        {
-          "fecha": "2021-11-10",
-          "close": 26.26
-        },
         {
           "fecha": "2021-11-11",
           "close": 26.31
@@ -5133,6 +5129,10 @@
         {
           "fecha": "2026-12-08",
           "close": 35.57
+        },
+        {
+          "fecha": "2026-12-09",
+          "close": 35.18
         }
       ],
       "categoria": "dividend",
@@ -5148,33 +5148,33 @@
       "inception": "2022-05-03",
       "expense_ratio": 0.0035,
       "frequency": "Mensual",
-      "precio_usd": 53.39,
+      "precio_usd": 53.7,
       "precio_clp": null,
       "usd_clp": null,
-      "dy_actual_pct": 13.18,
+      "dy_actual_pct": 13.1,
       "dy_historico_3y_pct": 10.98,
-      "drawdown_pct": -13.13,
-      "cagr_precio_3y_pct": 2.59,
-      "cagr_precio_5y_pct": 0.96,
+      "drawdown_pct": -12.63,
+      "cagr_precio_3y_pct": 2.78,
+      "cagr_precio_5y_pct": 1.09,
       "dgr_3y_pct": 10.71,
       "dgr_confiable": true,
-      "momentum_pct": -7.57,
+      "momentum_pct": -4.66,
       "componentes": {
-        "dy_vs_historico": 70.00486550368348,
-        "drawdown": 32.82622768889299,
+        "dy_vs_historico": 69.3182397061182,
+        "drawdown": 31.565239330981786,
         "balance_cagr": 100.0,
-        "momentum": 31.07671077717172,
+        "momentum": 38.358252585990655,
         "dgr": 100.0
       },
-      "score": 65.8,
+      "score": 66.0,
       "zona": "ATRACTIVO",
       "multiplicador": 1.5,
       "emoji": "🟢",
       "aporte_base_usd": 60,
       "aporte_sugerido_usd": 90.0,
       "aporte_sugerido_clp": null,
-      "fecha_analisis": "2026-12-09T23:25:05.399812",
-      "ultima_fecha_dato": "2026-12-08",
+      "fecha_analisis": "2026-12-10T09:10:54.829960",
+      "ultima_fecha_dato": "2026-12-09",
       "historico": [
         {
           "fecha": "2022-05-04",
@@ -9791,6 +9791,10 @@
         {
           "fecha": "2026-12-08",
           "close": 53.39
+        },
+        {
+          "fecha": "2026-12-09",
+          "close": 53.7
         }
       ],
       "categoria": "dividend",
@@ -9806,38 +9810,34 @@
       "inception": "2014-06-10",
       "expense_ratio": 0.0008,
       "frequency": "Trimestral",
-      "precio_usd": 80.07,
+      "precio_usd": 79.96,
       "precio_clp": null,
       "usd_clp": null,
       "dy_actual_pct": 1.87,
       "dy_historico_3y_pct": 2.16,
-      "drawdown_pct": -2.99,
-      "cagr_precio_3y_pct": 15.12,
-      "cagr_precio_5y_pct": 8.18,
+      "drawdown_pct": -3.13,
+      "cagr_precio_3y_pct": 15.05,
+      "cagr_precio_5y_pct": 7.94,
       "dgr_3y_pct": 5.43,
       "dgr_confiable": true,
-      "momentum_pct": 15.07,
+      "momentum_pct": 17.51,
       "componentes": {
-        "dy_vs_historico": 36.21869726436909,
-        "drawdown": 7.481224840398781,
+        "dy_vs_historico": 36.37217724684939,
+        "drawdown": 7.814398480850211,
         "balance_cagr": 100.0,
-        "momentum": 87.67125020751183,
+        "momentum": 93.78613902124566,
         "dgr": 75.0
       },
-      "score": 49.6,
-      "zona": "NEUTRAL",
-      "multiplicador": 1.0,
-      "emoji": "🟡",
+      "score": 50.3,
+      "zona": "ATRACTIVO",
+      "multiplicador": 1.5,
+      "emoji": "🟢",
       "aporte_base_usd": 100,
-      "aporte_sugerido_usd": 100.0,
+      "aporte_sugerido_usd": 150.0,
       "aporte_sugerido_clp": null,
-      "fecha_analisis": "2026-12-09T23:25:05.900262",
-      "ultima_fecha_dato": "2026-12-08",
+      "fecha_analisis": "2026-12-10T09:10:55.166046",
+      "ultima_fecha_dato": "2026-12-09",
       "historico": [
-        {
-          "fecha": "2021-11-10",
-          "close": 53.89
-        },
         {
           "fecha": "2021-11-11",
           "close": 53.88
@@ -14929,6 +14929,10 @@
         {
           "fecha": "2026-12-08",
           "close": 80.07
+        },
+        {
+          "fecha": "2026-12-09",
+          "close": 79.96
         }
       ],
       "categoria": "dividend",
@@ -14944,38 +14948,34 @@
       "inception": "2004-09-23",
       "expense_ratio": 0.0013,
       "frequency": "Trimestral",
-      "precio_usd": 95.93,
+      "precio_usd": 96.28,
       "precio_clp": null,
       "usd_clp": null,
-      "dy_actual_pct": 3.55,
+      "dy_actual_pct": 3.54,
       "dy_historico_3y_pct": 3.89,
-      "drawdown_pct": -4.97,
-      "cagr_precio_3y_pct": 4.59,
-      "cagr_precio_5y_pct": -2.77,
+      "drawdown_pct": -4.63,
+      "cagr_precio_3y_pct": 4.71,
+      "cagr_precio_5y_pct": -2.76,
       "dgr_3y_pct": -1.72,
       "dgr_confiable": true,
-      "momentum_pct": 7.33,
+      "momentum_pct": 9.51,
       "componentes": {
-        "dy_vs_historico": 41.39335342989007,
-        "drawdown": 12.431889041166082,
-        "balance_cagr": 54.2684592010893,
-        "momentum": 68.33165359487411,
+        "dy_vs_historico": 41.0786831244277,
+        "drawdown": 11.565127068155471,
+        "balance_cagr": 55.00148155694061,
+        "momentum": 73.77604030037747,
         "dgr": 0.0
       },
-      "score": 32.6,
+      "score": 32.9,
       "zona": "NEUTRAL",
       "multiplicador": 1.0,
       "emoji": "🟡",
       "aporte_base_usd": 100,
       "aporte_sugerido_usd": 100.0,
       "aporte_sugerido_clp": null,
-      "fecha_analisis": "2026-12-09T23:25:06.389036",
-      "ultima_fecha_dato": "2026-12-08",
+      "fecha_analisis": "2026-12-10T09:10:55.508737",
+      "ultima_fecha_dato": "2026-12-09",
       "historico": [
-        {
-          "fecha": "2021-11-10",
-          "close": 109.57
-        },
         {
           "fecha": "2021-11-11",
           "close": 109.75
@@ -20067,6 +20067,10 @@
         {
           "fecha": "2026-12-08",
           "close": 95.93
+        },
+        {
+          "fecha": "2026-12-09",
+          "close": 96.28
         }
       ],
       "categoria": "reit",
@@ -20082,38 +20086,34 @@
       "inception": "2010-11-01",
       "expense_ratio": 0.0012,
       "frequency": "Variable",
-      "precio_usd": 42.96,
+      "precio_usd": 42.93,
       "precio_clp": null,
       "usd_clp": null,
       "dy_actual_pct": 5.02,
       "dy_historico_3y_pct": 4.37,
-      "drawdown_pct": -15.37,
-      "cagr_precio_3y_pct": 1.16,
-      "cagr_precio_5y_pct": -5.34,
+      "drawdown_pct": -15.43,
+      "cagr_precio_3y_pct": 1.14,
+      "cagr_precio_5y_pct": -5.4,
       "dgr_3y_pct": 109.34,
       "dgr_confiable": false,
-      "momentum_pct": -7.36,
+      "momentum_pct": -5.85,
       "componentes": {
-        "dy_vs_historico": 64.79566425971804,
-        "drawdown": 38.41607316282979,
-        "balance_cagr": 41.199707532706995,
-        "momentum": 31.59181328165673,
+        "dy_vs_historico": 64.87428098000817,
+        "drawdown": 38.56382129269994,
+        "balance_cagr": 41.05881185453277,
+        "momentum": 35.381980138826975,
         "dgr": 50.0
       },
-      "score": 49.0,
+      "score": 49.5,
       "zona": "NEUTRAL",
       "multiplicador": 1.0,
       "emoji": "🟡",
       "aporte_base_usd": 80,
       "aporte_sugerido_usd": 80.0,
       "aporte_sugerido_clp": null,
-      "fecha_analisis": "2026-12-09T23:25:06.787542",
-      "ultima_fecha_dato": "2026-12-08",
+      "fecha_analisis": "2026-12-10T09:10:55.854207",
+      "ultima_fecha_dato": "2026-12-09",
       "historico": [
-        {
-          "fecha": "2021-11-10",
-          "close": 57.4
-        },
         {
           "fecha": "2021-11-11",
           "close": 57.71
@@ -25205,6 +25205,10 @@
         {
           "fecha": "2026-12-08",
           "close": 42.96
+        },
+        {
+          "fecha": "2026-12-09",
+          "close": 42.93
         }
       ],
       "categoria": "reit",
