@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-12-10T19:13:25.196762",
-  "duracion_segundos": 620.250539,
+  "fecha_actualizacion": "2026-12-10T19:46:35.907457",
+  "duracion_segundos": 557.472215,
   "n_acciones": 17,
   "acciones": [
     {
@@ -422,7 +422,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:04:46.021082"
+      "_fecha_dato": "2026-12-10T19:39:01.309775"
     },
     {
       "ticker": "ZOFRI",
@@ -843,7 +843,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:05:18.203521"
+      "_fecha_dato": "2026-12-10T19:39:33.846741"
     },
     {
       "ticker": "PEHUENCHE",
@@ -1264,7 +1264,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:05:50.572141"
+      "_fecha_dato": "2026-12-10T19:40:06.518550"
     },
     {
       "ticker": "TRICAHUE",
@@ -1679,7 +1679,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:06:22.695043"
+      "_fecha_dato": "2026-12-10T19:40:38.815566"
     },
     {
       "ticker": "COLBUN",
@@ -2102,7 +2102,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:06:55.371512"
+      "_fecha_dato": "2026-12-10T19:41:11.222978"
     },
     {
       "ticker": "ENELGXCH",
@@ -2525,7 +2525,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:07:27.801669"
+      "_fecha_dato": "2026-12-10T19:41:43.467998"
     },
     {
       "ticker": "LIPIGAS",
@@ -2946,7 +2946,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:08:00.546846"
+      "_fecha_dato": "2026-12-10T19:42:16.291112"
     },
     {
       "ticker": "NTGCLGAS",
@@ -3367,7 +3367,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:08:33.127131"
+      "_fecha_dato": "2026-12-10T19:42:48.731326"
     },
     {
       "ticker": "SOQUICOM",
@@ -3790,7 +3790,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:09:05.401377"
+      "_fecha_dato": "2026-12-10T19:43:21.228786"
     },
     {
       "ticker": "QUINENCO",
@@ -4214,7 +4214,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:09:37.850610"
+      "_fecha_dato": "2026-12-10T19:43:53.452795"
     },
     {
       "ticker": "CENCOMALLS",
@@ -4637,7 +4637,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:10:10.430119"
+      "_fecha_dato": "2026-12-10T19:44:25.776136"
     },
     {
       "ticker": "ENELAM",
@@ -5060,7 +5060,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:10:43.384406"
+      "_fecha_dato": "2026-12-10T19:44:58.526355"
     },
     {
       "ticker": "AGUAS-A",
@@ -5481,7 +5481,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:11:15.729927"
+      "_fecha_dato": "2026-12-10T19:45:30.955319"
     },
     {
       "ticker": "PARAUCO",
@@ -5904,7 +5904,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:11:48.096092"
+      "_fecha_dato": "2026-12-10T19:46:03.306191"
     },
     {
       "ticker": "MALLPLAZA",
@@ -6328,7 +6328,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:12:20.422442"
+      "_fecha_dato": "2026-12-10T19:46:35.907457"
     },
     {
       "ticker": "CCU",
@@ -6751,7 +6751,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:12:52.946001"
+      "_fecha_dato": "2026-12-10T19:12:52.946001",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "OXIQUIM",
@@ -7164,10 +7166,12 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-10T19:13:25.003378"
+      "_fecha_dato": "2026-12-10T19:13:25.003378",
+      "stale": true,
+      "pendiente": true
     }
   ],
-  "parcial": false,
-  "frescas": 17,
+  "parcial": true,
+  "frescas": 15,
   "total": 17
 }
