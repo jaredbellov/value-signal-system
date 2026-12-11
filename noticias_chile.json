@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-11T15:33:51.946999+00:00",
+  "updated_at_utc": "2026-12-11T17:33:50.960894+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "bcch_tpm": {
@@ -268,7 +268,22 @@
         }
       }
     ],
-    "politica_regulacion": [],
+    "politica_regulacion": [
+      {
+        "title": "Reforma tributaria PYME: gobierno pone en la mesa una posible eliminación de la renta presunta",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNM2JzYVRDcjRTdDJJbktoWGpsZTh3YW93TUozSFF3Q0lfV083TVh6VHp2QTNHN2kyZFAzM0dkRW10MzhxUXEtVjdhTzBGZkVHaTNFWnBDLU5NZ3haY2NuOEFMMTdjSVBQa2JZTVBicWt0WlJSdDd2c0kxbHBuOFY1UFFNSU1CZTF3UTcwMG9RSHVOT0ZoUVNnYjZCLUFwMmM0dW1jTDJrbC1Ja0FJZ3Z3UlZ2T2JyUWFY?oc=5",
+        "source": "Diario Financiero",
+        "pubdate": "Thu, 10 Dec 2026 07:00:00 GMT",
+        "pubdate_iso": "2026-12-10T07:00:00+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Reforma tributaria: incertidumbre impositiva"
+        }
+      }
+    ],
     "pensiones_afp": [
       {
         "title": "¿Alivio económico hoy, pensiones más bajas mañana? Los riesgos de un nuevo retiro de las AFP",
@@ -316,7 +331,21 @@
     "energia_tarifas": [],
     "sectores_watchlist": [
       {
-        "title": "EPI participa en jornada de coordinación para optimizar circuito puerto – Zofri",
+        "title": "Cadena logística de Iquique busca dinamizar circuito Puerto-Zofri",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdEtBM1ZYY09NYklxckJuSGp1TTl3QzM5eUN6LUNiU0NCMEpDbUNraFhfYTUxdkdWRGJhSHh2VlBjYWRBYmQxbmxOdzB4Y0R3eThuV2RreVFYSmlWdDZwdkZqMjNlU2VfOUYtcUstaG1GVWxkcFQwNHZPOTRCNG42aExpd3A3bVlzb0J2R3N4d1hya1RfYmwxTWFxVHVnSTBQ?oc=5",
+        "source": "El Reportero de Iquique",
+        "pubdate": "Fri, 11 Dec 2026 15:22:44 GMT",
+        "pubdate_iso": "2026-12-11T15:22:44+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "EPI participa en jornada de coordinación para optimizar circuito Puerto-Zofri",
         "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPOEx5dXhRY1FEMzhhTHN6a2pzRUpfY2hhUTFKekh1VU9WRFJLMGRsc1ROdXl1T2F5d05NMEFwN01mMGd0Z1dFRTBwLW8wYnFxNzlOOXNObFJTVEVLSDE0dkpsV0JFWndfcDdxNlpMWlhfSXAyaFN1OTh3Zl9NdnZZdWhJRENnUWFHQUFpTGJJYlNxR3h3QXhuTDV1TGt3aVF6ZFBiRjI3V3k?oc=5",
         "source": "PortalPortuario",
         "pubdate": "Fri, 11 Dec 2026 14:30:25 GMT",
@@ -370,32 +399,18 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
-      },
-      {
-        "title": "Seremi de Salud cierra comedor de trabajadores del Mall ZOFRI por presencia de plagas",
-        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOVVM5aEY3T24tQ1RWWl95Y3BFZUxlOEtCaFNTOTZ3QjNpZGNRV3FVZVQ4d2lfSXlPUTJVaWh0ZFpHWEVpakI3RW1CVVFaXzM5WExMX3ItSjU2aEZrU0xpR1pFN2N0UkJGMnJVZFpfR3VfdVc0VnI5Wjdaa0pJdUo0eDJDOGZHWVh6NXdZd2hOV09weFZDcXA4NVRsbjZQMnl0OFFqWTZncTN4TlNRZHduS2pqRnRvYmJJQzZ6czBB?oc=5",
-        "source": "Radio Paulina",
-        "pubdate": "Thu, 10 Dec 2026 09:40:00 GMT",
-        "pubdate_iso": "2026-12-10T09:40:00+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
       }
     ]
   },
   "hechos_esenciales_por_ticker": {},
   "stats": {
-    "total_noticias": 24,
+    "total_noticias": 25,
     "por_categoria": {
       "bcch_tpm": 5,
       "ipsa": 1,
       "dolar_cobre": 5,
       "economia_chile": 5,
-      "politica_regulacion": 0,
+      "politica_regulacion": 1,
       "pensiones_afp": 3,
       "energia_tarifas": 0,
       "sectores_watchlist": 5
@@ -404,11 +419,11 @@
   },
   "resumen_ejecutivo": {
     "sentimiento": "bajista",
-    "score_neto": -8,
+    "score_neto": -10,
     "n_positivas": 0,
-    "n_negativas": 4,
+    "n_negativas": 5,
     "n_neutrales": 20,
-    "narrativa": "El feed muestra 0 senales positivas y 4 negativas (neto -8). Factores dominantes: Alza de TPM: presion para dividenderas; TPM sube: depositos compiten contra dividenderas.",
+    "narrativa": "El feed muestra 0 senales positivas y 5 negativas (neto -10). Factores dominantes: Alza de TPM: presion para dividenderas; TPM sube: depositos compiten contra dividenderas.",
     "narrativa_fuente": "plantilla",
     "veredicto": "BAJISTA a corto plazo"
   }
