@@ -52,6 +52,9 @@ jobs:
         run: python nube_guardia.py guardar calculos
 
       - name: Oro (GLD)
+        # Sin la clave de FRED el puntaje del oro saldria sin tasa real:
+        # mientras no exista el secreto, el oro lo sigue calculando el PC.
+        if: ${{ env.FRED_API_KEY != '' }}
         run: timeout 900 python gld_score.py
         continue-on-error: true
 
