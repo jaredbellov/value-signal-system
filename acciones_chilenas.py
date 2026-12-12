@@ -26,8 +26,13 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-# Agregar la carpeta del MCP al sys.path
-MCP_PATH = r"C:\mcp-bolsa"
+# Agregar la carpeta del MCP al sys.path.
+# En el PC (Windows) sigue siendo C:\mcp-bolsa. En GitHub Actions el flujo
+# update_chile.yml baja el repositorio privado mcp-bolsa dentro de esta misma
+# carpeta, o la ruta llega en la variable MCP_BOLSA_PATH.
+MCP_PATH = os.environ.get("MCP_BOLSA_PATH") or (
+    r"C:\mcp-bolsa" if os.name == "nt"
+    else str(Path(__file__).resolve().parent / "mcp-bolsa"))
 if MCP_PATH not in sys.path:
     sys.path.insert(0, MCP_PATH)
 
@@ -71,10 +76,16 @@ logging.basicConfig(
 log = logging.getLogger("acciones-chilenas")
 
 # Carpeta del repo (donde se guarda el JSON y se hace git push)
-REPO_PATH = Path(r"C:\value-signal-local\repo")
+REPO_PATH = (Path(r"C:\value-signal-local\repo") if os.name == "nt"
+             else Path(__file__).resolve().parent)
 JSON_PATH = REPO_PATH / "acciones_chilenas.json"
 FLUJOS_PATH = REPO_PATH / "flujos_historicos.json"
 ACCIONES_EMITIDAS_PATH = REPO_PATH / "acciones_emitidas.json"
+# Ultimos dividendos buenos por accion. Cuando la BCS cae en captcha el precio
+# igual llega (API BCS), pero los dividendos no; antes eso dejaba el DY en
+# blanco. Con este respaldo el DY se recalcula con el precio nuevo y los
+# ultimos dividendos que si bajaron, marcados con su fecha.
+RESPALDO_DIVS_PATH = REPO_PATH / "dividendos_respaldo.json"
 try:
     with open(ACCIONES_EMITIDAS_PATH, encoding="utf-8") as _f:
         _ACCIONES_EMITIDAS = json.load(_f)
@@ -931,6 +942,72 @@ async def analizar_ticker(ticker_config, bcs_client):
     return resultado
 
 
+def _cargar_respaldo_divs():
+    try:
+        with open(RESPALDO_DIVS_PATH, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def _guardar_respaldo_divs(respaldo):
+    tmp = RESPALDO_DIVS_PATH.with_suffix(".json.tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(respaldo, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, RESPALDO_DIVS_PATH)
+
+
+def _completar_dividendos(resultado, ticker_config, respaldo):
+    """Si la BCS entrego dividendos, los guarda en el respaldo. Si no los
+    entrego pero hay precio, recalcula DY y evaluacion con el respaldo."""
+    tk = resultado.get("ticker")
+    divs = resultado.pop("_divs_bcs", None)
+    if divs:
+        respaldo[tk] = {"al": datetime.now().strftime("%Y-%m-%d"),
+                        "fuente": "bcs", "divs_completos": True, "divs": divs}
+        resultado["dividendos_fuente"] = "bcs"
+        return False
+    if (resultado.get("dy") or {}).get("dy_pct") is not None:
+        return False
+    precio = resultado.get("precio_actual_clp") or 0
+    r = respaldo.get(tk)
+    if not r or not precio or precio <= 0:
+        return False
+    al = r.get("al") or "fecha desconocida"
+    if r.get("divs_completos") and r.get("divs"):
+        dy = calcular_dy_jared(r["divs"], precio)
+    else:
+        anos = r.get("anos_detalle") or {}
+        prom = r.get("promedio_anual") or 0
+        if not anos or not prom:
+            return False
+        dy = {"dy_pct": round(prom / precio * 100, 2), "anos_usados": len(anos),
+              "anos_detalle": anos, "promedio_anual": prom, "advertencia": None}
+        ultimo = max(int(a) for a in anos)
+        if ultimo < datetime.now().year - 1:
+            dy["advertencia"] = (f"Promedio {min(anos)}-{ultimo}: falta el ano "
+                                 f"{datetime.now().year - 1} (respaldo al {al})")
+    if dy.get("dy_pct") is None:
+        return False
+    dy["advertencia"] = dy.get("advertencia") or f"Dividendos del respaldo al {al}"
+    resultado["dy"] = dy
+    resultado["dividendos_fuente"] = "respaldo"
+    resultado["dividendos_al"] = al
+    if not resultado.get("dividendos_recientes"):
+        resultado["dividendos_recientes"] = sorted(
+            r.get("divs") or [], key=lambda x: x.get("fecha_pago") or "", reverse=True)[:10]
+    ev = evaluar_vs_benchmark(dy["dy_pct"], ticker_config["benchmark_min"],
+                              ticker_config["benchmark_max"])
+    cal = resultado.get("calidad") or {}
+    if ev and ev.get("status") == "Sobre benchmark" and cal and not cal.get("aprobado", True):
+        ev["status_original"] = "Sobre benchmark"
+        ev["status"] = "Con reparos"
+        ev["emoji"] = "⚠️"
+    resultado["evaluacion"] = ev
+    return True
+
+
 # ============================================================================
 # MAIN
 # ============================================================================
@@ -1066,12 +1143,18 @@ async def main():
     # cae en el captcha aleatorio de la BCS.
     previo_por_ticker = _cargar_json_previo()
     n_preservadas = 0
+    respaldo_divs = _cargar_respaldo_divs()
+    n_divs_respaldo = 0
 
     # Analizar todos los tickers (secuencial porque BCS usa el mismo browser)
     resultados = []
     for ticker_config in WATCHLIST:
         try:
             resultado = await analizar_con_reintentos(ticker_config, bcs)
+            if _completar_dividendos(resultado, ticker_config, respaldo_divs):
+                n_divs_respaldo += 1
+                log.warning(f"  {ticker_config['ticker']}: sin dividendos de la BCS; "
+                            f"DY calculado con el respaldo.")
             resultado, fue_preservado = _preservar_si_roto(resultado, previo_por_ticker)
             if fue_preservado:
                 n_preservadas += 1
@@ -1094,6 +1177,13 @@ async def main():
         await bcs._stop()
     except Exception:
         pass
+
+    try:
+        _guardar_respaldo_divs(respaldo_divs)
+    except Exception as e:
+        log.warning(f"No se pudo guardar el respaldo de dividendos: {e}")
+    if n_divs_respaldo:
+        log.warning(f"{n_divs_respaldo} accion(es) usaron dividendos del respaldo.")
 
     if n_preservadas:
         log.warning(f"{n_preservadas} accion(es) conservaron su ultimo dato bueno por captcha BCS.")

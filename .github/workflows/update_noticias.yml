@@ -1,0 +1,81 @@
+name: Noticias en la nube
+
+# Noticias de ETFs, USA, Bitcoin, oro, Chile y watchlist (Google News RSS
+# + resumen con Groq). Antes corrian en el PC.
+
+on:
+  schedule:
+    # Cada 4 horas, minuto 50 (no choca con los otros workflows)
+    - cron: '50 */4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: value-signal-noticias
+  cancel-in-progress: false
+
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      PYTHONIOENCODING: utf-8
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Guardar copia de los JSON actuales
+        run: python nube_guardia.py guardar noticias
+
+      - name: Noticias ETFs
+        run: timeout 600 python news_etfs.py
+        continue-on-error: true
+      - name: Noticias USA
+        run: timeout 600 python news_usa.py
+        continue-on-error: true
+      - name: Noticias Bitcoin
+        run: timeout 600 python news_btc.py
+        continue-on-error: true
+      - name: Noticias oro
+        run: timeout 600 python news_gld.py
+        continue-on-error: true
+      - name: Noticias Chile
+        run: timeout 600 python news_chile.py
+        continue-on-error: true
+      - name: Noticias watchlist
+        run: timeout 600 python news_fetcher.py
+        continue-on-error: true
+
+      - name: Revisar resultados
+        run: python nube_guardia.py revisar noticias
+
+      - name: Publicar
+        run: |
+          FILES=$(cat .nube_publicar.txt 2>/dev/null || true)
+          if [ -z "$FILES" ]; then echo "Nada nuevo que publicar"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add $FILES
+          git diff --staged --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -m "data: noticias en la nube [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "No se pudo publicar tras 3 intentos"; exit 1

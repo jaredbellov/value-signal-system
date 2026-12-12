@@ -14,6 +14,7 @@ Calcula un score 0-100 basado en 7 señales fundamentales del oro:
 Output: dict con score, zona, multiplicador, y desglose
 """
 import json
+import os
 import logging
 import urllib.request
 from datetime import datetime, timezone
@@ -121,17 +122,75 @@ def load_env_file():
         return {}
 
 
+def _fred_csv():
+    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Value Signal GLD Score)"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        filas = resp.read().decode("utf-8").strip().splitlines()
+    for fila in reversed(filas[1:]):
+        partes = fila.split(",")
+        if len(partes) >= 2 and partes[1].strip() not in ("", "."):
+            return float(partes[1]), partes[0]
+    return None, None
+
+
+def _tesoro_csv():
+    """Tasa real a 10 anos del Tesoro de EE.UU. (curva de TIPS). FRED publica
+    DFII10 copiando este mismo dato, asi que es la misma serie."""
+    anio = datetime.now().year
+    for a in (anio, anio - 1):
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+               f"daily-treasury-rates.csv/{a}/all?type=daily_treasury_real_yield_curve"
+               f"&field_tdr_date_value={a}&page&_format=csv")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Value Signal GLD Score)"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            filas = resp.read().decode("utf-8-sig").strip().splitlines()
+        if len(filas) < 2:
+            continue
+        cab = [c.strip().strip('"').upper() for c in filas[0].split(",")]
+        col = cab.index("10 YR")
+        datos = []
+        for fila in filas[1:]:
+            p = [x.strip().strip('"') for x in fila.split(",")]
+            if len(p) > col and p[col] not in ("", "N/A"):
+                f = datetime.strptime(p[0], "%m/%d/%Y")
+                datos.append((f, float(p[col])))
+        if datos:
+            f, v = max(datos)
+            return v, f.strftime("%Y-%m-%d")
+    return None, None
+
+
+def fetch_fred_real_yield_csv():
+    """Tasa real 10 anos (DFII10) sin API key: primero la descarga publica de
+    FRED y, si no responde, el CSV del Tesoro de EE.UU. (fuente original)."""
+    for nombre, fn in (("FRED DFII10 (CSV publico)", _fred_csv), ("Tesoro EE.UU. TIPS 10 anos", _tesoro_csv)):
+        for intento in range(2):
+            try:
+                valor, fecha = fn()
+                if valor is not None:
+                    log.info(f"  {nombre}: {valor}% al {fecha}")
+                    return valor
+                log.warning(f"  {nombre}: sin valor reciente")
+                break
+            except Exception as e:
+                log.warning(f"  {nombre} intento {intento + 1}: {e}")
+    log.error("  Tasa real: ni FRED ni el Tesoro respondieron")
+    return None
+
+
 def fetch_fred_real_yield():
     """
     Descarga 10-year TIPS yield desde FRED (DFII10) via API JSON oficial.
     Requiere FRED_API_KEY en .env (obtener gratis en fred.stlouisfed.org).
     """
     import json as _json
+    import os
     env = load_env_file()
-    api_key = env.get("FRED_API_KEY", "").strip()
+    api_key = (env.get("FRED_API_KEY") or os.environ.get("FRED_API_KEY", "")).strip()
     if not api_key or api_key == "PEGAR_KEY_AQUI":
-        log.warning("  FRED: API key no configurada en .env (real_yield sera None)")
-        return None
+        log.info("  FRED: sin API key, uso la descarga publica CSV de FRED")
+        return fetch_fred_real_yield_csv()
 
     # Endpoint JSON oficial - mucho mas rapido que el CSV
     url = (
@@ -305,6 +364,11 @@ def calcular_score_gld():
     vix_hist = fetch_yahoo_history("^VIX", "2y")
     log.info("FRED Real Yield (DFII10)...")
     real_yield = fetch_fred_real_yield()
+    if real_yield is None and os.environ.get("GITHUB_ACTIONS"):
+        # En la nube no se publica un puntaje del oro sin la tasa real:
+        # queda el ultimo calculado.
+        log.error("Sin tasa real de FRED: no se recalcula el oro en esta corrida")
+        return None
 
     # 2. Calcular sub-scores
     log.info("\n--- Calculando sub-scores ---")

@@ -28,7 +28,19 @@ from value_signal import (
     fetch_monthly, fetch_daily, fetch_cape_official, calc_scores,
     analyze_etf_prices, WEIGHTS, MULT, APORTE_SP500, APORTE_NASDAQ,
 )
+import math
 import pandas as pd
+
+
+def _sin_nan(o):
+    """NaN/Infinity no son JSON valido y rompen la pagina: pasan a null."""
+    if isinstance(o, float):
+        return o if math.isfinite(o) else None
+    if isinstance(o, dict):
+        return {k: _sin_nan(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_sin_nan(v) for v in o]
+    return o
 import yfinance as yf
 
 REPO = Path(__file__).parent
@@ -38,7 +50,9 @@ ETFS = {
     "CFISPETF": {
         "indice": "S&P 500",
         "indice_ticker": "^GSPC",
-        "etf_ticker_yf": "CFISP500.SN",
+        # en Yahoo el nemo de la Bolsa es CFISPETF; CFISP500.SN responde 404
+        "etf_ticker_yf": "CFISPETF.SN",
+        "etf_ticker_yf_alt": ["CFISP500.SN"],
         "aporte_base_usd": APORTE_SP500,
         "long_name": "FI ETF Singular S&P 500",
         "description": (
@@ -135,9 +149,16 @@ def main():
             zona = str(last["zona"])
             mult = MULT.get(zona, 1.0)
 
-            log(f"Descargando precio ETF Racional {meta['etf_ticker_yf']}...")
-            etf_px = analyze_etf_prices(fetch_daily(meta["etf_ticker_yf"], period="1y"),
-                                        meta["indice"], meta["etf_ticker_yf"])
+            etf_px = None
+            for etf_yf in [meta["etf_ticker_yf"], *meta.get("etf_ticker_yf_alt", [])]:
+                log(f"Descargando precio ETF Racional {etf_yf}...")
+                try:
+                    etf_px = analyze_etf_prices(fetch_daily(etf_yf, period="1y"),
+                                                meta["indice"], etf_yf)
+                except Exception as e:
+                    log(f"  sin precio {etf_yf}: {e}")
+                if etf_px:
+                    break
 
             log(f"Descargando historico diario {meta['indice_ticker']} (5y)...")
             hist = historico_diario(meta["indice_ticker"])
@@ -173,7 +194,10 @@ def main():
                                   if etf_px and etf_px.get("r365") else None),
                 "componentes": {k: round(float(last[f"s_{k}"]), 1) if pd.notna(last[f"s_{k}"]) else 0
                                 for k in WEIGHTS},
-                "fecha_dato_indice": last.name.strftime("%Y-%m-%d"),
+                # la serie es mensual con etiqueta de fin de mes (31-dic aunque sea 12-dic):
+                # nunca mostrar una fecha futura
+                "fecha_dato_indice": min(last.name.tz_localize(None) if last.name.tzinfo else last.name,
+                                         pd.Timestamp.now().normalize()).strftime("%Y-%m-%d"),
                 "historico": hist,
             }
             log(f"  OK {tk}: score {score:.1f} ({zona})")
@@ -185,11 +209,11 @@ def main():
         log("Ningun ETF procesado — no se escribe el JSON")
         sys.exit(1)
 
-    OUT.write_text(json.dumps({
+    OUT.write_text(json.dumps(_sin_nan({
         "updated_at_utc": datetime.now(timezone.utc).isoformat(),
         "etfs": etfs_out,
         "fallidos": fallidos,
-    }, ensure_ascii=False), encoding="utf-8")
+    }), ensure_ascii=False, allow_nan=False), encoding="utf-8")
     log(f"JSON escrito: {OUT} ({OUT.stat().st_size//1024} KB)")
 
     if no_git:
