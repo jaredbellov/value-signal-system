@@ -356,8 +356,32 @@ def _escribir(path, obj):
     os.replace(tmp, path)
 
 
+def diagnostico_flujos(ano=2025):
+    flujos = json.loads(FLUJOS_PATH.read_text(encoding="utf-8"))
+    tc = tc_diciembre([ano])
+    filas = filas_periodo(f"{ano}12")
+    for t, rut in RUTS.items():
+        c, meta = empresa(filas, rut)
+        usd = meta["moneda"] == "USD"
+        f = (tc[ano] if usd else 1.0) / 1000.0
+        pc = next((x for x in flujos.get(t, []) if x["ano"] == ano), {})
+        ef = [(k[1], v * f) for k, v in c.items() if k[0] in EF]
+        print(f"\n{t} PC op={pc.get('flujo_op')} inv={pc.get('flujo_inv')} fin={pc.get('flujo_fin')}")
+        for n, v in ef:
+            for campo in ("flujo_op", "flujo_inv", "flujo_fin"):
+                x = pc.get(campo)
+                if x and abs(v - x) <= abs(x) * 0.002:
+                    print(f"   = {campo}: {n} ({v:.0f})")
+        for n, v in ef:
+            if n.startswith("flujos de efectivo netos"):
+                print(f"   . {n}: {v:.0f}")
+
+
 def main():
     modo = sys.argv[1] if len(sys.argv) > 1 else "--comparar"
+    if modo == "--diagnostico":
+        diagnostico_flujos(int(sys.argv[2]) if len(sys.argv) > 2 else 2025)
+        return
     datos, flujos, emitidas, nuevos_cmf, nuevos_flujos = calcular()
     comparar(datos, flujos, nuevos_cmf, nuevos_flujos)
     if modo == "--actualizar":
