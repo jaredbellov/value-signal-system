@@ -14,6 +14,7 @@ Calcula un score 0-100 basado en 7 señales fundamentales del oro:
 Output: dict con score, zona, multiplicador, y desglose
 """
 import json
+import os
 import logging
 import urllib.request
 from datetime import datetime, timezone
@@ -121,6 +122,26 @@ def load_env_file():
         return {}
 
 
+def fetch_fred_real_yield_csv():
+    """DFII10 desde la descarga publica de FRED (fredgraph.csv), sin API key.
+    Es el mismo dato oficial de la serie; sirve en GitHub Actions sin secretos."""
+    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Value Signal GLD Score"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            filas = resp.read().decode("utf-8").strip().splitlines()
+        for fila in reversed(filas[1:]):
+            partes = fila.split(",")
+            if len(partes) >= 2 and partes[1].strip() not in ("", "."):
+                valor = float(partes[1])
+                log.info(f"  FRED DFII10 (CSV publico): {valor}% al {partes[0]}")
+                return valor
+        log.warning("  FRED CSV: sin valor reciente de DFII10")
+    except Exception as e:
+        log.error(f"  FRED CSV error: {e}")
+    return None
+
+
 def fetch_fred_real_yield():
     """
     Descarga 10-year TIPS yield desde FRED (DFII10) via API JSON oficial.
@@ -131,8 +152,8 @@ def fetch_fred_real_yield():
     env = load_env_file()
     api_key = (env.get("FRED_API_KEY") or os.environ.get("FRED_API_KEY", "")).strip()
     if not api_key or api_key == "PEGAR_KEY_AQUI":
-        log.warning("  FRED: API key no configurada en .env (real_yield sera None)")
-        return None
+        log.info("  FRED: sin API key, uso la descarga publica CSV de FRED")
+        return fetch_fred_real_yield_csv()
 
     # Endpoint JSON oficial - mucho mas rapido que el CSV
     url = (
@@ -306,6 +327,11 @@ def calcular_score_gld():
     vix_hist = fetch_yahoo_history("^VIX", "2y")
     log.info("FRED Real Yield (DFII10)...")
     real_yield = fetch_fred_real_yield()
+    if real_yield is None and os.environ.get("GITHUB_ACTIONS"):
+        # En la nube no se publica un puntaje del oro sin la tasa real:
+        # queda el ultimo calculado.
+        log.error("Sin tasa real de FRED: no se recalcula el oro en esta corrida")
+        return None
 
     # 2. Calcular sub-scores
     log.info("\n--- Calculando sub-scores ---")

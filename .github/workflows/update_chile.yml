@@ -1,17 +1,15 @@
 name: Acciones chilenas en la nube (precio, dividendos y CMF)
 
-# Corre en GitHub lo que antes hacia el PC para las acciones chilenas:
-#   - acciones_chilenas.py: precio BCS, dividendos BCS, estados financieros CMF,
-#     DY con la formula de Jared, benchmark y puerta de calidad.
-#   - construir_flujos_historicos.py (una vez al mes): cierres anuales CMF.
+# Corre en GitHub, sin el PC:
+#   - chile_nube.py (siempre): precio de cierre, CAGR y serie desde Yahoo (.SN),
+#     DY con la formula de Jared usando dividendos_respaldo.json, PER,
+#     benchmark y puerta de calidad. La Bolsa de Santiago bloquea a GitHub con
+#     una verificacion anti-bots, por eso no se usa desde aqui.
+#   - acciones_chilenas.py + construir_flujos_historicos.py (opcional): solo si
+#     algun dia existe el repositorio privado mcp-bolsa y el secreto
+#     MCP_BOLSA_DEPLOY_KEY. Sin eso esos pasos se saltan.
 #
-# Necesita el codigo de C:\mcp-bolsa (server.py, cmf.py, ...) en un repositorio
-# PRIVADO de GitHub llamado mcp-bolsa, y la clave de solo lectura en el secreto
-# MCP_BOLSA_DEPLOY_KEY. Mientras falte cualquiera de los dos, el flujo avisa en
-# el resumen y termina sin tocar nada.
-#
-# nube_guardia.py protege los datos: si la BCS o la CMF fallan desde la nube,
-# queda el JSON anterior en vez de publicar uno peor.
+# nube_guardia.py protege los datos: si algo falla, queda el JSON anterior.
 
 on:
   schedule:
@@ -46,15 +44,13 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      - name: Revisar que el codigo de mcp-bolsa este configurado
+      - name: Ver si hay codigo mcp-bolsa (opcional)
         id: llave
         env:
           LLAVE: ${{ secrets.MCP_BOLSA_DEPLOY_KEY }}
         run: |
           if [ -z "$LLAVE" ]; then
             echo "listo=no" >> "$GITHUB_OUTPUT"
-            echo "### Acciones chilenas: falta configurar" >> "$GITHUB_STEP_SUMMARY"
-            echo "Falta el secreto MCP_BOLSA_DEPLOY_KEY (ver INSTRUCCIONES). No se cambio nada." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "listo=si" >> "$GITHUB_OUTPUT"
           fi
@@ -69,27 +65,29 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
-        if: steps.llave.outputs.listo == 'si'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install dependencies
-        if: steps.llave.outputs.listo == 'si'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install playwright requests pdfplumber "yfinance>=0.2.61" curl_cffi
-          if [ -f mcp-bolsa/requirements.txt ]; then
-            pip install -r mcp-bolsa/requirements.txt
+          pip install requests "yfinance>=0.2.61" curl_cffi
+          if [ "${{ steps.llave.outputs.listo }}" = "si" ]; then
+            pip install playwright pdfplumber
+            if [ -f mcp-bolsa/requirements.txt ]; then pip install -r mcp-bolsa/requirements.txt; fi
+            python -m playwright install --with-deps chromium
           fi
-          python -m playwright install --with-deps chromium
 
       - name: Guardar copia de los JSON actuales
-        if: steps.llave.outputs.listo == 'si'
         run: python nube_guardia.py guardar chile
 
-      - name: Acciones chilenas (BCS + CMF)
+      - name: Acciones chilenas (Yahoo + dividendos respaldados)
+        run: timeout 900 python chile_nube.py
+        continue-on-error: true
+
+      - name: Acciones chilenas con mcp-bolsa (BCS + CMF, opcional)
         if: steps.llave.outputs.listo == 'si'
         run: timeout 2700 python acciones_chilenas.py
         continue-on-error: true
@@ -100,11 +98,9 @@ jobs:
         continue-on-error: true
 
       - name: Revisar resultados (no publicar datos peores)
-        if: steps.llave.outputs.listo == 'si'
         run: python nube_guardia.py revisar chile
 
       - name: Publicar
-        if: steps.llave.outputs.listo == 'si'
         run: |
           rm -rf mcp-bolsa
           FILES=$(cat .nube_publicar.txt 2>/dev/null || true)
