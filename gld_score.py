@@ -127,8 +127,9 @@ def fetch_fred_real_yield():
     Requiere FRED_API_KEY en .env (obtener gratis en fred.stlouisfed.org).
     """
     import json as _json
+    import os
     env = load_env_file()
-    api_key = env.get("FRED_API_KEY", "").strip()
+    api_key = (env.get("FRED_API_KEY") or os.environ.get("FRED_API_KEY", "")).strip()
     if not api_key or api_key == "PEGAR_KEY_AQUI":
         log.warning("  FRED: API key no configurada en .env (real_yield sera None)")
         return None

@@ -34,7 +34,7 @@ from pathlib import Path
 
 import yfinance as yf
 
-REPO = Path(r"C:\value-signal-local\repo")
+REPO = Path(__file__).resolve().parent  # en el PC = C:\value-signal-local\repo; en la nube = checkout
 OUT = REPO / "acciones_usa_data.json"
 
 # ============================================================

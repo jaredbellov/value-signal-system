@@ -32,7 +32,8 @@ log = logging.getLogger("git-lock")
 
 # Ruta fija del candado (fuera de .git para no confundir a git con su propio
 # index.lock). Todas las tareas apuntan aca.
-LOCK_FILE = Path(r"C:\value-signal-local\repo\.vs_git_push.lock")
+LOCK_FILE = (Path(r"C:\value-signal-local\repo\.vs_git_push.lock") if os.name == "nt"
+             else Path(__file__).resolve().parent / ".vs_git_push.lock")  # nube (GitHub Actions)
 
 STALE_SECONDS = 300     # 5 min: lock mas viejo que esto se considera huerfano
 WAIT_SECONDS = 3        # espera entre reintentos

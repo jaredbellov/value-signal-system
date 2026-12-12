@@ -1,0 +1,92 @@
+name: Calculos en la nube (scores)
+
+# Corre en GitHub los calculos que antes dependian del PC:
+# oro (GLD), Bitcoin, ETFs de dividendos, S&P/Nasdaq y acciones USA.
+# Los puntajes de acciones chilenas siguen en el PC (necesitan C:\mcp-bolsa).
+#
+# nube_guardia.py protege los datos: si una fuente falla (Yahoo suele limitar
+# a la nube), se mantiene el JSON anterior en vez de publicar uno peor.
+
+on:
+  schedule:
+    # 11:30 UTC (08:30 Chile verano) y 22:30 UTC (19:30 Chile verano,
+    # despues del cierre de Wall Street). Minuto 30: no choca con :00, :15 ni :40.
+    - cron: '30 11,22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: value-signal-calculos
+  cancel-in-progress: false
+
+jobs:
+  calcular:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      PYTHONIOENCODING: utf-8
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          # yfinance reciente + curl_cffi: se presenta como navegador y Yahoo
+          # limita menos que con requests a secas.
+          pip install --upgrade "yfinance>=0.2.61" curl_cffi
+
+      - name: Guardar copia de los JSON actuales
+        run: python nube_guardia.py guardar calculos
+
+      - name: Oro (GLD)
+        run: timeout 900 python gld_score.py
+        continue-on-error: true
+
+      - name: Bitcoin
+        run: sleep 20 && timeout 900 python btc_score.py
+        continue-on-error: true
+
+      - name: ETFs de dividendos
+        run: sleep 20 && timeout 1200 python update_dividend_etfs.py
+        continue-on-error: true
+
+      - name: S&P 500 / Nasdaq
+        run: sleep 20 && timeout 900 python update_growth_etfs.py --no-git
+        continue-on-error: true
+
+      - name: Acciones USA
+        run: sleep 20 && timeout 1200 python update_acciones_usa.py --no-git
+        continue-on-error: true
+
+      - name: Revisar resultados (no publicar datos peores)
+        run: python nube_guardia.py revisar calculos
+
+      - name: Publicar
+        run: |
+          FILES=$(cat .nube_publicar.txt 2>/dev/null || true)
+          if [ -z "$FILES" ]; then echo "Nada nuevo que publicar"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add $FILES
+          git diff --staged --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -m "data: calculos en la nube [skip ci]"
+          # Si el PC publico entre medio, se rebasa encima y gana lo de la nube
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "No se pudo publicar tras 3 intentos"; exit 1

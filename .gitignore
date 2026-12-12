@@ -81,3 +81,7 @@ expandir_*
 # Cartera personal: el plano NUNCA sube, solo el cifrado
 cartera_plano.json
 cartera_pass.txt
+
+# Archivos temporales de los calculos en la nube (nube_guardia.py)
+.nube_prev/
+.nube_publicar.txt
