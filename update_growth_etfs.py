@@ -50,7 +50,9 @@ ETFS = {
     "CFISPETF": {
         "indice": "S&P 500",
         "indice_ticker": "^GSPC",
-        "etf_ticker_yf": "CFISP500.SN",
+        # en Yahoo el nemo de la Bolsa es CFISPETF; CFISP500.SN responde 404
+        "etf_ticker_yf": "CFISPETF.SN",
+        "etf_ticker_yf_alt": ["CFISP500.SN"],
         "aporte_base_usd": APORTE_SP500,
         "long_name": "FI ETF Singular S&P 500",
         "description": (
@@ -147,9 +149,16 @@ def main():
             zona = str(last["zona"])
             mult = MULT.get(zona, 1.0)
 
-            log(f"Descargando precio ETF Racional {meta['etf_ticker_yf']}...")
-            etf_px = analyze_etf_prices(fetch_daily(meta["etf_ticker_yf"], period="1y"),
-                                        meta["indice"], meta["etf_ticker_yf"])
+            etf_px = None
+            for etf_yf in [meta["etf_ticker_yf"], *meta.get("etf_ticker_yf_alt", [])]:
+                log(f"Descargando precio ETF Racional {etf_yf}...")
+                try:
+                    etf_px = analyze_etf_prices(fetch_daily(etf_yf, period="1y"),
+                                                meta["indice"], etf_yf)
+                except Exception as e:
+                    log(f"  sin precio {etf_yf}: {e}")
+                if etf_px:
+                    break
 
             log(f"Descargando historico diario {meta['indice_ticker']} (5y)...")
             hist = historico_diario(meta["indice_ticker"])
