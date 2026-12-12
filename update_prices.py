@@ -92,6 +92,23 @@ def _precio_via_api(ticker):
     return None
 
 
+def _precio_via_yahoo(ticker):
+    """Ultimo cierre en Yahoo ({ticker}.SN). Desde la nube la BCS bloquea el
+    navegador y la API; Yahoo si responde (con el cierre del dia habil anterior
+    o del mismo dia). Devuelve (precio, fecha) o (None, None)."""
+    try:
+        import yfinance as yf
+        h = yf.Ticker(f"{ticker}.SN").history(period="1mo", auto_adjust=False)
+        c = h["Close"].dropna() if h is not None and len(h) else None
+        if c is not None and len(c):
+            f = c.index[-1]
+            log.info(f"  Precio de {ticker} via Yahoo: ${float(c.iloc[-1]):,.2f} al {f:%Y-%m-%d}")
+            return float(c.iloc[-1]), f
+    except Exception as e:
+        log.warning(f"  Yahoo fallo para {ticker}: {e}")
+    return None, None
+
+
 def _datos_desde_api(ticker, precio, ant):
     """Arma el registro de precio con el mismo esquema que el scraper."""
     return {
@@ -176,6 +193,22 @@ async def main():
                 if p_api is not None:
                     precio_actual = p_api
                     datos = _datos_desde_api(ticker, p_api, ant)
+
+            # Intento 3: cierre en Yahoo, solo si es mas nuevo que el dato previo
+            if precio_actual is None:
+                p_y, f_y = _precio_via_yahoo(ticker)
+                prev_f = None
+                try:
+                    prev_f = datetime.fromisoformat(str(ant.get("fecha_dato") or "")[:19])
+                except ValueError:
+                    pass
+                if p_y is not None and (prev_f is None or f_y.date() > prev_f.date() or ant.get("stale")):
+                    if prev_f is None or f_y.date() >= prev_f.date():
+                        precio_actual = round(p_y, 2)
+                        datos = _datos_desde_api(ticker, precio_actual, ant)
+                        datos["fuente"] = "yahoo_sn"
+                        # cierre de la Bolsa de Santiago (~16:00 hora Chile)
+                        datos["fecha_dato"] = f_y.strftime("%Y-%m-%dT16:00:00")
 
             if precio_actual is not None:
                 # Comparar con precio anterior

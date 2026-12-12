@@ -36,7 +36,8 @@ jobs:
           # API de la BCS. Sin el, el import falla, el job queda solo con el
           # navegador (que el captcha bloquea desde la nube) y termina
           # escribiendo precios stale encima de los buenos del PC.
-          pip install playwright requests
+          # yfinance: respaldo con el cierre de Yahoo cuando la BCS bloquea la nube
+          pip install playwright requests yfinance
 
       - name: Install Playwright Chromium
         run: |
