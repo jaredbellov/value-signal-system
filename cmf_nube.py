@@ -361,9 +361,9 @@ def aplicar(datos, emitidas, nuevos_cmf, nuevos_flujos):
     return cambios
 
 
-def _escribir(path, obj):
+def _escribir(path, obj, indent=2):
     tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+    tmp.write_text(json.dumps(obj, ensure_ascii=False, indent=indent, allow_nan=False), encoding="utf-8")
     json.loads(tmp.read_text(encoding="utf-8"))
     os.replace(tmp, path)
 
@@ -405,7 +405,7 @@ def main():
             flujos[t] = filas
         n = aplicar(datos, emitidas, nuevos_cmf, nuevos_flujos)
         datos.setdefault("cmf_nube", {})["actualizado"] = date.today().isoformat()
-        _escribir(FLUJOS_PATH, flujos)
+        _escribir(FLUJOS_PATH, flujos, indent=1)  # mismo formato que el PC
         _escribir(JSON_PATH, datos)
         print(f"Escrito: {n} empresas con bloque CMF nuevo.")
 
