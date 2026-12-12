@@ -173,7 +173,10 @@ def main():
                                   if etf_px and etf_px.get("r365") else None),
                 "componentes": {k: round(float(last[f"s_{k}"]), 1) if pd.notna(last[f"s_{k}"]) else 0
                                 for k in WEIGHTS},
-                "fecha_dato_indice": last.name.strftime("%Y-%m-%d"),
+                # la serie es mensual con etiqueta de fin de mes (31-dic aunque sea 12-dic):
+                # nunca mostrar una fecha futura
+                "fecha_dato_indice": min(last.name.tz_localize(None) if last.name.tzinfo else last.name,
+                                         pd.Timestamp.now().normalize()).strftime("%Y-%m-%d"),
                 "historico": hist,
             }
             log(f"  OK {tk}: score {score:.1f} ({zona})")

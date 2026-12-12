@@ -354,8 +354,10 @@ def calc_momentum_btc(btc_hist):
         score = 70  # extremo, peligroso de tope (no 100)
     elif ret_12_1 > 30:
         score = 60 + (ret_12_1 - 30) * (10 / 70)  # 30->60, 100->70
+    elif ret_12_1 > 0:
+        score = 50 + ret_12_1 * (10 / 30)  # 0->50, 30->60
     elif ret_12_1 > -10:
-        score = 50 + ret_12_1 * (10 / 40)  # -10->40, 30->60
+        score = 50 + ret_12_1  # -10->40, 0->50 (antes saltaba de 47.5 a 40 en -10)
     elif ret_12_1 > -50:
         score = 30 + (ret_12_1 + 50) * (10 / 40)  # -50->30, -10->40
     else:

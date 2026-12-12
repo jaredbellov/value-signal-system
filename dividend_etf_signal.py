@@ -177,6 +177,13 @@ def fetch_usd_clp() -> Optional[float]:
 # CÁLCULOS DE INDICADORES
 # ============================================================================
 
+def _ventana(serie, inicio, fin):
+    """Datos con fecha en (inicio, fin]. Ventana semiabierta: un pago que cae
+    justo en el aniversario se cuenta una sola vez (antes se contaba en las
+    dos puntas y el DY de 12 meses salia con un pago de mas)."""
+    return serie[(serie.index > inicio) & (serie.index <= fin)]
+
+
 def calcular_dy_actual(df: pd.DataFrame, lookback_days: int = 365) -> Optional[float]:
     """
     DY actual = dividendos pagados últimos 365 días / precio actual.
@@ -187,7 +194,7 @@ def calcular_dy_actual(df: pd.DataFrame, lookback_days: int = 365) -> Optional[f
     # Filtrar dividendos del último año
     end_date = df.index[-1]
     start_date = end_date - timedelta(days=lookback_days)
-    divs_ttm = df.loc[start_date:end_date, 'Dividends'].sum()
+    divs_ttm = _ventana(df['Dividends'], start_date, end_date).sum()
 
     precio_actual = df['Close'].iloc[-1]
     if precio_actual <= 0:
@@ -212,9 +219,9 @@ def calcular_dy_historico(df: pd.DataFrame, years: int = 3) -> Optional[float]:
     current = end_date
     for _ in range(years):
         year_start = current - timedelta(days=365)
-        divs_year = df.loc[year_start:current, 'Dividends'].sum()
+        divs_year = _ventana(df['Dividends'], year_start, current).sum()
         # Precio promedio del año
-        precios_year = df.loc[year_start:current, 'Close']
+        precios_year = _ventana(df['Close'], year_start, current)
         if len(precios_year) > 0 and precios_year.mean() > 0:
             yield_y = float(divs_year / precios_year.mean())
             yields.append(yield_y)
@@ -290,8 +297,8 @@ def calcular_dividend_growth_rate(df: pd.DataFrame, years: int = 3) -> tuple:
     start_old = end_date - timedelta(days=365 * (years + 1))
     end_old = end_date - timedelta(days=365 * years)
 
-    serie_recent = df.loc[start_recent:end_date, 'Dividends']
-    serie_old = df.loc[start_old:end_old, 'Dividends']
+    serie_recent = _ventana(df['Dividends'], start_recent, end_date)
+    serie_old = _ventana(df['Dividends'], start_old, end_old)
     divs_recent = serie_recent.sum()
     divs_old = serie_old.sum()
 

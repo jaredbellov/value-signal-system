@@ -171,7 +171,8 @@ def main():
 
         if pc_reciente:
             n_pc += 1
-            log.info(f"{tk}: precio BCS del PC ({a.get('_fecha_dato')}) se mantiene")
+            ref = (f"; Yahoo {cierres[-1][1]:,.2f} al {cierres[-1][0]:%Y-%m-%d}" if cierres else "; Yahoo sin datos")
+            log.info(f"{tk}: precio BCS del PC {precio_prev:,.2f} ({a.get('_fecha_dato')}) se mantiene{ref}")
         elif cierres:
             f_ult, p_ult = cierres[-1]
             if precio_prev and abs(p_ult / precio_prev - 1) > SALTO_MAXIMO:
