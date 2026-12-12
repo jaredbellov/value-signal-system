@@ -18,11 +18,21 @@ CLAVES = ["HABITAT", "ZONA FRANCA", "PEHUENCHE", "TRICAHUE", "COLBUN", "COLBÚN"
           "AGUAS ANDINAS", "ARAUCO", "MALL PLAZA", "CERVECERIAS", "CERVECERÍAS", "OXIQUIM"]
 
 
-def bajar(periodo):
-    r = requests.get(URL.format(p=periodo), timeout=180,
-                     headers={"User-Agent": "Mozilla/5.0 value-signal-system"})
-    r.raise_for_status()
-    return r.headers, r.content
+def bajar(periodo, termino=None):
+    import time
+    url = URL.format(p=periodo).replace("termino=" + periodo, "termino=" + (termino or periodo))
+    ultimo = None
+    for intento in range(6):
+        try:
+            r = requests.get(url, timeout=(30, 300),
+                             headers={"User-Agent": "Mozilla/5.0 value-signal-system"})
+            r.raise_for_status()
+            return r.headers, r.content
+        except Exception as e:
+            ultimo = e
+            print(f"  intento {intento + 1}: {type(e).__name__}", flush=True)
+            time.sleep(20 * (intento + 1))
+    raise ultimo
 
 
 def miembros(contenido):
