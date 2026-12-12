@@ -150,7 +150,11 @@ def cuentas(c):
         "utilidad": _v(c, ER, "Ganancia (pérdida), atribuible a los propietarios de la controladora",
                        "Ganancia (pérdida)"),
         "ingresos": _v(c, ER, "Ingresos de actividades ordinarias"),
-        "flujo_op": _v(c, EF, "Flujos de efectivo netos procedentes de (utilizados en) actividades de operación"),
+        # Igual que el PC (mcp-bolsa): flujo de la operacion ANTES de intereses,
+        # impuestos y dividendos recibidos. Si la empresa no lo informa, se usa
+        # el total de actividades de operacion.
+        "flujo_op": _v(c, EF, "Flujos de efectivo netos procedentes de (utilizados en) operaciones",
+                       "Flujos de efectivo netos procedentes de (utilizados en) actividades de operación"),
         "flujo_inv": _v(c, EF, "Flujos de efectivo netos procedentes de (utilizados en) actividades de inversión"),
         "flujo_fin": _v(c, EF, "Flujos de efectivo netos procedentes de (utilizados en) actividades de financiación"),
     }
@@ -276,8 +280,16 @@ def calcular():
             except Exception as e:
                 print(f"  {t} {a}: cierre fallo ({type(e).__name__})")
                 r = None
+            viejo = next((x for x in flujos.get(t, []) if x.get("ano") == a), None)
             if r is None:
-                r = next((x for x in flujos.get(t, []) if x.get("ano") == a), None)
+                r = viejo
+            elif viejo:
+                # una cuenta que no viene en el archivo conserva lo que tenia el PC
+                for k in ("utilidad", "flujo_op", "flujo_inv", "flujo_fin", "patrimonio"):
+                    if r.get(k) is None and viejo.get(k) is not None:
+                        r[k] = viejo[k]
+                if r.get("fcf") is None and r.get("flujo_op") is not None and r.get("flujo_inv") is not None:
+                    r["fcf"] = r["flujo_op"] + r["flujo_inv"]
             if r:
                 filas_t.append(r)
         if filas_t:
