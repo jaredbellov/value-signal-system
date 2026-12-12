@@ -1,0 +1,122 @@
+name: Acciones chilenas en la nube (precio, dividendos y CMF)
+
+# Corre en GitHub lo que antes hacia el PC para las acciones chilenas:
+#   - acciones_chilenas.py: precio BCS, dividendos BCS, estados financieros CMF,
+#     DY con la formula de Jared, benchmark y puerta de calidad.
+#   - construir_flujos_historicos.py (una vez al mes): cierres anuales CMF.
+#
+# Necesita el codigo de C:\mcp-bolsa (server.py, cmf.py, ...) en un repositorio
+# PRIVADO de GitHub llamado mcp-bolsa, y la clave de solo lectura en el secreto
+# MCP_BOLSA_DEPLOY_KEY. Mientras falte cualquiera de los dos, el flujo avisa en
+# el resumen y termina sin tocar nada.
+#
+# nube_guardia.py protege los datos: si la BCS o la CMF fallan desde la nube,
+# queda el JSON anterior en vez de publicar uno peor.
+
+on:
+  schedule:
+    # Lunes a viernes 21:20 UTC (18:20 Chile verano / 17:20 invierno),
+    # despues del cierre de la Bolsa de Santiago.
+    - cron: '20 21 * * 1-5'
+    # Dia 20 de cada mes, 12:20 UTC: revisa cierres anuales nuevos en la CMF.
+    - cron: '20 12 20 * *'
+  workflow_dispatch:
+    inputs:
+      flujos:
+        description: 'Tambien reconstruir flujos historicos CMF'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: value-signal-chile
+  cancel-in-progress: false
+
+jobs:
+  chile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      PYTHONIOENCODING: utf-8
+      MCP_BOLSA_PATH: ${{ github.workspace }}/mcp-bolsa
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Revisar que el codigo de mcp-bolsa este configurado
+        id: llave
+        env:
+          LLAVE: ${{ secrets.MCP_BOLSA_DEPLOY_KEY }}
+        run: |
+          if [ -z "$LLAVE" ]; then
+            echo "listo=no" >> "$GITHUB_OUTPUT"
+            echo "### Acciones chilenas: falta configurar" >> "$GITHUB_STEP_SUMMARY"
+            echo "Falta el secreto MCP_BOLSA_DEPLOY_KEY (ver INSTRUCCIONES). No se cambio nada." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "listo=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Bajar mcp-bolsa (repositorio privado, solo lectura)
+        if: steps.llave.outputs.listo == 'si'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/mcp-bolsa
+          ssh-key: ${{ secrets.MCP_BOLSA_DEPLOY_KEY }}
+          path: mcp-bolsa
+          persist-credentials: false
+
+      - name: Set up Python
+        if: steps.llave.outputs.listo == 'si'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        if: steps.llave.outputs.listo == 'si'
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install playwright requests pdfplumber "yfinance>=0.2.61" curl_cffi
+          if [ -f mcp-bolsa/requirements.txt ]; then
+            pip install -r mcp-bolsa/requirements.txt
+          fi
+          python -m playwright install --with-deps chromium
+
+      - name: Guardar copia de los JSON actuales
+        if: steps.llave.outputs.listo == 'si'
+        run: python nube_guardia.py guardar chile
+
+      - name: Acciones chilenas (BCS + CMF)
+        if: steps.llave.outputs.listo == 'si'
+        run: timeout 2700 python acciones_chilenas.py
+        continue-on-error: true
+
+      - name: Flujos historicos CMF (mensual)
+        if: steps.llave.outputs.listo == 'si' && (github.event.schedule == '20 12 20 * *' || inputs.flujos)
+        run: timeout 1500 python construir_flujos_historicos.py
+        continue-on-error: true
+
+      - name: Revisar resultados (no publicar datos peores)
+        if: steps.llave.outputs.listo == 'si'
+        run: python nube_guardia.py revisar chile
+
+      - name: Publicar
+        if: steps.llave.outputs.listo == 'si'
+        run: |
+          rm -rf mcp-bolsa
+          FILES=$(cat .nube_publicar.txt 2>/dev/null || true)
+          if [ -z "$FILES" ]; then echo "Nada nuevo que publicar"; exit 0; fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add $FILES
+          git diff --staged --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -m "data: acciones chilenas en la nube [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "No se pudo publicar tras 3 intentos"; exit 1

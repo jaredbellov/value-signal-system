@@ -18,18 +18,23 @@ linea de CAPEX; el bloque inversion completo es una aproximacion CONSERVADORA).
 
 Uso:  python construir_flujos_historicos.py
 """
-import io, json, re, sys, time
+import io, json, os, re, sys, time
+from datetime import datetime
 from pathlib import Path
 
-MCP = r"C:\mcp-bolsa"
+MCP = os.environ.get("MCP_BOLSA_PATH") or (
+    r"C:\mcp-bolsa" if os.name == "nt"
+    else str(Path(__file__).resolve().parent / "mcp-bolsa"))
 if MCP not in sys.path:
     sys.path.insert(0, MCP)
 from cmf import obtener_estados_financieros, extraer_cuentas_clave  # noqa
 
-REPO = Path(r"C:\value-signal-local\repo")
+REPO = Path(r"C:\value-signal-local\repo") if os.name == "nt" else Path(__file__).resolve().parent
 CACHE_PATH = REPO / "flujos_historicos.json"
 WATCHLIST_JSON = REPO / "acciones_chilenas.json"
-ANOS = [2021, 2022, 2023, 2024, 2025]
+# Ultimos 5 cierres anuales completos. Corre solo cada ano: en 2027 pide
+# 2022-2026, y el cierre 2026 aparece cuando la empresa lo publica en la CMF.
+ANOS = list(range(datetime.now().year - 5, datetime.now().year))
 PAUSA_SEG = 1.0
 
 def _num(v):

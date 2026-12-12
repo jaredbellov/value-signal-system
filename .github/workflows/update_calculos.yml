@@ -2,7 +2,7 @@ name: Calculos en la nube (scores)
 
 # Corre en GitHub los calculos que antes dependian del PC:
 # oro (GLD), Bitcoin, ETFs de dividendos, S&P/Nasdaq y acciones USA.
-# Los puntajes de acciones chilenas siguen en el PC (necesitan C:\mcp-bolsa).
+# Las acciones chilenas van en update_chile.yml (necesitan el codigo de mcp-bolsa).
 #
 # nube_guardia.py protege los datos: si una fuente falla (Yahoo suele limitar
 # a la nube), se mantiene el JSON anterior en vez de publicar uno peor.

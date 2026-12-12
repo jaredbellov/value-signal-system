@@ -8,8 +8,8 @@ cada JSON, y despues se revisa cada uno. Si el nuevo salio roto o con menos
 contenido que el anterior, se restaura el anterior y no se publica.
 
 Uso (lo llaman los workflows, no hace falta correrlo a mano):
-  python nube_guardia.py guardar  calculos|noticias
-  python nube_guardia.py revisar  calculos|noticias
+  python nube_guardia.py guardar  calculos|noticias|chile
+  python nube_guardia.py revisar  calculos|noticias|chile
 Solo usa la libreria estandar.
 """
 import json
@@ -42,6 +42,19 @@ def _noticias(d):
     return total
 
 
+def _chile_con_dy(d):
+    """Acciones chilenas con precio y DY: lo que la pagina necesita para dar senal."""
+    n = 0
+    for a in d.get("acciones") or []:
+        if (a.get("precio_actual_clp") or 0) and (a.get("dy") or {}).get("dy_pct") is not None:
+            n += 1
+    return n
+
+
+def _flujos(d):
+    return sum(len(v) for v in d.values() if isinstance(v, list))
+
+
 # archivo -> (medida de contenido, exige score numerico)
 GRUPOS = {
     "calculos": {
@@ -59,12 +72,18 @@ GRUPOS = {
         "noticias_chile.json":     (_noticias, None),
         "noticias_watchlist.json": (_noticias, None),
     },
+    "chile": {
+        "acciones_chilenas.json":    (_chile_con_dy, None),
+        "dividendos_respaldo.json":  (lambda d: len(d), None),
+        "flujos_historicos.json":    (_flujos, None),
+    },
 }
 
 # Cuanto contenido minimo se exige respecto de la version anterior.
 # Calculos: no se acepta perder ni un ETF/accion ni acortar el historico mas de 10%.
 # Noticias: varian solas dia a dia; solo se rechaza una caida fuerte.
-MINIMO = {"calculos": 0.9, "noticias": 0.3}
+# Chile: se acepta perder como mucho 1 de 17 acciones con DY en una corrida.
+MINIMO = {"calculos": 0.9, "noticias": 0.3, "chile": 0.9}
 
 
 def _leer(p):
