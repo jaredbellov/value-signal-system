@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-12-12T05:31:36.559382",
-  "duracion_segundos": 618.545959,
+  "fecha_actualizacion": "2026-12-12T15:06:48.630622",
+  "duracion_segundos": 123.226235,
   "n_acciones": 17,
   "acciones": [
     {
@@ -11,28 +11,14 @@
       "benchmark_min_pct": 6.0,
       "benchmark_max_pct": 7.0,
       "descripcion": "Administradora de Fondos de Pensiones. Top 1 por AUM en Chile. ROE consistentemente alto (~45%), G=20% (tecnicamente Crecimiento pero paga dividendos altos).",
-      "precio_actual_clp": 1285,
+      "precio_actual_clp": 1281.8,
       "razon_social": null,
       "variacion_pct": null,
-      "dy": {
-        "dy_pct": 6.36,
-        "anos_usados": 3,
-        "anos_detalle": {
-          "2025": 110.0,
-          "2024": 120.0,
-          "2023": 15.0
-        },
-        "promedio_anual": 81.67,
-        "advertencia": "Dividendos del respaldo al 2026-10-21"
-      },
-      "cagr_3y": 0.19899273458644373,
-      "cagr_5y": 0.39293500935027637,
-      "cagr_10y": 0.11181995760814156,
-      "evaluacion": {
-        "status": "En rango",
-        "emoji": "🟡",
-        "vs_benchmark_pp": -0.14
-      },
+      "dy": null,
+      "cagr_3y": 0.1993925705333195,
+      "cagr_5y": 0.40682070223014954,
+      "cagr_10y": 0.11154277339478846,
+      "evaluacion": null,
       "cmf": {
         "periodo": "09/2026",
         "tipo_balance": "INDIVIDUAL",
@@ -47,88 +33,7 @@
         "capital_trabajo": 10612119.0,
         "patrimonio_total": 424611603.0
       },
-      "dividendos_recientes": [
-        {
-          "fecha_pago": "2026-10-21",
-          "fecha_limite": "2026-10-15",
-          "monto_clp": 20.0,
-          "tipo": "PROVISORIO",
-          "moneda_origen": "CLP",
-          "descripcion": "DIVIDENDO PROV 150 $ 20"
-        },
-        {
-          "fecha_pago": "2026-05-15",
-          "fecha_limite": "2026-05-09",
-          "monto_clp": 60.0,
-          "tipo": "ADICIONAL",
-          "moneda_origen": "CLP",
-          "descripcion": "DIVIDENDO ADIC 149 $ 60"
-        },
-        {
-          "fecha_pago": "2026-01-09",
-          "fecha_limite": "2026-01-03",
-          "monto_clp": 20.0,
-          "tipo": "PROVISORIO",
-          "moneda_origen": "CLP",
-          "descripcion": "DIVIDENDO PROV.  $ 20"
-        },
-        {
-          "fecha_pago": "2025-10-10",
-          "fecha_limite": "2025-10-04",
-          "monto_clp": 20.0,
-          "tipo": "PROVISORIO",
-          "moneda_origen": "CLP",
-          "descripcion": "DIVIDENDO PROV.  $ 20"
-        },
-        {
-          "fecha_pago": "2025-05-16",
-          "fecha_limite": "2025-05-10",
-          "monto_clp": 55.0,
-          "tipo": "DEFINITIVO",
-          "moneda_origen": "CLP",
-          "descripcion": "DIVIDENDO DEF 146 $ 55"
-        },
-        {
-          "fecha_pago": "2025-01-03",
-          "fecha_limite": "2024-12-27",
-          "monto_clp": 35.0,
-          "tipo": "PROVISORIO",
-          "moneda_origen": "CLP",
-          "descripcion": "DIVIDENDO PROV 145 $ 35"
-        },
-        {
-          "fecha_pago": "2024-10-11",
-          "fecha_limite": "2024-10-05",
-          "monto_clp": 20.0,
-          "tipo": "PROVISORIO",
-          "moneda_origen": "CLP",
-          "descripcion": "DIVIDENDO PROV 144 $ 20"
-        },
-        {
-          "fecha_pago": "2024-05-17",
-          "fecha_limite": "2024-05-11",
-          "monto_clp": 60.0,
-          "tipo": "DEFINITIVO",
-          "moneda_origen": "CLP",
-          "descripcion": "DIVIDENDO DEF 143 $ 60"
-        },
-        {
-          "fecha_pago": "2024-01-05",
-          "fecha_limite": "2023-12-29",
-          "monto_clp": 40.0,
-          "tipo": "PROVISORIO",
-          "moneda_origen": "CLP",
-          "descripcion": "DIVIDENDO PROV 142 $ 40"
-        },
-        {
-          "fecha_pago": "2023-10-13",
-          "fecha_limite": "2023-10-06",
-          "monto_clp": 15.0,
-          "tipo": "DEFINITIVO",
-          "moneda_origen": "CLP",
-          "descripcion": "DIVIDENDO DEF 141 $ 15"
-        }
-      ],
+      "dividendos_recientes": [],
       "error": null,
       "precio_fuente": "bcs_api",
       "serie_precio": [
@@ -378,7 +283,7 @@
         },
         {
           "f": "2026-12",
-          "p": 1285
+          "p": 1281.8
         }
       ],
       "flujos_5y": [
@@ -517,10 +422,7 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-11T15:34:42.949547",
-      "dividendos_fuente": "respaldo",
-      "dividendos_al": "2026-10-21",
-      "yahoo_divs_nuevos": []
+      "_fecha_dato": "2026-12-12T15:06:48.630622"
     },
     {
       "ticker": "ZOFRI",
@@ -1044,7 +946,9 @@
           "fecha": "2026-11-23",
           "monto_clp": 36.19
         }
-      ]
+      ],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "PEHUENCHE",
@@ -1563,7 +1467,9 @@
       "_fecha_dato": "2026-12-11T15:35:47.391034",
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "TRICAHUE",
@@ -2080,7 +1986,9 @@
           "fecha": "2026-10-26",
           "monto_clp": 32.3
         }
-      ]
+      ],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "COLBUN",
@@ -2606,7 +2514,9 @@
           "fecha": "2026-12-07",
           "monto_clp": 7.9863
         }
-      ]
+      ],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELGXCH",
@@ -3127,7 +3037,9 @@
       "_fecha_dato": "2026-12-11T15:37:25.674733",
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "LIPIGAS",
@@ -3645,7 +3557,9 @@
       "_fecha_dato": "2026-12-11T15:37:58.272906",
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "NTGCLGAS",
@@ -4169,7 +4083,9 @@
           "fecha": "2026-12-11",
           "monto_clp": 82.0
         }
-      ]
+      ],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "SOQUICOM",
@@ -4690,7 +4606,9 @@
       "_fecha_dato": "2026-12-11T15:39:02.984850",
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "QUINENCO",
@@ -5212,7 +5130,9 @@
       "_fecha_dato": "2026-12-11T15:39:35.305962",
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CENCOMALLS",
@@ -5738,7 +5658,9 @@
           "fecha": "2026-11-13",
           "monto_clp": 40.0
         }
-      ]
+      ],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELAM",
@@ -6251,7 +6173,9 @@
       "_fecha_dato": "2026-12-11T15:40:40.147660",
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "AGUAS-A",
@@ -6775,7 +6699,9 @@
           "fecha": "2026-12-07",
           "monto_clp": 7.3542
         }
-      ]
+      ],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "PARAUCO",
@@ -7288,7 +7214,9 @@
       "_fecha_dato": "2026-12-11T15:41:44.889536",
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "MALLPLAZA",
@@ -7802,7 +7730,9 @@
       "_fecha_dato": "2026-12-11T15:42:17.087604",
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CCU",
@@ -8328,7 +8258,9 @@
           "fecha": "2026-11-20",
           "monto_clp": 66.87
         }
-      ]
+      ],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "OXIQUIM",
@@ -8839,11 +8771,12 @@
       "_fecha_dato": "2026-12-11T15:43:21.853637",
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     }
   ],
-  "parcial": false,
-  "frescas": 17,
-  "total": 17,
-  "actualizado_en": "nube"
+  "parcial": true,
+  "frescas": 1,
+  "total": 17
 }
