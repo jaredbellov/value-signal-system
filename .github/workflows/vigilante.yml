@@ -11,7 +11,16 @@ on:
     # Cada 3 horas. Minuto 40 para no chocar con alerts.yml (:00) ni
     # update_prices.yml (:15).
     - cron: '40 */3 * * *'
+  # GitHub atrasa o salta corridas programadas: ademas corre cada vez que
+  # terminan los calculos, las acciones chilenas o las noticias.
+  workflow_run:
+    workflows: ["Calculos en la nube (scores)", "Acciones chilenas en la nube (precio, dividendos y CMF)", "Noticias en la nube"]
+    types: [completed]
   workflow_dispatch:
+
+concurrency:
+  group: vigilante
+  cancel-in-progress: false
 
 permissions:
   contents: write

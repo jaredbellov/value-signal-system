@@ -601,7 +601,8 @@ body.explain-on .edu-inline{display:block}
   background-size:400% 100%;animation:sk 1.3s ease infinite;border-radius:var(--r)}
 @keyframes sk{0%{background-position:100% 0}100%{background-position:-100% 0}}
 .err-box{padding:16px 18px;border:1px solid var(--z-caro-bd);background:var(--z-caro-bg);border-radius:var(--r);
-  color:var(--tx-2);font-size:13px;display:flex;align-items:center;gap:12px}
+  color:var(--tx-2);font-size:13px;display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px}
+.err-box .msg{flex:1 1 220px;min-width:0;line-height:1.45;overflow-wrap:anywhere}
 .err-box .rt{margin-left:auto;background:var(--panel-2);border:1px solid var(--line-2);color:var(--tx);
   padding:5px 11px;border-radius:6px;cursor:pointer;font-size:12px}
 
@@ -1290,7 +1291,7 @@ function newsSection(news, opts){
 /* loading / error helpers */
 function skeletonCards(n){ return `<div class="grid c3">${Array.from({length:n||3}).map(()=>`<div class="skel" style="height:200px"></div>`).join("")}</div>`; }
 function errBox(key,label){
-  return `<div class="err-box">⚠️ No se pudo cargar <b style="margin:0 4px">${esc(label||key)}</b>. El resto del panel sigue disponible.
+  return `<div class="err-box"><span class="msg">⚠️ No se pudo cargar <b>${esc(label||key)}</b>. El resto del panel sigue disponible.</span>
     <button class="rt" onclick="retrySource('${key}')">Reintentar</button></div>`;
 }
 function srcStamp(key){
@@ -3302,7 +3303,7 @@ function render(){
   try{
     view.innerHTML = ROUTES[route].render(param);
   }catch(e){
-    view.innerHTML = `<div class="err-box">⚠️ Error al renderizar la vista: ${esc(e.message)}</div>`;
+    view.innerHTML = `<div class="err-box"><span class="msg">⚠️ Error al renderizar la vista: ${esc(e.message)}</span></div>`;
     console.error(e);
   }
   flushCharts();

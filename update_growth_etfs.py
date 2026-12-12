@@ -28,7 +28,19 @@ from value_signal import (
     fetch_monthly, fetch_daily, fetch_cape_official, calc_scores,
     analyze_etf_prices, WEIGHTS, MULT, APORTE_SP500, APORTE_NASDAQ,
 )
+import math
 import pandas as pd
+
+
+def _sin_nan(o):
+    """NaN/Infinity no son JSON valido y rompen la pagina: pasan a null."""
+    if isinstance(o, float):
+        return o if math.isfinite(o) else None
+    if isinstance(o, dict):
+        return {k: _sin_nan(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_sin_nan(v) for v in o]
+    return o
 import yfinance as yf
 
 REPO = Path(__file__).parent
@@ -188,11 +200,11 @@ def main():
         log("Ningun ETF procesado — no se escribe el JSON")
         sys.exit(1)
 
-    OUT.write_text(json.dumps({
+    OUT.write_text(json.dumps(_sin_nan({
         "updated_at_utc": datetime.now(timezone.utc).isoformat(),
         "etfs": etfs_out,
         "fallidos": fallidos,
-    }, ensure_ascii=False), encoding="utf-8")
+    }), ensure_ascii=False, allow_nan=False), encoding="utf-8")
     log(f"JSON escrito: {OUT} ({OUT.stat().st_size//1024} KB)")
 
     if no_git:

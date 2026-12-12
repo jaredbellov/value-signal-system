@@ -146,7 +146,9 @@ def fetch_daily(ticker, period='1y'):
     if df.empty: return None
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
-    return df['Close']
+    # Yahoo a veces deja el ultimo dia sin cierre (NaN): usar el ultimo cierre real
+    close = df['Close'].dropna()
+    return close if len(close) else None
 
 def fetch_cape_official():
     try:
