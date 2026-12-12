@@ -122,23 +122,60 @@ def load_env_file():
         return {}
 
 
-def fetch_fred_real_yield_csv():
-    """DFII10 desde la descarga publica de FRED (fredgraph.csv), sin API key.
-    Es el mismo dato oficial de la serie; sirve en GitHub Actions sin secretos."""
+def _fred_csv():
     url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFII10"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Value Signal GLD Score"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            filas = resp.read().decode("utf-8").strip().splitlines()
-        for fila in reversed(filas[1:]):
-            partes = fila.split(",")
-            if len(partes) >= 2 and partes[1].strip() not in ("", "."):
-                valor = float(partes[1])
-                log.info(f"  FRED DFII10 (CSV publico): {valor}% al {partes[0]}")
-                return valor
-        log.warning("  FRED CSV: sin valor reciente de DFII10")
-    except Exception as e:
-        log.error(f"  FRED CSV error: {e}")
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Value Signal GLD Score)"})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        filas = resp.read().decode("utf-8").strip().splitlines()
+    for fila in reversed(filas[1:]):
+        partes = fila.split(",")
+        if len(partes) >= 2 and partes[1].strip() not in ("", "."):
+            return float(partes[1]), partes[0]
+    return None, None
+
+
+def _tesoro_csv():
+    """Tasa real a 10 anos del Tesoro de EE.UU. (curva de TIPS). FRED publica
+    DFII10 copiando este mismo dato, asi que es la misma serie."""
+    anio = datetime.now().year
+    for a in (anio, anio - 1):
+        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
+               f"daily-treasury-rates.csv/{a}/all?type=daily_treasury_real_yield_curve"
+               f"&field_tdr_date_value={a}&page&_format=csv")
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Value Signal GLD Score)"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            filas = resp.read().decode("utf-8-sig").strip().splitlines()
+        if len(filas) < 2:
+            continue
+        cab = [c.strip().strip('"').upper() for c in filas[0].split(",")]
+        col = cab.index("10 YR")
+        datos = []
+        for fila in filas[1:]:
+            p = [x.strip().strip('"') for x in fila.split(",")]
+            if len(p) > col and p[col] not in ("", "N/A"):
+                f = datetime.strptime(p[0], "%m/%d/%Y")
+                datos.append((f, float(p[col])))
+        if datos:
+            f, v = max(datos)
+            return v, f.strftime("%Y-%m-%d")
+    return None, None
+
+
+def fetch_fred_real_yield_csv():
+    """Tasa real 10 anos (DFII10) sin API key: primero la descarga publica de
+    FRED y, si no responde, el CSV del Tesoro de EE.UU. (fuente original)."""
+    for nombre, fn in (("FRED DFII10 (CSV publico)", _fred_csv), ("Tesoro EE.UU. TIPS 10 anos", _tesoro_csv)):
+        for intento in range(2):
+            try:
+                valor, fecha = fn()
+                if valor is not None:
+                    log.info(f"  {nombre}: {valor}% al {fecha}")
+                    return valor
+                log.warning(f"  {nombre}: sin valor reciente")
+                break
+            except Exception as e:
+                log.warning(f"  {nombre} intento {intento + 1}: {e}")
+    log.error("  Tasa real: ni FRED ni el Tesoro respondieron")
     return None
 
 
