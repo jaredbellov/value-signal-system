@@ -16,6 +16,8 @@ on:
     # Lunes a viernes 21:20 UTC (18:20 Chile verano / 17:20 invierno),
     # despues del cierre de la Bolsa de Santiago.
     - cron: '20 21 * * 1-5'
+    # Martes a sabado 11:20 UTC: Yahoo publica el cierre chileno del dia anterior.
+    - cron: '20 11 * * 2-6'
     # Dia 20 de cada mes, 12:20 UTC: revisa cierres anuales nuevos en la CMF.
     - cron: '20 12 20 * *'
   workflow_dispatch:
