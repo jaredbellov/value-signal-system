@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-12T18:33:25.467570+00:00",
+  "updated_at_utc": "2026-12-12T19:03:25.985779+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -210,20 +210,6 @@
     ],
     "macro_tech": [
       {
-        "title": "Noticias de CNBC TV18 en TradingView, de fecha 2026-12-12 — cnbctv:c9218736c094b:0",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAwMEU2YmpkMzBLQVFselFyNVhtVElaOEczTkZNUEFnYnJmZTZzZzhLV05WSzdxT09USFhQUFVIQ2llb3R3cmhxUHdPc0JkakViTm8tQ0lzVDVyaXRaVjhmWmhvTjdzZw?oc=5",
-        "source": "TradingView",
-        "pubdate": "Sat, 12 Dec 2026 03:36:00 GMT",
-        "pubdate_iso": "2026-12-12T03:36:00+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
         "title": "Bitcoin eyes $45K as oil tumbles, tech stocks rebound",
         "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYVFqMkNLcENTOG8tVnl0WkpfVGNSTWNobFNGMnpUMXZ1SEhYckM0M3FNOXBITWluREE3S3AyMnB6VTkyODBHQmJnWTh6OVJ1SlgzQTFzLWdORGUzYWRfWjVJYTBULVhfMHUxQWRqZHpNRFotT2Q1M0FxMmJxWENSZ05WUWxQeks1QU5sOGE0cDhiM096aFQ4bjk2QTNzUWpLSng3ZXA2R3lGV3N4TWdlWHBxaFI?oc=5",
         "source": "TradingView",
@@ -278,6 +264,20 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
+      },
+      {
+        "title": "BofA's Hartnett Says Wait For Fed Rate Cuts Before Buying Risk Assets — Flags AI Debt Crisis Risk",
+        "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxONWdyTlpyNFZ1eUhDNWxYTkhnV1NJT3dHdmtabkR4VlYyZ1MtQ1V6SjF6TWVTckJ6TGhtaFhvakFoTGxteUtQcWpSVjh0d1VJS0hLZUk2VEVGOUJuTk9yYkUyR2dLOF9ZeXEwU1oxWFFpbG83aEt4UGU3V1Iya1ltTWVsZHFNNXZOZ1R3SHh0cjZXSW5kdFRKZFlQVmtoQ1FJWi1tOGRZYzU1MmJFdmVtbF9aVC10Tm5JT2g0R1JsM2wyWkFWZnQxdmt0RVlGeGZHQU1HdWk3d0VndUUxZWlPLVlNLTZnS0VsSFpn?oc=5",
+        "source": "TradingView",
+        "pubdate": "Fri, 11 Dec 2026 14:57:36 GMT",
+        "pubdate_iso": "2026-12-11T14:57:36+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🟢🟢",
+          "razonamiento": "Fed dovish: rate cut impulsa acciones"
+        }
       }
     ]
   },
@@ -291,13 +291,13 @@
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "levemente bajista",
-    "score_neto": -2,
-    "n_positivas": 1,
+    "sentimiento": "neutral",
+    "score_neto": 1,
+    "n_positivas": 2,
     "n_negativas": 2,
-    "n_neutrales": 15,
-    "narrativa": "El feed muestra 1 senales positivas y 2 negativas (neto -2). Factores dominantes: Acciones al alza; Restricciones de exportacion: riesgo China.",
+    "n_neutrales": 14,
+    "narrativa": "El feed muestra 2 senales positivas y 2 negativas (neto +1). Factores dominantes: Fed dovish: rate cut impulsa acciones; Acciones al alza.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "Levemente BAJISTA"
+    "veredicto": "NEUTRAL - sin sesgo dominante"
   }
 }
