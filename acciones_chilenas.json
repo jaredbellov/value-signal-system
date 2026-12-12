@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-12-12T15:15:38.789732",
-  "duracion_segundos": 653.385345,
+  "fecha_actualizacion": "2026-12-12T15:36:34.677259",
+  "duracion_segundos": 204.780217,
   "n_acciones": 17,
   "acciones": [
     {
@@ -14,11 +14,25 @@
       "precio_actual_clp": 1281.8,
       "razon_social": null,
       "variacion_pct": null,
-      "dy": null,
+      "dy": {
+        "dy_pct": 6.37,
+        "anos_usados": 3,
+        "anos_detalle": {
+          "2025": 110.0,
+          "2024": 120.0,
+          "2023": 15.0
+        },
+        "promedio_anual": 81.67,
+        "advertencia": "Dividendos del respaldo al 2026-10-21"
+      },
       "cagr_3y": 0.1993925705333195,
       "cagr_5y": 0.40682070223014954,
       "cagr_10y": 0.11154277339478846,
-      "evaluacion": null,
+      "evaluacion": {
+        "status": "En rango",
+        "emoji": "🟡",
+        "vs_benchmark_pp": -0.13
+      },
       "cmf": {
         "periodo": "09/2026",
         "tipo_balance": "INDIVIDUAL",
@@ -33,7 +47,88 @@
         "capital_trabajo": 10612119.0,
         "patrimonio_total": 424611603.0
       },
-      "dividendos_recientes": [],
+      "dividendos_recientes": [
+        {
+          "fecha_pago": "2026-10-21",
+          "fecha_limite": "2026-10-15",
+          "monto_clp": 20.0,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV 150 $ 20"
+        },
+        {
+          "fecha_pago": "2026-05-15",
+          "fecha_limite": "2026-05-09",
+          "monto_clp": 60.0,
+          "tipo": "ADICIONAL",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO ADIC 149 $ 60"
+        },
+        {
+          "fecha_pago": "2026-01-09",
+          "fecha_limite": "2026-01-03",
+          "monto_clp": 20.0,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV.  $ 20"
+        },
+        {
+          "fecha_pago": "2025-10-10",
+          "fecha_limite": "2025-10-04",
+          "monto_clp": 20.0,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV.  $ 20"
+        },
+        {
+          "fecha_pago": "2025-05-16",
+          "fecha_limite": "2025-05-10",
+          "monto_clp": 55.0,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 146 $ 55"
+        },
+        {
+          "fecha_pago": "2025-01-03",
+          "fecha_limite": "2024-12-27",
+          "monto_clp": 35.0,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV 145 $ 35"
+        },
+        {
+          "fecha_pago": "2024-10-11",
+          "fecha_limite": "2024-10-05",
+          "monto_clp": 20.0,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV 144 $ 20"
+        },
+        {
+          "fecha_pago": "2024-05-17",
+          "fecha_limite": "2024-05-11",
+          "monto_clp": 60.0,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 143 $ 60"
+        },
+        {
+          "fecha_pago": "2024-01-05",
+          "fecha_limite": "2023-12-29",
+          "monto_clp": 40.0,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV 142 $ 40"
+        },
+        {
+          "fecha_pago": "2023-10-13",
+          "fecha_limite": "2023-10-06",
+          "monto_clp": 15.0,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 141 $ 15"
+        }
+      ],
       "error": null,
       "precio_fuente": "bcs_api",
       "serie_precio": [
@@ -422,7 +517,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:06:48.630622"
+      "dividendos_fuente": "respaldo",
+      "dividendos_al": "2026-10-21",
+      "_fecha_dato": "2026-12-12T15:34:55.009463"
     },
     {
       "ticker": "ZOFRI",
@@ -435,11 +532,25 @@
       "precio_actual_clp": 980,
       "razon_social": null,
       "variacion_pct": null,
-      "dy": null,
+      "dy": {
+        "dy_pct": 7.06,
+        "anos_usados": 3,
+        "anos_detalle": {
+          "2025": 67.12,
+          "2024": 80.4,
+          "2023": 60.11
+        },
+        "promedio_anual": 69.21,
+        "advertencia": "Dividendos del respaldo al 2026-10-21"
+      },
       "cagr_3y": 0.16384026761192994,
       "cagr_5y": 0.22175665962439473,
       "cagr_10y": 0.05850596381647977,
-      "evaluacion": null,
+      "evaluacion": {
+        "status": "Cerca",
+        "emoji": "🟠",
+        "vs_benchmark_pp": -1.44
+      },
       "cmf": {
         "periodo": "09/2026",
         "tipo_balance": "INDIVIDUAL",
@@ -454,7 +565,88 @@
         "capital_trabajo": 30862666.0,
         "patrimonio_total": 71913379.0
       },
-      "dividendos_recientes": [],
+      "dividendos_recientes": [
+        {
+          "fecha_pago": "2026-11-27",
+          "fecha_limite": "2026-11-21",
+          "monto_clp": 36.19,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF. 74 $ 36,19"
+        },
+        {
+          "fecha_pago": "2026-05-22",
+          "fecha_limite": "2026-05-15",
+          "monto_clp": 36.19,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 73 $ 36,19"
+        },
+        {
+          "fecha_pago": "2025-11-28",
+          "fecha_limite": "2025-11-22",
+          "monto_clp": 33.56,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 72 $ 33,56"
+        },
+        {
+          "fecha_pago": "2025-05-23",
+          "fecha_limite": "2025-05-16",
+          "monto_clp": 33.56,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 71 $ 33,56"
+        },
+        {
+          "fecha_pago": "2024-11-29",
+          "fecha_limite": "2024-11-23",
+          "monto_clp": 40.2,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 70 $ 40,2"
+        },
+        {
+          "fecha_pago": "2024-05-31",
+          "fecha_limite": "2024-05-25",
+          "monto_clp": 40.2,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 69 $ 40,2"
+        },
+        {
+          "fecha_pago": "2023-11-24",
+          "fecha_limite": "2023-11-18",
+          "monto_clp": 30.055,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 68 $ 30,055"
+        },
+        {
+          "fecha_pago": "2023-05-26",
+          "fecha_limite": "2023-05-20",
+          "monto_clp": 30.055,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 67 $ 30,055"
+        },
+        {
+          "fecha_pago": "2022-11-30",
+          "fecha_limite": "2022-11-24",
+          "monto_clp": 36.3834,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 66 $ 36,3834"
+        },
+        {
+          "fecha_pago": "2022-05-27",
+          "fecha_limite": "2022-05-20",
+          "monto_clp": 21.8301,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 65 $ 21,8301"
+        }
+      ],
       "error": null,
       "precio_fuente": "bcs_api",
       "serie_precio": [
@@ -843,7 +1035,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:07:21.363351"
+      "dividendos_fuente": "respaldo",
+      "dividendos_al": "2026-10-21",
+      "_fecha_dato": "2026-12-12T15:35:27.645765"
     },
     {
       "ticker": "PEHUENCHE",
@@ -856,11 +1050,25 @@
       "precio_actual_clp": 2601,
       "razon_social": null,
       "variacion_pct": null,
-      "dy": null,
+      "dy": {
+        "dy_pct": 7.53,
+        "anos_usados": 3,
+        "anos_detalle": {
+          "2025": 234.9,
+          "2024": 251.36,
+          "2023": 101.26
+        },
+        "promedio_anual": 195.84,
+        "advertencia": "Dividendos del respaldo al 2026-10-21"
+      },
       "cagr_3y": 0.019318463783140283,
       "cagr_5y": 0.16989058117982392,
       "cagr_10y": -0.02352159948722543,
-      "evaluacion": null,
+      "evaluacion": {
+        "status": "Cerca",
+        "emoji": "🟠",
+        "vs_benchmark_pp": -0.97
+      },
       "cmf": {
         "periodo": "09/2026",
         "tipo_balance": "INDIVIDUAL",
@@ -875,7 +1083,88 @@
         "capital_trabajo": 14555.0,
         "patrimonio_total": 136833.0
       },
-      "dividendos_recientes": [],
+      "dividendos_recientes": [
+        {
+          "fecha_pago": "2026-10-23",
+          "fecha_limite": "2026-10-17",
+          "monto_clp": 62.805593128,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "USD",
+          "descripcion": "DIVIDENDO PROV. 114 US$ 0,063820985"
+        },
+        {
+          "fecha_pago": "2026-05-15",
+          "fecha_limite": "2026-05-09",
+          "monto_clp": 74.962150569,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "USD",
+          "descripcion": "DIV. DEF. 113 US$ 0,0844444137949492"
+        },
+        {
+          "fecha_pago": "2026-01-16",
+          "fecha_limite": "2026-01-10",
+          "monto_clp": 52.550646154,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "USD",
+          "descripcion": "DIVIDENDO PROV.  US$ 0,058592075009149"
+        },
+        {
+          "fecha_pago": "2025-10-24",
+          "fecha_limite": "2025-10-18",
+          "monto_clp": 82.376668057,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "USD",
+          "descripcion": "DIVIDENDO PROV. 111 US$ 0,086156347"
+        },
+        {
+          "fecha_pago": "2025-05-23",
+          "fecha_limite": "2025-05-16",
+          "monto_clp": 98.153826825,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF.  $ 98,153826825"
+        },
+        {
+          "fecha_pago": "2025-01-17",
+          "fecha_limite": "2025-01-11",
+          "monto_clp": 54.37,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV. 109 $ 54,37"
+        },
+        {
+          "fecha_pago": "2024-10-25",
+          "fecha_limite": "2024-10-19",
+          "monto_clp": 111.6,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV.  $ 111,6"
+        },
+        {
+          "fecha_pago": "2024-05-24",
+          "fecha_limite": "2024-05-17",
+          "monto_clp": 88.931136617,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 107 $ 88,931136617"
+        },
+        {
+          "fecha_pago": "2024-01-19",
+          "fecha_limite": "2024-01-13",
+          "monto_clp": 50.83,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV 106 $ 50,83"
+        },
+        {
+          "fecha_pago": "2023-10-20",
+          "fecha_limite": "2023-10-14",
+          "monto_clp": 101.26,
+          "tipo": "DEFINITIVO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO DEF 105 $ 101,26"
+        }
+      ],
       "error": null,
       "precio_fuente": "bcs_api",
       "serie_precio": [
@@ -1264,7 +1553,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:07:55.553746"
+      "dividendos_fuente": "respaldo",
+      "dividendos_al": "2026-10-21",
+      "_fecha_dato": "2026-12-12T15:36:02.315499"
     },
     {
       "ticker": "TRICAHUE",
@@ -1277,11 +1568,24 @@
       "precio_actual_clp": 1400,
       "razon_social": null,
       "variacion_pct": null,
-      "dy": null,
+      "dy": {
+        "dy_pct": 5.67,
+        "anos_usados": 2,
+        "anos_detalle": {
+          "2025": 72.11,
+          "2024": 86.6
+        },
+        "promedio_anual": 79.35,
+        "advertencia": "Dividendos del respaldo al 2026-10-21"
+      },
       "cagr_3y": 0.16295544982349353,
       "cagr_5y": 0.13600243738384332,
       "cagr_10y": -0.01326438160205845,
-      "evaluacion": null,
+      "evaluacion": {
+        "status": "Bajo benchmark",
+        "emoji": "🔴",
+        "vs_benchmark_pp": -2.83
+      },
       "cmf": {
         "periodo": "09/2026",
         "tipo_balance": "INDIVIDUAL",
@@ -1296,7 +1600,88 @@
         "capital_trabajo": 20511.0,
         "patrimonio_total": 38698830.0
       },
-      "dividendos_recientes": [],
+      "dividendos_recientes": [
+        {
+          "fecha_pago": "2026-10-29",
+          "fecha_limite": "2026-10-23",
+          "monto_clp": 32.3,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV. 108 $ 32,3"
+        },
+        {
+          "fecha_pago": "2026-05-22",
+          "fecha_limite": "2026-05-15",
+          "monto_clp": 38.5,
+          "tipo": "ADICIONAL",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO ADIC 107 $ 38,5"
+        },
+        {
+          "fecha_pago": "2026-01-23",
+          "fecha_limite": "2026-01-17",
+          "monto_clp": 26.3,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV. 106 $ 26,30"
+        },
+        {
+          "fecha_pago": "2025-10-30",
+          "fecha_limite": "2025-10-24",
+          "monto_clp": 43.12,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV. 105 $ 43,12"
+        },
+        {
+          "fecha_pago": "2025-05-26",
+          "fecha_limite": "2025-05-19",
+          "monto_clp": 43.5,
+          "tipo": "ADICIONAL",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO ADIC 103 $ 43,5"
+        },
+        {
+          "fecha_pago": "2025-05-26",
+          "fecha_limite": "2025-05-19",
+          "monto_clp": 8.35,
+          "tipo": "OTRO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO EVEN. 104 $ 8,35"
+        },
+        {
+          "fecha_pago": "2025-01-20",
+          "fecha_limite": "2025-01-14",
+          "monto_clp": 28.99,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV. 102 $ 28,99"
+        },
+        {
+          "fecha_pago": "2024-10-28",
+          "fecha_limite": "2024-10-22",
+          "monto_clp": 59.5,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV. 101 $ 59,5"
+        },
+        {
+          "fecha_pago": "2024-05-27",
+          "fecha_limite": "2024-05-20",
+          "monto_clp": 47.43,
+          "tipo": "ADICIONAL",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO ADIC 100 $ 47,43"
+        },
+        {
+          "fecha_pago": "2024-01-22",
+          "fecha_limite": "2024-01-16",
+          "monto_clp": 27.1,
+          "tipo": "PROVISORIO",
+          "moneda_origen": "CLP",
+          "descripcion": "DIVIDENDO PROV 99 $ 27,1"
+        }
+      ],
       "error": null,
       "precio_fuente": "bcs_api",
       "serie_precio": [
@@ -1679,7 +2064,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:08:28.428588"
+      "dividendos_fuente": "respaldo",
+      "dividendos_al": "2026-10-21",
+      "_fecha_dato": "2026-12-12T15:36:34.677259"
     },
     {
       "ticker": "COLBUN",
@@ -2102,7 +2489,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:09:01.203962"
+      "_fecha_dato": "2026-12-12T15:09:01.203962",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELGXCH",
@@ -2525,7 +2914,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:09:34.120242"
+      "_fecha_dato": "2026-12-12T15:09:34.120242",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "LIPIGAS",
@@ -2946,7 +3337,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:10:07.439559"
+      "_fecha_dato": "2026-12-12T15:10:07.439559",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "NTGCLGAS",
@@ -3367,7 +3760,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:10:40.546071"
+      "_fecha_dato": "2026-12-12T15:10:40.546071",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "SOQUICOM",
@@ -3790,7 +4185,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:11:13.256259"
+      "_fecha_dato": "2026-12-12T15:11:13.256259",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "QUINENCO",
@@ -4214,7 +4611,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:11:46.746022"
+      "_fecha_dato": "2026-12-12T15:11:46.746022",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CENCOMALLS",
@@ -4637,7 +5036,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:12:19.359489"
+      "_fecha_dato": "2026-12-12T15:12:19.359489",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELAM",
@@ -5060,7 +5461,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:12:53.228768"
+      "_fecha_dato": "2026-12-12T15:12:53.228768",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "AGUAS-A",
@@ -5481,7 +5884,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:13:25.989237"
+      "_fecha_dato": "2026-12-12T15:13:25.989237",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "PARAUCO",
@@ -5904,7 +6309,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:13:59.686253"
+      "_fecha_dato": "2026-12-12T15:13:59.686253",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "MALLPLAZA",
@@ -6328,7 +6735,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:14:32.269487"
+      "_fecha_dato": "2026-12-12T15:14:32.269487",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CCU",
@@ -6751,7 +7160,9 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:15:05.726645"
+      "_fecha_dato": "2026-12-12T15:15:05.726645",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "OXIQUIM",
@@ -7164,10 +7575,12 @@
           "fcf_cobertura_min": 0.7
         }
       },
-      "_fecha_dato": "2026-12-12T15:15:38.492379"
+      "_fecha_dato": "2026-12-12T15:15:38.492379",
+      "stale": true,
+      "pendiente": true
     }
   ],
-  "parcial": false,
-  "frescas": 17,
+  "parcial": true,
+  "frescas": 4,
   "total": 17
 }
