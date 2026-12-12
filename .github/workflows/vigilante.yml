@@ -54,5 +54,5 @@ jobs:
           if [ -f vigilante_state.json ]; then
             git add vigilante_state.json
             git diff --staged --quiet || git commit -m "chore: estado del vigilante [skip ci]"
-            git push || echo "Nada que pushear"
+            for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done || echo "No se pudo pushear"
           fi

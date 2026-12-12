@@ -202,13 +202,19 @@ async def main():
                     prev_f = datetime.fromisoformat(str(ant.get("fecha_dato") or "")[:19])
                 except ValueError:
                     pass
-                if p_y is not None and (prev_f is None or f_y.date() > prev_f.date() or ant.get("stale")):
+                if p_y is not None:
                     if prev_f is None or f_y.date() >= prev_f.date():
                         precio_actual = round(p_y, 2)
                         datos = _datos_desde_api(ticker, precio_actual, ant)
                         datos["fuente"] = "yahoo_sn"
                         # cierre de la Bolsa de Santiago (~16:00 hora Chile)
                         datos["fecha_dato"] = f_y.strftime("%Y-%m-%dT16:00:00")
+                    elif ant.get("precio_cierre") or ant.get("precio_actual"):
+                        # Yahoo va un dia atras: el precio previo sigue siendo el ultimo cierre
+                        precio_actual = ant.get("precio_cierre") or ant.get("precio_actual")
+                        datos = dict(ant)
+                        datos["stale"] = False
+                        log.info(f"  Se mantiene {ticker} ${precio_actual:,.2f} ({ant.get('fecha_dato')}), mas nuevo que Yahoo")
 
             if precio_actual is not None:
                 # Comparar con precio anterior
