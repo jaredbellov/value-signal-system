@@ -72,6 +72,28 @@ def explorar(periodo):
         print("  codigos frecuentes:", top)
 
 
+def explorar2(periodo):
+    h, c = bajar(periodo)
+    t = texto(c)
+    filas = [l.split(";") for l in t.splitlines() if l.strip()]
+    print("filas:", len(filas), "periodos:", sorted({f[0] for f in filas})[:20])
+    print("reportes:", sorted({f[8] for f in filas if len(f) > 8}))
+    print("taxonomias:", sorted({f[7] for f in filas if len(f) > 8}))
+    for f in filas:
+        pass
+    nombres = sorted({(f[1], f[2], f[3], f[4]) for f in filas})
+    for n in nombres:
+        u = n[1].upper()
+        if any(k in u for k in ("QUI", "PLAZA", "HABITAT", "AFP", "OXIQ", "SQM", "QUIMICA")):
+            print("  N>", n)
+    rut = os.environ.get("RUT_DETALLE", "70285500")
+    for f in filas:
+        if f[1] == rut:
+            print("  D>", ";".join(f[3:]))
+
+
 if __name__ == "__main__":
+    if len(sys.argv) >= 3 and sys.argv[1] == "--explorar2":
+        explorar2(sys.argv[2])
     if len(sys.argv) >= 3 and sys.argv[1] == "--explorar":
         explorar(sys.argv[2])

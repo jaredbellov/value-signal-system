@@ -31,4 +31,6 @@ jobs:
       - run: pip install requests
       - name: Explorar archivo CMF
         if: inputs.modo == 'explorar'
-        run: python cmf_nube.py --explorar "${{ inputs.periodo }}"
+        env:
+          PERIODO: ${{ inputs.periodo }}
+        run: python cmf_nube.py --explorar2 "$PERIODO"
