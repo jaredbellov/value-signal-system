@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-13T21:33:51.032307+00:00",
+  "updated_at_utc": "2026-12-13T23:33:52.062367+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "bcch_tpm": {
@@ -58,20 +58,6 @@
         "source": "Diario Estrategia",
         "pubdate": "Fri, 11 Dec 2026 23:44:36 GMT",
         "pubdate_iso": "2026-12-11T23:44:36+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "MSCI IPSA: La Bolsa de Santiago este jueves cae 1,38%",
-        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWExnWnlMcGlSXzVqWGFCM0NLZkhQLXBBeDAxRUFJX1QwX3JNY0tLTUNlNDFNZ0dXUS1iUnRvdElQTG5FakFfUGtRZ0NxNm84WjAzNHIyUGZfVEt3NTBLSDV5b1lXdVRhYlVVNmdEVjdwS01SdlBHU243aWNheloyQ0IyMGlXMHZObTNHSkVUT0x5Sm03N2FzRVFmTEdzT0o3T0E?oc=5",
-        "source": "Diario Estrategia",
-        "pubdate": "Thu, 10 Dec 2026 23:24:06 GMT",
-        "pubdate_iso": "2026-12-10T23:24:06+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -154,6 +140,20 @@
       }
     ],
     "economia_chile": [
+      {
+        "title": "Economía chilena pasa del crecimiento a la contracción: PIB creció 1,7% con Boric y cayó 1,1% con Kast en el tercer trimestre",
+        "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPTGphREp0RkVIUE5fdmhCQzdYOUhQY3RlZy1yLVRTNlVkMDZra0lmdDZNcGg5M21hVEVWM0d5R0lYbEhjcWNhQ2dRdlJQbk50U0tUck9PeE03OWN2cjQ2WnZpZGxPcDJyV1dPN3hTMXYxYUZSandpX0V4bFdxU2FwcUkzOFlrbTNtR3BsWWlqbXVnZkoya0dxeEYwRWg4dkZ5OEVpMDd1RWNIUDBqeHppWFNZZGlHakpuaTdXNE4tckc2WXBZdXVrRHhJbGYxNUs1XzhraVRHN0diamxISUo2dGRfZWtnazdEQVAtTlpn?oc=5",
+        "source": "Radio Contacto 90.7 FM",
+        "pubdate": "Sat, 12 Dec 2026 18:38:45 GMT",
+        "pubdate_iso": "2026-12-12T18:38:45+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Contraccion economica"
+        }
+      },
       {
         "title": "Economía en retroceso y precios al alza: expertos empeoran proyecciones de cara al cierre de 2026",
         "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPamVBTk0xYXZNQzZJRjNaRktfMGJRYUxLUlg4MENBRnlsS0NWTFc3STFremVWUXBQbE9VVU5FRWFJYTlvUWVFSVd1Y2hrdHVZTV9XX2VSRFVEVjhHNVVmWnBBSU41eHgxc0NJLXM2UmppRWtHQ2JOMTR0eUJkTjR3ckRGNG02U1NsRTVXVWtUeXRrSEFmaEFrejVwd0NnRjAyaG5HM2RMbmlSQXZxaG5ucElibFFXT0Zxd1EzSHZsRGVOdzI0MGRxRWVxRnRxNU5VVEN2SWxCTEhudTJ2?oc=5",
@@ -293,9 +293,9 @@
     "total_noticias": 17,
     "por_categoria": {
       "bcch_tpm": 0,
-      "ipsa": 3,
+      "ipsa": 2,
       "dolar_cobre": 5,
-      "economia_chile": 3,
+      "economia_chile": 4,
       "politica_regulacion": 0,
       "pensiones_afp": 1,
       "energia_tarifas": 0,
@@ -304,13 +304,13 @@
     "hechos_esenciales": 0
   },
   "resumen_ejecutivo": {
-    "sentimiento": "levemente bajista",
-    "score_neto": -2,
+    "sentimiento": "bajista",
+    "score_neto": -4,
     "n_positivas": 0,
-    "n_negativas": 1,
-    "n_neutrales": 16,
-    "narrativa": "El feed muestra 0 senales positivas y 1 negativas (neto -2). Factores dominantes: Nuevo retiro en discusion: riesgo de AUM para AFPs.",
+    "n_negativas": 2,
+    "n_neutrales": 15,
+    "narrativa": "El feed muestra 0 senales positivas y 2 negativas (neto -4). Factores dominantes: Contraccion economica; Nuevo retiro en discusion: riesgo de AUM para AFPs.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "Levemente BAJISTA"
+    "veredicto": "BAJISTA a corto plazo"
   }
 }
