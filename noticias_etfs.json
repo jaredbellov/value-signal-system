@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-13T13:26:57.440229+00:00",
+  "updated_at_utc": "2026-12-13T13:57:01.105992+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "fed_tasas": {
@@ -272,23 +272,23 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
-      },
+      }
+    ],
+    "earnings": [
       {
-        "title": "PAD | U.S. Recession Dashboard: indicador de Maverick_Investor",
-        "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1hVXdET1BMS0JkeksyOUNxb0VyX0prUVhCNmVFUE9RdDJTY1JfaXNZUXRwd0xoc1AyYWo0ZW5OUDFyMTExeU5tRWxqNVgwMmtRa2lGVDNZaldocHZJUEVlWEx3OFhseFNCQkdDclJES2Q1Y1ZlWkI4YVpVVQ?oc=5",
-        "source": "TradingView",
-        "pubdate": "Thu, 10 Dec 2026 13:47:16 GMT",
-        "pubdate_iso": "2026-12-10T13:47:16+00:00",
+        "title": "COIN Stock Slides After Earnings Miss — Coinbase CEO Says The Crypto Exchange Is Becoming More Than A Bitcoin Bet",
+        "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQSGZQNDFMNm1FNHUtM1FTOUZCRWZFLVlQdzRGeThKd2hUaHo1ZGtpRm9TX1NycHNtQ3VadnBFU2tpcDlrTTZJR2tMX0VSUklUU2hHeElMVFFQSzVQOEFEZXV3Q2w2TndhVkkyaFlLeTJuTVBSdmhuZk1US1RrdGVVRlh0SGFKZWs1dWdsZUNCeFJrcGRPbE9VSENnMXNhcWRvT0prU1RnY3BKeG1FX0pfdUtrb3owSnhxY0o3RUtQQng3dUlNMXBPZHcxbjdrOXF3eE1oNHlyMXl5THRyc3pPbHkyWEU5TkVTZl9CWF9wYzlidEQ4VmxTcmcySG84S2lfOGNv?oc=5",
+        "source": "Stocktwits",
+        "pubdate": "Sat, 12 Dec 2026 14:15:55 GMT",
+        "pubdate_iso": "2026-12-12T14:15:55+00:00",
         "impacto": {
           "direccion": "negativo",
           "intensidad": 2,
           "intensidad_label": "moderado",
           "emoji": "🔴",
-          "razonamiento": "Riesgo de recesion: muy negativo"
+          "razonamiento": "Earnings bajo lo esperado"
         }
-      }
-    ],
-    "earnings": [
+      },
       {
         "title": "RIVN's D2 Reveal & Growth Outlook: Is the Stock a Buy, Hold or Sell?",
         "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNRS1fS185RmUyQW83OUVhclBUamt6MnJ4YV9RYndLMjYyWHpNVkw0VTlXUERHaW1TZnFBUG4tal83YlU2cVRZYmFhSVZURXRxN00xYzZ6UXdtTmNXQnh6cUFMVF9TQ1RTUDM2dWQ4bGdYbXpYNnlCR3ZxNmJBRTl1eTZJaHJfMlROWUFfMFIybnowZG1hdkVETzlEQkFNZDcyVUhaTXV3ajJ2VlZUUjA4RzYwWktDc1dwRXc?oc=5",
@@ -337,20 +337,6 @@
         "source": "TradingView",
         "pubdate": "Fri, 11 Dec 2026 05:00:00 GMT",
         "pubdate_iso": "2026-12-11T05:00:00+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "RH Q3 Earnings Call Highlights",
-        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNHF2UmJJN1RSUHc0T0xIYnhGd1hEQnFvTi1EZmhBSmZMRENmZkI5bGNscHhJNkRQUnVkRFVvQ0owdE5YRHBZbDJkMjlGYW1lenFVeDJfcTR5dWJicVhocHhlRkdtQ29ha3o5LXhPQ01LbU1QeklTN1BHNUpMR1FsZzFSX0lCMGhGYU9kRnZDT0p1V3pl?oc=5",
-        "source": "TradingView",
-        "pubdate": "Fri, 11 Dec 2026 02:12:00 GMT",
-        "pubdate_iso": "2026-12-11T02:12:00+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -434,12 +420,12 @@
     ]
   },
   "stats": {
-    "total_noticias": 28,
+    "total_noticias": 27,
     "por_categoria": {
       "fed_tasas": 5,
       "mercado": 5,
       "tech_nasdaq": 5,
-      "economia": 3,
+      "economia": 2,
       "earnings": 5,
       "sentimiento": 5
     }
@@ -449,7 +435,7 @@
     "score_neto": -4,
     "n_positivas": 2,
     "n_negativas": 4,
-    "n_neutrales": 22,
+    "n_neutrales": 21,
     "narrativa": "El feed muestra 2 senales positivas y 4 negativas (neto -4). Factores dominantes: Fed dovish: rate cut impulsa acciones; Selloff: presion vendedora.",
     "narrativa_fuente": "plantilla",
     "veredicto": "BAJISTA a corto plazo"
