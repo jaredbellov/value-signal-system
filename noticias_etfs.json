@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-13T01:27:16.679657+00:00",
+  "updated_at_utc": "2026-12-13T03:26:54.936080+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "fed_tasas": {
@@ -29,6 +29,20 @@
   },
   "noticias_por_categoria": {
     "fed_tasas": [
+      {
+        "title": "Stocks Rebound as Oil Prices Plunge",
+        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNV1A2X19mWXBaODFQa1RTWlA4SENLWnB4Mk9xWFZGQ0haOV9EbWJ3ZUxlYnFpYURqVzNoeU1IWDdLTnJDdXRpZ3NldFJfWTUzd1B0QXkwU210bFhtN3NBSzM0WGF4NFhiVUtNVWVtQ0czTC1wRVhqOVJ1QzM2ZzJHdHZ1WmNQYTVZb2QyVzB5WEhUN0pSQ0U4Rg?oc=5",
+        "source": "TradingView",
+        "pubdate": "Fri, 11 Dec 2026 21:42:15 GMT",
+        "pubdate_iso": "2026-12-11T21:42:15+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
       {
         "title": "Dollar Fades As T-note Yields Drop on Oil Plunge",
         "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxON1hQTEdLM2FJMDM1RVF4Qm1jem9MdG51aXEyNFIwMU9famJocTR4aHRVVlMxb1hQWnFkSEtVazhvUzJYc1Yyc2pmUG5zSklDLVJpY3pONnZsTmdwbEFMODRMM2JleXRXUzV0ZnhmeFVnRGRiZ1BMQmhtS3RFMHZwWFBpdnVBcEowX05IOFpGenlXQm1hbGxzajhHa2JkYm9iT0ozUXQ1dWxRdw?oc=5",
@@ -77,20 +91,6 @@
         "source": "TradingView",
         "pubdate": "Thu, 10 Dec 2026 19:12:02 GMT",
         "pubdate_iso": "2026-12-10T19:12:02+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "Stocks Slump on AI Funding Concerns and Fears of Tighter Fed Policy",
-        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOZ0RUa3BIdUo0OUh4SkZ2UXpsMGtZVFFPcUQwZlUzSnR4bzNIcDI2LXN4ZWUxempkLWZIMTgtVmhteHJQSEVNU0VqUWZVeFZodmlWTE5vNHpfMGxudl9mU3o2Nk53U3FHc3V3dWlFS01qWE5qRnVVSGdJMWlYTkZmTzl0SnBEa0NILWJhTmt2ZFduZUtVVm5EYzR6RUpKQ3MxMFZWbkttbmtUZElCRjdzWHo4UEg3WWhpampCYkNyS1dPclU?oc=5",
-        "source": "TradingView",
-        "pubdate": "Thu, 10 Dec 2026 16:18:14 GMT",
-        "pubdate_iso": "2026-12-10T16:18:14+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -286,20 +286,6 @@
           "emoji": "🔴",
           "razonamiento": "Riesgo de recesion: muy negativo"
         }
-      },
-      {
-        "title": "La inflación de EE.UU. se mantuvo en 3,7% en noviembre, pero la núcleo saltó a 2,9%",
-        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONldQS21QbDJCSnp3R0RjOW5WTDVKUWdrMGxSVDYwc05Nd2FEUERkejc1N1lKWHRjaUhuVXpZbUlfNUthNlJyUnpodVdIOWVvOEc1Q1NUc1VhdjRoR0NHQk50THRoZS15QkRPUWgzNmdkOUtnRlB6RGxZdVV0UXdIZl9GZy1Ha3dESnB4WG9yQmM5a0EwckhkblJ5cGZZaWo3cXEwZGFFRGMydDh1YWlhLUhmZktTdm40ejl0dzRn?oc=5",
-        "source": "Dolarhoy.com",
-        "pubdate": "Thu, 10 Dec 2026 02:09:43 GMT",
-        "pubdate_iso": "2026-12-10T02:09:43+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
       }
     ],
     "earnings": [
@@ -448,12 +434,12 @@
     ]
   },
   "stats": {
-    "total_noticias": 29,
+    "total_noticias": 28,
     "por_categoria": {
       "fed_tasas": 5,
       "mercado": 5,
       "tech_nasdaq": 5,
-      "economia": 4,
+      "economia": 3,
       "earnings": 5,
       "sentimiento": 5
     }
@@ -463,7 +449,7 @@
     "score_neto": -4,
     "n_positivas": 2,
     "n_negativas": 4,
-    "n_neutrales": 23,
+    "n_neutrales": 22,
     "narrativa": "El feed muestra 2 senales positivas y 4 negativas (neto -4). Factores dominantes: Fed dovish: rate cut impulsa acciones; Selloff: presion vendedora.",
     "narrativa_fuente": "plantilla",
     "veredicto": "BAJISTA a corto plazo"
