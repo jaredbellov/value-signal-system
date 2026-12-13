@@ -12,9 +12,9 @@ on:
     # update_prices.yml (:15).
     - cron: '40 */3 * * *'
   # GitHub atrasa o salta corridas programadas: ademas corre cada vez que
-  # terminan los calculos, las acciones chilenas o las noticias.
+  # terminan los calculos, las acciones chilenas, las noticias, los precios o las alertas.
   workflow_run:
-    workflows: ["Calculos en la nube (scores)", "Acciones chilenas en la nube (precio, dividendos y CMF)", "Noticias en la nube"]
+    workflows: ["Calculos en la nube (scores)", "Acciones chilenas en la nube (precio, dividendos y CMF)", "Noticias en la nube", "Update BCS Prices", "Value Signal Alert Monitor"]
     types: [completed]
   workflow_dispatch:
 
