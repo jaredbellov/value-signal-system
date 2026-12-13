@@ -1,0 +1,50 @@
+name: Estados CMF en la nube
+
+# Lee el archivo publico de estados financieros IFRS de la CMF (descarga
+# abierta en TXT, todas las empresas por trimestre) y actualiza los datos CMF
+# de las acciones chilenas sin depender del PC: bloque cmf, flujos 5 anos,
+# BPA y puerta de calidad. HABITAT (AFP) no esta en ese archivo.
+#
+# La CMF publica cada trimestre con semanas de desfase; revisar dos veces por
+# semana basta. Si nada cambia, no hay commit.
+
+on:
+  schedule:
+    - cron: '40 12 * * 1,4'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'comparar (no escribe) o actualizar'
+        default: 'comparar'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: value-signal-chile
+  cancel-in-progress: false
+
+jobs:
+  cmf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONIOENCODING: utf-8
+      MODO: ${{ inputs.modo || 'actualizar' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests yfinance
+      - name: Leer estados CMF
+        run: python cmf_nube.py "--$MODO"
+      - name: Guardar cambios
+        if: env.MODO == 'actualizar'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add acciones_chilenas.json flujos_historicos.json
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "data: estados CMF desde la nube [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done || echo "No se pudo pushear"
