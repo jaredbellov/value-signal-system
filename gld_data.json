@@ -1,45 +1,45 @@
 {
-  "updated_at_utc": "2026-12-14T16:27:06.291525+00:00",
-  "precio_gld": 336.16,
-  "score_final": 62.0,
+  "updated_at_utc": "2026-12-14T16:57:06.104308+00:00",
+  "precio_gld": 335.45,
+  "score_final": 61.8,
   "zona": "ATRACTIVO",
   "multiplicador": 1.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-12-14T16:27:06.260319+00:00",
-    "momentum": "2026-12-14T16:27:06.260319+00:00",
-    "ratio_sp500": "2026-12-14T16:27:06.260319+00:00",
-    "ratio_silver": "2026-12-14T16:27:06.260319+00:00",
-    "dxy": "2026-12-14T16:27:06.260319+00:00",
-    "real_yield": "2026-12-14T16:27:06.260319+00:00",
-    "vix": "2026-12-14T16:27:06.260319+00:00"
+    "drawdown": "2026-12-14T16:57:06.076014+00:00",
+    "momentum": "2026-12-14T16:57:06.076014+00:00",
+    "ratio_sp500": "2026-12-14T16:57:06.076014+00:00",
+    "ratio_silver": "2026-12-14T16:57:06.076014+00:00",
+    "dxy": "2026-12-14T16:57:06.076014+00:00",
+    "real_yield": "2026-12-14T16:57:06.076014+00:00",
+    "vix": "2026-12-14T16:57:06.076014+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
     "drawdown": 100,
     "momentum": 24.7,
-    "ratio_sp500": 85.8,
-    "ratio_silver": 38.2,
+    "ratio_sp500": 84.4,
+    "ratio_silver": 36.4,
     "dxy": 89.4,
     "real_yield": 30.0,
-    "vix": 36.6
+    "vix": 38.6
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -32.21,
+      "drawdown_pct": -32.36,
       "max_52w": 495.9,
-      "precio_actual": 336.16
+      "precio_actual": 335.45
     },
     "momentum": {
       "ret_12_1_pct": -10.11
     },
     "ratio_sp500": {
-      "ratio_actual": 0.0474,
-      "percentil_2y": 14.2
+      "ratio_actual": 0.0476,
+      "percentil_2y": 15.6
     },
     "ratio_silver": {
-      "ratio_actual": 7.92,
-      "percentil_2y": 61.8
+      "ratio_actual": 7.97,
+      "percentil_2y": 63.6
     },
     "dxy": {
       "dxy_actual": 105.88,
@@ -49,7 +49,7 @@
       "real_yield_pct": 2.8
     },
     "vix": {
-      "vix_actual": 22.33
+      "vix_actual": 22.72
     }
   },
   "pesos": {
@@ -5080,7 +5080,7 @@
     },
     {
       "fecha": "2026-12-14",
-      "precio": 336.16
+      "precio": 335.45
     }
   ]
 }
