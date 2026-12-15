@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-15T18:33:26.770835+00:00",
+  "updated_at_utc": "2026-12-15T19:03:26.486433+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -51,6 +51,20 @@
       }
     ],
     "nvidia": [
+      {
+        "title": "NVDA: Nvidia Stock Sinks to 18-Month Low as AI Financing Fears Deepen $2.8 Trillion Selloff",
+        "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNdFRWZEJjZUo2a3FNYXdTSVc3SDlPNUNzOUdkS1BBNXk5MkE5NFJfNGdSQW82SVRjVHI5NjBfVXZZNHBkUm8tWDJFelZ4djc2eFpzX3J3R1dQMU16R0lwanlCMUFVR2ctamRWVldCcXRLeVVuLWpWRlpRblpsZHppT0dqTWVfMVo1NXp0aUw3c1JjcEFWLW1CSTBTTElrbXVJVTdTVDZDTC1BT1hKeTNOU2dxOElTUGk2dEhFUVVhUmxnLTk1cWNnWHp3b2FRR1pvc2lKamE4eWh5dGJ1ZWFDdmxadjA?oc=5",
+        "source": "TradingView",
+        "pubdate": "Tue, 15 Dec 2026 06:57:00 GMT",
+        "pubdate_iso": "2026-12-15T06:57:00+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Selloff: presion vendedora"
+        }
+      },
       {
         "title": "Bill Ackman Isn’t Ready to Buy Nvidia Stock, Yet: ‘Doesn’t Fit our Criteria’",
         "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQMlNVY1VscXd2YnZOMGlDd1pNN0xVbjBmTzQ1NUQzVkpNcmNwYjB3b3d6UGc3bVEzZkI0V0VzNnNPa05ldGtXckdiajhEMTI3TmJsY1VLT3UzVVMydHdmXzJMNHZMMW93aFNOQTdyZ0FYQVllTXBqT0hsckNaX0VLUXVQbnhpaTZtXzZucFBtdFRwbHdlRVBmdlEyV0pFNnhpR3RaQ2o4NzlNanRMNXNkN2dnYnpia0NxUnFISWdRU1loc2p1eG5ob3Nn?oc=5",
@@ -106,13 +120,15 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
-      },
+      }
+    ],
+    "ia_semis": [
       {
-        "title": "Nvidia stock: what Jensen Huang's new chip rental model means for revenue?",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPd2YtZUM4UkdHWnQtRVpEZlA4VjQyUUprcUlBM2xrR2EyZWdTOFlJSjFOcXFVUDIzNC1GenJ3bnk4cHQtQ3JRQTVRS2R5bjl4V3JuSkJlaVRiWEl2MVg4dklVYXoxWU15MzdocTdKRUhDS2huSGkzZmF1Zm0xTFh4c3dwdi03MEMxOWRQQlFkQ29fUWJVQlhIeTg1MjMyRkJlSzdHLV96dkpCa2lpdmtRSXFVaXVHVTh0eGczQ0dhSTlTSnNTR2hn?oc=5",
+        "title": "‘Big Short’ Steve Eisman Sees ORCL Caught Between Big Tech And Neoclouds — Baird Explains The Stock’s ‘Decimation’",
+        "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPNzlBX29NRThoSjkyRC1QUmh5bmtaX3hST202RnJrOGVocDRaNjAwaWtkRFVDd2YxYjdtTno4NjBwbUJTd2dfVll2WFp1eTdUNkJGcnROdFAzQ2RhUWJ3U0o5d2pNcUJfV2Q1X1NxQnFCVTctOHlDYUFmc1ZxSmRqU3JsbndlYjBtZHIzbVlrdDhBamJ4cUF4dE9tQWVWa1RsRFFFclUzWmpjUmdBSlFvemhQRDcyMlp0R01PbDVITUY0QlFoVldlZGJYSWtfYzhrY2hJbFFMa0FLQkJaWjJINE1jR19WUWJaRHc4dGZqdlU0YlVUMjZLckd0N3U?oc=5",
         "source": "TradingView",
-        "pubdate": "Mon, 14 Dec 2026 10:27:02 GMT",
-        "pubdate_iso": "2026-12-14T10:27:02+00:00",
+        "pubdate": "Tue, 15 Dec 2026 04:30:00 GMT",
+        "pubdate_iso": "2026-12-15T04:30:00+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -120,9 +136,7 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
-      }
-    ],
-    "ia_semis": [
+      },
       {
         "title": "ORCL: Cloud growth surged, while accelerated datacenter spending weighed on quarterly FCF",
         "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQUExWRnpxbF9oQnR0QnFqSzY4cGVCMFdubFlCUlIzUDNXUFhIdTBraU5Id3FqWVI0WExpR29ya3c3VFZsUUt3S0Z2d1l6cVY2NU5PdWZJUjhjcU5tOHNxVmtkQlVaSm5BTHU2VjNrU2pIZmE0N05rS1FibW5RMy1UX18yYjZLaGxlYWJiYWlUbWFqdTJBSHlFRmFNRzVtMTdMMU04Y3RxQzB1Z3pjRGM2Wm55TENoTUlfUFlJbGNVYVVPZHpvLUduNmRCeW93MEdkSUpwYVQxNDdwT0Y4Q2pwdWVIZEEzRWtwV2NuMnVQa1lNbVcxU0VSUjFkLW50QQ?oc=5",
@@ -171,20 +185,6 @@
         "source": "TradingView",
         "pubdate": "Mon, 14 Dec 2026 11:18:39 GMT",
         "pubdate_iso": "2026-12-14T11:18:39+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "Weekly Recap: Applied Materials revenue rose 21% and proposed China curbs revived export risks",
-        "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQYThBRndmZHlWRE1hbjFsdlZ6REhKM1lleDhLT3ZQcDFyc3dKSDJUVnhVQVdaOTlCZ3JjbkRiWmZDSkl5Nnp1am9uczZkaC1QaXRKR0Z5cmY1el80QXhQNFBxZVBJS3BmRlg4SGZvX0VuUmFSb1V3c2hBX3VnSHNROXUwZUVJTk03RTYwSWVJcGFBbkNFNzFSdnp4ZHFQc2J2QzVSOHpUQkxPRXhTVjZUN0xBRDdBSlFFeXJlaE5ucjFvaTE4dkxGdXZJRnlUMzlfLXRBZ1hjNTFZaGdvZWdPV3Fyc2NFbC00?oc=5",
-        "source": "TradingView",
-        "pubdate": "Mon, 14 Dec 2026 11:00:00 GMT",
-        "pubdate_iso": "2026-12-14T11:00:00+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -277,13 +277,13 @@
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "neutral",
-    "score_neto": 0,
+    "sentimiento": "levemente bajista",
+    "score_neto": -3,
     "n_positivas": 0,
-    "n_negativas": 0,
-    "n_neutrales": 17,
-    "narrativa": "Sin senales direccionales claras en las noticias de las ultimas 72 horas.",
+    "n_negativas": 1,
+    "n_neutrales": 16,
+    "narrativa": "El feed muestra 0 senales positivas y 1 negativas (neto -3). Factores dominantes: Selloff: presion vendedora.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "NEUTRAL - sin sesgo dominante"
+    "veredicto": "Levemente BAJISTA"
   }
 }
