@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-12-15T12:06:29.837563",
-  "duracion_segundos": 203.335504,
+  "fecha_actualizacion": "2026-12-15T12:13:31.093114",
+  "duracion_segundos": 624.591055,
   "n_acciones": 17,
   "acciones": [
     {
@@ -2064,11 +2064,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Segunda mayor generadora electrica de Chile. Diversificada en hidro, gas, eolica, solar. ROE 4%, payout 79%, G=1%.",
-      "precio_actual_clp": 151.99,
+      "precio_actual_clp": 151.5,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 5.22,
+        "dy_pct": 5.24,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 5.54,
@@ -2078,13 +2078,13 @@
         "promedio_anual": 7.94,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.040304352445998504,
-      "cagr_5y": 0.2039336750150922,
-      "cagr_10y": 0.015688297555512154,
+      "cagr_3y": 0.03918520445661122,
+      "cagr_5y": 0.20315640056063722,
+      "cagr_10y": 0.015360374162562973,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -3.28
+        "vs_benchmark_pp": -3.26
       },
       "cmf": {
         "periodo": "09/2026",
@@ -2427,7 +2427,7 @@
         },
         {
           "f": "2026-12",
-          "p": 151.99
+          "p": 151.5
         }
       ],
       "flujos_5y": [
@@ -2570,9 +2570,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:37:00.721190",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:07:02.049044"
     },
     {
       "ticker": "ENELGXCH",
@@ -3088,9 +3086,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:37:34.037793",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:07:34.309753"
     },
     {
       "ticker": "LIPIGAS",
@@ -3603,9 +3599,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:38:06.593349",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:08:06.734450"
     },
     {
       "ticker": "NTGCLGAS",
@@ -3615,11 +3609,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Distribucion de gas natural por redes en Chile. Negocio regulado, payout alto. ROE 13%, payout 68%, G=4%.",
-      "precio_actual_clp": 720,
+      "precio_actual_clp": 713.93,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 5.6,
+        "dy_pct": 5.65,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 44.0,
@@ -3629,13 +3623,13 @@
         "promedio_anual": 40.33,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.5078948822583076,
-      "cagr_5y": 0.24733581171557528,
+      "cagr_3y": 0.5036454542527125,
+      "cagr_5y": 0.24522553657768942,
       "cagr_10y": null,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -2.9
+        "vs_benchmark_pp": -2.85
       },
       "cmf": {
         "periodo": "09/2026",
@@ -3978,7 +3972,7 @@
         },
         {
           "f": "2026-12",
-          "p": 720
+          "p": 713.93
         }
       ],
       "flujos_5y": [
@@ -4071,7 +4065,7 @@
           "bpa": 69.95
         }
       ],
-      "per": 10.3,
+      "per": 10.2,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -4119,9 +4113,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:38:39.047969",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:08:39.275369"
     },
     {
       "ticker": "SOQUICOM",
@@ -4131,11 +4123,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Distribuidora de fertilizantes especiales en Chile. Filial de SQM. Reclasificada de DGI a Vaca Lechera (2026): BPA decreciente 5 anos seguidos (-14%/ano), no corresponde la exigencia de una empresa en crecimiento.",
-      "precio_actual_clp": 397,
+      "precio_actual_clp": 394.04,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 6.86,
+        "dy_pct": 6.91,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 30.4,
@@ -4145,13 +4137,13 @@
         "promedio_anual": 27.22,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.1761613217940765,
-      "cagr_5y": 0.1273708536079261,
-      "cagr_10y": 0.08692640855031875,
+      "cagr_3y": 0.173230905361891,
+      "cagr_5y": 0.12568470010858612,
+      "cagr_10y": 0.08611327303523764,
       "evaluacion": {
         "status": "Cerca",
         "emoji": "🟠",
-        "vs_benchmark_pp": -1.64
+        "vs_benchmark_pp": -1.59
       },
       "cmf": {
         "periodo": "09/2026",
@@ -4494,7 +4486,7 @@
         },
         {
           "f": "2026-12",
-          "p": 397
+          "p": 394.04
         }
       ],
       "flujos_5y": [
@@ -4587,7 +4579,7 @@
           "bpa": 25.39
         }
       ],
-      "per": 15.6,
+      "per": 15.5,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": false,
@@ -4637,9 +4629,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:39:10.982414",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:09:11.387549"
     },
     {
       "ticker": "QUINENCO",
@@ -4649,11 +4639,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Holding del grupo Luksic. Participaciones en CCU, Banco de Chile, Madeco, Enex, Vapores. ROE 10%, payout 73%, G=3%.",
-      "precio_actual_clp": 4732,
+      "precio_actual_clp": 4725.7,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 8.53,
+        "dy_pct": 8.54,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 300.7,
@@ -4663,13 +4653,13 @@
         "promedio_anual": 403.58,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.21781452103883603,
-      "cagr_5y": 0.23757471111865947,
-      "cagr_10y": 0.11628841548417412,
+      "cagr_3y": 0.21727383078527085,
+      "cagr_5y": 0.23724500376026225,
+      "cagr_10y": 0.1161397080897979,
       "evaluacion": {
         "status": "En rango",
         "emoji": "🟡",
-        "vs_benchmark_pp": 0.03
+        "vs_benchmark_pp": 0.04
       },
       "cmf": {
         "periodo": "09/2026",
@@ -5012,7 +5002,7 @@
         },
         {
           "f": "2026-12",
-          "p": 4732
+          "p": 4725.7
         }
       ],
       "flujos_5y": [
@@ -5105,7 +5095,7 @@
           "bpa": 409.18
         }
       ],
-      "per": 11.6,
+      "per": 11.5,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": false,
@@ -5156,9 +5146,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:39:43.449367",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:09:43.691490"
     },
     {
       "ticker": "CENCOMALLS",
@@ -5168,11 +5156,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Filial inmobiliaria de Cencosud. Operadora de centros comerciales en Chile, Peru y Colombia. ROE 11%, payout 46%, G=6%.",
-      "precio_actual_clp": 2151,
+      "precio_actual_clp": 2138.7,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 4.73,
+        "dy_pct": 4.75,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 91.0,
@@ -5182,13 +5170,13 @@
         "promedio_anual": 101.67,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.12667206051268054,
-      "cagr_5y": 0.1859167822801826,
+      "cagr_3y": 0.12452041549414394,
+      "cagr_5y": 0.18455739075919886,
       "cagr_10y": null,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -3.77
+        "vs_benchmark_pp": -3.75
       },
       "cmf": {
         "periodo": "09/2026",
@@ -5531,7 +5519,7 @@
         },
         {
           "f": "2026-12",
-          "p": 2151
+          "p": 2138.7
         }
       ],
       "flujos_5y": [
@@ -5624,7 +5612,7 @@
           "bpa": 178.19
         }
       ],
-      "per": 12.1,
+      "per": 12.0,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -5674,9 +5662,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:40:15.893712",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:10:15.413861"
     },
     {
       "ticker": "ENELAM",
@@ -6184,9 +6170,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:40:48.511597",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:10:48.857515"
     },
     {
       "ticker": "AGUAS-A",
@@ -6196,11 +6180,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Mayor sanitaria de Chile. Negocio regulado y muy estable, dividendos altos y predecibles. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 323.45,
+      "precio_actual_clp": 322.67,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 5.18,
+        "dy_pct": 5.2,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 21.09,
@@ -6210,13 +6194,13 @@
         "promedio_anual": 16.77,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.04647662178594758,
-      "cagr_5y": 0.13071673872880973,
-      "cagr_10y": -0.025857009231937678,
+      "cagr_3y": 0.04563475155758434,
+      "cagr_5y": 0.13017086701615943,
+      "cagr_10y": -0.0260921792257095,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -3.32
+        "vs_benchmark_pp": -3.3
       },
       "cmf": {
         "periodo": "09/2026",
@@ -6559,7 +6543,7 @@
         },
         {
           "f": "2026-12",
-          "p": 323.45
+          "p": 322.67
         }
       ],
       "flujos_5y": [
@@ -6700,9 +6684,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:41:21.067025",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:11:21.424003"
     },
     {
       "ticker": "PARAUCO",
@@ -6712,7 +6694,7 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operador de centros comerciales en Chile, Peru y Colombia. Dividendos estables. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 3731.3,
+      "precio_actual_clp": 3733,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
@@ -6726,9 +6708,9 @@
         "promedio_anual": 22.19,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.38647074680470395,
-      "cagr_5y": 0.3675811720487492,
-      "cagr_10y": 0.0928512031590798,
+      "cagr_3y": 0.38668127596846413,
+      "cagr_5y": 0.3677057647867099,
+      "cagr_10y": 0.09290098383217038,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
@@ -7067,7 +7049,7 @@
         },
         {
           "f": "2026-12",
-          "p": 3731.3
+          "p": 3733
         }
       ],
       "flujos_5y": [
@@ -7160,7 +7142,7 @@
           "bpa": 163.33
         }
       ],
-      "per": 22.8,
+      "per": 22.9,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": false,
@@ -7210,9 +7192,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:41:53.345065",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:11:53.708396"
     },
     {
       "ticker": "MALLPLAZA",
@@ -7222,11 +7202,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operador de malls (grupo Falabella). Negocio inmobiliario de renta estable. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 3539.7,
+      "precio_actual_clp": 3515,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 1.27,
+        "dy_pct": 1.28,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 49.53,
@@ -7236,13 +7216,13 @@
         "promedio_anual": 44.92,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.4181806586758985,
-      "cagr_5y": 0.33027113472568415,
+      "cagr_3y": 0.41487427140031574,
+      "cagr_5y": 0.32840940660187945,
       "cagr_10y": null,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -7.23
+        "vs_benchmark_pp": -7.22
       },
       "cmf": {
         "periodo": "09/2026",
@@ -7577,7 +7557,7 @@
         },
         {
           "f": "2026-12",
-          "p": 3539.7
+          "p": 3515
         }
       ],
       "flujos_5y": [
@@ -7721,9 +7701,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:42:25.975412",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:12:26.188824"
     },
     {
       "ticker": "CCU",
@@ -7733,11 +7711,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Mayor cervecera y embotelladora de Chile. Marcas lider, expansion regional. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 4906.6,
+      "precio_actual_clp": 4900,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 2.62,
+        "dy_pct": 2.63,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 97.17,
@@ -7747,13 +7725,13 @@
         "promedio_anual": 128.74,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": -0.04890092133304513,
-      "cagr_5y": -0.06318389460301521,
-      "cagr_10y": -0.03524202211195471,
+      "cagr_3y": -0.04932756236024982,
+      "cagr_5y": -0.06343605763826377,
+      "cagr_10y": -0.03537187292871202,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -5.88
+        "vs_benchmark_pp": -5.87
       },
       "cmf": {
         "periodo": "09/2026",
@@ -8096,7 +8074,7 @@
         },
         {
           "f": "2026-12",
-          "p": 4906.6
+          "p": 4900
         }
       ],
       "flujos_5y": [
@@ -8239,9 +8217,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:42:58.562567",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:12:58.233225"
     },
     {
       "ticker": "OXIQUIM",
@@ -8751,12 +8727,10 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-15T11:43:31.260339",
-      "stale": true,
-      "pendiente": true
+      "_fecha_dato": "2026-12-15T12:13:30.956264"
     }
   ],
-  "parcial": true,
-  "frescas": 4,
+  "parcial": false,
+  "frescas": 17,
   "total": 17
 }
