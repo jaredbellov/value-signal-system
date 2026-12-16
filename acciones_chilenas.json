@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-12-16T20:21:10.900163",
-  "duracion_segundos": 629.030159,
+  "fecha_actualizacion": "2026-12-16T17:36:52.602983",
+  "duracion_segundos": 172.41444,
   "n_acciones": 17,
   "acciones": [
     {
@@ -11,11 +11,11 @@
       "benchmark_min_pct": 6.0,
       "benchmark_max_pct": 7.0,
       "descripcion": "Administradora de Fondos de Pensiones. Top 1 por AUM en Chile. ROE consistentemente alto (~45%), G=20% (tecnicamente Crecimiento pero paga dividendos altos).",
-      "precio_actual_clp": 1290.0,
+      "precio_actual_clp": 1286,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 6.33,
+        "dy_pct": 6.35,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 110.0,
@@ -25,13 +25,13 @@
         "promedio_anual": 81.67,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.1806237786298308,
-      "cagr_5y": 0.2669741081322987,
-      "cagr_10y": 0.04622394448178202,
+      "cagr_3y": 0.1794022395493089,
+      "cagr_5y": 0.4218694459336836,
+      "cagr_10y": 0.10833397877836481,
       "evaluacion": {
         "status": "En rango",
         "emoji": "🟡",
-        "vs_benchmark_pp": -0.17
+        "vs_benchmark_pp": -0.15
       },
       "cmf": {
         "periodo": "09/2026",
@@ -130,35 +130,35 @@
         }
       ],
       "error": null,
-      "precio_fuente": "yahoo_sn",
+      "precio_fuente": "bcs_api",
       "serie_precio": [
         {
           "f": "2021-12",
-          "p": 465.77
+          "p": 260.83
         },
         {
           "f": "2022-01",
-          "p": 497.52
+          "p": 278.61
         },
         {
           "f": "2022-02",
-          "p": 493.2
+          "p": 276.19
         },
         {
           "f": "2022-03",
-          "p": 480.0
+          "p": 268.8
         },
         {
           "f": "2022-04",
-          "p": 490.51
+          "p": 274.69
         },
         {
           "f": "2022-05",
-          "p": 499.91
+          "p": 279.95
         },
         {
           "f": "2022-06",
-          "p": 350.0
+          "p": 350
         },
         {
           "f": "2022-07",
@@ -186,7 +186,7 @@
         },
         {
           "f": "2023-01",
-          "p": 480.0
+          "p": 480
         },
         {
           "f": "2023-02",
@@ -194,7 +194,7 @@
         },
         {
           "f": "2023-03",
-          "p": 530.0
+          "p": 530
         },
         {
           "f": "2023-04",
@@ -266,7 +266,7 @@
         },
         {
           "f": "2024-09",
-          "p": 850.0
+          "p": 850
         },
         {
           "f": "2024-10",
@@ -278,7 +278,7 @@
         },
         {
           "f": "2024-12",
-          "p": 855.0
+          "p": 855
         },
         {
           "f": "2025-01",
@@ -290,7 +290,7 @@
         },
         {
           "f": "2025-03",
-          "p": 1100.0
+          "p": 1100
         },
         {
           "f": "2025-04",
@@ -334,7 +334,7 @@
         },
         {
           "f": "2026-02",
-          "p": 1400.5
+          "p": 1410.3
         },
         {
           "f": "2026-03",
@@ -354,15 +354,15 @@
         },
         {
           "f": "2026-07",
-          "p": 1267.0
+          "p": 1349.4
         },
         {
           "f": "2026-08",
-          "p": 1267.0
+          "p": 1388.3
         },
         {
           "f": "2026-09",
-          "p": 1391.0
+          "p": 1400.4
         },
         {
           "f": "2026-10",
@@ -374,7 +374,7 @@
         },
         {
           "f": "2026-12",
-          "p": 1290.0
+          "p": 1286
         }
       ],
       "flujos_5y": [
@@ -515,10 +515,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-16T20:21:10.900163",
-      "precio_fecha": "2026-12-16",
-      "stale": false,
-      "yahoo_divs_nuevos": []
+      "_fecha_dato": "2026-12-16T17:35:45.560021"
     },
     {
       "ticker": "ZOFRI",
@@ -528,7 +525,7 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operadora de la zona franca de Iquique. Negocio estable y predecible. ROE 35%, payout 74%, G=9%.",
-      "precio_actual_clp": 975.0,
+      "precio_actual_clp": 975,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
@@ -542,9 +539,9 @@
         "promedio_anual": 69.21,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.15504177293524846,
+      "cagr_3y": 0.15504175510792373,
       "cagr_5y": 0.22050741707263222,
-      "cagr_10y": 0.05989393416550426,
+      "cagr_10y": 0.0598939303670063,
       "evaluacion": {
         "status": "Cerca",
         "emoji": "🟠",
@@ -647,7 +644,7 @@
         }
       ],
       "error": null,
-      "precio_fuente": "yahoo_sn",
+      "precio_fuente": "bcs_api",
       "serie_precio": [
         {
           "f": "2021-12",
@@ -667,7 +664,7 @@
         },
         {
           "f": "2022-04",
-          "p": 356.0
+          "p": 356
         },
         {
           "f": "2022-05",
@@ -699,7 +696,7 @@
         },
         {
           "f": "2022-12",
-          "p": 414.0
+          "p": 414
         },
         {
           "f": "2023-01",
@@ -707,7 +704,7 @@
         },
         {
           "f": "2023-02",
-          "p": 515.0
+          "p": 515
         },
         {
           "f": "2023-03",
@@ -719,7 +716,7 @@
         },
         {
           "f": "2023-05",
-          "p": 600.0
+          "p": 600
         },
         {
           "f": "2023-06",
@@ -787,7 +784,7 @@
         },
         {
           "f": "2024-10",
-          "p": 834.0
+          "p": 834
         },
         {
           "f": "2024-11",
@@ -851,7 +848,7 @@
         },
         {
           "f": "2026-02",
-          "p": 1074.0
+          "p": 1068.7
         },
         {
           "f": "2026-03",
@@ -859,7 +856,7 @@
         },
         {
           "f": "2026-04",
-          "p": 1014.0
+          "p": 1014
         },
         {
           "f": "2026-05",
@@ -871,15 +868,15 @@
         },
         {
           "f": "2026-07",
-          "p": 1004.8
+          "p": 1020
         },
         {
           "f": "2026-08",
-          "p": 1004.8
+          "p": 1012.2
         },
         {
           "f": "2026-09",
-          "p": 978.29
+          "p": 984.7
         },
         {
           "f": "2026-10",
@@ -891,7 +888,7 @@
         },
         {
           "f": "2026-12",
-          "p": 975.0
+          "p": 975
         }
       ],
       "flujos_5y": [
@@ -1032,15 +1029,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-16T20:21:10.900163",
-      "precio_fecha": "2026-12-16",
-      "stale": false,
-      "yahoo_divs_nuevos": [
-        {
-          "fecha": "2026-11-23",
-          "monto_clp": 36.19
-        }
-      ]
+      "_fecha_dato": "2026-12-16T17:36:18.392405"
     },
     {
       "ticker": "PEHUENCHE",
@@ -1554,8 +1543,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-16T16:35:56.980679",
-      "yahoo_divs_nuevos": []
+      "_fecha_dato": "2026-12-16T17:36:52.602983"
     },
     {
       "ticker": "TRICAHUE",
@@ -2072,7 +2060,9 @@
           "fecha": "2026-10-26",
           "monto_clp": 32.3
         }
-      ]
+      ],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "COLBUN",
@@ -2590,13 +2580,14 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
+      "stale": true,
       "yahoo_divs_nuevos": [
         {
           "fecha": "2026-12-03",
           "monto_clp": 8.0317
         }
-      ]
+      ],
+      "pendiente": true
     },
     {
       "ticker": "ENELGXCH",
@@ -3114,8 +3105,9 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
-      "yahoo_divs_nuevos": []
+      "stale": true,
+      "yahoo_divs_nuevos": [],
+      "pendiente": true
     },
     {
       "ticker": "LIPIGAS",
@@ -3630,13 +3622,14 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
+      "stale": true,
       "yahoo_divs_nuevos": [
         {
           "fecha": "2026-12-16",
           "monto_clp": 170.0
         }
-      ]
+      ],
+      "pendiente": true
     },
     {
       "ticker": "NTGCLGAS",
@@ -4152,13 +4145,14 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
+      "stale": true,
       "yahoo_divs_nuevos": [
         {
           "fecha": "2026-12-11",
           "monto_clp": 82.0
         }
-      ]
+      ],
+      "pendiente": true
     },
     {
       "ticker": "SOQUICOM",
@@ -4675,7 +4669,9 @@
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T16:39:13.093651",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "QUINENCO",
@@ -5194,8 +5190,9 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
-      "yahoo_divs_nuevos": []
+      "stale": true,
+      "yahoo_divs_nuevos": [],
+      "pendiente": true
     },
     {
       "ticker": "CENCOMALLS",
@@ -5713,13 +5710,14 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
+      "stale": true,
       "yahoo_divs_nuevos": [
         {
           "fecha": "2026-11-13",
           "monto_clp": 40.0
         }
-      ]
+      ],
+      "pendiente": true
     },
     {
       "ticker": "ENELAM",
@@ -6229,8 +6227,9 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
-      "yahoo_divs_nuevos": []
+      "stale": true,
+      "yahoo_divs_nuevos": [],
+      "pendiente": true
     },
     {
       "ticker": "AGUAS-A",
@@ -6746,13 +6745,14 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
+      "stale": true,
       "yahoo_divs_nuevos": [
         {
           "fecha": "2026-12-07",
           "monto_clp": 7.3542
         }
-      ]
+      ],
+      "pendiente": true
     },
     {
       "ticker": "PARAUCO",
@@ -7262,8 +7262,9 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
-      "yahoo_divs_nuevos": []
+      "stale": true,
+      "yahoo_divs_nuevos": [],
+      "pendiente": true
     },
     {
       "ticker": "MALLPLAZA",
@@ -7774,8 +7775,9 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
-      "yahoo_divs_nuevos": []
+      "stale": true,
+      "yahoo_divs_nuevos": [],
+      "pendiente": true
     },
     {
       "ticker": "CCU",
@@ -8293,13 +8295,14 @@
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T20:21:10.900163",
       "precio_fecha": "2026-12-16",
-      "stale": false,
+      "stale": true,
       "yahoo_divs_nuevos": [
         {
           "fecha": "2026-11-20",
           "monto_clp": 66.87
         }
-      ]
+      ],
+      "pendiente": true
     },
     {
       "ticker": "OXIQUIM",
@@ -8810,11 +8813,12 @@
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
       "_fecha_dato": "2026-12-16T16:43:35.718982",
-      "yahoo_divs_nuevos": []
+      "yahoo_divs_nuevos": [],
+      "stale": true,
+      "pendiente": true
     }
   ],
-  "parcial": false,
-  "frescas": 17,
-  "total": 17,
-  "actualizado_en": "nube"
+  "parcial": true,
+  "frescas": 3,
+  "total": 17
 }
