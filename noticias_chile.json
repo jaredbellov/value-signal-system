@@ -44,11 +44,11 @@
         "pubdate": "Wed, 16 Dec 2026 12:13:47 GMT",
         "pubdate_iso": "2026-12-16T12:13:47+00:00",
         "impacto": {
-          "direccion": "negativo",
-          "intensidad": 2,
-          "intensidad_label": "moderado",
-          "emoji": "🔴",
-          "razonamiento": "TPM sube: depositos compiten contra dividenderas"
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
         }
       },
       {
@@ -347,7 +347,7 @@
   },
   "hechos_esenciales_por_ticker": {},
   "stats": {
-    "total_noticias": 21,
+    "total_noticias": 25,
     "por_categoria": {
       "bcch_tpm": 5,
       "ipsa": 4,
