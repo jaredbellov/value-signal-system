@@ -1,6 +1,6 @@
 {
-  "fecha_actualizacion": "2026-12-17T12:13:36.308612",
-  "duracion_segundos": 630.978669,
+  "fecha_actualizacion": "2026-12-17T12:36:30.189421",
+  "duracion_segundos": 202.858297,
   "n_acciones": 17,
   "acciones": [
     {
@@ -11,11 +11,11 @@
       "benchmark_min_pct": 6.0,
       "benchmark_max_pct": 7.0,
       "descripcion": "Administradora de Fondos de Pensiones. Top 1 por AUM en Chile. ROE consistentemente alto (~45%), G=20% (tecnicamente Crecimiento pero paga dividendos altos).",
-      "precio_actual_clp": 1286,
+      "precio_actual_clp": 1275,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 6.35,
+        "dy_pct": 6.41,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 110.0,
@@ -25,13 +25,13 @@
         "promedio_anual": 81.67,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.18615913326678912,
-      "cagr_5y": 0.4218694459336836,
-      "cagr_10y": 0.10834342901298877,
+      "cagr_3y": 0.18276744579929627,
+      "cagr_5y": 0.4194286444101989,
+      "cagr_10y": 0.10739172128006835,
       "evaluacion": {
         "status": "En rango",
         "emoji": "🟡",
-        "vs_benchmark_pp": -0.15
+        "vs_benchmark_pp": -0.09
       },
       "cmf": {
         "periodo": "09/2026",
@@ -374,7 +374,7 @@
         },
         {
           "f": "2026-12",
-          "p": 1286
+          "p": 1275
         }
       ],
       "flujos_5y": [
@@ -467,7 +467,7 @@
           "bpa": 168.95
         }
       ],
-      "per": 7.6,
+      "per": 7.5,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -515,7 +515,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:04:54.154175"
+      "_fecha_dato": "2026-12-17T12:34:50.712539"
     },
     {
       "ticker": "ZOFRI",
@@ -1029,7 +1029,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:05:27.017218"
+      "_fecha_dato": "2026-12-17T12:35:23.417444"
     },
     {
       "ticker": "PEHUENCHE",
@@ -1039,11 +1039,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Generadora hidroelectrica del Maule. Filial de Enel Generacion. ROE 72%, payout >100% (paga mas que lo que gana, usa caja acumulada).",
-      "precio_actual_clp": 2700,
+      "precio_actual_clp": 2660,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 7.25,
+        "dy_pct": 7.36,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 234.9,
@@ -1053,13 +1053,13 @@
         "promedio_anual": 195.84,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.032090296722184775,
-      "cagr_5y": 0.17717978032311832,
-      "cagr_10y": -0.01836950783795277,
+      "cagr_3y": 0.026968176197328164,
+      "cagr_5y": 0.17367098530475444,
+      "cagr_10y": -0.01983356230471711,
       "evaluacion": {
         "status": "Cerca",
         "emoji": "🟠",
-        "vs_benchmark_pp": -1.25
+        "vs_benchmark_pp": -1.14
       },
       "cmf": {
         "periodo": "09/2026",
@@ -1402,7 +1402,7 @@
         },
         {
           "f": "2026-12",
-          "p": 2700
+          "p": 2660
         }
       ],
       "flujos_5y": [
@@ -1495,7 +1495,7 @@
           "bpa": 206.26
         }
       ],
-      "per": 13.1,
+      "per": 12.9,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -1543,7 +1543,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:06:02.212461"
+      "_fecha_dato": "2026-12-17T12:35:57.812836"
     },
     {
       "ticker": "TRICAHUE",
@@ -2054,7 +2054,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:06:34.784134"
+      "_fecha_dato": "2026-12-17T12:36:30.189421"
     },
     {
       "ticker": "COLBUN",
@@ -2570,7 +2570,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:07:07.788487"
+      "_fecha_dato": "2026-12-17T12:07:07.788487",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELGXCH",
@@ -3086,7 +3088,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:07:40.264200"
+      "_fecha_dato": "2026-12-17T12:07:40.264200",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "LIPIGAS",
@@ -3599,7 +3603,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:08:12.383089"
+      "_fecha_dato": "2026-12-17T12:08:12.383089",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "NTGCLGAS",
@@ -4113,7 +4119,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:08:45.100111"
+      "_fecha_dato": "2026-12-17T12:08:45.100111",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "SOQUICOM",
@@ -4629,7 +4637,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:09:17.350203"
+      "_fecha_dato": "2026-12-17T12:09:17.350203",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "QUINENCO",
@@ -5146,7 +5156,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:09:49.368631"
+      "_fecha_dato": "2026-12-17T12:09:49.368631",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CENCOMALLS",
@@ -5662,7 +5674,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:10:21.271181"
+      "_fecha_dato": "2026-12-17T12:10:21.271181",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "ENELAM",
@@ -6170,7 +6184,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:10:54.405637"
+      "_fecha_dato": "2026-12-17T12:10:54.405637",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "AGUAS-A",
@@ -6684,7 +6700,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:11:26.688428"
+      "_fecha_dato": "2026-12-17T12:11:26.688428",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "PARAUCO",
@@ -7192,7 +7210,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:11:59.902449"
+      "_fecha_dato": "2026-12-17T12:11:59.902449",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "MALLPLAZA",
@@ -7701,7 +7721,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:12:31.798899"
+      "_fecha_dato": "2026-12-17T12:12:31.798899",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "CCU",
@@ -8217,7 +8239,9 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:13:03.890118"
+      "_fecha_dato": "2026-12-17T12:13:03.890118",
+      "stale": true,
+      "pendiente": true
     },
     {
       "ticker": "OXIQUIM",
@@ -8727,10 +8751,12 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-17T12:13:36.173892"
+      "_fecha_dato": "2026-12-17T12:13:36.173892",
+      "stale": true,
+      "pendiente": true
     }
   ],
-  "parcial": false,
-  "frescas": 17,
+  "parcial": true,
+  "frescas": 4,
   "total": 17
 }
