@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-17T18:07:56.119707+00:00",
-  "updated_at_local": "2026-12-17T15:07:56.119724",
+  "updated_at_utc": "2026-12-17T18:35:03.025572+00:00",
+  "updated_at_local": "2026-12-17T18:35:03.025576",
   "tickers_solicitados": [
     "CFISPETF",
     "CFINASDAQ",
@@ -10,14 +10,14 @@
   "prices": {
     "CFISPETF": {
       "ticker": "CFISPETF",
-      "precio_cierre": 1848,
-      "precio_actual": 1848,
+      "precio_cierre": 1845.5,
+      "precio_actual": 1845.5,
       "razon_social": "FI ETF SINGULAR SP 500",
       "moneda": "CLP",
       "variacion_pct": null,
       "monto_transado": null,
-      "fecha_dato": "2026-12-17T15:04:42.712957",
-      "fuente": "bcs_api",
+      "fecha_dato": "2026-12-17T16:00:00",
+      "fuente": "yahoo_sn",
       "error": null,
       "stale": false
     },
@@ -29,8 +29,8 @@
       "moneda": "CLP",
       "variacion_pct": null,
       "monto_transado": null,
-      "fecha_dato": "2026-12-17T15:06:19.582346",
-      "fuente": "bcs_api",
+      "fecha_dato": "2026-12-17T16:00:00",
+      "fuente": "yahoo_sn",
       "error": null,
       "stale": false
     },
@@ -42,8 +42,8 @@
       "moneda": "CLP",
       "variacion_pct": null,
       "monto_transado": null,
-      "fecha_dato": "2026-12-17T15:07:56.119415",
-      "fuente": "bcs_api",
+      "fecha_dato": "2026-12-17T16:00:00",
+      "fuente": "yahoo_sn",
       "error": null,
       "stale": false
     }
