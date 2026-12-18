@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-18T01:42:54.861549+00:00",
+  "updated_at_utc": "2026-12-18T02:39:34.213118+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "precio": {
@@ -28,31 +28,457 @@
     }
   },
   "noticias_por_categoria": {
-    "precio": [],
-    "etf_flows": [],
-    "regulacion": [],
-    "adopcion": [],
-    "fed_macro": [],
-    "sentimiento_onchain": []
+    "precio": [
+      {
+        "title": "Criptomonedas hoy: cotización de las principales divisas digitales al 17 de diciembre",
+        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQRFVaM0pQRlIxcEtsMDVxaUFqVEgyakI3WFhzLW4wUG90bVA2RUtZTGZhMWtudmZPSUU4QjNGVnRkVHB0RVRjbWpCQWRmRzl0YUU2enU4SkNmQ0Q1bFJfWURWd0ZXN0wxc2lwRXdLZ1RGSWlNclVoNjZOQWtlNHhFeDBQRUh6aXhMZnNrQ01aNGFxbFE3eXhoa084U1N2Uy12QVVYdjFhX3hqQmwwbExJVmNqV1F5QlNKSENBcHd4bU5VUzlXYUxTS2ZOQl9BWElwRkdN?oc=5",
+        "source": "La Nación",
+        "pubdate": "Fri, 18 Dec 2026 01:00:00 GMT",
+        "pubdate_iso": "2026-12-18T01:00:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin (BTC) - 41.881,13 €",
+        "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1IUkRyWmtiTWZBYkZuX3A0cHN1dEVlTTFtZXVlQTEzQlZRQUZJdTFJM0drbHRJYy10VUZHSXp4MWFiOW02Ty1QV29vNVhmQnRxTWVaeVVYWExya2d3UTNYdQ?oc=5",
+        "source": "Bleap",
+        "pubdate": "Thu, 17 Dec 2026 23:36:00 GMT",
+        "pubdate_iso": "2026-12-17T23:36:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Cuánto vale Bitcoin hoy, 17 de diciembre de 2026",
+        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPdGctRzhnRWVoNXp2blh2OHJKMjBKQzI5OXFJSUtIWDNSYUY2WUtJcHRFcmRnbkFOV05DZkN6QUhvaDlNUTBOLTZoV3FiVU1qNTh4ZFNqX2xGMnRYR2cxUlpialpwamFDMFEwMS1YSElGYnFBRzRoLVJiUUhQRV9BWTFMSEF6NWRiR3UtMFhGaUV3Z3VDNEFmZ9IBngFBVV95cUxNaVNFUlh3ZU5vTkYybnZMX2txYzdQdXB6T1BkQjhkMm5PaV8xYmFtaXk4bERvOTc4SXhPcGZlS2hweTVFMGVTT3kyZ0FIM0RxOVlZSzJnZFpDRENHXzNWMV9LblVodTl4TlByZDlCRjlSWnlESHZXd3RrT0JNTzBtQmNqT2Q1MWhraHIyTms4eFRtY1lFbUxzZXJwcEJnUQ?oc=5",
+        "source": "iProUP",
+        "pubdate": "Thu, 17 Dec 2026 22:11:00 GMT",
+        "pubdate_iso": "2026-12-17T22:11:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Precio de criptomonedas en Argentina: cuánto valen hoy, 17 de diciembre de 2026",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMDZMbG9hVy1KNEV3ZHpxU1pNWVNCRDZOZk9kcjk2cjhSUVlicWh3LVJ2Y29lN2JqZ1g5YUdOb1BFTkdoMW1tR3dnRk1IeTJSNXE0VkQ4eGppSkhPMk1WLUtUdHF6R0NoN2NLWnlPdXlva0U3bWpQZjlpcXdPRHYyZXBQang1M2RNekhhZHNxd2VvOGpXdDQ0OE9aWTJwR21EYWNwYlotRGliYnhVUFNPeDIySTdKY0RreTE1NG5CUzTSAcYBQVVfeXFMTW1NVzdrM0VGLVBtNk5NeFJkU2RtTDlNRHFvQlpfMy1Samo3aF9xRDdfV19mWllTYksyWENoRzJzTHgxdlJjeTAzb1VwU2RXMzBpd192am9PVy1BbjVkTGFoZEdaVmNpeHBxMGFIOVJFamV4Q0NpMUxKQk1HTU8zVktjbGlCZVRWYmNoMmROang0WFZPeXVFejVEeEZhalRvY0tCODRKRWUzZ2VBQlhKeG5SWkVRcjIzb1EzTDRQT1Z0S0JsSWdn?oc=5",
+        "source": "iProUP",
+        "pubdate": "Thu, 17 Dec 2026 22:11:00 GMT",
+        "pubdate_iso": "2026-12-17T22:11:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Esto es lo que ocurrió hoy en el mundo cripto",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9Gd1BlTUtSSTdEd0djd0VCOHVuNjJBN0Q2VGpVb29NUjl5SWZ1XzBmb0tFdFdZb2Q5UEJaMTNBZE9kNTMteWlCWEdhdDMwWlVhUEUtc09BUVBycHpTa0l4LWd3Q0VZNTYxUWJ2eVJpdw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 21:59:21 GMT",
+        "pubdate_iso": "2026-12-17T21:59:21+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "etf_flows": [
+      {
+        "title": "Crypto ETFs face uncertain 2027 recovery after billions in US outflows",
+        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQSFAwU1lrcnhtSDlvdmNseGkydGdQWnExTVdCNC1DY1dUaGI5NFl6YzlDWlRHNUtHcnhBU0FhZk16czJEMHowNG5BcFhzWldQdm85MzV4aThxNzVsRVdRNlZKU2drVHI5V2hTQUhoWXg5cnlfLUJjeGh2SGFRN3cxdEZ4RDNqdkVINHE5R29XRlM4SWJtTXdJcWhBQ1RYQXlxZi13YkdLSXVHTjJBdUktXzJxX2JrS0h2aWFwRzZia2diNXlJRy00QjZLWmwtZw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 13:13:17 GMT",
+        "pubdate_iso": "2026-12-17T13:13:17+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Salidas institucionales"
+        }
+      },
+      {
+        "title": "Key facts: Bitcoin ETF outflows surged; four-session outflows continued; BlackRock's fund set record",
+        "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQY0hlQ2FPVnBST1BVZ3pjUVVNWDhjbFc5RkdOaFJMaHJSRFEtcUFzUjlfZXFXb1hsWFNHTkh3VkRoOVFJX0RTZ2dUZ0pTenhORWJoRXJlZm9zOTlyWm1DRTdCVHl5b0daa1puS3RjaXZfSGc0Wk1zMm5FSW5MN2RvZDlsek9PNXZnWXdYMWVKTldRcjNydHF5WEl5anFrUC1QRjd2XzJMOEh2ZGRVWHlKNVNQSnhKWlE4dXp5T0wxaVBDOEhISTNWc2VWRkZGSjhXdUl4VUZxZlh4eURYS2tTdFptbUlqQXhVNFM5R3ExSQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 12:00:00 GMT",
+        "pubdate_iso": "2026-12-17T12:00:00+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Salidas de ETF: muy negativo institucional"
+        }
+      },
+      {
+        "title": "Coinbase lanza en Base 11 tokens vinculados a ETF de BlackRock, incluido IBIT",
+        "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9pYVRuUlBERWN1STZDc1dTbGVyeFRVUzhsbHY2NlhYcGtNZVJmUnVnUTRoSjVXUExqQWZtdExpaTJ1NUFuaDdZS3ViZVJRUjI0UjJyZURSaGs2Qjg?oc=5",
+        "source": "Cryptonews.net",
+        "pubdate": "Thu, 17 Dec 2026 11:40:54 GMT",
+        "pubdate_iso": "2026-12-17T11:40:54+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "How Low Will Bitcoin Price Drop? Analysts Predict",
+        "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE01UFFrX084MzI4UkVGaWlISFhSeFdDd3IwVU8tTGlXa3RUTVlzdEx5NU1FYjNxb21MYzFMX3owc2dYZU1QS3VNUjF6SklHZ2hYNDQ4S28yeWpxOXVlY19OODNzeDJKN0t5R2RWeE80czNKVkpmQko2THhIcw?oc=5",
+        "source": "CryptoRank",
+        "pubdate": "Wed, 16 Dec 2026 10:21:34 GMT",
+        "pubdate_iso": "2026-12-16T10:21:34+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin Price Eyes $80K Recovery Despite $116M BTC ETF Outflows",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPaTAzX3NKbE82ZUJYSkpiRVlRMUR1UXpDb2kxS2Z3QzJVRmZCaTdPUktjNl9xWHlxUmFaUVNKZTlYQjJTVVprVzJWbWxGanBiOFlaREJVT2lNTTlrdkxPY3ZVb0lNdFNqSlFtOTJKekJDbVpmQ0ZhRlk5MDN2SWQxWmRrU1haYUw4YWZ6ekR2QW55MS1qTmZPcTl1VkdGVlVSLUFGcg?oc=5",
+        "source": "CryptoRank",
+        "pubdate": "Wed, 16 Dec 2026 05:52:22 GMT",
+        "pubdate_iso": "2026-12-16T05:52:22+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Salidas de ETF: muy negativo institucional"
+        }
+      }
+    ],
+    "regulacion": [
+      {
+        "title": "La SEC aclara normas sobre valores para fondos de préstamos en cadena; persisten riesgos legales",
+        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQS0w2WkJNdWZfS0NDYzVDNUwwTE15VHdYcWU3dkJaU2pFZ3cxN1dlSnFFWHJvQVBRemVBak43VGJVYi1acUZJRUZUN1AxbVhJamtiUHctWU5la2xWSFBIM3NJcW5YdDlHamZsSVFKWEhDRFFaZmNXc1dRUGhKaFpOT2x3blpLMjcyem5PTnFKdW5zaFQySWNmZUdtdHpCemk2UnVhRzFUMUVWVXhYeGE3OEZYVUY3R3RXMml3VEhSUFFJbzJmMjdUakd2eklnS2RKMC1SamdxY0lqZ1FPTkE?oc=5",
+        "source": "Bitcoin News",
+        "pubdate": "Fri, 18 Dec 2026 02:37:43 GMT",
+        "pubdate_iso": "2026-12-18T02:37:43+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "SEC de préstamos cripto: los pools permissionless de DeFi no son valores y abren la puerta a Bitcoin",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNaUhYVnJCWE9Id2Q2NzVRdGZHQ3JuenQzd3d3RG5HajhCSHlOczBJUGUxZXByckpjc3c3MmJrdUVKY0RsMzdCbF9xQTFCRDEteENDRXQ3Wm9GaWNHV0puazJMODVOaGxHTHV1emZNRXhfTGlwWlVSNDM3aG52Tzlsdm9ON3o?oc=5",
+        "source": "Merca2.es",
+        "pubdate": "Thu, 17 Dec 2026 19:58:15 GMT",
+        "pubdate_iso": "2026-12-17T19:58:15+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Rusia y Brasil avanzan para cerrar brechas en la regulación de las criptomonedas",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBwaTB1TzNpMl9SRE5NYXNsNUZpeVpSRHFLUVZoR2N6aGlDVFM2UUFPY0ZsYTByREVNY0taR09nNmFFUVB3MHVraWh3VmxaVG00Z2NkX0ExOEJObUFuTk9CWTBWU25XS2JHX1l0dWtGSQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 18:45:33 GMT",
+        "pubdate_iso": "2026-12-17T18:45:33+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Brown y Warren dirigirán los comités del Senado que supervisan a la SEC y la CFTC",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWURPVzhMbXR4OTk1Ykh4LUdtR2dIWld0cFJDdDJaeHlSNG9yYjAyWmZTQzlkd0lLVWxiWXFEOVh4TDgxZjJqTVp3eHdlakRCOUN6SExmYlREek5DSnlvOUd5enlmY3ZTX2haczMwWXdHV1VoQXNyS28xT2pVM3cydW53Wm1qZUNSRFVUdmtCQl9HNXlDT01teXdlNzZMNDdoQWR1NjZnTy12ZkQ1cV9YOGNncUZLb0xxS2l5SWpmN0M?oc=5",
+        "source": "DiarioBitcoin",
+        "pubdate": "Thu, 17 Dec 2026 18:31:44 GMT",
+        "pubdate_iso": "2026-12-17T18:31:44+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Las novedades regulatorias que afrontará el sector cripto en 2027",
+        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPc3hSZ19TUE5nOUhYR21RWkRPeHpZQjhjdWdyaEx2M2xGREVqNUVncmtha0VVSTh2b1pLVmNKTWRSM3dXdFA3ZG5YaE1LOHVfYjgyQ0xHM1p4UTBlNVA5VUNmdXZjRXI5aHowVlhpalVqZnFDb0NpT2RIeTdrWjl0TlhQamxEb3ZTRUoxWGx2WjU1Nm1VTWlvODdOS3dMd2lvNFBtUzJzSU5qRGI4eHZnbWhGdHRzV2fSAbcBQVVfeXFMTTVHVDgzTHdHX1BTbWFKUF9lRlZqQXRBV2NPS1p5b0swbm9NTTE0bFdmSzAtYlh5d0pKZ2tKb2JkellCU3Q3Y1ZZUDFRTEl1V1lhT2QxVWlXTG1VYjA5RE9hR1FFRDVLZS1qRXlraTBOWXpzYm4tcWtrQnRzcXFvM2FiTkJZc21FYTFzdGNVNU1JR2R3Znl4bmU0aTVGM2M4T2g2OElHOXVleWg5Q2wyTy1iSFZFUTRj?oc=5",
+        "source": "Expansión",
+        "pubdate": "Thu, 17 Dec 2026 11:31:41 GMT",
+        "pubdate_iso": "2026-12-17T11:31:41+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "adopcion": [
+      {
+        "title": "Un reloj de 10 mil millones de dólares avanza en contra del plan de Bitcoin de MicroStrategy",
+        "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNNVI2Z2lMaEliaVp2Y1ZWeUtoand5QUYtdnQ2ZTlhTmh1NEVRay0yUEhZaGJzOW9nU2Fmdkx3UnFDVVgzUmV3TDBGQTJkWEhwTXFmYS1LNFhqaEx0S2wxMEgwVjgtLUNZUU8yMG5oMENUWTNLQVBSa2xfT1lzamwzVV9FS1VDZw?oc=5",
+        "source": "BeInCrypto",
+        "pubdate": "Thu, 17 Dec 2026 15:00:00 GMT",
+        "pubdate_iso": "2026-12-17T15:00:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "CleanSpark sells $372 million in Bitcoin to fund data center expansion",
+        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNdE5yalNVU25zbjY1c0xtYXp4TVRUOEhnc1dJRUNSOGVwdXdHN2pvRFkwQVpwbWNreXVvYWtqalZXdDhFVFV5TnByWENwQUhwSFZxSmV6NGl4YU45ajlaMUhMbGd2Uk9NVVVSMndvMkRnTUNTMGE5ZlcwSk9iSm1PRl8yTGQzMkhpREN0VFNVQTJJRWhCY2NVam1tajZLdGxoVUE2UHZ2RkZwNHV4UnBiWmNPbk1KcjVObnNvOEdndkFqV295cEw2WTZHNTB5QQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 14:10:11 GMT",
+        "pubdate_iso": "2026-12-17T14:10:11+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Acciones de MicroStrategy cierran a mínimo 52 semanas por Bitcoin",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOWTU4Q3BHbmNvd3IzWEZlS1duVzJwZ0FLVVJJSk5TZWtCZ2xtY1RSOFBkTjB1OHIxYmVvWUZ3OTFhYWhDMUdhSE9ySy1sU01fZmtUYlAwN1pnN0dKZWlNczNjcTlpM3haQlRGOF9XQm9TZklSNFJuZUdvekxSTVRCc2s5aw?oc=5",
+        "source": "FinanceFeeds",
+        "pubdate": "Thu, 17 Dec 2026 12:40:04 GMT",
+        "pubdate_iso": "2026-12-17T12:40:04+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "BTC Rebounds Towards $45K: Strategy CEO Says ‘No Proof’ Quantum Computing Threatens Bitcoin – ‘Buy What Fear Has Put on Sale’",
+        "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQZVhxS1RqT08zd0FVdkF4X2EyTVBRTnRIcUEwUlVKVVJRcnlsNEVIZUNMOXRFVEgyWDlOVjNyeURrbEpEOXF4dHVxUHBDM21hakRQMWhESU9QRWVsVGw1cE5KWHF0a0VFeVFMc21pV0dXcVNFOEI2Mnd6MlF5ZWhGNWtadFdBay16QVZxazZxeTYxY1Q3WGtCaC1DdWIyTHFWVW41amJHWnBDSFJhdEREZWp3UVVCRmtqdEQwSmZaVE5rY1Zma3QzT2NKTXgtRXROQjRQZlBqRlVFdHdDZGxfamp1ZWRaNzRUZEdiVEdvQ1ljV3dXR2M5MUZSS0tTQ0xGUzgxNzBLcjU?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 05:43:00 GMT",
+        "pubdate_iso": "2026-12-17T05:43:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "La Banca nazionale svizzera espone 109,3 milioni a Bitcoin con azioni Strategy",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1EOFBiUndSOTcwcVZfR21pdVpiZ3ZtQmhvdTFhMlphN1ZHcVJJOFFfczR4WlpLMjNXajZHb3NTOW1Ka2FzZHJPRmR0bTdzMjZLT0xmY3p2Yl92MVVReHIwaHhYOW5BUEtMOEs3YktR?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 21:45:19 GMT",
+        "pubdate_iso": "2026-12-16T21:45:19+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "fed_macro": [
+      {
+        "title": "Tron avanza mientras la política de la Reserva Federal y la inflación centran la atención de los activos de riesgo",
+        "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNdFRycklWMURQc0pGMEh4a1BzbmJYenhpRU9maU5KVWY1RHhsZEVjUzdjWVY5Qk5udElpYnpqOG8zT25KdHRsaWg4ajRkbW9hSGZsWDhwVU14Wk9lRGU1Q0F3dnBfX1A0TFNGOWhLZkd3cmN0b3dwR1dnNy1LaTdrTDhKUm9QdjQ1d3UwLVR1cWhqQnhKVmttTm5n?oc=5",
+        "source": "Traders Union",
+        "pubdate": "Thu, 17 Dec 2026 21:20:00 GMT",
+        "pubdate_iso": "2026-12-17T21:20:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin sinks below $43K as investors pull $780M from ETFs",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQQVQ1SzV0cUFBNmlDUUp4dUZfWUNJbmY5bWVZbk9KNF95U3p2OVBxMUtYTHAzWVRKb3JFVndfMUp6dndhbEtISzJtaE1oM0pqWnd4T2RFUExzalpsSENnbUM4WkdJOUx3RU9IaVdpeXVnRTlRSlVReUU0Z0lJZVdMZHFfTHA1bTFEQ184eFIzTVV6VjUxRkFtVnlqb2hqU0x2WGp5UDF4Q3pPeTdPV2huQ3Z3Y2pVU1FySHFB?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 16:24:15 GMT",
+        "pubdate_iso": "2026-12-16T16:24:15+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Will Bitcoin Price Go Back Up? Experts Identify Three Key Catalysts",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRm1nQVRGdndMRDFMeHFOdy1DSXY0YmhBc3BJVzQtanRtT1A3bXZqTmUzMHNYVmxoUWM4YmxBMXVjUTFyVXpxYmhIdXduNXpZQTJNWnlOZE85SzhUUEx3SElHajdla1o2LTRKNFRqcE52M0I4MGJ6REZ3VDUwUGRhZG9taUFxakZGNWJ6Q2JxNF8xUnFIalBzNVliUVhqelVaSTMyWUItZUNSY2JMa1BSWThlelU5b25kM1VRUmxxUHBld1E?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 07:58:00 GMT",
+        "pubdate_iso": "2026-12-16T07:58:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin, Ethereum & XRP Prices Rise Ahead of the FED Rate Decision Today – Here’s What You Need to Watch!",
+        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPX08xTXNIalpnTEhxSkxPaklqWWVMdjhfSkpSTGR3Y29WWGx6TW1OcE1uT01fMHpFOEVBQnFselpWT1NwSXFydFEwaGw1XzZHV3YybS0xb25US0NhbFBybzBSMkx5RkFXR3lSN1hIRFVRdEVrbmFwMzQybXVrSTZEVnhaNmUteW9GbnBvYnFURW54Rmd0bmdhbnl3VWk3Q2Rzd0hfbWFOQzhDa2wtbkQ1bWhoWFVzc05lY090QzluTG1MckluckJVZ2hBaHg3ZS05b3QybHV3?oc=5",
+        "source": "CryptoRank",
+        "pubdate": "Wed, 16 Dec 2026 06:28:05 GMT",
+        "pubdate_iso": "2026-12-16T06:28:05+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin, Ethereum, XRP, Dogecoin Slip as Wholesale Inflation Runs Hot: Analyst Says BTC Correction 'Could Be Nearing Its End'",
+        "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNeDFaZlgyYllsWURybGR1b1RyMkhGbmJ3bXo2YV9KSElwblJDWEdpTkpvb2FDU2VBcnZqd2ZOX1pzYkN3VWVEWk1Fc2lla1doelAtREJvdVdJOXBOUjRuckJkcG5MZ0pqLTk1NFhUYzRWMndSM2REWG5UYnUzNWxlVFpMZGpyeFNjQmJ5WFB0LTV3N0dRbm9ySzNmRXRBVXFsdFdhR2VWQ2lYZDZkOFFHTHdSd0lLX1V2Vjhjc3V3MGJLX3psREFsMXJ5ZDk0dzRzSlFiS2N2clFKM2lvR0kxSlp5Q1FCMG1Ec2w0NVR3dmRZOVVkUkVoTFVHbHBYR20tM0Qzbkx1TG4?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 02:08:00 GMT",
+        "pubdate_iso": "2026-12-16T02:08:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "sentimiento_onchain": [
+      {
+        "title": "Índice Miedo y Codicia en 8: 14 días bajo 10, BTC en 45,7K",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxORW5lRkk2TV9xcHlFZmVtbW1meDFfTnZGQUhsZS1CdjdRN0NfTnVLa2MzZnRDOUdtdXllemIyZWZ2eGpIOVlJUUZRVTNNejR3dHc0bnE1c0hsTk8tcHZJUGRpemwwanJpTlJsenkwU1A4V09oLU5rMFBBQzRpY005d3NVdE5CZDhmQlBLQThMZ2d3NjZGLVE?oc=5",
+        "source": "FinanceFeeds",
+        "pubdate": "Thu, 17 Dec 2026 19:40:05 GMT",
+        "pubdate_iso": "2026-12-17T19:40:05+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin Cycle Explorer: indicador de BattleReady",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9sWGs0Zm9MejhDRWlDUlZpdTYtZFhoVFFHREg5VmJJc0VmRmV4V1VaVENnTEFIMWRrZ0JLU0pycGJDaUtDbHdQYnY5YktteUNBaEFjclF2NHdyelVyRVc2ZW5HYzdqWDhBZEhKWFV6V2ZGbWN6?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 12:38:26 GMT",
+        "pubdate_iso": "2026-12-17T12:38:26+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "BTCUSD - Bitcoin reclaims $45K as tech stocks rally on US-China chip optimism",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxONDJ0bTU0Nnd5MmN5TTNWczNzQnVnRTlrRTZQZDFENzdWbXAwbkZGNkt0cndNS18zS0lUNDE3a3VNU1haLVhvV2NqZGxZalRiN1gycGw0RTU3Q1Q5RVlzekRWZFNWMEJ5OXdsTTJ4aXZId0J3Umx0eExUUWxjSVNpcE9JTFJjZDI0c1lnN0hnSXhIbVNFR2xuQlU0R2pOS1RBMEhfUGYtZFVRcFNJSnFmUndUNmk5dGlxVDN3MQ?oc=5",
+        "source": "mx.advfn.com",
+        "pubdate": "Thu, 17 Dec 2026 08:17:35 GMT",
+        "pubdate_iso": "2026-12-17T08:17:35+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin Slides 5% to $42,500: 9 Factors Behind the Sell-Off",
+        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPMW5QZGZhV0F1YUh5V29FSlp3YnBpOGRGdzRobmpMWXlGSmJNcURHLWxzX1lTdzhJUDIyb2FvT2w0NUR1RHJsaHBJMjZSNmhSX29kY2dLZnlLQU9DTWdndkFsUlIxbnRPcGFXRnVzekt5bXdXenlWX09weHhKMW5Eb3ZwUEJaSEVnbHAxQ0VZeFdlbThQMjF5V1JHaThQa2pQb0NDU2ZoV2lvWk9Rd2ZYcTA4UXc?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 18:36:59 GMT",
+        "pubdate_iso": "2026-12-16T18:36:59+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Selloff: presion vendedora"
+        }
+      },
+      {
+        "title": "Bitcoin Whales Accumulate 46,000 BTC Worth $2 Billion: Is a Major Rebound Coming?",
+        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPVmFnWHNuLXdNbXpCa0t5UE5HX0tDc1FBS0JmRmJRU0djUGxjMEE2T0F0dE5ZMGcyMWVOdW0tZjI3YV96TE55ZkJZX3NOQ29lZTQzQkRFSjJEM3FmYVJ0M29nMTZGODI0c1FFekJpZHRZdWJiWFFHanI3TFpaRm5IZDJlZk5WZ0FYc3I4QmtlUVVRY2MzMllWSVpYb0l1ZV9aM19JQlV0Q3RLUVdTeHEzVlVXenEzSi0xb2hvVUNLNUhXYVNsT3Z2QkRCMC1SUDhnSGxz?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 13:15:07 GMT",
+        "pubdate_iso": "2026-12-16T13:15:07+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Whales acumulando: senal on-chain muy bullish"
+        }
+      }
+    ]
   },
   "stats": {
-    "total_noticias": 0,
+    "total_noticias": 30,
     "por_categoria": {
-      "precio": 0,
-      "etf_flows": 0,
-      "regulacion": 0,
-      "adopcion": 0,
-      "fed_macro": 0,
-      "sentimiento_onchain": 0
+      "precio": 5,
+      "etf_flows": 5,
+      "regulacion": 5,
+      "adopcion": 5,
+      "fed_macro": 5,
+      "sentimiento_onchain": 5
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "neutral",
-    "score_neto": 0,
-    "n_positivas": 0,
-    "n_negativas": 0,
-    "n_neutrales": 0,
-    "narrativa": "Sin senales direccionales claras en las noticias de las ultimas 72 horas.",
+    "sentimiento": "bajista",
+    "score_neto": -9,
+    "n_positivas": 1,
+    "n_negativas": 4,
+    "n_neutrales": 25,
+    "narrativa": "El feed muestra 1 senales positivas y 4 negativas (neto -9). Factores dominantes: Salidas de ETF: muy negativo institucional; Salidas de ETF: muy negativo institucional.",
     "narrativa_fuente": "plantilla",
     "veredicto": "BAJISTA a corto plazo"
   }
