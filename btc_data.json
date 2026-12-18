@@ -1,42 +1,42 @@
 {
-  "updated_at_utc": "2026-12-18T02:45:09.143593+00:00",
-  "precio_btc": 44323.39,
-  "precio_ibit": 24.76,
-  "score_final": 87.0,
+  "updated_at_utc": "2026-12-18T13:50:43.159373+00:00",
+  "precio_btc": 43874.05,
+  "precio_ibit": 26.05,
+  "score_final": 86.6,
   "zona": "OPORTUNIDAD",
   "multiplicador": 2.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-12-18T02:45:09.093036+00:00",
-    "fear_greed": "2026-12-18T02:45:09.093036+00:00",
-    "pi_cycle": "2026-12-18T02:45:09.093036+00:00",
-    "halving_cycle": "2026-12-18T02:45:09.093036+00:00",
-    "momentum": "2026-12-18T02:45:09.093036+00:00",
-    "mvrv": "2026-12-18T02:45:09.093036+00:00"
+    "drawdown": "2026-12-18T13:50:43.111527+00:00",
+    "fear_greed": "2026-12-18T13:50:43.111527+00:00",
+    "pi_cycle": "2026-12-18T13:50:43.111527+00:00",
+    "halving_cycle": "2026-12-18T13:50:43.111527+00:00",
+    "momentum": "2026-12-18T13:50:43.111527+00:00",
+    "mvrv": "2026-12-18T13:50:43.111527+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
     "drawdown": 100,
-    "fear_greed": 92,
-    "pi_cycle": 99.7,
+    "fear_greed": 90,
+    "pi_cycle": 99.9,
     "halving_cycle": 85,
-    "momentum": 38.0,
+    "momentum": 37.8,
     "mvrv": 100
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -64.47,
+      "drawdown_pct": -64.83,
       "ath": 124752.53,
-      "precio_actual": 44323.39
+      "precio_actual": 43874.05
     },
     "fear_greed": {
-      "fg_value": 8,
+      "fg_value": 10,
       "classification": "Extreme Fear"
     },
     "pi_cycle": {
-      "ma_111": 72386.41,
-      "ma_350_x2": 144288.02,
-      "ratio": 0.502
+      "ma_111": 72080.8,
+      "ma_350_x2": 144027.32,
+      "ratio": 0.5
     },
     "halving_cycle": {
       "meses_desde_halving": 32.0,
@@ -45,7 +45,7 @@
       "fase": "Acumulacion pre-halving"
     },
     "momentum": {
-      "ret_12_1_pct": -17.97
+      "ret_12_1_pct": -18.8
     },
     "mvrv": {
       "z_score": -0.134,
@@ -7362,8 +7362,12 @@
       "precio": 43988.54
     },
     {
+      "fecha": "2026-12-17",
+      "precio": 44772.54
+    },
+    {
       "fecha": "2026-12-18",
-      "precio": 44323.39
+      "precio": 43874.05
     }
   ]
 }
