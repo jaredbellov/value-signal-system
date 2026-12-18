@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-18T01:42:54.860528+00:00",
+  "updated_at_utc": "2026-12-18T05:58:43.053570+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "fed_tasas": {
@@ -28,32 +28,458 @@
     }
   },
   "noticias_por_categoria": {
-    "fed_tasas": [],
-    "mercado": [],
-    "tech_nasdaq": [],
-    "economia": [],
-    "earnings": [],
-    "sentimiento": []
+    "fed_tasas": [
+      {
+        "title": "Fed's Hammack says 'a few more' rate hikes needed",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5LQU45T3d6SkVuNVVvZDdqSnZITGRaRmNiRkRsSUd3TVB5T0pzcWNMTlRDWWRwYzdqM2xnYWdkX2JmOEJDWDhLUjAzZ282MVZtS0tqd0NKSnRNZGw1aE9QZFN5N0VBaXdxdGpxLWRoaUFjWHI3bzFPb2FCWVFZUQ?oc=5",
+        "source": "Yahoo",
+        "pubdate": "Thu, 17 Dec 2026 12:47:50 GMT",
+        "pubdate_iso": "2026-12-17T12:47:50+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Fed hawkish: rate hike presiona equities"
+        }
+      },
+      {
+        "title": "EURUSD: Euro Hits 21-Month Low at $1.0720. Four-Year Rising Trendline Faces Major Test",
+        "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOZmVVakczdExMRklDOFRTcDhMcDE0NVlSUWJXamNNdS04REZWU0R6dFc3Q2UwWGVONTQ5dGs1ZVNRVFpHM3l5bnpNc1YzbFN5WS1xa00yOTY0T0N2WWVNM1Z4UmxEYWFUUHlQUlN3YjlXQll1WFcxMlJoMzF4NGVLZ2l4R0g4bVBCRHVwMWJFQkNpek54a3IwZjI4VEJ3emtZb2NISFRIZTBJZVBNVkN1S0hLVWEzNkltNlQ1OVJxbUJBb0U3RDVFM3BRYVU3ZzRMaFFZeWhhR1JkZHNSX05NLW95ZW9WUlRZZnVUdEE1NEtKZHROS2c?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 08:02:22 GMT",
+        "pubdate_iso": "2026-12-16T08:02:22+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin, Ethereum & XRP Prices Rise Ahead of the FED Rate Decision Today – Here’s What You Need to Watch!",
+        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPX08xTXNIalpnTEhxSkxPaklqWWVMdjhfSkpSTGR3Y29WWGx6TW1OcE1uT01fMHpFOEVBQnFselpWT1NwSXFydFEwaGw1XzZHV3YybS0xb25US0NhbFBybzBSMkx5RkFXR3lSN1hIRFVRdEVrbmFwMzQybXVrSTZEVnhaNmUteW9GbnBvYnFURW54Rmd0bmdhbnl3VWk3Q2Rzd0hfbWFOQzhDa2wtbkQ1bWhoWFVzc05lY090QzluTG1MckluckJVZ2hBaHg3ZS05b3QybHV3?oc=5",
+        "source": "CryptoRank",
+        "pubdate": "Wed, 16 Dec 2026 06:28:05 GMT",
+        "pubdate_iso": "2026-12-16T06:28:05+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Stocks Settle Lower on the Prospects of Higher Interest Rates",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNTWx4N1FWX0JLYS1wYnVEeEJndEdjazFQUnNrd3g4TWJablNrd0t0OGpBdllzRFBtVl9FSjFGR2FMTkptNGlUbXJaRG9vTEFZSzZIQTNXYVA0OTNsMVJSdGNUSWhVd21QbGRJOHZPenBtYUpxSmFHNWxGM2RMNXBKcmtqMElNQWJCbzBXczFVMUV6Zkc5SnpBVTRVSXdiVlZJMXEzbmF5WkVRMGRRV3lxTjNyMTc2OFRBcHh3?oc=5",
+        "source": "TradingView",
+        "pubdate": "Tue, 15 Dec 2026 21:37:56 GMT",
+        "pubdate_iso": "2026-12-15T21:37:56+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Dollar Erases Early Gains as Crude Prices and Bond Yields Fall",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNVGszWVlubWFLZDRYZFIxTjYtVUlHQ2E4TmM5WEhaeVppS2RHa0JHQjI2cmJKR1Uta2RTQUpGQ2tHYkVoVVBkNXR5di00MkYyajU5U1hhTzRCcldtUWhKX1djRE9hMmhHalY1VnBQaFNSTUhkQlFxR2ktdlo4MjdZTk9FdThzWFo3MUU0SmVTUi1NNnpySHhDeGhzRG1UNzBTQU1TX1pDMDUyRVlQYmkzMFhGakprbWlCcTJvdQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Tue, 15 Dec 2026 20:40:12 GMT",
+        "pubdate_iso": "2026-12-15T20:40:12+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "mercado": [
+      {
+        "title": "Asian shares advance, led by tech stocks after Wall Street rallies to its best day in weeks",
+        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdV81ajlPdUFiRjBVTk5BM1hNbGtsZHd1QVRQaGh5YVA3T2NLOE02ZHR3SjRYTWM2TG4tRjRxbUZDa0IwZXJkN3pCNzBRUjJVMWpqNENzd2NrbFpLZWQ5a0VyaGQtQlFZNjRqX3dUbE9XMzUzanhSc3hTYkVMS1JXSHpEUVNuVzAxUFlMVUc0MWhoNDBCR0F3c3pjUGl0MjFkaFpXR3ZEdHA0WlJfOWZHYVFsemtCZDFIcVcxLVhsSkwyakFkblRfc2hOTWJxTm1z?oc=5",
+        "source": "La Nación",
+        "pubdate": "Thu, 17 Dec 2026 06:24:15 GMT",
+        "pubdate_iso": "2026-12-17T06:24:15+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "BTIG's Krinsky Says S&P 500 May Need to Fall to 6,600 for a Bottom",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNWlhiOFlhR2t6NDlOOUp3RTFscW95WlJzdUZ4OXBmRmFRMmh4WjJubi1vQmR2MVRwblNMY3dzcHV3TzNRZWVaOVRnV2lCVVZvUk9wM3ZNM1d6OVdXNzBUX055SFA4ZWs1U25vRmgwS0hIT3NLZGpHVERVeElsM3BPMnNZZF9UaHFzZ2Q0aENSTHBmamJfbHRiRmhWSnVUZm9pUDZkWEFZQU80M2V6WXVhTXd3Y19iWE5vdDNCallrcTJ6blBMOERJ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 01:36:00 GMT",
+        "pubdate_iso": "2026-12-17T01:36:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Stock Market Today: Micron Jumps on Apple Deal as S&P 500 Fights to Stay Green for 2026",
+        "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNeTFTZGN5MmlsWFlVZi1nOU05LUl3S3hpRVNaLWJpXzREb0o1R1dsUS1sWmk1UnRoeklyaEs0a0pHYVpQdks2blJOWlB1d29waG5fMGpkTW1waHZNLWVXQkV0WllpTWtqcFRibVBsRDY0STFDWmxGY2FSX0ZHT0hDOUozcW9fdHNsc0htLUJyRjVGSjJ2RlJZV2Rnbi1ZTG1MX2RxQzVyRnNiOU9YNGhXczRFZk1hdTBmZFB5U0kyRldGVVFvNkFSdUR2OEU2NjcydHFBb3RrdnVTUE9q?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 18:00:49 GMT",
+        "pubdate_iso": "2026-12-16T18:00:49+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Stocks Supported as Sentiment in the AI Trade Improves",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPd3ozMFZvRWs1UEc1czRZSU0zM2RMMFk0VWdwT1NpVjJnd0dxa1AtMU9JLUx6OEFxYnQ3VmF5dzR2ZmJFclRfMl9PY3YxUnh0cGFzZWhhM3hTYnY3Y2V2cUhDQzR4ZHBneW04Y25FRm9ZSkZ1RDRMU3FZdzhFeG5OMHFnSXlOQTFUcUdwaGk3XzN6OXBUMUxiSHlkUFhVV2k4dE5IUjFTSkpvZ1hDbVlSQ1dB?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 15:08:02 GMT",
+        "pubdate_iso": "2026-12-16T15:08:02+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Trade Mixed as Trump Backs Jensen Huang Amid China Chip Probe—HEI, NDSN, PRAX in Focus (UPDATED)",
+        "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxOUE5EMWdrTHhoSHU1cWh5SG1ua0t5ZnF6dDVCNjB5X2o1SExKYXJEeTh4NEU4eHlrVzNoczdOa0J0V3c2WlpNS2U2TWlUSE9hRjQ3RTdodFVKSmJhcTNpeTZhVVdoOGxKcWVvcXEzdHFHTG5iTy1nc3NDeWwwcGREeW94bC1KbE5pWEIwOFVPZVFFRUhGSmFvZ29ZN0MzeWpqM2JhLWNGOGRtNHlyMUVZZHhDMjc1bWljTUVKNVV6ZGE3ODJURm9aNy16c0JmMTZ5ZWxsNkZMY2xZejVySXFRODdvVU1xcDJCNHBseUY2dTVvRE1pRTkyaDJwd3pxUnZLMzdHdXU1QXhsb1EwMEc0V01nUENDazNBTkExNG1XcGxidlZn?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 13:55:06 GMT",
+        "pubdate_iso": "2026-12-16T13:55:06+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "tech_nasdaq": [
+      {
+        "title": "Tesla Rises 4% as AI Rally Lifts Nasdaq Ahead of Micron Earnings",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNYmxpMnFEd2lfWlZTZTU2Q0dYZWxqaHh6LVRFQmNfbFk3cmp1cDBzR3ZRNlhYQW9CMnJWY3AwZW5xZVUyalNOQ0hwV09tTW5qVjFQbE1CRl9LelNIWEJuaV9BNXEwWXpZeHUyaFI5TFRFVk03elBWTkhPUmttaVJkRGRlSzlyNm8yU3B4T2I2SE1ybGdRdkRr?oc=5",
+        "source": "TIKR.com",
+        "pubdate": "Fri, 18 Dec 2026 00:12:08 GMT",
+        "pubdate_iso": "2026-12-18T00:12:08+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Rally de IA: impulso Nasdaq"
+        }
+      },
+      {
+        "title": "Palantir Soars 6% in AI Rally as Karp Says Sovereign AI Copycats’ Products “Will Never Work”",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOUGZOSUFxS196VmZGczBoU3VBemItODRMOTI1TVVWTlYwdU5UNTVHbndpbjI1eHVhbkJCdENmdW02VG43WDdVZEhSRFJUZGdEVkVlYkxVOFdzdmFwUzJQbEZtOGR3eE1VREE0SkRwRWNKRDNsWnBZVVFVZkpYQnc3SkFVQXRJLVI1U1dyVTJ3UjJWMlVWeWlUSHgtLW44WUZOam5YMV83WWpOTmVKVU9KdXRaOGY0VU5l?oc=5",
+        "source": "TIKR.com",
+        "pubdate": "Fri, 18 Dec 2026 00:12:08 GMT",
+        "pubdate_iso": "2026-12-18T00:12:08+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Rally de IA: impulso Nasdaq"
+        }
+      },
+      {
+        "title": "Broadcom Stocks Rise 5.57% as Custom AI Chip Leader Joins Chip Rally",
+        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNekdmaWNjNk1keE5RWWJ1RDYxVzVoQmNiX0d2eEFKTU1pejdMNldQNmIzYTdvdjVrRG9KSDFvWUd1bUpmam4xQnYya1lmTkk5SlJtLWlkX0xZbEktNzM2Qm1OWWJkLW0wMmw2VXdsaFNIYVdVNWcwTUg1Z01sVDN5bHpHemttdDJEYTlBZjU2X3UxcVljY015MkJMTHAyMEdsUHJkTzI0YzdyQWRkdDZ0YmQ0VG53SG4yTkQxajVXVHNxbWFs?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 17:52:25 GMT",
+        "pubdate_iso": "2026-12-17T17:52:25+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Acciones al alza"
+        }
+      },
+      {
+        "title": "Noticias de CNBC TV18 en TradingView, de fecha 2026-12-17 — cnbctv:c3ffc88fa094b:0",
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE96VFpVREtRVDA0TEpOX0pGVW14YjZmN1l1NU5YN0c2czBYMDlWa2dSWmJwY3o1SDdJVGcwTVp6NlVlVk1LVXA1WUZQZzNMSG95ZGJTTnFMOGdzaFZPTDZQMl9PSV9Kdw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 15:10:28 GMT",
+        "pubdate_iso": "2026-12-17T15:10:28+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Asian stocks rally as AI trades roar back, central banks loom",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOSHBsUkxUTk9VdVpoYXVKRWZSZ1d2VTVSSnBCRFRHNDc4eEFWeVJBbGRrOUplb2s4YkNab0tRNWhTSVFuQ0JVREh4WGdEekxPX0hYWFIxZjBVRWJ0QnVndkx6S3l1VGEwUk4zb2pieHdEMlI3NTF2Q3NoV2l6Z2JLbVJUbXd0MU9HdjZSQzMzTzBkS2lsdzVISnJ5V3ZSVmJ1cWxfdm9nY3BHZkM2VVJLbS1QRm5kd0k3Ykdod2NOcFdIeXNSYkNWWA?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 07:07:02 GMT",
+        "pubdate_iso": "2026-12-17T07:07:02+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Rally accionario"
+        }
+      }
+    ],
+    "economia": [
+      {
+        "title": "Aussie Dollar rallies off 18-month low on jobs data and US stocks",
+        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNb0VSOHVMU0VIcXo1SnBRTkwzZFlxb2NTMUFHN3RraEtwM1RrYnJGVXBJejkwZU9nWGFJZnVKMGlSd1VKWkQtWXotRlZLdHh1UWotVktLTEcxWUNXZTZSZ2RjNy1vNmRMaGNxOTR3SEVDTF9XckpKNkRqZy1UUGpJYjJBcHZROUtxQ28xOHlyMnpyYS02STlmWTZXTEp5TDJnT0c2aGFEUW9JWmZzeWZkS05wanhZYjNPYVZqTXd0ZmRfYmdKVmJmYVhuZw?oc=5",
+        "source": "tmgm.com",
+        "pubdate": "Thu, 17 Dec 2026 22:56:54 GMT",
+        "pubdate_iso": "2026-12-17T22:56:54+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Noticias de CNBC TV18 en TradingView, de fecha 2026-12-16 — cnbctv:50399ee28094b:0",
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBfSzVuQTBYSTlqZXM1Rzl1dk1MUjNUcUlvcDlTRXE2blpiTkpNTnp3YTNMZjc5eWZ3YjVOZjR5cmhSWVBCSEhra3M0R2JJbWdxNmt2Yi1CcFhDcWdDbk5oNUtKREJMQQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 23:56:29 GMT",
+        "pubdate_iso": "2026-12-16T23:56:29+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "ReAmerica Risk Advisors apuesta más fuerte por Bolivia de la mano de Pablo Meave",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNMy1PX0UyOERrakZTVmdTS3FVV2g4QU1Zcl9aaVBnZmRnS1lqOEhELUlGZzZlcklDVjhHQ0RlbUx0ejgxX291SmN4cnVlS3I2dnNwR2NxWnk0dVRCLUw2MllaWXlPX3JUcGpSSFhwSlJ4Qmo2ckhFcW9tclY0OTQwb1EwMFE4bXNORjVCb1BWd0NnMkNtUnpPSFptcUVqc01maGhzd01IbHpzT2VraHpmaA?oc=5",
+        "source": "Economy Bolivia",
+        "pubdate": "Wed, 16 Dec 2026 18:52:26 GMT",
+        "pubdate_iso": "2026-12-16T18:52:26+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "S&P 500 to Rise More Than 10% in 2027? ETFs in Focus",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVGE2eER0NG53bmw1UFVuSlQ5eFBVcG5ITUZfaThncWpQRHNfTDlWTkktQnNJU0tYSnIwUlJad0c0RlhLbnpETDlwSGRDTXdCNERtQWRLMF83Q1VqZWpycFNEQVdZYWdySjNqUWliaEI0NXg4Mi1zbnh3QlVLR2NlWnY0ekcyVFFfYnVNOXFnbFJXbjgteENnR2NKRUZtRkNJZi1EeEk5ZUM?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 13:40:00 GMT",
+        "pubdate_iso": "2026-12-16T13:40:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "A question of quality not quantity? Unemployment rates in the US could be masking another problem",
+        "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPSUVDeHoySVJFMllDXzZ4eE84UWhmQkJwQXNzTGdOdmdWQUpCV1BBeGl5TS1qT3Z5VGs3Q0s4V0NRaTFONTZUWXNfNm5UbWZhZFhCVUtYMVp6TnN6Ql9Vei16dGhyQkJiSG5faEU5eXdycXJmRXM1VUE0blliZHVna09RS0FsQWtXWkc2bkRfemhpaThzZURfaVRhZ3ZKaUVaMjNaNTgtYm52ZmJOR1FjNWRvbnBxN2tPUkU0Q1pjbnRsQUZpaVJIZ09fcW9XUlZHaUh2QU9reG1xRHc?oc=5",
+        "source": "World Economic Forum",
+        "pubdate": "Wed, 16 Dec 2026 12:11:53 GMT",
+        "pubdate_iso": "2026-12-16T12:11:53+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "earnings": [
+      {
+        "title": "Phillips Edison Reaffirms 2026 Guidance, Issues Preliminary 2027 Outlook",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOMWw2dzVNeFlPSUJCYjM0X05UbWs1YTloQTdHOEp1NDNxVmU3R0xZZ2l6OHRNZjdVQzRzNnVDa0JXX1JyczZfRWVFSjY1NHllelNIRE1KS3IycWI3dnlNeGs5cFpHRHluVFVTVzMtYThnSHphbURTZTN5NG92bkxueWcxYnVNWlBSbEtqc0E1eDJJVGd2eGFWc0NjTnJESk85S001eXEwWEUxalpBSWJsUVVkaFF6dnlHQzh3VDZQWjRRTFpTOHpEWm52a18?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 16 Dec 2026 13:13:03 GMT",
+        "pubdate_iso": "2026-12-16T13:13:03+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Inter Miami's Lionel Messi wins record third consecutive MLS MVP award",
+        "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZ2xpOGFiVkFvZ1ViMXZUMG81Rm1NX2xYd2x4ZlFCSE9qZk4tWW15Z184RTNjY3hOZlRmcGZzd0pBQ0ZqSURjX2JTbGVja3hfa2xNRkw5elhKX3hQemRERVF3QnpZdkRuODVKWDRBeGFIUnBBN1BtY3FiVVpTOFBfdHF0R0x2RkhaWXFXRjNqOA?oc=5",
+        "source": "Yahoo Sports",
+        "pubdate": "Tue, 15 Dec 2026 16:40:54 GMT",
+        "pubdate_iso": "2026-12-15T16:40:54+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Should You Invest in FCEL Stock Before Q4 Earnings Release?",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNnExVW51R28zQXQ2NlljTDlfTHNxS3R3Y0lreEtTM2xYSGJtZ2owQU5DTlM0MjhWWTFfRlR3Wm43Wkp5ZUN5aXdXSjRQRnFVN0thNm8wZ0hUeHhBTnBzbTZ4SXRMdnNWQmhhMDlHd05KN2haQUM4dkFsMWs4UFZnVV9hYkpTQ0pkWWNnSjRFbHAxc0pTa2EwLWJnR01COTZvZGlqcWFFcUxkeXRnUlBOUzdNdw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Tue, 15 Dec 2026 15:58:00 GMT",
+        "pubdate_iso": "2026-12-15T15:58:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Here's Why Investors Should Retain MetLife Stock for Now",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQV2d4bjJpUFNRSG56TkE1UFVPU3JCcXZKOUNpdlhnQjlqWVBMdHYxajdhSG5FUDg3VXh2UXJjNkVJV3RqcWlRd0t6NGxqTk5vZGsyQi1fOGVhbG9pdkJBNGNyQW9rMjFvLU96cGMwXzAyeXJmdnVVeU5SZkxoT2RzaDlqZ0tGM051UVJiZncwWXJtZnlMZUp0NXhJZ0dPUlZ6c1ktRHJZYkp4aHVIQzhyYw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Tue, 15 Dec 2026 15:09:00 GMT",
+        "pubdate_iso": "2026-12-15T15:09:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Here's Why Neptune Insurance Stock is Worth Buying Right Now",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPYmloQkRPdUtmZEJRb2hMa2trVFE1SWI3U3dENFVDVENkZmRIUTVhODRtaGh5aVRIbDZxeGcwMVVweWZPOXNEVmRtNWxDQkxEaDFQQWxtR1NqUnRLUVdDVFFILVMxakN6Y1UyWUJacjd5cmpWdXIxeE56OS1obUtHTFoxN0hwaUhGVkJoSUdlTmVvLXNYaFlwbzBXRUdrQmJpaExxenF4TUFFQndmQ0NDa1JPbWpvdw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Tue, 15 Dec 2026 13:50:00 GMT",
+        "pubdate_iso": "2026-12-15T13:50:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "sentimiento": [
+      {
+        "title": "PepsiCo Stock Nearly Erases Its 2026 Loss as 1,000 Job Cuts Loom",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5La1BtQ2ZjTzVlQUJoZWlqZnVjSWRNUFdwak5tOXRDajhGVUd1RDl4dTQ1NzQzOGlQcHY2ampGaE5admFXbHRYcFpQdEQ3eGJVaWRWQUl2dnptZ2RjZlp2SVVQTWJkb1hjTXFkZ0QzczBwMTlWakp1TE9HY2swZw?oc=5",
+        "source": "CryptoRank",
+        "pubdate": "Thu, 17 Dec 2026 21:35:55 GMT",
+        "pubdate_iso": "2026-12-17T21:35:55+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Semiconductor Stocks Could Keep ‘Bouncing,’ But 2028 Visibility Limited, Says Wells Fargo — NVDA, INTC, SNDK Targets Cut",
+        "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPd1RsWU5wVkFnVG9NZUY2dFUwUHdUbmljY2tlN01jOXAwUm9OZWUzdjlqazBPbGpDVmlVR0hmdFJIUFhTSlBwdDNZRXp4QWo4UXdra20waXJUUTk5NGk1bTRjQ05nRUduT3hJQ3BwakV2WTRBSFQtU3ZJTUE2WGdYckhCaVROcUNHRUdHYkhfYjFfUGhGb2gxQjNrNUVHR0RUUGd0Wk5DeFdlcGpVOGdwdUh0T25YVlMwMHd3UXRLYktMcE5VU1hqWVpYY0FMRkFnelhKUkxsdVN4Q2hTOVhPY2xOTUtQcURxSE1TNnJmMW5sOUVLOHFyaUNsYXVzUDJwRmc?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 12:32:27 GMT",
+        "pubdate_iso": "2026-12-17T12:32:27+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Zacks Industry Outlook Highlights CACI International and Cass Information Systems",
+        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcWY0MVZiTkFfaFJCUERBLUlFU1JWV3ZhemRlcThWT1VDZk4weWRUblNlZUtTS1lyWl9yWFJQa2lhNFhyc0lleG5mRlhsV1lxbndrbFllQy1fTDhoeV9PMnN4V3ZUcHVWUXd3c0w3RUczR25ZZkNmTGUxSEpnNjFrQm42SmJnajhfNVpfVmJCQVU4ZTZ2VEZ5S2d2YmhzWVA4ZUlCbzZNTmhWVEN0UjQwRGE5WlJBYjVQa19qb0lZa1E1T3FmUWVVbWhhWW5sYTFvWWc?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 09:21:00 GMT",
+        "pubdate_iso": "2026-12-17T09:21:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Bitcoin fear index plunges to 5: is the market approaching a turning point?",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNVWF2YlVxdjlFNnEtVlFEd3pwaGZLZEdQcjM0WlhtMVFOUlM2MXFZcFhUaTYxdVkzSEUzbGpUaVFOWmEzWlViSW4yUDFWR2hhdnFvalRyU2l0eWlEbnBKYVR0RThOSTF0X1o5SkpqTFh0Ny1DcDM1WnZ5dnR2Q2ROU0dtWTJwRUx1Y3pwdnI1Q0JNOXRyOXpiUThxQzFiU1JpVXhjb3VUNWZFeHdLMzNhaUhDV2JyVmpHZ2ljVmxNclVpN0tJXy1ocw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 08:12:50 GMT",
+        "pubdate_iso": "2026-12-17T08:12:50+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "2027 Outlook: Could Gold Capture 85% of the CFD Market?",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNX1FIekc0WUZLZVo3dFF0Z3hyZE9WRnVPQk9URDhKOUg5QzBUbnZINlVFUHF5T01TaldUbktzNjIwMzhIejVWZWc1UVM0SDJCZ3phbkZidmhfQnlMckdaOERQdHFRaF9raVQwbU16d3c1aVZZOTBUaG9hSFkxSW91cXVZZ0xIeTBBbHZPQ0k3Q3JlZFoySDQzUFlvQzJvRGxPOGJTLVQwVlo5RE13ajU3T0c1VmZHZUU5?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 17 Dec 2026 07:47:00 GMT",
+        "pubdate_iso": "2026-12-17T07:47:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ]
   },
   "stats": {
-    "total_noticias": 0,
+    "total_noticias": 30,
     "por_categoria": {
-      "fed_tasas": 0,
-      "mercado": 0,
-      "tech_nasdaq": 0,
-      "economia": 0,
-      "earnings": 0,
-      "sentimiento": 0
+      "fed_tasas": 5,
+      "mercado": 5,
+      "tech_nasdaq": 5,
+      "economia": 5,
+      "earnings": 5,
+      "sentimiento": 5
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "neutral",
-    "score_neto": 0,
-    "n_positivas": 0,
-    "n_negativas": 0,
-    "n_neutrales": 0,
-    "narrativa": "Sin senales direccionales claras en las noticias de las ultimas 72 horas.",
+    "sentimiento": "alcista",
+    "score_neto": 5,
+    "n_positivas": 4,
+    "n_negativas": 1,
+    "n_neutrales": 25,
+    "narrativa": "El feed muestra 4 senales positivas y 1 negativas (neto +5). Factores dominantes: Fed hawkish: rate hike presiona equities; Rally de IA: impulso Nasdaq.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "NEUTRAL - sin sesgo dominante"
+    "veredicto": "ALCISTA a corto plazo"
   }
 }
