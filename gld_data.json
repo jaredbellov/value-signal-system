@@ -1,55 +1,55 @@
 {
-  "updated_at_utc": "2026-12-18T20:32:37.952204+00:00",
-  "precio_gld": 334.65,
-  "score_final": 58.2,
+  "updated_at_utc": "2026-12-18T21:45:40.215752+00:00",
+  "precio_gld": 333.99,
+  "score_final": 58.1,
   "zona": "ATRACTIVO",
   "multiplicador": 1.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-12-18T20:32:37.917547+00:00",
-    "momentum": "2026-12-18T20:32:37.917547+00:00",
-    "ratio_sp500": "2026-12-18T20:32:37.917547+00:00",
-    "ratio_silver": "2026-12-18T20:32:37.917547+00:00",
-    "dxy": "2026-12-18T20:32:37.917547+00:00",
-    "real_yield": "2026-12-18T20:32:37.917547+00:00",
-    "vix": "2026-12-18T20:32:37.917547+00:00"
+    "drawdown": "2026-12-18T21:45:40.172717+00:00",
+    "momentum": "2026-12-18T21:45:40.172717+00:00",
+    "ratio_sp500": "2026-12-18T21:45:40.172717+00:00",
+    "ratio_silver": "2026-12-18T21:45:40.172717+00:00",
+    "dxy": "2026-12-18T21:45:40.172717+00:00",
+    "real_yield": "2026-12-18T21:45:40.172717+00:00",
+    "vix": "2026-12-18T21:45:40.172717+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
     "drawdown": 100,
     "momentum": 10.2,
-    "ratio_sp500": 89.0,
-    "ratio_silver": 41.6,
-    "dxy": 89.9,
-    "real_yield": 29.8,
-    "vix": 12.2
+    "ratio_sp500": 89.4,
+    "ratio_silver": 41.8,
+    "dxy": 90.3,
+    "real_yield": 28.5,
+    "vix": 11.9
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -32.52,
+      "drawdown_pct": -32.65,
       "max_52w": 495.9,
-      "precio_actual": 334.65
+      "precio_actual": 333.99
     },
     "momentum": {
       "ret_12_1_pct": -15.9
     },
     "ratio_sp500": {
-      "ratio_actual": 0.0458,
-      "percentil_2y": 11.0
+      "ratio_actual": 0.0457,
+      "percentil_2y": 10.6
     },
     "ratio_silver": {
-      "ratio_actual": 7.77,
-      "percentil_2y": 58.4
+      "ratio_actual": 7.76,
+      "percentil_2y": 58.2
     },
     "dxy": {
-      "dxy_actual": 106.31,
-      "percentil_2y": 89.9
+      "dxy_actual": 106.45,
+      "percentil_2y": 90.3
     },
     "real_yield": {
-      "real_yield_pct": 2.81
+      "real_yield_pct": 2.86
     },
     "vix": {
-      "vix_actual": 17.44
+      "vix_actual": 17.39
     }
   },
   "pesos": {
@@ -5080,7 +5080,7 @@
     },
     {
       "fecha": "2026-12-18",
-      "precio": 334.65
+      "precio": 333.99
     }
   ]
 }
