@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-20T03:40:40.237008+00:00",
+  "updated_at_utc": "2026-12-20T04:39:32.858268+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "precio": {
@@ -116,6 +116,20 @@
         }
       },
       {
+        "title": "Dollar and Treasury Yields Rise, Pressuring Gold and Silver Prices",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNaXlxa0pjbnQyODZHLVZhT3FrWjJ3SHFSX0pwdVhoZU1uTnlfVktubFhVUUkzWlpMdklGaUR4STU5Yy1iczZqUUhsd2JLTnNZeGVMUDRlRmZ1NFMzU1hLd3hHcHVYalI5WWFSVGFmYVNLYXY5VGdKV29VbFctU2hXN3lJclNQRVZGMXNuZFRBUVpadU5Ga0ctVXhOMTQzOFpnaG1GZVdSNlNjbDRXazB5c0l3SXpydDFoZnJzd1dzdFFzRGQ0cFE?oc=5",
+        "source": "TradingView",
+        "pubdate": "Fri, 18 Dec 2026 19:30:58 GMT",
+        "pubdate_iso": "2026-12-18T19:30:58+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Yields reales suben: presion para oro"
+        }
+      },
+      {
         "title": "Oro se encamina hacia su segunda pérdida semanal consecutiva ante expectativas de nuevos aumentos de tasas de la Fed",
         "link": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNbnZjUmJzYktmTjE2NE5ZbmU1ek8tMG1IazJ4cXZVaGFkYUZHWFVPb1VId1lRMkxmV3BqQ1BBZjlBRkV0dGh4amNNMUVRbVQtSzAzZkNKV2xzcnhlWHNvNXk3bTQ2ckJoeTJGbzBTcXkyeGV2Zks4Z082aXRQMm50T3VwZ1B4SzU4TVhwOTZCSnItQU5pbDhjMC1kTks2a0VxMFRCWXV4cmd3Tkw2c1ZWUWRDZ2E3NUNRT0pOVlFMeE56SWVsY2MtcW1TU2g2aUlQYTIwd3ZwQVBYSW9UbW5TV3J6dERIRUNtQW55Z2dJSTEzN1BhZmJOYUhVVkVjWTRP?oc=5",
         "source": "Revista ADVFN",
@@ -155,20 +169,6 @@
           "intensidad_label": "neutral",
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "Oro sube por debilidad dólar, persisten preocupaciones sobre tasas de la Fed",
-        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNXlUbGhjT0FhV0hSMTQ2YWNzcHNfV3BkNkgtb1ZkMjBqYlQ2X3ozVnRoRTkwakw1Tk1kMWpaOGJWMkQ2dy02aFU0d2E1UjRBaGhNekRvaFM3YUkzaEZ5R2dBUXc0SFViY0lUY2w2SkcxY0c1MzRHZXh5RS1EeDVWYU5zUmJFVVU3LURrQlJJaWpLY1JvVTlpZlBDVEY5eERsVmg2UzRwaWJwUF9FYThMMzRYRENTWkd6SHJiMzdRSUJZRHRtLWRVM3JtR1ZpTWQxVTliNy1B?oc=5",
-        "source": "MarketScreener España",
-        "pubdate": "Thu, 17 Dec 2026 10:28:23 GMT",
-        "pubdate_iso": "2026-12-17T10:28:23+00:00",
-        "impacto": {
-          "direccion": "positivo",
-          "intensidad": 2,
-          "intensidad_label": "moderado",
-          "emoji": "🟢",
-          "razonamiento": "Oro al alza"
         }
       }
     ],
@@ -431,13 +431,13 @@
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "levemente bajista",
-    "score_neto": -2,
-    "n_positivas": 2,
-    "n_negativas": 3,
+    "sentimiento": "bajista",
+    "score_neto": -7,
+    "n_positivas": 1,
+    "n_negativas": 4,
     "n_neutrales": 22,
-    "narrativa": "El feed muestra 2 senales positivas y 3 negativas (neto -2). Factores dominantes: Oro a la baja; Fed dovish: tasas mas bajas favorecen oro.",
+    "narrativa": "El feed muestra 1 senales positivas y 4 negativas (neto -7). Factores dominantes: Yields reales suben: presion para oro; Oro a la baja.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "Levemente BAJISTA"
+    "veredicto": "BAJISTA a corto plazo"
   }
 }
