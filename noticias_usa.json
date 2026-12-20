@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-20T23:03:26.137678+00:00",
+  "updated_at_utc": "2026-12-20T23:33:25.828146+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -194,6 +194,20 @@
         }
       },
       {
+        "title": "Senate passes tougher AI chip export controls, raising risks for Nvidia",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOTllDN2VHMWczM0c5UkJvOHdPZWJKU0NmVXlvdS1LOUFDRGVndEM0MG5CUjJVbjZNR2ZpZGU0azdrS2M1dlJpMDhlc2RTcGpCeExud3BPYjAyY29TdHQtbzdYRW5vNFNGQ0xKcGNON2I2LXYwMWhIakVTeEdZV1ZZRmE0WWZQWWV6djRfdkFjMWhzSkF6MmZicHhzeENQT013Yy1qX3A4VzRZR1p4clhwNk9KS0pyWFZIcmY2S1V4ckJ5UTcyUGwxSnFmdkk?oc=5",
+        "source": "TradingView",
+        "pubdate": "Sun, 20 Dec 2026 14:33:56 GMT",
+        "pubdate_iso": "2026-12-20T14:33:56+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Controles de exportacion: riesgo China"
+        }
+      },
+      {
         "title": "Binance Market Update | U.S. House Votes Monday on AI Chip Export Controls, PCE Data Due Wednesday",
         "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNY0JpNnk5NGFmS0dReFUxbnVMU0R6UktubUR2bnQ2QldQZ3owazBvQld3UEs1WFFpOWN1VjNuZTdDT1l1VDdSZklIaG1GVHlYMmRxakFiaU5EMHFXUGs0ZVh3QXFYaTlQSDhFQ2tpaXQtT3h5bDcwZ3pXUWNBNllqZy1Fd1lMRnE5cllLcTZmcUJDR3Y5b3gyWXIzLTRDYS0wb0ZMZGVLckJEQjdWRmVPX29TY3ZXd3dPZ1RKV0VIanZPdGN3c3RKbkFLdWR2RGNXVzctdjRIVUg5TjFGQnFvZlNkLWwzanZrN2tNbA?oc=5",
         "source": "TradingView",
@@ -205,20 +219,6 @@
           "intensidad_label": "moderado",
           "emoji": "🔴",
           "razonamiento": "Controles de exportacion: riesgo China"
-        }
-      },
-      {
-        "title": "The US-China chip war in dates",
-        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1lemVoWTU0SzFvTjJKZUQ1enhzXzFmUFd5YTlZdjhIbGJOS2hsNS1teXFsWUUzZXNna0ZKZWEwQkVQNFQ2Q1JndmZuYw?oc=5",
-        "source": "AFP.com",
-        "pubdate": "Sun, 20 Dec 2026 00:05:42 GMT",
-        "pubdate_iso": "2026-12-20T00:05:42+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
         }
       }
     ],
@@ -305,13 +305,13 @@
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "levemente bajista",
-    "score_neto": -2,
+    "sentimiento": "bajista",
+    "score_neto": -4,
     "n_positivas": 1,
-    "n_negativas": 2,
-    "n_neutrales": 16,
-    "narrativa": "El feed muestra 1 senales positivas y 2 negativas (neto -2). Factores dominantes: Controles de exportacion: riesgo China; Controles de exportacion: riesgo China.",
+    "n_negativas": 3,
+    "n_neutrales": 15,
+    "narrativa": "El feed muestra 1 senales positivas y 3 negativas (neto -4). Factores dominantes: Controles de exportacion: riesgo China; Controles de exportacion: riesgo China.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "Levemente BAJISTA"
+    "veredicto": "BAJISTA a corto plazo"
   }
 }

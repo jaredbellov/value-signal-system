@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-20T21:34:21.675914+00:00",
+  "updated_at_utc": "2026-12-20T23:33:51.196645+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "bcch_tpm": {
@@ -108,7 +108,22 @@
         }
       }
     ],
-    "ipsa": [],
+    "ipsa": [
+      {
+        "title": "MSCI IPSA: La Bolsa de Santiago este viernes cierra a la baja con 0,82% y en la semana varió -1,39%",
+        "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUWxnSEEyaWFjOE9teFpsVjB6MTJpaVhYT0dad3VFa0Q0Wl9fZWJ5MVBaa3hnN2FxU0VWcGZjYk9peGROOHdvdVFFclpRZEpoVWVlV19vd0xkZ0xUVVhZV2tfZW44Y0pwR0N6cXdyTGxDaFlWbXl3enpUVTJKRnhmWXRRQnl5aEJJT0gzRkF2aEVzejRtMktGZ0cydE0tR2JUbzlvVWl2VldlZXZwRVdRNU42VkVQRzNTOW9oV0w1ZE9rWklL?oc=5",
+        "source": "Diario Estrategia",
+        "pubdate": "Sat, 19 Dec 2026 00:12:18 GMT",
+        "pubdate_iso": "2026-12-19T00:12:18+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
     "dolar_cobre": [
       {
         "title": "El dólar cae en Chile y se mantiene bajo presión",
@@ -292,7 +307,7 @@
     "PEHUENCHE": [
       {
         "title": "EMPRESA ELECTRICA PEHUENCHE S.A.: Otros",
-        "link": "https://www.cmfchile.cl/sitio/aplic/serdoc/ver_sgd.php?s567=a24501a0c499942a28b1b1c338b5c1cfVFdwQmVVNXFSWGxOUkdNMFRXcFZkMDEzUFQwPQ==&secuencia=-1&t=1797802381",
+        "link": "https://www.cmfchile.cl/sitio/aplic/serdoc/ver_sgd.php?s567=a24501a0c499942a28b1b1c338b5c1cfVFdwQmVVNXFSWGxOUkdNMFRXcFZkMDEzUFQwPQ==&secuencia=-1&t=1797809581",
         "pubdate": "17 dic 2026 20:14",
         "source": "CMF (Hecho Esencial)",
         "es_hecho_esencial": true,
@@ -303,10 +318,10 @@
     ]
   },
   "stats": {
-    "total_noticias": 17,
+    "total_noticias": 18,
     "por_categoria": {
       "bcch_tpm": 5,
-      "ipsa": 0,
+      "ipsa": 1,
       "dolar_cobre": 5,
       "economia_chile": 5,
       "politica_regulacion": 1,
@@ -321,7 +336,7 @@
     "score_neto": -3,
     "n_positivas": 1,
     "n_negativas": 2,
-    "n_neutrales": 14,
+    "n_neutrales": 15,
     "narrativa": "El feed muestra 1 senales positivas y 2 negativas (neto -3). Factores dominantes: Reforma tributaria: incertidumbre impositiva; Reforma tributaria: incertidumbre impositiva.",
     "narrativa_fuente": "plantilla",
     "veredicto": "Levemente BAJISTA"
