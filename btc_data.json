@@ -1,23 +1,23 @@
 {
-  "updated_at_utc": "2026-12-20T23:45:06.921286+00:00",
-  "precio_btc": 46320.06,
+  "updated_at_utc": "2026-12-21T00:15:07.974358+00:00",
+  "precio_btc": 46224.3,
   "precio_ibit": 25.82,
-  "score_final": 86.0,
+  "score_final": 85.8,
   "zona": "OPORTUNIDAD",
   "multiplicador": 2.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-12-20T23:45:06.892572+00:00",
-    "fear_greed": "2026-12-20T23:45:06.892572+00:00",
-    "pi_cycle": "2026-12-20T23:45:06.892572+00:00",
-    "halving_cycle": "2026-12-20T23:45:06.892572+00:00",
-    "momentum": "2026-12-20T23:45:06.892572+00:00",
-    "mvrv": "2026-12-20T23:45:06.892572+00:00"
+    "drawdown": "2026-12-21T00:15:07.942757+00:00",
+    "fear_greed": "2026-12-21T00:15:07.942757+00:00",
+    "pi_cycle": "2026-12-21T00:15:07.942757+00:00",
+    "halving_cycle": "2026-12-21T00:15:07.942757+00:00",
+    "momentum": "2026-12-21T00:15:07.942757+00:00",
+    "mvrv": "2026-12-21T00:15:07.942757+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
     "drawdown": 100,
-    "fear_greed": 87,
+    "fear_greed": 86,
     "pi_cycle": 100,
     "halving_cycle": 85,
     "momentum": 37.5,
@@ -25,17 +25,17 @@
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -62.87,
+      "drawdown_pct": -62.95,
       "ath": 124752.53,
-      "precio_actual": 46320.06
+      "precio_actual": 46224.3
     },
     "fear_greed": {
-      "fg_value": 13,
+      "fg_value": 14,
       "classification": "Extreme Fear"
     },
     "pi_cycle": {
-      "ma_111": 71531.06,
-      "ma_350_x2": 143531.2,
+      "ma_111": 71530.2,
+      "ma_350_x2": 143530.65,
       "ratio": 0.498
     },
     "halving_cycle": {
@@ -48,8 +48,8 @@
       "ret_12_1_pct": -20.07
     },
     "mvrv": {
-      "z_score": -0.105,
-      "fecha": "2026-12-13"
+      "z_score": -0.164,
+      "fecha": "2026-12-14"
     }
   },
   "pesos": {
@@ -61,10 +61,6 @@
     "mvrv": 15
   },
   "historico_btc": [
-    {
-      "fecha": "2021-12-20",
-      "precio": 46880.28
-    },
     {
       "fecha": "2021-12-21",
       "precio": 48936.61
@@ -7366,8 +7362,8 @@
       "precio": 47046.84
     },
     {
-      "fecha": "2026-12-20",
-      "precio": 46320.06
+      "fecha": "2026-12-21",
+      "precio": 46224.3
     }
   ]
 }
