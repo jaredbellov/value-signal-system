@@ -3171,7 +3171,7 @@ function evalUSAPanel(a){
         <div class="ev-col"><h4>Salud financiera</h4>${sal.rows.map(r=>evRow(...r)).join("")}${evConcl(sal.concl[0],sal.concl[1])}</div>
         <div class="ev-col"><h4>Valoración por múltiplos</h4>${val.rows.map(r=>evRow(...r)).join("")}${evConcl(val.concl[0],val.concl[1])}</div>
       </div>
-      <div class="ev-note">${sal.note} Valoración por múltiplos cruzados — sin flujo de caja descontado (muy sensible a supuestos para el inversionista minoritario).</div>
+      <div class="ev-note">${sal.note} Valoración por múltiplos cruzados. El valor por owner earnings está en el bloque Lente Buffett, en rango y con supuestos conservadores.</div>
     </div>`;
   }catch(e){ console.warn("evalUSAPanel",e); return ""; }
 }
