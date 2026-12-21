@@ -827,6 +827,18 @@ a[href]:not(nav.tabs a):not(.rf-btn):hover{color:var(--teal-2)}
   .brand .b1,.brand .b2{font-size:16px;letter-spacing:.12em}
   .brand .tag{font-size:10.5px;white-space:normal}
 }
+
+/* --- cabecera que no se monta en ningun ancho ---------------------------
+   Sobre 1240px las pestanas iban en la misma fila que los botones y, si no
+   cabian (mas pestanas, botones con texto, fuente distinta), se dibujaban
+   por debajo de los botones. fitHeader() mide y, si no caben, agrega .stack:
+   las pestanas bajan a su propia fila, igual que en anchos medianos. */
+.top-row.stack{gap:12px;height:auto;flex-wrap:wrap;padding:10px 0}
+.top-row.stack .nav-wrap{order:3;width:100%;margin-left:0;border-top:1px solid var(--line)}
+.top-row.stack .nav-arr{display:flex}
+.top-row.stack nav.tabs{flex:1;min-width:0;margin-left:0;overflow-x:auto;height:52px;scroll-behavior:smooth}
+.top-row.stack nav.tabs a{height:auto;padding:9px 14px}
+.top-row.stack .refresh{margin-left:auto;border-left:0;padding-left:0}
 </style>
 </head>
 <body>
@@ -2805,10 +2817,24 @@ function updateTabArrows(){
   L.classList.toggle("off", nav.scrollLeft <= 4);
   R.classList.toggle("off", nav.scrollLeft >= max - 4);
 }
+/* Si marca, pestanas y botones no caben en una fila, las pestanas bajan a la suya. */
+function fitHeader(){
+  const row = document.querySelector(".top-row"), nav = document.getElementById("nav");
+  if(!row || !nav) return;
+  row.classList.remove("stack");
+  if(!window.matchMedia("(max-width:1240px)").matches){
+    const brand = document.getElementById("brand"), rf = row.querySelector(".refresh");
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const need = (brand?brand.offsetWidth:0) + nav.scrollWidth + (rf?rf.offsetWidth:0) + gap*2 + 40;
+    if(need > row.clientWidth) row.classList.add("stack");
+  }
+  updateTabArrows();
+}
 document.addEventListener("DOMContentLoaded", ()=>{
   const nav = document.getElementById("nav");
-  if(nav){ nav.addEventListener("scroll", updateTabArrows, {passive:true}); setTimeout(updateTabArrows, 300); }
-  window.addEventListener("resize", updateTabArrows);
+  if(nav){ nav.addEventListener("scroll", updateTabArrows, {passive:true}); setTimeout(fitHeader, 300); }
+  window.addEventListener("resize", fitHeader);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeader);
 });
 
 /* ---------- noticias por acción (mini-resumen + filtro detalle) ---------- */
@@ -3444,6 +3470,7 @@ function buildNav(){
 
 function init(){
   buildNav();
+  fitHeader();
   window.addEventListener("hashchange", render);
   document.getElementById("rfBtn").addEventListener("click", refresh);
   document.getElementById("brand").addEventListener("click", ()=>go("home"));
