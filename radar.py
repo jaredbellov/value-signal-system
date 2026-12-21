@@ -683,9 +683,10 @@ class CMF:
             pas, pat, act = k["pasivos"], k["patrimonio"], k["activos"]
             cmf = {
                 "periodo": f"{self.periodo[4:]}/{self.periodo[:4]}",
-                # Regla escrita en acciones_chilenas.py: endeudamiento = pasivo / patrimonio
-                "razon_endeudamiento_pct": round(pas / pat * 100, 2) if pas is not None and pat else None,
-                "pasivo_sobre_activo_pct": round(pas / act * 100, 2) if pas is not None and act else None,
+                # misma convencion que cmf_nube: pasivo / activo en %; evaluar_calidad
+                # la convierte a pasivo / patrimonio
+                "razon_endeudamiento_pct": round(pas / act * 100, 2) if pas is not None and act else None,
+                "pasivo_patrimonio_x": round(pas / pat, 2) if pas is not None and pat and pat > 0 else None,
                 "razon_corriente": round(ac / pc, 2) if ac is not None and pc else None,
                 "moneda": meta["moneda"],
             }
@@ -876,8 +877,8 @@ def radar_chile(excluir):
                 "cmf": {"rut": rut, "razon_social": cmf.nombres.get(rut) if (cmf and rut) else None,
                         "parecido_pct": round(sim * 100) if rut else None,
                         "periodo": (bloque or {}).get("periodo"),
-                        "pasivo_patrimonio_x": r2(bloque["razon_endeudamiento_pct"] / 100) if bloque and bloque.get("razon_endeudamiento_pct") is not None else None,
-                        "pasivo_activo_pct": (bloque or {}).get("pasivo_sobre_activo_pct")},
+                        "pasivo_patrimonio_x": (bloque or {}).get("pasivo_patrimonio_x"),
+                        "pasivo_activo_pct": (bloque or {}).get("razon_endeudamiento_pct")},
                 "buffett": b, "nivel": nivel,
                 "puntaje": puntaje_accion(dy, bmin, b["puntos"] if b["puntos"] is not None else (3 if aprobado else 0),
                                           x["pagando"], b["senal"]),
