@@ -405,6 +405,39 @@ main{padding:26px 0 70px;min-height:60vh}
 /* sparkline */
 .spark{margin-top:12px;height:40px;width:100%;display:block}
 
+
+/* ---------- radar de oportunidades ---------- */
+.rd-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.rd-f{font-size:12.5px;padding:6px 13px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--tx-2);cursor:pointer;font-family:inherit}
+.rd-f.on{border-color:var(--z-opp-bd);background:var(--z-opp-bg);color:var(--z-opp);font-weight:600}
+.rd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:14px}
+.rd-k{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.rd-k .l{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.rd-k .v{font-size:22px;font-weight:700;font-family:var(--f-mono);margin-top:4px}
+.rd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.rd-grid{grid-template-columns:minmax(0,1fr)}}
+.rd-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.rd-card.cand{border-color:var(--z-opp-bd)}
+.rd-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.rd-id{min-width:0;flex:1 1 auto}
+.rd-id .t{font-weight:700;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rd-id .t .flag{height:12px;width:auto}
+.rd-id .s{font-size:11.5px;color:var(--tx-3);margin-top:2px;overflow-wrap:anywhere}
+.rd-pt{text-align:right;flex:0 0 auto}
+.rd-pt .v{font-family:var(--f-mono);font-size:24px;font-weight:700;line-height:1}
+.rd-pt .l{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+.rd-b{font-size:10.5px;padding:2px 8px;border-radius:10px;border:1px solid var(--line-2);color:var(--tx-2);font-weight:600;white-space:nowrap}
+.rd-b.new{border-color:var(--z-opp-bd);color:var(--z-opp);background:var(--z-opp-bg)}
+.rd-b.obs{border-color:rgba(224,163,58,.45);color:var(--amber)}
+.rd-b.old{border-color:var(--line-2);color:var(--tx-3)}
+.rd-m{display:flex;flex-wrap:wrap;gap:6px 16px;margin:11px 0 6px;font-size:12px;color:var(--tx-2)}
+.rd-m b{font-family:var(--f-mono);color:var(--tx);font-size:13.5px}
+.rd-why{margin:8px 0 0;padding-left:17px;font-size:12px;line-height:1.5;color:var(--tx-2)}
+.rd-why li{margin:2px 0;overflow-wrap:anywhere}
+.rd-al{margin-top:7px;font-size:11.5px;line-height:1.45;color:var(--amber)}
+.rd-al div{margin:2px 0;overflow-wrap:anywhere}
+.rd-met{font-size:12.5px;line-height:1.6;color:var(--tx-2)}
+.rd-met p{margin:0 0 8px}
 /* ---------- chile rows ---------- */
 .cl-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr) minmax(0,1.5fr) auto;gap:16px;align-items:center;
   padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
@@ -1034,6 +1067,7 @@ async function fetchSource(key){
 async function fetchAll(){
   VS.loadedAt = new Date();
   fetchVigilante();            // sin await: no debe retrasar el tablero
+  fetchRadar();                // semanal, fuera de VS.FILES
   const claves = Object.keys(VS.FILES);
   for (let i = 0; i < claves.length; i += VS_LOTE){
     await Promise.all(claves.slice(i, i + VS_LOTE).map(fetchSource));
@@ -3344,6 +3378,110 @@ function renderChileDetail(ticker){
     `<div class="layout-split"><div>${main}</div>${sidebarCl}</div>`;
 }
 
+
+/* =================== RADAR DE OPORTUNIDADES =================== */
+/* radar.json lo escribe radar.py una vez por semana (GitHub Actions). No entra
+   en VS.FILES a proposito: es semanal y no debe contar en la frescura diaria
+   del tablero ni marcar "fuente sin actualizar". */
+VS.radar = null; VS.radarEstado = "idle"; VS.radarFiltro = "todas"; VS.radarObs = false;
+async function fetchRadar(){
+  VS.radarEstado = "loading";
+  try{
+    const cb = Math.floor(Date.now() / VS_CB_MS);
+    const r = await fetch(VS.BASE + "radar.json?t=" + cb, {cache:"no-store"});
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    VS.radar = await r.json();
+    VS.radarEstado = "ok";
+  }catch(e){
+    VS.radarEstado = "error";
+    console.warn("radar: sin datos", e.message);
+  }
+  if (typeof scheduleRender==="function") scheduleRender();
+}
+function radarFiltro(f){ VS.radarFiltro = f; render(); }
+function radarObs(){ VS.radarObs = !VS.radarObs; render(); }
+const RD_MERC = {chile:{l:"Chile", f:()=>flag("cl")}, usa:{l:"EE. UU.", f:()=>flag("us")}, etf:{l:"ETF", f:()=>"📊"}};
+function rdMoney(x){ return x.moneda==="CLP" ? fmt.clp(x.precio) : fmt.usd(x.precio); }
+function rdCard(x){
+  const m = RD_MERC[x.mercado]||{l:x.mercado,f:()=>""};
+  const cand = x.nivel==="Candidata";
+  const badges = [
+    x.nueva ? `<span class="rd-b new">Nueva</span>` : "",
+    cand ? "" : `<span class="rd-b obs">En observación</span>`,
+    x.sin_actualizar ? `<span class="rd-b old">De la revisión anterior</span>` : "",
+  ].join("");
+  let met = "";
+  if(x.mercado==="etf"){
+    met = `<span>DY 12m <b>${fmt.pct(x.dy_pct,2)}</b></span>
+      <span>Promedio 3a <b>${fmt.pct(x.dy_hist_3y_pct,2)}</b></span>
+      <span>Zona <b>${esc(x.zona||"—")}</b></span>
+      <span>Caída desde máximo <b>${fmt.pct(x.drawdown_pct,1)}</b></span>`;
+  }else{
+    const b = x.buffett||{};
+    met = `<span>DY <b>${fmt.pct(x.dy_pct,2)}</b> <span class="dim">mín. ${fmt.pct(x.dy_umbral_pct,1)}</span></span>
+      <span>Pagando <b>${x.anos_pagando??"—"}</b> años</span>
+      ${b.nota?`<span>Buffett <b style="color:${BUF_NOTA_COLOR[b.nota]||'var(--tx)'}">${esc(b.nota)}</b></span>`:""}
+      ${b.senal?`<span>Valor <b style="color:${BUF_COLOR[b.senal]||'var(--tx)'}">${esc(b.senal)}</b></span>`:""}`;
+  }
+  const sub = [x.nombre, x.sector, m.l].filter(Boolean).map(esc).join(" · ");
+  return `<div class="rd-card ${cand?'cand':''}">
+    <div class="rd-top">
+      <div class="rd-id"><div class="t">${m.f()}${esc(x.ticker)} ${badges}</div><div class="s">${sub} · ${esc(rdMoney(x))}</div></div>
+      <div class="rd-pt"><div class="v" style="color:${cand?'var(--z-opp)':'var(--tx)'}">${fmt.num(x.puntaje,0)}</div><div class="l">${x.mercado==="etf"?"score":"puntaje"}</div></div>
+    </div>
+    <div class="rd-m">${met}</div>
+    <ul class="rd-why">${(x.motivos||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+    ${(x.alertas||[]).length?`<div class="rd-al">${x.alertas.map(t=>`<div>⚠ ${esc(t)}</div>`).join("")}</div>`:""}
+  </div>`;
+}
+function renderRadar(){
+  const R = VS.radar;
+  const head = (stamp)=>viewHead("📡","Radar de oportunidades", stamp||"",
+    "Acciones y ETFs que no están en tus listas y cumplen los umbrales de Value Signal. Tú decides cuáles incorporar.");
+  if(!R){
+    if(VS.radarEstado==="idle"){ setTimeout(fetchRadar,0); }
+    if(VS.radarEstado==="error") return head()+`<div class="err-box"><span class="msg">⚠️ Todavía no hay una revisión del radar publicada, o no se pudo leer radar.json.</span> <button class="rf-btn" onclick="fetchRadar()">Reintentar</button></div>`;
+    return head()+skeletonCards(4);
+  }
+  const todas = R.candidatas||[];
+  const f = VS.radarFiltro;
+  const deMercado = todas.filter(x=>f==="todas"||x.mercado===f);
+  const vis = deMercado.filter(x=>VS.radarObs || x.nivel==="Candidata");
+  const nC = todas.filter(x=>x.nivel==="Candidata").length;
+  const nN = todas.filter(x=>x.nueva).length;
+  const cuenta = k=>todas.filter(x=>x.mercado===k && x.nivel==="Candidata").length;
+  const stamp = `<span class="stamp" title="Se revisa cada sábado en GitHub Actions">revisado ${esc(fmt.ago(R.fecha))}</span>`;
+  const btn = (k,l)=>`<button class="rd-f ${f===k?'on':''}" onclick="radarFiltro('${k}')">${l}</button>`;
+  const S = R.secciones||{}, M = R.metodo||{};
+  const uni = [];
+  if(S.chile && S.chile.universo!=null) uni.push(`Chile: ${S.chile.universo} acciones revisadas, ${S.chile.con_liquidez??"—"} con liquidez.`);
+  if(S.usa && S.usa.universo!=null) uni.push(`EE. UU.: ${S.usa.universo} empresas (${esc((S.usa.fuentes||[]).join(" y "))}); ${S.usa.pasan_dy_y_racha??"—"} pasan DY y años sin recorte.`);
+  if(S.etf && S.etf.revisados!=null) uni.push(`ETFs: ${S.etf.revisados} ETFs de dividendos revisados.`);
+  const fallas = Object.entries(S).filter(([k,v])=>v&&(v.error||v.conserva_revision_anterior)).map(([k])=>RD_MERC[k]?.l||k);
+  return head(stamp) + `
+    <div class="rd-kpis">
+      <div class="rd-k"><div class="l">Candidatas</div><div class="v" style="color:var(--z-opp)">${nC}</div></div>
+      <div class="rd-k"><div class="l">Nuevas esta semana</div><div class="v">${nN}</div></div>
+      <div class="rd-k"><div class="l">Chile · EE. UU. · ETF</div><div class="v">${cuenta("chile")} · ${cuenta("usa")} · ${cuenta("etf")}</div></div>
+      <div class="rd-k"><div class="l">En observación</div><div class="v">${todas.length-nC}</div></div>
+    </div>
+    ${fallas.length?`<div class="err-box"><span class="msg">⚠️ En esta revisión no se pudo leer ${esc(fallas.join(", "))}: se muestran sus candidatas de la revisión anterior.</span></div>`:""}
+    <div class="rd-bar">${btn("todas","Todas")}${btn("chile","Chile")}${btn("usa","EE. UU.")}${btn("etf","ETFs")}
+      <button class="rd-f ${VS.radarObs?'on':''}" onclick="radarObs()">${VS.radarObs?"Ocultar":"Ver"} en observación (${deMercado.length - deMercado.filter(x=>x.nivel==="Candidata").length})</button></div>
+    ${vis.length?`<div class="rd-grid">${vis.map(rdCard).join("")}</div>`:`<div class="empty">Nada en este filtro por ahora. El radar vuelve a revisar el sábado.</div>`}
+    ${(f==="chile"||f==="todas") && S.chile && (S.chile.descartes||[]).length ? `<details class="panel rd-met" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Acciones chilenas con buen DY que no pasaron (${S.chile.descartes.length})</summary>
+      <div style="margin-top:8px">${S.chile.descartes.map(d=>`<div style="margin:5px 0"><b>${esc(d.ticker)}</b> · DY ${fmt.pct(d.dy_pct,2)} · <span class="dim">${esc(d.motivo||"")}</span></div>`).join("")}</div></details>` : ""}
+    ${sectionTitle("Cómo se arma el radar")}
+    <div class="panel rd-met">
+      ${uni.length?`<p>${uni.join(" ")}</p>`:""}
+      ${M.chile?`<p><b>Chile.</b> ${esc(M.chile)}</p>`:""}
+      ${M.usa?`<p><b>EE. UU.</b> ${esc(M.usa)}${S.usa&&S.usa.umbral_dy_pct!=null?` Esta semana: ${fmt.pct(S.usa.umbral_dy_pct,2)} (${esc(S.usa.umbral_fuente||"")}).`:""}</p>`:""}
+      ${M.etf?`<p><b>ETFs.</b> ${esc(M.etf)}</p>`:""}
+      ${M.puntaje_acciones?`<p><b>Puntaje.</b> ${esc(M.puntaje_acciones)}</p>`:""}
+      <p class="dim">El radar solo calcula: no compra, no vende ni agrega nada a tus listas. Antes de incorporar una acción, Value Signal la recalcula con sus fuentes completas.</p>
+    </div>`;
+}
+
 /* ===== js/app.js ===== */
 /* ============================================================
    VALUE SIGNAL — router + app shell
@@ -3364,6 +3502,7 @@ const ROUTES = {
   usa:     {label:"Acciones USA",  ico:FLAGS.us, render:p=>renderUSA(p)},
   oro:     {label:"Oro",           ico:"🥇", render:()=>renderAsset("oro")},
   bitcoin: {label:"Bitcoin",       ico:"₿",  render:()=>renderAsset("bitcoin")},
+  radar:   {label:"Radar",         ico:"📡", render:()=>renderRadar()},
 };
 
 function parseHash(){
