@@ -69,6 +69,7 @@ BENCH = {  # acciones_chilenas.py: DGI 6-7%, Vaca Lechera 8-9%
     "VACA LECHERA": (8.0, 9.0),
     "CRECIMIENTO": (6.0, 7.0),  # sin benchmark propio: se usa el de DGI (el mas cercano)
 }
+CLASIF_TXT = {"DGI": "DGI", "VACA LECHERA": "Vaca Lechera", "CRECIMIENTO": "Crecimiento"}
 CERCA = 0.8                      # evaluar_vs_benchmark: "Cerca" = DY >= 80% del minimo
 LIQ_MIN_CLP = 30_000_000         # monto transado promedio diario minimo (Chile)
 USA_RACHA_MIN = 5                # anos sin recortar el dividendo
@@ -836,7 +837,7 @@ def radar_chile(excluir):
                 status = "Bajo benchmark"
             else:
                 descartes.append({"ticker": tk, "nombre": nombre, "dy_pct": dy,
-                                  "motivo": f"DY {_fmt(dy, 2)}% bajo el benchmark de {clasif.title()} ({_fmt(bmin, 0)}-{_fmt(bmax, 0)}%)"})
+                                  "motivo": f"DY {_fmt(dy, 2)}% bajo el benchmark de {CLASIF_TXT.get(clasif, clasif)} ({_fmt(bmin, 0)}-{_fmt(bmax, 0)}%)"})
                 log.info(f"  {tk}: descartada, DY {dy} bajo {clasif} {bmin}")
                 continue
             aprobado = bool(cal.get("aprobado"))
@@ -861,7 +862,7 @@ def radar_chile(excluir):
             else:
                 dy_txt = f"DY {_fmt(dy, 2)}% (promedio 3 años, Yahoo)"
             motivos = [
-                f"{dy_txt} contra {_fmt(bmin, 0)}-{_fmt(bmax, 0)}% de {clasif.title()}: {status.lower()}",
+                f"{dy_txt} contra {_fmt(bmin, 0)}-{_fmt(bmax, 0)}% de {CLASIF_TXT.get(clasif, clasif)}: {status.lower()}",
                 f"{x['pagando']} años seguidos pagando dividendo",
             ]
             if flujos:
