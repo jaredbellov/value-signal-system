@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-21T03:56:03.769386+00:00",
+ "fecha": "2026-12-21T12:12:43.735159+00:00",
  "revision_anterior": null,
  "n_candidatas": 26,
  "n_observacion": 28,
@@ -34,51 +34,839 @@
    "pasan_dy": 10,
    "descartes": [
     {
+     "mercado": "chile",
      "ticker": "ANTARCHILE",
      "nombre": "AntarChile S.A.",
+     "sector": "Energy",
+     "moneda": "CLP",
+     "precio": 7559.9,
      "dy_pct": 6.8,
+     "dy_fuente": "cmf",
+     "dy_cmf_pct": 6.8,
+     "dy_yahoo_pct": 8.13,
+     "dy_umbral_pct": 8.0,
+     "benchmark": [
+      8.0,
+      9.0
+     ],
+     "evaluacion": "Cerca",
+     "dy_detalle": {
+      "2023": 938.1977,
+      "2024": 491.5135,
+      "2025": 413.1125
+     },
+     "dividendos_pagados_cmf_miles_clp": {
+      "2021": 456267003.0,
+      "2022": 206129455.0,
+      "2023": 313844542.0,
+      "2024": 207668333.0,
+      "2025": 172820768.0
+     },
+     "anos_pagando": 5,
+     "racha_sin_recorte": 0,
+     "liquidez_diaria_clp": 137592296,
+     "capitalizacion_clp": 3402804494336.0,
+     "clasificacion": "VACA LECHERA",
+     "g_pct": 0.25,
+     "payout_pct": 92.8,
+     "roe_pct": 3.5,
+     "calidad": {
+      "aprobado": false,
+      "criterios": {
+       "bpa": {
+        "estado": "falla",
+        "detalle": "CAGR -17,6% anual en 5 años · 1 de 4 años al alza"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 1,31x pasivo / patrimonio (máximo 1,50x) · razón corriente 1,61"
+       },
+       "fcf": {
+        "estado": "ok",
+        "detalle": "FCF acumulado 1,45x la utilidad acumulada de 5 años (mínimo 0,70x)"
+       }
+      }
+     },
+     "cmf": {
+      "rut": "96556310",
+      "razon_social": "ANTARCHILE S.A.",
+      "parecido_pct": 100,
+      "periodo": "09/2026",
+      "pasivo_patrimonio_x": 1.31,
+      "pasivo_activo_pct": 56.76
+     },
+     "buffett": {
+      "nota": "No califica",
+      "puntos": 2,
+      "criterios": {
+       "retorno": {
+        "estado": "falla",
+        "detalle": "ROE promedio 5,5% en 5 años (mínimo 15%)"
+       },
+       "estabilidad": {
+        "estado": "falla",
+        "detalle": "peor año 1,8% contra promedio 5,5% (mínimo: la mitad del promedio)"
+       },
+       "caja": {
+        "estado": "ok",
+        "detalle": "flujo de caja libre 1,45x la utilidad de 5 años (mínimo 0,7x)"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 1,31x (máximo 1,5x)"
+       }
+      },
+      "senal": "Con margen",
+      "margen_pct": 45.3,
+      "valor_conservador": 13822.25,
+      "valor_base": 13822.25,
+      "oe_yield_pct": 18.28
+     },
+     "nivel": "No pasa",
+     "puntaje": 37.5,
+     "motivos": [
+      "DY 6,80% (dividendos pagados de 3 años según la CMF / capitalización, estimado) contra 8-9% de Vaca Lechera: cerca",
+      "5 años seguidos pagando dividendo",
+      "Puerta de calidad de Value Signal: con reparos",
+      "Lente Buffett: No califica (2 de 4)",
+      "Owner earnings: con margen (precio 45% bajo el valor conservador)"
+     ],
+     "alertas": [
+      "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",
+      "BPA decreciente: -17,6% anual en 5 años"
+     ],
      "motivo": "BPA decreciente: -17,6% anual en 5 años"
     },
     {
+     "mercado": "chile",
      "ticker": "CMPC",
      "nombre": "Empresas CMPC S.A.",
+     "sector": "Basic Materials",
+     "moneda": "CLP",
+     "precio": 924.0,
      "dy_pct": 6.9,
+     "dy_fuente": "cmf",
+     "dy_cmf_pct": 6.9,
+     "dy_yahoo_pct": 7.54,
+     "dy_umbral_pct": 6.0,
+     "benchmark": [
+      6.0,
+      7.0
+     ],
+     "evaluacion": "En rango",
+     "dy_detalle": {
+      "2023": 84.6328,
+      "2024": 106.6936,
+      "2025": 17.59
+     },
+     "dividendos_pagados_cmf_miles_clp": {
+      "2021": 418861365.0,
+      "2022": 413359522.0,
+      "2023": 181638549.0,
+      "2024": 253023264.0,
+      "2025": 39060074.0
+     },
+     "anos_pagando": 5,
+     "racha_sin_recorte": 0,
+     "liquidez_diaria_clp": 2308951166,
+     "capitalizacion_clp": 2287500001280.0,
+     "clasificacion": "DGI",
+     "g_pct": 1.13,
+     "payout_pct": 43.7,
+     "roe_pct": 2.0,
+     "calidad": {
+      "aprobado": false,
+      "criterios": {
+       "bpa": {
+        "estado": "falla",
+        "detalle": "CAGR -20,7% anual en 5 años · 2 de 4 años al alza"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 1,04x pasivo / patrimonio (máximo 1,50x) · razón corriente 1,71"
+       },
+       "fcf": {
+        "estado": "ok",
+        "detalle": "FCF acumulado 0,74x la utilidad acumulada de 5 años (mínimo 0,70x)"
+       }
+      }
+     },
+     "cmf": {
+      "rut": "90222000",
+      "razon_social": "EMPRESAS CMPC S.A.",
+      "parecido_pct": 100,
+      "periodo": "09/2026",
+      "pasivo_patrimonio_x": 1.04,
+      "pasivo_activo_pct": 50.95
+     },
+     "buffett": {
+      "nota": "No califica",
+      "puntos": 2,
+      "criterios": {
+       "retorno": {
+        "estado": "falla",
+        "detalle": "ROE promedio 6,8% en 5 años (mínimo 15%)"
+       },
+       "estabilidad": {
+        "estado": "falla",
+        "detalle": "peor año 2,0% contra promedio 6,8% (mínimo: la mitad del promedio)"
+       },
+       "caja": {
+        "estado": "ok",
+        "detalle": "flujo de caja libre 0,74x la utilidad de 5 años (mínimo 0,7x)"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 1,04x (máximo 1,5x)"
+       }
+      },
+      "senal": "Con margen",
+      "margen_pct": 35.1,
+      "valor_conservador": 1424.44,
+      "valor_base": 1424.44,
+      "oe_yield_pct": 15.42
+     },
+     "nivel": "No pasa",
+     "puntaje": 52.5,
+     "motivos": [
+      "DY 6,90% (dividendos pagados de 3 años según la CMF / capitalización, estimado) contra 6-7% de DGI: en rango",
+      "5 años seguidos pagando dividendo",
+      "Puerta de calidad de Value Signal: con reparos",
+      "Lente Buffett: No califica (2 de 4)",
+      "Owner earnings: con margen (precio 35% bajo el valor conservador)"
+     ],
+     "alertas": [
+      "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",
+      "BPA decreciente: -20,7% anual en 5 años"
+     ],
      "motivo": "BPA decreciente: -20,7% anual en 5 años"
     },
     {
+     "mercado": "chile",
      "ticker": "PAMPA",
      "nombre": "Pampa Investments S.A.",
+     "sector": "Financial Services",
+     "moneda": "CLP",
+     "precio": 7.55,
      "dy_pct": 11.4,
+     "dy_fuente": "cmf",
+     "dy_cmf_pct": 11.4,
+     "dy_yahoo_pct": 0.02,
+     "dy_umbral_pct": 8.0,
+     "benchmark": [
+      8.0,
+      9.0
+     ],
+     "evaluacion": "Sobre benchmark",
+     "dy_detalle": {
+      "2022": 0.0021,
+      "2023": 0.0018,
+      "2024": 0.0003
+     },
+     "dividendos_pagados_cmf_miles_clp": {
+      "2021": 1194108.0,
+      "2022": 371236427.0,
+      "2023": 341573393.0,
+      "2024": 65620699.0
+     },
+     "anos_pagando": 4,
+     "racha_sin_recorte": 0,
+     "liquidez_diaria_clp": 499078163,
+     "capitalizacion_clp": 2275515564032.0,
+     "clasificacion": "VACA LECHERA",
+     "g_pct": -4.24,
+     "payout_pct": 199.8,
+     "roe_pct": 4.2,
+     "calidad": {
+      "aprobado": false,
+      "criterios": {
+       "bpa": {
+        "estado": "falla",
+        "detalle": "CAGR -18,1% anual en 5 años · 2 de 4 años al alza"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 0,14x pasivo / patrimonio (máximo 3,00x, financiera)"
+       },
+       "fcf": {
+        "estado": "falla",
+        "detalle": "FCF acumulado 0,43x la utilidad acumulada de 3 años (mínimo 0,70x)"
+       }
+      }
+     },
+     "cmf": {
+      "rut": "96532830",
+      "razon_social": "PAMPA INVESTMENTS S.A.",
+      "parecido_pct": 100,
+      "periodo": "09/2026",
+      "pasivo_patrimonio_x": 0.14,
+      "pasivo_activo_pct": 12.65
+     },
+     "buffett": {
+      "nota": "No califica",
+      "puntos": 1,
+      "criterios": {
+       "retorno": {
+        "estado": "falla",
+        "detalle": "ROE promedio 12,3% en 5 años (mínimo 15%)"
+       },
+       "estabilidad": {
+        "estado": "falla",
+        "detalle": "peor año -4,2% contra promedio 12,3% (mínimo: la mitad del promedio)"
+       },
+       "caja": {
+        "estado": "falla",
+        "detalle": "flujo de caja libre 0,43x la utilidad de 3 años (mínimo 0,7x)"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 0,14x (máximo 3,0x)"
+       }
+      },
+      "senal": "Sin margen",
+      "margen_pct": -55.0,
+      "valor_conservador": 4.87,
+      "valor_base": 4.87,
+      "oe_yield_pct": 6.45
+     },
+     "nivel": "No pasa",
+     "puntaje": 42.8,
+     "motivos": [
+      "DY 11,40% (dividendos pagados de 3 años según la CMF / capitalización, estimado) contra 8-9% de Vaca Lechera: sobre benchmark",
+      "4 años seguidos pagando dividendo",
+      "Puerta de calidad de Value Signal: con reparos",
+      "Lente Buffett: No califica (1 de 4)",
+      "Owner earnings: sin margen (precio 55% sobre el valor conservador)"
+     ],
+     "alertas": [
+      "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",
+      "Las fuentes no coinciden (CMF 11,40%, Yahoo 0,02%): se usa el menor; revisar con la Bolsa antes de decidir",
+      "BPA decreciente: -18,1% anual en 5 años",
+      "El FCF cubre 0,43x la utilidad de 3 años, bajo el mínimo de 0,70x"
+     ],
      "motivo": "BPA decreciente: -18,1% anual en 5 años; El FCF cubre 0,43x la utilidad de 3 años, bajo el mínimo de 0,70x"
     },
     {
+     "mercado": "chile",
      "ticker": "IAM",
      "nombre": "Inversiones Aguas Metropolitanas S.A.",
+     "sector": "Utilities",
+     "moneda": "CLP",
+     "precio": 890.0,
      "dy_pct": 5.54,
+     "dy_fuente": "cmf",
+     "dy_cmf_pct": 5.54,
+     "dy_yahoo_pct": 5.58,
+     "dy_umbral_pct": 8.0,
+     "benchmark": [
+      8.0,
+      9.0
+     ],
+     "evaluacion": "Bajo benchmark",
+     "dy_detalle": {
+      "2023": 43.2784,
+      "2024": 42.862,
+      "2025": 62.7512
+     },
+     "dividendos_pagados_cmf_miles_clp": {
+      "2021": 53765294.0,
+      "2022": 36540621.0,
+      "2023": 43921658.0,
+      "2024": 43757805.0,
+      "2025": 62002223.0
+     },
+     "anos_pagando": 5,
+     "racha_sin_recorte": 3,
+     "liquidez_diaria_clp": 415615623,
+     "capitalizacion_clp": 899999989760.0,
+     "clasificacion": "VACA LECHERA",
+     "g_pct": -2.4,
+     "payout_pct": 156.2,
+     "roe_pct": 4.3,
+     "calidad": {
+      "aprobado": true,
+      "criterios": {
+       "bpa": {
+        "estado": "ok",
+        "detalle": "CAGR +8,6% anual en 5 años · 2 de 4 años al alza"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 1,12x pasivo / patrimonio (máximo 1,50x) · razón corriente 1,20"
+       },
+       "fcf": {
+        "estado": "ok",
+        "detalle": "FCF acumulado 2,82x la utilidad acumulada de 5 años (mínimo 0,70x)"
+       }
+      }
+     },
+     "cmf": {
+      "rut": "77274820",
+      "razon_social": "INVERSIONES AGUAS METROPOLITANAS S.A.",
+      "parecido_pct": 100,
+      "periodo": "09/2026",
+      "pasivo_patrimonio_x": 1.12,
+      "pasivo_activo_pct": 52.92
+     },
+     "buffett": {
+      "nota": "Buena",
+      "puntos": 3,
+      "criterios": {
+       "retorno": {
+        "estado": "falla",
+        "detalle": "ROE promedio 4,4% en 5 años (mínimo 15%)"
+       },
+       "estabilidad": {
+        "estado": "ok",
+        "detalle": "peor año 3,7% contra promedio 4,4% (mínimo: la mitad del promedio)"
+       },
+       "caja": {
+        "estado": "ok",
+        "detalle": "flujo de caja libre 2,82x la utilidad de 5 años (mínimo 0,7x)"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 1,12x (máximo 1,5x)"
+       }
+      },
+      "senal": "Razonable",
+      "margen_pct": -56.6,
+      "valor_conservador": 568.47,
+      "valor_base": 1193.78,
+      "oe_yield_pct": 6.39
+     },
+     "nivel": "No pasa",
+     "puntaje": 35.5,
+     "motivos": [
+      "DY 5,54% (dividendos pagados de 3 años según la CMF / capitalización, estimado) contra 8-9% de Vaca Lechera: bajo benchmark",
+      "5 años seguidos pagando dividendo",
+      "Puerta de calidad de Value Signal: aprobada",
+      "Lente Buffett: Buena (3 de 4)",
+      "Owner earnings: razonable (precio 57% sobre el valor conservador)"
+     ],
+     "alertas": [
+      "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)"
+     ],
      "motivo": "DY 5,54% bajo el benchmark de Vaca Lechera (8-9%)"
     },
     {
+     "mercado": "chile",
      "ticker": "SMU",
      "nombre": "SMU S.A.",
+     "sector": "Consumer Cyclical",
+     "moneda": "CLP",
+     "precio": 110.0,
      "dy_pct": 8.7,
-     "motivo": "BPA decreciente: -4,4% anual en 5 años; Endeudamiento 2,25x sobre el máximo de 1,50x"
+     "dy_fuente": "yahoo",
+     "dy_cmf_pct": 8.79,
+     "dy_yahoo_pct": 8.7,
+     "dy_umbral_pct": 8.0,
+     "benchmark": [
+      8.0,
+      9.0
+     ],
+     "evaluacion": "En rango",
+     "dy_detalle": {
+      "2023": 10.8641,
+      "2024": 9.076,
+      "2025": 8.7627
+     },
+     "dividendos_pagados_cmf_miles_clp": {
+      "2021": 57413560.0,
+      "2022": 97363504.0,
+      "2023": 62611871.0,
+      "2024": 52307143.0,
+      "2025": 50501127.0
+     },
+     "anos_pagando": 5,
+     "racha_sin_recorte": 1,
+     "liquidez_diaria_clp": 781035317,
+     "capitalizacion_clp": 627034750976.0,
+     "clasificacion": "VACA LECHERA",
+     "g_pct": 1.34,
+     "payout_pct": 82.4,
+     "roe_pct": 7.6,
+     "calidad": {
+      "aprobado": false,
+      "criterios": {
+       "bpa": {
+        "estado": "falla",
+        "detalle": "CAGR -4,4% anual en 5 años · 2 de 4 años al alza"
+       },
+       "deuda": {
+        "estado": "falla",
+        "detalle": "endeudamiento 2,25x pasivo / patrimonio (máximo 1,50x) · razón corriente 0,74"
+       },
+       "fcf": {
+        "estado": "ok",
+        "detalle": "FCF acumulado 2,47x la utilidad acumulada de 5 años (mínimo 0,70x)"
+       }
+      }
+     },
+     "cmf": {
+      "rut": "76012676",
+      "razon_social": "SMU S.A.",
+      "parecido_pct": 100,
+      "periodo": "09/2026",
+      "pasivo_patrimonio_x": 2.25,
+      "pasivo_activo_pct": 69.21
+     },
+     "buffett": {
+      "nota": "No califica",
+      "puntos": 2,
+      "criterios": {
+       "retorno": {
+        "estado": "falla",
+        "detalle": "ROE promedio 10,3% en 5 años (mínimo 15%)"
+       },
+       "estabilidad": {
+        "estado": "ok",
+        "detalle": "peor año 6,0% contra promedio 10,3% (mínimo: la mitad del promedio)"
+       },
+       "caja": {
+        "estado": "ok",
+        "detalle": "flujo de caja libre 2,47x la utilidad de 5 años (mínimo 0,7x)"
+       },
+       "deuda": {
+        "estado": "falla",
+        "detalle": "endeudamiento 2,25x (máximo 1,5x)"
+       }
+      },
+      "senal": "Con margen",
+      "margen_pct": 22.5,
+      "valor_conservador": 142.01,
+      "valor_base": 142.01,
+      "oe_yield_pct": 12.91
+     },
+     "nivel": "No pasa",
+     "puntaje": 49.4,
+     "motivos": [
+      "DY 8,70% (promedio 3 años, Yahoo) contra 8-9% de Vaca Lechera: en rango",
+      "5 años seguidos pagando dividendo",
+      "Puerta de calidad de Value Signal: con reparos",
+      "Lente Buffett: No califica (2 de 4)",
+      "Owner earnings: con margen (precio 22% bajo el valor conservador)"
+     ],
+     "alertas": [
+      "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",
+      "BPA decreciente: -4,4% anual en 5 años",
+      "Endeudamiento 2,25x (pasivo / patrimonio) sobre el máximo de 1,50x",
+      "Razón corriente 0,74 bajo 1,0: el pasivo corriente supera al activo corriente",
+      "Lo pagado en 12 meses es 25% menor que el año pasado"
+     ],
+     "motivo": "BPA decreciente: -4,4% anual en 5 años; Endeudamiento 2,25x (pasivo / patrimonio) sobre el máximo de 1,50x"
     },
     {
+     "mercado": "chile",
      "ticker": "CAP",
      "nombre": "CAP S.A.",
+     "sector": "Basic Materials",
+     "moneda": "CLP",
+     "precio": 3430.0,
      "dy_pct": 16.19,
+     "dy_fuente": "cmf",
+     "dy_cmf_pct": 16.19,
+     "dy_yahoo_pct": 41.79,
+     "dy_umbral_pct": 6.0,
+     "benchmark": [
+      6.0,
+      7.0
+     ],
+     "evaluacion": "Sobre benchmark",
+     "dy_detalle": {
+      "2021": 1781.614,
+      "2022": 2238.651,
+      "2023": 279.5162
+     },
+     "dividendos_pagados_cmf_miles_clp": {
+      "2021": 293825163.0,
+      "2022": 348172537.0,
+      "2023": 193726432.0,
+      "2024": 45113982.0,
+      "2025": 820745.0
+     },
+     "anos_pagando": 5,
+     "racha_sin_recorte": 0,
+     "liquidez_diaria_clp": 482951838,
+     "capitalizacion_clp": 493328203776.0,
+     "clasificacion": "CRECIMIENTO",
+     "g_pct": 127.32,
+     "payout_pct": 4638.3,
+     "roe_pct": -2.8,
+     "calidad": {
+      "aprobado": false,
+      "criterios": {
+       "bpa": {
+        "estado": "falla",
+        "detalle": "BPA negativo en el último cierre anual"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 0,99x pasivo / patrimonio (máximo 1,50x) · razón corriente 1,00"
+       },
+       "fcf": {
+        "estado": "ok",
+        "detalle": "FCF acumulado 4,51x la utilidad acumulada de 5 años (mínimo 0,70x)"
+       }
+      }
+     },
+     "cmf": {
+      "rut": "91297000",
+      "razon_social": "CAP S.A.",
+      "parecido_pct": 100,
+      "periodo": "09/2026",
+      "pasivo_patrimonio_x": 0.99,
+      "pasivo_activo_pct": 49.63
+     },
+     "buffett": {
+      "nota": "No califica",
+      "puntos": 2,
+      "criterios": {
+       "retorno": {
+        "estado": "falla",
+        "detalle": "ROE promedio 2,0% en 5 años (mínimo 15%)"
+       },
+       "estabilidad": {
+        "estado": "falla",
+        "detalle": "peor año -13,4% contra promedio 2,0% (mínimo: la mitad del promedio)"
+       },
+       "caja": {
+        "estado": "ok",
+        "detalle": "flujo de caja libre 4,51x la utilidad de 5 años (mínimo 0,7x)"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 0,99x (máximo 1,5x)"
+       }
+      },
+      "senal": "Razonable",
+      "margen_pct": 19.5,
+      "valor_conservador": 4259.73,
+      "valor_base": 4259.73,
+      "oe_yield_pct": 12.42
+     },
+     "nivel": "No pasa",
+     "puntaje": 68.0,
+     "motivos": [
+      "DY 16,19% (dividendos pagados de 3 años según la CMF / capitalización, estimado) contra 6-7% de Crecimiento: sobre benchmark",
+      "5 años seguidos pagando dividendo",
+      "Puerta de calidad de Value Signal: con reparos",
+      "Lente Buffett: No califica (2 de 4)",
+      "Owner earnings: razonable (precio 20% bajo el valor conservador)"
+     ],
+     "alertas": [
+      "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",
+      "Las fuentes no coinciden (CMF 16,19%, Yahoo 41,79%): se usa el menor; revisar con la Bolsa antes de decidir",
+      "BPA negativo en el último cierre anual"
+     ],
      "motivo": "BPA negativo en el último cierre anual"
     },
     {
+     "mercado": "chile",
      "ticker": "SONDA",
      "nombre": "Sonda S.A.",
+     "sector": "Technology",
+     "moneda": "CLP",
+     "precio": 250.0,
      "dy_pct": 5.87,
+     "dy_fuente": "yahoo",
+     "dy_cmf_pct": 6.46,
+     "dy_yahoo_pct": 5.87,
+     "dy_umbral_pct": 6.0,
+     "benchmark": [
+      6.0,
+      7.0
+     ],
+     "evaluacion": "Cerca",
+     "dy_detalle": {
+      "2023": 12.9543,
+      "2024": 14.455,
+      "2025": 16.6459
+     },
+     "dividendos_pagados_cmf_miles_clp": {
+      "2021": 26446838.0,
+      "2022": 7476412.0,
+      "2023": 21881901.0,
+      "2024": 13145270.0,
+      "2025": 14928080.0
+     },
+     "anos_pagando": 5,
+     "racha_sin_recorte": 3,
+     "liquidez_diaria_clp": 82418928,
+     "capitalizacion_clp": 257622835200.0,
+     "clasificacion": "DGI",
+     "g_pct": 1.17,
+     "payout_pct": 59.0,
+     "roe_pct": 2.9,
+     "calidad": {
+      "aprobado": false,
+      "criterios": {
+       "bpa": {
+        "estado": "falla",
+        "detalle": "CAGR -16,5% anual en 5 años · 2 de 4 años al alza"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 1,34x pasivo / patrimonio (máximo 1,50x) · razón corriente 1,52"
+       },
+       "fcf": {
+        "estado": "ok",
+        "detalle": "FCF acumulado 1,86x la utilidad acumulada de 5 años (mínimo 0,70x)"
+       }
+      }
+     },
+     "cmf": {
+      "rut": "83628100",
+      "razon_social": "SONDA S.A.",
+      "parecido_pct": 100,
+      "periodo": "09/2026",
+      "pasivo_patrimonio_x": 1.34,
+      "pasivo_activo_pct": 57.33
+     },
+     "buffett": {
+      "nota": "Buena",
+      "puntos": 3,
+      "criterios": {
+       "retorno": {
+        "estado": "falla",
+        "detalle": "ROE promedio 5,7% en 5 años (mínimo 15%)"
+       },
+       "estabilidad": {
+        "estado": "ok",
+        "detalle": "peor año 2,9% contra promedio 5,7% (mínimo: la mitad del promedio)"
+       },
+       "caja": {
+        "estado": "ok",
+        "detalle": "flujo de caja libre 1,86x la utilidad de 5 años (mínimo 0,7x)"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 1,34x (máximo 1,5x)"
+       }
+      },
+      "senal": "Razonable",
+      "margen_pct": 15.5,
+      "valor_conservador": 295.68,
+      "valor_base": 295.68,
+      "oe_yield_pct": 11.83
+     },
+     "nivel": "No pasa",
+     "puntaje": 44.4,
+     "motivos": [
+      "DY 5,87% (promedio 3 años, Yahoo) contra 6-7% de DGI: cerca",
+      "5 años seguidos pagando dividendo",
+      "Puerta de calidad de Value Signal: con reparos",
+      "Lente Buffett: Buena (3 de 4)",
+      "Owner earnings: razonable (precio 16% bajo el valor conservador)"
+     ],
+     "alertas": [
+      "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",
+      "BPA decreciente: -16,5% anual en 5 años",
+      "Lo pagado en 12 meses es 25% menor que el año pasado"
+     ],
      "motivo": "BPA decreciente: -16,5% anual en 5 años"
     },
     {
+     "mercado": "chile",
      "ticker": "WATTS",
      "nombre": "Watt's S.A.",
+     "sector": "Consumer Defensive",
+     "moneda": "CLP",
+     "precio": 591.85,
      "dy_pct": 5.63,
+     "dy_fuente": "yahoo",
+     "dy_cmf_pct": 8.57,
+     "dy_yahoo_pct": 5.63,
+     "dy_umbral_pct": 6.0,
+     "benchmark": [
+      6.0,
+      7.0
+     ],
+     "evaluacion": "Cerca",
+     "dy_detalle": {
+      "2023": 20.0,
+      "2024": 40.0,
+      "2025": 40.0
+     },
+     "dividendos_pagados_cmf_miles_clp": {
+      "2023": 16146865.0,
+      "2024": 15697024.0,
+      "2025": 16140219.0
+     },
+     "anos_pagando": 3,
+     "racha_sin_recorte": 2,
+     "liquidez_diaria_clp": 59057882,
+     "capitalizacion_clp": 186679754752.0,
+     "clasificacion": "DGI",
+     "g_pct": 2.24,
+     "payout_pct": 70.2,
+     "roe_pct": 7.5,
+     "calidad": {
+      "aprobado": false,
+      "criterios": {
+       "bpa": {
+        "estado": "falla",
+        "detalle": "CAGR +0,4% anual en 3 años · 1 de 2 años al alza — plano, no alcanza a ser creciente"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 1,13x pasivo / patrimonio (máximo 1,50x) · razón corriente 2,28"
+       },
+       "fcf": {
+        "estado": "ok",
+        "detalle": "FCF acumulado 2,06x la utilidad acumulada de 3 años (mínimo 0,70x)"
+       }
+      }
+     },
+     "cmf": {
+      "rut": "76455830",
+      "razon_social": "WATT´S S.A.",
+      "parecido_pct": 100,
+      "periodo": "09/2026",
+      "pasivo_patrimonio_x": 1.13,
+      "pasivo_activo_pct": 53.15
+     },
+     "buffett": {
+      "nota": "Buena",
+      "puntos": 3,
+      "criterios": {
+       "retorno": {
+        "estado": "falla",
+        "detalle": "ROE promedio 8,2% en 3 años (mínimo 15%)"
+       },
+       "estabilidad": {
+        "estado": "ok",
+        "detalle": "peor año 7,5% contra promedio 8,2% (mínimo: la mitad del promedio)"
+       },
+       "caja": {
+        "estado": "ok",
+        "detalle": "flujo de caja libre 2,06x la utilidad de 3 años (mínimo 0,7x)"
+       },
+       "deuda": {
+        "estado": "ok",
+        "detalle": "endeudamiento 1,13x (máximo 1,5x)"
+       }
+      },
+      "senal": "Razonable",
+      "margen_pct": 18.2,
+      "valor_conservador": 723.26,
+      "valor_base": 756.41,
+      "oe_yield_pct": 12.22
+     },
+     "nivel": "No pasa",
+     "puntaje": 40.4,
+     "motivos": [
+      "DY 5,63% (promedio 3 años, Yahoo) contra 6-7% de DGI: cerca",
+      "3 años seguidos pagando dividendo",
+      "Puerta de calidad de Value Signal: con reparos",
+      "Lente Buffett: Buena (3 de 4)",
+      "Owner earnings: razonable (precio 18% bajo el valor conservador)"
+     ],
+     "alertas": [
+      "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",
+      "Las fuentes no coinciden (CMF 8,57%, Yahoo 5,63%): se usa el menor; revisar con la Bolsa antes de decidir",
+      "BPA plano: 0,4% anual, no alcanza a ser creciente"
+     ],
      "motivo": "BPA plano: 0,4% anual, no alcanza a ser creciente"
     }
    ],
@@ -153,7 +941,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -216,7 +1004,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -279,7 +1067,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -344,7 +1132,7 @@
     "Payout 126%: reparte casi toda la utilidad"
    ],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -409,7 +1197,7 @@
     "Payout 97%: reparte casi toda la utilidad"
    ],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -472,7 +1260,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -509,7 +1297,7 @@
     "Renta con opciones: dividendo alto a cambio de limitar la subida"
    ],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -544,7 +1332,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -607,7 +1395,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -642,7 +1430,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -707,7 +1495,7 @@
     "Payout 110%: reparte casi toda la utilidad"
    ],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -770,7 +1558,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -833,7 +1621,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -868,7 +1656,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -903,7 +1691,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -938,7 +1726,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -1001,7 +1789,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -1038,7 +1826,7 @@
     "Renta con opciones: dividendo alto a cambio de limitar la subida"
    ],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -1101,7 +1889,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -1166,7 +1954,7 @@
     "Payout 90%: reparte casi toda la utilidad"
    ],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "usa",
@@ -1229,7 +2017,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -1264,7 +2052,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -1299,7 +2087,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -1334,7 +2122,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -1369,7 +2157,7 @@
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "etf",
@@ -1406,7 +2194,7 @@
     "Renta con opciones: dividendo alto a cambio de limitar la subida"
    ],
    "primera_vez": "2026-12-21",
-   "nueva": true
+   "nueva": false
   },
   {
    "mercado": "chile",
@@ -1415,10 +2203,10 @@
    "sector": "Industrials",
    "moneda": "CLP",
    "precio": 47.62,
-   "dy_pct": 42.88,
-   "dy_fuente": "cmf",
+   "dy_pct": 42.8,
+   "dy_fuente": "yahoo",
    "dy_cmf_pct": 42.88,
-   "dy_yahoo_pct": 42.96,
+   "dy_yahoo_pct": 42.8,
    "dy_umbral_pct": 8.0,
    "benchmark": [
     8.0,
@@ -1426,9 +2214,9 @@
    ],
    "evaluacion": "Sobre benchmark",
    "dy_detalle": {
-    "2023": 32.8153,
-    "2024": 16.9097,
-    "2025": 11.6412
+    "2023": 32.6882,
+    "2024": 16.8441,
+    "2025": 11.617
    },
    "dividendos_pagados_cmf_miles_clp": {
     "2021": 526793248.0,
@@ -1454,7 +2242,7 @@
      },
      "deuda": {
       "estado": "ok",
-      "detalle": "endeudamiento 0,01x (máximo 1,50x) · razón corriente 2,16"
+      "detalle": "endeudamiento 0,01x pasivo / patrimonio (máximo 1,50x) · razón corriente 2,16"
      },
      "fcf": {
       "estado": "ok",
@@ -1500,7 +2288,7 @@
    "nivel": "En observación",
    "puntaje": 82.5,
    "motivos": [
-    "DY 42,88% (dividendos pagados de 3 años según la CMF / capitalización, estimado) contra 8-9% de Vaca Lechera: sobre benchmark",
+    "DY 42,80% (promedio 3 años, Yahoo) contra 8-9% de Vaca Lechera: sobre benchmark",
     "5 años seguidos pagando dividendo",
     "Puerta de calidad de Value Signal: con reparos",
     "Lente Buffett: Buena (3 de 4)",
@@ -1508,7 +2296,8 @@
    ],
    "alertas": [
     "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",
-    "BPA decreciente: -48,5% anual en 5 años"
+    "BPA decreciente: -48,5% anual en 5 años",
+    "Lo pagado en 12 meses es 25% menor que el año pasado"
    ],
    "primera_vez": "2026-12-21",
    "nueva": false
@@ -2802,10 +3591,10 @@
    "sector": "Industrials",
    "moneda": "CLP",
    "precio": 142.48,
-   "dy_pct": 5.16,
+   "dy_pct": 5.14,
    "dy_fuente": "yahoo",
    "dy_cmf_pct": 8.65,
-   "dy_yahoo_pct": 5.16,
+   "dy_yahoo_pct": 5.14,
    "dy_umbral_pct": 6.0,
    "benchmark": [
     6.0,
@@ -2813,9 +3602,9 @@
    ],
    "evaluacion": "Cerca",
    "dy_detalle": {
-    "2023": 17.9086,
-    "2024": 2.0726,
-    "2025": 2.0726
+    "2023": 17.8392,
+    "2024": 2.0646,
+    "2025": 2.0646
    },
    "dividendos_pagados_cmf_miles_clp": {
     "2021": 40337949.0,
@@ -2841,7 +3630,7 @@
      },
      "deuda": {
       "estado": "ok",
-      "detalle": "endeudamiento 0,61x (máximo 1,50x) · razón corriente 2,79"
+      "detalle": "endeudamiento 0,61x pasivo / patrimonio (máximo 1,50x) · razón corriente 2,79"
      },
      "fcf": {
       "estado": "ok",
@@ -2885,9 +3674,9 @@
     "oe_yield_pct": 9.84
    },
    "nivel": "En observación",
-   "puntaje": 31.0,
+   "puntaje": 30.8,
    "motivos": [
-    "DY 5,16% (promedio 3 años, Yahoo) contra 6-7% de DGI: cerca",
+    "DY 5,14% (promedio 3 años, Yahoo) contra 6-7% de DGI: cerca",
     "5 años seguidos pagando dividendo",
     "Puerta de calidad de Value Signal: aprobada",
     "Lente Buffett: No califica (2 de 4)",
@@ -2895,11 +3684,12 @@
    ],
    "alertas": [
     "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",
-    "Las fuentes no coinciden (CMF 8,65%, Yahoo 5,16%): se usa el menor; revisar con la Bolsa antes de decidir",
+    "Las fuentes no coinciden (CMF 8,65%, Yahoo 5,14%): se usa el menor; revisar con la Bolsa antes de decidir",
     "Lo pagado en 12 meses es 25% menor que el año pasado"
    ],
    "primera_vez": "2026-12-21",
    "nueva": false
   }
- ]
+ ],
+ "repaso_solo": "chile"
 }
