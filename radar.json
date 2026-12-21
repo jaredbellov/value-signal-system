@@ -86,7 +86,7 @@
   }
  },
  "metodo": {
-  "chile": "DY = el menor entre (a) dividendos pagados en los últimos 3 cierres anuales según el estado de flujos de la CMF. ajustados por la parte de la controladora. sobre la capitalización bursátil. y (b) el promedio de 3 años de dividendos de Yahoo sobre el precio. Bancos: la CMF no los trae en ese archivo y Yahoo tiene huecos en sus dividendos. así que el radar no los evalúa bien. Benchmark por clasificación G = ROE x (1 - payout): DGI 6-7%. Vaca Lechera 8-9%; Crecimiento usa el de DGI. Calidad con la misma puerta de Value Signal sobre los estados de la CMF y la Lente Buffett. Liquidez mínima: 30.000.000 CLP transados al día (promedio 60 días).",
+  "chile": "DY = el menor entre (a) dividendos pagados en los últimos 3 cierres anuales según el estado de flujos de la CMF, ajustados por la parte de la controladora, sobre la capitalización bursátil, y (b) el promedio de 3 años de dividendos de Yahoo sobre el precio. Bancos: la CMF no los trae en ese archivo y Yahoo tiene huecos en sus dividendos, así que el radar no los evalúa bien. Benchmark por clasificación G = ROE x (1 - payout): DGI 6-7%. Vaca Lechera 8-9%; Crecimiento usa el de DGI. Calidad con la misma puerta de Value Signal sobre los estados de la CMF y la Lente Buffett. Liquidez mínima: 30.000.000 CLP transados al día (promedio 60 días).",
   "usa": "DY = promedio 3 años completos / precio. Mínimo: el DY de 12 meses de SCHD. Sin recortes del dividendo en 5 años y Lente Buffett 'Negocio Buffett' o 'Buena'.",
   "etf": "Mismo score 0-100 de tus ETFs de dividendos. Candidata: zona Atractivo u Oportunidad, dividendo que no cae y DY de 12 meses al menos igual al de SCHD.",
   "puntaje_acciones": "Orden del radar (0-100): DY sobre el mínimo hasta 40, calidad Buffett hasta 30, años de dividendo hasta 15, margen de seguridad hasta 15."
@@ -149,7 +149,7 @@
     "DY 5,24% (promedio 3 años) contra 3,09% de SCHD",
     "10+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: razonable, margen -59,4%"
+    "Owner earnings: razonable (precio 59% sobre el valor conservador)"
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
@@ -212,7 +212,7 @@
     "DY 5,33% (promedio 3 años) contra 3,09% de SCHD",
     "5 años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: con margen, margen 59,7%"
+    "Owner earnings: con margen (precio 60% bajo el valor conservador)"
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
@@ -275,7 +275,7 @@
     "DY 4,73% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: sin margen, margen -11,2%"
+    "Owner earnings: sin margen (precio 11% sobre el valor conservador)"
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
@@ -338,7 +338,7 @@
     "DY 5,93% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen, margen -47,0%"
+    "Owner earnings: sin margen (precio 47% sobre el valor conservador)"
    ],
    "alertas": [
     "Payout 126%: reparte casi toda la utilidad"
@@ -403,7 +403,7 @@
     "DY 4,75% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen, margen -65,2%"
+    "Owner earnings: sin margen (precio 65% sobre el valor conservador)"
    ],
    "alertas": [
     "Payout 97%: reparte casi toda la utilidad"
@@ -468,7 +468,7 @@
     "DY 3,67% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: con margen, margen 29,2%"
+    "Owner earnings: con margen (precio 29% bajo el valor conservador)"
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
@@ -603,7 +603,7 @@
     "DY 4,47% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen, margen -23,2%"
+    "Owner earnings: sin margen (precio 23% sobre el valor conservador)"
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
@@ -701,7 +701,7 @@
     "DY 3,88% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: sin margen, margen -106,1%"
+    "Owner earnings: sin margen (precio 106% sobre el valor conservador)"
    ],
    "alertas": [
     "Payout 110%: reparte casi toda la utilidad"
@@ -766,7 +766,7 @@
     "DY 3,29% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: razonable, margen -92,5%"
+    "Owner earnings: razonable (precio 92% sobre el valor conservador)"
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
@@ -829,7 +829,7 @@
     "DY 3,74% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: razonable, margen 6,0%"
+    "Owner earnings: razonable (precio 6% bajo el valor conservador)"
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
@@ -997,7 +997,7 @@
     "DY 3,57% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: razonable, margen -45,8%"
+    "Owner earnings: razonable (precio 46% sobre el valor conservador)"
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
@@ -1097,7 +1097,7 @@
     "DY 3,99% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen, margen -0,0%"
+    "Owner earnings: sin margen (precio -0% bajo el valor conservador)"
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
@@ -1160,7 +1160,7 @@
     "DY 3,49% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: sin margen, margen -134,3%"
+    "Owner earnings: sin margen (precio 134% sobre el valor conservador)"
    ],
    "alertas": [
     "Payout 90%: reparte casi toda la utilidad"
@@ -1225,7 +1225,7 @@
     "DY 3,91% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen, margen -90,2%"
+    "Owner earnings: sin margen (precio 90% sobre el valor conservador)"
    ],
    "alertas": [],
    "primera_vez": "2026-12-21",
@@ -1504,7 +1504,7 @@
     "5 años seguidos pagando dividendo",
     "Puerta de calidad de Value Signal: con reparos",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: con margen, margen 79,7%"
+    "Owner earnings: con margen (precio 80% bajo el valor conservador)"
    ],
    "alertas": [
     "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",
@@ -1718,7 +1718,7 @@
     "DY 2,81% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: con margen, margen 40,0%"
+    "Owner earnings: con margen (precio 40% bajo el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,28 puntos"
@@ -1960,7 +1960,7 @@
     "DY 2,98% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: razonable, margen -29,0%"
+    "Owner earnings: razonable (precio 29% sobre el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,11 puntos"
@@ -2060,7 +2060,7 @@
     "DY 2,97% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: razonable, margen -10,2%"
+    "Owner earnings: razonable (precio 10% sobre el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,12 puntos"
@@ -2125,7 +2125,7 @@
     "DY 2,96% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: razonable, margen 10,4%"
+    "Owner earnings: razonable (precio 10% bajo el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,13 puntos"
@@ -2190,7 +2190,7 @@
     "DY 2,94% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: razonable, margen 5,0%"
+    "Owner earnings: razonable (precio 5% bajo el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,15 puntos"
@@ -2255,7 +2255,7 @@
     "DY 2,54% (promedio 3 años) contra 3,09% de SCHD",
     "8 años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: razonable, margen -84,1%"
+    "Owner earnings: razonable (precio 84% sobre el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,55 puntos"
@@ -2320,7 +2320,7 @@
     "DY 2,89% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: sin margen, margen -70,4%"
+    "Owner earnings: sin margen (precio 70% sobre el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,20 puntos"
@@ -2527,7 +2527,7 @@
     "DY 2,96% (promedio 3 años) contra 3,09% de SCHD",
     "10+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen, margen -219,5%"
+    "Owner earnings: sin margen (precio 220% sobre el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,13 puntos"
@@ -2592,7 +2592,7 @@
     "DY 2,48% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: razonable, margen -48,0%"
+    "Owner earnings: razonable (precio 48% sobre el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,61 puntos"
@@ -2657,7 +2657,7 @@
     "DY 2,88% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen, margen -57,7%"
+    "Owner earnings: sin margen (precio 58% sobre el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,21 puntos"
@@ -2722,7 +2722,7 @@
     "DY 2,67% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen, margen -126,5%"
+    "Owner earnings: sin margen (precio 126% sobre el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,42 puntos"
@@ -2787,7 +2787,7 @@
     "DY 2,49% (promedio 3 años) contra 3,09% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen, margen -76,5%"
+    "Owner earnings: sin margen (precio 76% sobre el valor conservador)"
    ],
    "alertas": [
     "DY bajo el mínimo: le faltan 0,60 puntos"
@@ -2891,7 +2891,7 @@
     "5 años seguidos pagando dividendo",
     "Puerta de calidad de Value Signal: aprobada",
     "Lente Buffett: No califica (2 de 4)",
-    "Owner earnings: razonable, margen -1,6%"
+    "Owner earnings: razonable (precio 2% sobre el valor conservador)"
    ],
    "alertas": [
     "El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)",

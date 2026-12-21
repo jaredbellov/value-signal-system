@@ -298,6 +298,15 @@ def resumen_buffett(lente):
     }
 
 
+def texto_owner(b):
+    t = f"Owner earnings: {b['senal'].lower()}"
+    m = b.get("margen_pct")
+    if m is not None:
+        t += (f" (precio {_fmt(-m, 0)}% sobre el valor conservador)" if m < 0
+              else f" (precio {_fmt(m, 0)}% bajo el valor conservador)")
+    return t
+
+
 def _fmt(v, d=1):
     if v is None:
         return "s/d"
@@ -504,8 +513,7 @@ def radar_usa(excluir):
                 f"Lente Buffett: {nota} ({b['puntos']} de 4)",
             ]
             if b["senal"]:
-                motivos.append(f"Owner earnings: {b['senal'].lower()}"
-                               + (f", margen {_fmt(b['margen_pct'])}%" if b["margen_pct"] is not None else ""))
+                motivos.append(texto_owner(b))
             alertas = []
             if not dy_ok:
                 alertas.append(f"DY bajo el mínimo: le faltan {_fmt(umbral - h['dy_pct'], 2)} puntos")
@@ -835,8 +843,7 @@ def radar_chile(excluir):
                 if b["nota"]:
                     motivos.append(f"Lente Buffett: {b['nota']} ({b['puntos']} de 4)")
             if b["senal"]:
-                motivos.append(f"Owner earnings: {b['senal'].lower()}"
-                               + (f", margen {_fmt(b['margen_pct'])}%" if b["margen_pct"] is not None else ""))
+                motivos.append(texto_owner(b))
             alertas = ["El DY incluye dividendos adicionales y eventuales (Value Signal usa solo definitivos y provisorios)"]
             if x["dy_cmf"] is not None and x["dy_yahoo"] is not None and abs(x["dy_cmf"] - x["dy_yahoo"]) > 1.5:
                 alertas.append(f"Las fuentes no coinciden (CMF {_fmt(x['dy_cmf'], 2)}%, Yahoo {_fmt(x['dy_yahoo'], 2)}%): "
@@ -948,7 +955,8 @@ def main():
                       "ese archivo y Yahoo tiene huecos en sus dividendos, así que el radar no los evalúa bien. Benchmark por clasificación "
                       "G = ROE x (1 - payout): DGI 6-7%, Vaca Lechera 8-9%; Crecimiento usa el de DGI. "
                       "Calidad con la misma puerta de Value Signal sobre los estados de la CMF y la Lente Buffett. "
-                      f"Liquidez mínima: {LIQ_MIN_CLP:,.0f} CLP transados al día (promedio 60 días).".replace(",", ".")),
+                      "Liquidez mínima: " + f"{LIQ_MIN_CLP:,.0f}".replace(",", ".")
+                      + " CLP transados al día (promedio 60 días)."),
             "usa": (f"DY = promedio 3 años completos / precio. Mínimo: el DY de 12 meses de SCHD. "
                     f"Sin recortes del dividendo en {USA_RACHA_MIN} años y Lente Buffett 'Negocio Buffett' o 'Buena'."),
             "etf": ("Mismo score 0-100 de tus ETFs de dividendos. Candidata: zona Atractivo u Oportunidad, "
