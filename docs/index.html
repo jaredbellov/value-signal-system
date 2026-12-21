@@ -452,6 +452,9 @@ main{padding:26px 0 70px;min-height:60vh}
 .rd-m b{font-family:var(--f-mono);color:var(--tx);font-size:13.5px}
 .rd-why{margin:8px 0 0;padding-left:17px;font-size:12px;line-height:1.5;color:var(--tx-2)}
 .rd-why li{margin:2px 0;overflow-wrap:anywhere}
+.rd-b.no{border-color:var(--z-caro-bd);color:var(--z-caro)}
+.rd-mot{margin-top:6px;font-size:12px;line-height:1.45;color:var(--z-caro)}
+.rd-cl .cl-id .t{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .rd-al{margin-top:7px;font-size:11.5px;line-height:1.45;color:var(--amber)}
 .rd-al div{margin:2px 0;overflow-wrap:anywhere}
 .rd-met{font-size:12.5px;line-height:1.6;color:var(--tx-2)}
@@ -3464,8 +3467,9 @@ function selFiltrar(key, j){
 function selAplicarTodo(){ for(const k of Object.keys(VS.raw)) VS.data[k] = selFiltrar(k, VS.raw[k]); }
 function desfijar(k){ selCambiar(s=>{ if(!s.pozo.includes(k)) s.pozo.push(k); }); }
 function fijar(k){ selCambiar(s=>{ s.pozo = s.pozo.filter(x=>x!==k); }); }
-function agregarRadar(mercado, ticker){
-  const el = document.getElementById("rdDest"); const pestana = el ? el.value : ({etf:"etfs"}[mercado]||mercado);
+function agregarRadar(mercado, ticker, dest){
+  const el = dest ? null : document.getElementById("rdDest");
+  const pestana = dest || (el ? el.value : ({etf:"etfs"}[mercado]||mercado));
   selCambiar(s=>{ s.agregadas = s.agregadas.filter(x=>!(x.mercado===mercado && x.ticker===ticker));
     s.agregadas.push({mercado, ticker, pestana, desde:new Date().toISOString().slice(0,10)}); });
 }
@@ -3492,13 +3496,16 @@ function agregadaDato(x){
   const seg = (VS.seg&&VS.seg.items)||[], rad = (VS.radar&&VS.radar.candidatas)||[];
   return seg.find(r=>r.mercado===x.mercado && r.ticker===x.ticker)
       || rad.find(r=>r.mercado===x.mercado && r.ticker===x.ticker)
+      || rdDescartes().find(r=>r.ticker===x.ticker && x.mercado==="chile")
       || {mercado:x.mercado, ticker:x.ticker, nombre:"", nivel:"Pendiente", motivos:["Se evalúa en la próxima revisión diaria."], alertas:[]};
 }
 function agregadasDe(pestana){ return selActual().agregadas.filter(x=>x.pestana===pestana).map(x=>Object.assign({}, agregadaDato(x), {pestana:x.pestana})); }
 function agregadasBlock(pestana){
   const ag = agregadasDe(pestana); if(!ag.length) return "";
+  const ch = ag.filter(x=>x.mercado==="chile"), ot = ag.filter(x=>x.mercado!=="chile");
   return sectionTitle("Agregadas desde el Radar", ag.length, "se evalúan cada día con los mismos umbrales del Radar")
-    + `<div class="rd-grid">${ag.map(x=>rdCard(x)).join("")}</div>`;
+    + (ch.length?`<div class="grid rows2">${ch.map(rdClRow).join("")}</div>`:"")
+    + (ot.length?`<div class="rd-grid"${ch.length?' style="margin-top:12px"':""}>${ot.map(x=>rdCard(x)).join("")}</div>`:"");
 }
 function renderPozo(){
   const pz = selActual().pozo;
@@ -3561,7 +3568,7 @@ function rdCard(x){
       ${b.nota?`<span>Buffett <b style="color:${BUF_NOTA_COLOR[b.nota]||'var(--tx)'}">${esc(b.nota)}</b></span>`:""}
       ${b.senal?`<span>Valor <b style="color:${BUF_COLOR[b.senal]||'var(--tx)'}">${esc(b.senal)}</b></span>`:""}`;
   }
-  const sub = [x.nombre, x.sector, m.l].filter(Boolean).map(esc).join(" · ");
+  const sub = [x.nombre, RD_SECTOR[x.sector]||x.sector, m.l].filter(Boolean).map(esc).join(" · ");
   return `<div class="rd-card ${cand?'cand':''}" onclick="go('radar','${jsq(x.mercado+":"+x.ticker)}')">
     <div class="rd-top">
       <div class="rd-id"><div class="t">${m.f()}${esc(x.ticker)} ${badges}</div><div class="s">${sub} · ${esc(rdMoney(x))}</div></div>
@@ -3572,10 +3579,54 @@ function rdCard(x){
     ${(x.alertas||[]).length?`<div class="rd-al">${x.alertas.map(t=>`<div>⚠ ${esc(t)}</div>`).join("")}</div>`:""}
   </div>`;
 }
+/* chilenas que no pasaron: radar.py las guarda completas en secciones.chile.descartes */
+function rdDescartes(){
+  const d = (((VS.radar||{}).secciones||{}).chile||{}).descartes || [];
+  return d.map(x=>Object.assign({mercado:"chile", nivel:"No pasa"}, x));
+}
+const RD_SECTOR = {"Industrials":"Industrial","Utilities":"Servicios básicos","Basic Materials":"Materiales",
+  "Consumer Defensive":"Consumo básico","Consumer Cyclical":"Consumo discrecional","Financial Services":"Servicios financieros",
+  "Real Estate":"Inmobiliario","Energy":"Energía","Technology":"Tecnología","Communication Services":"Comunicaciones","Healthcare":"Salud"};
+const RD_CLASIF = {"DGI":"DGI","VACA LECHERA":"Vaca Lechera","CRECIMIENTO":"Crecimiento"};
+const RD_EMOJI = {"Sobre benchmark":"🟢","En rango":"🟡","Cerca":"🟠","Bajo benchmark":"🔴"};
+/* fila de accion chilena del Radar, con el mismo formato de la pestaña Chile */
+function rdClRow(x){
+  const st = x.evaluacion||"", bm = x.benchmark||[];
+  const pp = (x.dy_pct!=null && bm[1]!=null) ? x.dy_pct - bm[1] : null;
+  const cand = x.nivel==="Candidata";
+  const ag = selActual().agregadas.find(a=>a.mercado==="chile" && a.ticker===x.ticker);
+  const b = x.buffett||{};
+  const sector = RD_SECTOR[x.sector]||x.sector||"";
+  const clas = RD_CLASIF[x.clasificacion]||x.clasificacion||"";
+  const badges = [
+    ag ? `<span class="rd-b new">En ${esc(SEL_PESTANAS[ag.pestana]||ag.pestana)}</span>` : (x.nueva ? `<span class="rd-b new">Nueva</span>` : ""),
+    cand ? "" : `<span class="rd-b ${x.nivel==="No pasa"||x.nivel==="No cumple"?"no":"obs"}">${esc(x.nivel||"En observación")}</span>`,
+    x.sin_actualizar ? `<span class="rd-b old">De la revisión anterior</span>` : "",
+  ].join(" ");
+  const k = "chile:"+x.ticker;
+  const pin = ag
+    ? `<button class="pin-b" title="Sacarla de ${esc(SEL_PESTANAS[ag.pestana]||ag.pestana)}" onclick="event.stopPropagation();quitarAgregada('chile','${jsq(x.ticker)}')">📌 Desfijar</button>`
+    : `<button class="pin-b on" title="Fijarla en la pestaña Chile" onclick="event.stopPropagation();agregarRadar('chile','${jsq(x.ticker)}','chile')">📌 Fijar en Chile</button>`;
+  const motivo = x.motivo || (x.nivel==="No cumple" ? (x.alertas||[])[0] || "" : "");
+  return `<div class="cl-row rd-cl ${cand?'opp':''}" onclick="go('radar','${jsq(k)}')">
+    <div class="cl-id"><div class="t">${esc(x.ticker)} ${badges}</div><div class="s">${esc(x.nombre||"")}${sector?` · ${esc(sector)}`:""}${x.precio!=null?` · ${esc(rdMoney(x))}`:""}</div></div>
+    <div class="cl-dy"><div class="v" style="color:${st==="Sobre benchmark"?'var(--z-opp)':'var(--tx)'}">${fmt.pct(x.dy_pct)}</div><div class="l">DY 3 años</div></div>
+    <div class="cl-bm">
+      ${bm.length===2 ? `<div>Benchmark ${esc(clas)}: <span class="num">${fmt.num(bm[0],1)}–${fmt.num(bm[1],1)}%</span>
+        · <span class="pp ${pp>=0?'pos':'neg'}">${fmt.pp(pp)} vs máx</span> ${RD_EMOJI[st]||""}</div>
+      <div class="bar">${benchBar(x.dy_pct||0, bm[0], bm[1], st)}</div>` : `<div class="dim">Benchmark sin calcular en esta revisión</div>`}
+      ${b.nota?`<div style="font-size:12px;margin-top:3px" class="dim">🏰 Lente Buffett: <span style="color:${BUF_NOTA_COLOR[b.nota]||'var(--tx)'}">${esc(b.nota)}</span>${b.senal?` · <span style="color:${BUF_COLOR[b.senal]||'var(--tx)'}">${esc(b.senal)}</span>`:""}</div>`:""}
+      ${motivo?`<div class="rd-mot">🚩 ${x.motivo?"No pasó: ":""}${esc(motivo)}</div>`:""}
+    </div>
+    <div class="right"><span class="pill-link">Ver detalle ›</span>${pin}</div>
+  </div>`;
+}
 function rdBuscar(key){
   const i = key.indexOf(":"); const m = key.slice(0,i), t = key.slice(i+1);
   const seg = (VS.seg&&VS.seg.items)||[], rad = (VS.radar&&VS.radar.candidatas)||[];
-  return rad.find(r=>r.mercado===m && r.ticker===t) || seg.find(r=>r.mercado===m && r.ticker===t) || null;
+  return rad.find(r=>r.mercado===m && r.ticker===t)
+      || (m==="chile" ? rdDescartes().find(r=>r.ticker===t) : null)
+      || seg.find(r=>r.mercado===m && r.ticker===t) || null;
 }
 function rdKV(k, v){ return v==null||v===""||v==="—" ? "" : `<div class="kv"><span class="k">${esc(k)}</span><span class="v">${v}</span></div>`; }
 function renderRadarDetail(key){
@@ -3630,13 +3681,14 @@ function renderRadarDetail(key){
       ${crit?`<div style="margin-top:12px"><b>Lente Buffett</b>${crit}</div>`:""}
       </div>`;
   }
-  const sub = [x.nombre, x.sector, m.l].filter(Boolean).join(" · ");
+  const sub = [x.nombre, RD_SECTOR[x.sector]||x.sector, m.l].filter(Boolean).join(" · ");
   return back + viewHead("📡", x.ticker, `<span class="stamp">${esc(x.nivel||"")}</span>`, sub) + `
     <div class="panel">
       <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
         <div><div class="price">${esc(rdMoney(x))}</div></div>
         <div style="text-align:right"><div class="score-num" style="font-size:34px">${fmt.num(x.puntaje,0)}</div><div class="mult">${x.mercado==="etf"?"score":"puntaje del radar"}</div></div>
       </div>
+      ${x.motivo?`<div class="rd-mot" style="font-size:13px">🚩 No pasó: ${esc(x.motivo)}</div>`:""}
       <ul class="rd-why">${(x.motivos||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
       ${(x.alertas||[]).length?`<div class="rd-al">${x.alertas.map(t=>`<div>⚠ ${esc(t)}</div>`).join("")}</div>`:""}
       ${accion}
@@ -3656,6 +3708,8 @@ function renderRadar(param){
   const f = VS.radarFiltro;
   const deMercado = todas.filter(x=>f==="todas"||x.mercado===f);
   const vis = deMercado.filter(x=>VS.radarObs || x.nivel==="Candidata");
+  const visCh = vis.filter(x=>x.mercado==="chile"), visOt = vis.filter(x=>x.mercado!=="chile");
+  const desc = rdDescartes();
   const nC = todas.filter(x=>x.nivel==="Candidata").length;
   const nN = todas.filter(x=>x.nueva).length;
   const cuenta = k=>todas.filter(x=>x.mercado===k && x.nivel==="Candidata").length;
@@ -3677,9 +3731,11 @@ function renderRadar(param){
     ${fallas.length?`<div class="err-box"><span class="msg">⚠️ En esta revisión no se pudo leer ${esc(fallas.join(", "))}: se muestran sus candidatas de la revisión anterior.</span></div>`:""}
     <div class="rd-bar">${btn("todas","Todas")}${btn("chile","Chile")}${btn("usa","EE. UU.")}${btn("etf","ETFs")}
       <button class="rd-f ${VS.radarObs?'on':''}" onclick="radarObs()">${VS.radarObs?"Ocultar":"Ver"} en observación (${deMercado.length - deMercado.filter(x=>x.nivel==="Candidata").length})</button></div>
-    ${vis.length?`<div class="rd-grid">${vis.map(rdCard).join("")}</div>`:`<div class="empty">Nada en este filtro por ahora. El radar vuelve a revisar el sábado.</div>`}
-    ${(f==="chile"||f==="todas") && S.chile && (S.chile.descartes||[]).length ? `<details class="panel rd-met" style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Acciones chilenas con buen DY que no pasaron (${S.chile.descartes.length})</summary>
-      <div style="margin-top:8px">${S.chile.descartes.map(d=>`<div style="margin:5px 0"><b>${esc(d.ticker)}</b> · DY ${fmt.pct(d.dy_pct,2)} · <span class="dim">${esc(d.motivo||"")}</span></div>`).join("")}</div></details>` : ""}
+    ${visOt.length?`<div class="rd-grid">${visOt.map(rdCard).join("")}</div>`:""}
+    ${visCh.length?sectionTitle("Acciones chilenas", visCh.length)+`<div class="grid rows2">${visCh.map(rdClRow).join("")}</div>`:""}
+    ${!vis.length?`<div class="empty">${f==="chile"?"Ninguna acción chilena es candidata esta semana.":"Nada en este filtro por ahora."} El radar vuelve a revisar el sábado.</div>`:""}
+    ${(f==="chile"||f==="todas") && desc.length ? sectionTitle("Acciones chilenas con buen DY que no pasaron", desc.length, "tócala para ver el detalle; puedes fijarla en Chile igual")
+      + `<div class="grid rows2">${desc.map(rdClRow).join("")}</div>` : ""}
     ${sectionTitle("Cómo se arma el radar")}
     <div class="panel rd-met">
       ${uni.length?`<p>${uni.join(" ")}</p>`:""}
