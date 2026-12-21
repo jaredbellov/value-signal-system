@@ -917,6 +917,11 @@ def radar_chile(excluir):
                 item["motivo"] = motivo_descarte
                 descartes.append(item)
                 continue
+            if nivel == "No cumple":
+                # agregadas que hoy no cumplen: el motivo se ve en su tarjeta
+                item["motivo"] = (f"DY {_fmt(dy, 2)}% bajo el benchmark de {CLASIF_TXT.get(clasif, clasif)} "
+                                  f"({_fmt(bmin, 0)}-{_fmt(bmax, 0)}%)" if status == "Bajo benchmark"
+                                  else "; ".join((reparos or faltantes)[:2]) or "puerta de calidad con reparos")
             cands.append(item)
             log.info(f"  {tk}: {nivel} DY {dy} {status} calidad={aprobado} rep={reparos} falt={faltantes} buffett={b['nota']}")
         except Exception as e:
