@@ -1026,11 +1026,13 @@ def main():
     nuevas = []
     for x in todas:
         k = (x["mercado"], x["ticker"])
-        x["primera_vez"] = (antes.get(k) or {}).get("primera_vez") or hoy
+        prev = antes.get(k) or {}
+        prev_nueva = bool(prev.get("nueva"))   # leer antes de escribir: puede ser el mismo objeto
+        x["primera_vez"] = prev.get("primera_vez") or hoy
         x["nueva"] = x["nivel"] == "Candidata" and k not in previas_cand
         if solo:
             # repaso de una sola seccion: no cambia que es nuevo ni el aviso semanal
-            x["nueva"] = bool((antes.get(k) or {}).get("nueva")) and x["nivel"] == "Candidata"
+            x["nueva"] = prev_nueva and x["nivel"] == "Candidata"
             continue
         if x["nueva"]:
             nuevas.append({"mercado": x["mercado"], "ticker": x["ticker"], "nombre": x["nombre"],
