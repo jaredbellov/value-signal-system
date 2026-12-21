@@ -559,7 +559,8 @@
         "razon_endeudamiento_pct": 49.2,
         "razon_corriente": 2.06,
         "capital_trabajo": 30862666.0,
-        "patrimonio_total": 71913379.0
+        "patrimonio_total": 71913379.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -1029,7 +1030,53 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-21T18:05:18.583998"
+      "_fecha_dato": "2026-12-21T18:05:18.583998",
+      "buffett": {
+        "calidad": {
+          "nota": "Negocio Buffett",
+          "puntos": 4,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "ok",
+              "detalle": "ROE promedio 32,3% en 5 años (mínimo 15%)",
+              "valor": 32.3
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 28,8% contra promedio 32,3% (mínimo: la mitad del promedio)",
+              "valor": 28.8
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 1,02x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 1.02
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,97x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 80.5366,
+          "oe_yield_pct": 8.22,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 805.37,
+          "valor_base": 1691.27,
+          "precio_con_margen": 644.29,
+          "margen_pct": -21.7,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "PEHUENCHE",
@@ -1073,7 +1120,8 @@
         "razon_endeudamiento_pct": 39.15,
         "razon_corriente": 1.26,
         "capital_trabajo": 14555.0,
-        "patrimonio_total": 136833.0
+        "patrimonio_total": 136833.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -1543,7 +1591,53 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-21T18:05:51.801120"
+      "_fecha_dato": "2026-12-21T18:05:51.801120",
+      "buffett": {
+        "calidad": {
+          "nota": "Negocio Buffett",
+          "puntos": 4,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "ok",
+              "detalle": "ROE promedio 92,1% en 5 años (mínimo 15%)",
+              "valor": 92.1
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 72,2% contra promedio 92,1% (mínimo: la mitad del promedio)",
+              "valor": 72.2
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 1,35x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 1.35
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,64x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 237.5675,
+          "oe_yield_pct": 8.93,
+          "r_pct": 10.0,
+          "g_base_pct": 4.7,
+          "valor_conservador": 2375.68,
+          "valor_base": 4693.08,
+          "precio_con_margen": 1900.54,
+          "margen_pct": -12.0,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "TRICAHUE",
@@ -1586,7 +1680,8 @@
         "razon_endeudamiento_pct": 19.61,
         "razon_corriente": 1.72,
         "capital_trabajo": 20511.0,
-        "patrimonio_total": 38698830.0
+        "patrimonio_total": 38698830.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -2054,7 +2149,53 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-21T18:06:24.627967"
+      "_fecha_dato": "2026-12-21T18:06:24.627967",
+      "buffett": {
+        "calidad": {
+          "nota": "No califica",
+          "puntos": 2,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 13,3% en 5 años (mínimo 15%)",
+              "valor": 13.3
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 7,8% contra promedio 13,3% (mínimo: la mitad del promedio)",
+              "valor": 7.8
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "falla",
+              "detalle": "flujo de caja libre -0,05x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": -0.05
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,24x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": -5.6621,
+          "oe_yield_pct": -0.4,
+          "r_pct": 10.0,
+          "g_base_pct": 4.1,
+          "valor_conservador": null,
+          "valor_base": null,
+          "precio_con_margen": null,
+          "margen_pct": null,
+          "senal": "Sin owner earnings"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "COLBUN",
@@ -2098,7 +2239,8 @@
         "razon_endeudamiento_pct": 52.5,
         "razon_corriente": 3.85,
         "capital_trabajo": 941439.0,
-        "patrimonio_total": 3384351.0
+        "patrimonio_total": 3384351.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -2614,7 +2756,8 @@
         "razon_endeudamiento_pct": 35.86,
         "razon_corriente": 1.23,
         "capital_trabajo": 286328.0,
-        "patrimonio_total": 2944339.0
+        "patrimonio_total": 2944339.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -3129,7 +3272,8 @@
         "razon_endeudamiento_pct": 66.53,
         "razon_corriente": 1.71,
         "capital_trabajo": 112053543.0,
-        "patrimonio_total": 302226445.0
+        "patrimonio_total": 302226445.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -3645,7 +3789,8 @@
         "razon_endeudamiento_pct": 41.32,
         "razon_corriente": 2.2,
         "capital_trabajo": 278598369.0,
-        "patrimonio_total": 1733594828.0
+        "patrimonio_total": 1733594828.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -4159,7 +4304,8 @@
         "razon_endeudamiento_pct": 50.85,
         "razon_corriente": 1.97,
         "capital_trabajo": 61693.0,
-        "patrimonio_total": 67008.0
+        "patrimonio_total": 67008.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -4675,7 +4821,8 @@
         "razon_endeudamiento_pct": 76.3,
         "razon_corriente": 3.1,
         "capital_trabajo": 2170223408.0,
-        "patrimonio_total": 16648555565.0
+        "patrimonio_total": 16648555565.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -5193,7 +5340,8 @@
         "razon_endeudamiento_pct": 34.43,
         "razon_corriente": 0.86,
         "capital_trabajo": -19283914.0,
-        "patrimonio_total": 3286414900.0
+        "patrimonio_total": 3286414900.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -5709,7 +5857,8 @@
         "razon_endeudamiento_pct": 46.81,
         "razon_corriente": 0.84,
         "capital_trabajo": -1330645.0,
-        "patrimonio_total": 20470015.0
+        "patrimonio_total": 20470015.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -6217,7 +6366,8 @@
         "razon_endeudamiento_pct": 57.4,
         "razon_corriente": 1.2,
         "capital_trabajo": 51914987.0,
-        "patrimonio_total": 1364736397.0
+        "patrimonio_total": 1364736397.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -6731,7 +6881,8 @@
         "razon_endeudamiento_pct": 50.5,
         "razon_corriente": 1.26,
         "capital_trabajo": 105905605.0,
-        "patrimonio_total": 2481046324.0
+        "patrimonio_total": 2481046324.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -7239,7 +7390,8 @@
         "razon_endeudamiento_pct": 39.62,
         "razon_corriente": 0.97,
         "capital_trabajo": -10920367.0,
-        "patrimonio_total": 4989143367.0
+        "patrimonio_total": 4989143367.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -7748,7 +7900,8 @@
         "razon_endeudamiento_pct": 55.58,
         "razon_corriente": 1.74,
         "capital_trabajo": 563433974.0,
-        "patrimonio_total": 1624021513.0
+        "patrimonio_total": 1624021513.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
@@ -8264,7 +8417,8 @@
         "razon_endeudamiento_pct": 51.9,
         "razon_corriente": 1.71,
         "capital_trabajo": 33246530.0,
-        "patrimonio_total": 115781180.0
+        "patrimonio_total": 115781180.0,
+        "fuente": "cmf_nube"
       },
       "dividendos_recientes": [
         {
