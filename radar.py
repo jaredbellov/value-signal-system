@@ -833,16 +833,20 @@ def radar_chile(excluir):
                 status = "En rango"
             elif dy >= bmin * CERCA:
                 status = "Cerca"
-            elif SOLO is not None:
-                status = "Bajo benchmark"
             else:
-                descartes.append({"ticker": tk, "nombre": nombre, "dy_pct": dy,
-                                  "motivo": f"DY {_fmt(dy, 2)}% bajo el benchmark de {CLASIF_TXT.get(clasif, clasif)} ({_fmt(bmin, 0)}-{_fmt(bmax, 0)}%)"})
+                status = "Bajo benchmark"
+            # Las que no pasan se guardan completas (mismo formato que las candidatas),
+            # para mostrarlas en el Radar como tarjeta de la pestaña Chile.
+            motivo_descarte = None
+            if status == "Bajo benchmark" and SOLO is None:
+                motivo_descarte = (f"DY {_fmt(dy, 2)}% bajo el benchmark de {CLASIF_TXT.get(clasif, clasif)} "
+                                   f"({_fmt(bmin, 0)}-{_fmt(bmax, 0)}%)")
                 log.info(f"  {tk}: descartada, DY {dy} bajo {clasif} {bmin}")
-                continue
             aprobado = bool(cal.get("aprobado"))
             reparos, faltantes = cal.get("reparos") or [], cal.get("faltantes") or []
-            if status == "Bajo benchmark":
+            if motivo_descarte:
+                nivel = "No pasa"
+            elif status == "Bajo benchmark":
                 nivel = "No cumple"
             elif status in ("Sobre benchmark", "En rango") and aprobado:
                 nivel = "Candidata"
@@ -853,10 +857,9 @@ def radar_chile(excluir):
             elif SOLO is not None:
                 nivel = "No cumple"
             else:
-                rep = "; ".join((reparos or faltantes)[:2]) or "puerta de calidad con reparos"
-                descartes.append({"ticker": tk, "nombre": nombre, "dy_pct": dy, "motivo": rep})
-                log.info(f"  {tk}: descartada por calidad ({rep}) DY {dy} {status} cmf={rut}")
-                continue
+                motivo_descarte = "; ".join((reparos or faltantes)[:2]) or "puerta de calidad con reparos"
+                nivel = "No pasa"
+                log.info(f"  {tk}: descartada por calidad ({motivo_descarte}) DY {dy} {status} cmf={rut}")
             if x["fuente_dy"] == "cmf":
                 dy_txt = f"DY {_fmt(dy, 2)}% (dividendos pagados de 3 años según la CMF / capitalización, estimado)"
             else:
@@ -887,7 +890,7 @@ def radar_chile(excluir):
                 alertas.append("Lo pagado en 12 meses es 25% menor que el año pasado")
             if rut and sim < 0.95:
                 alertas.append(f"Cruce con la CMF por nombre ({_fmt(sim * 100, 0)}% de parecido): revisar que sea la misma empresa")
-            cands.append({
+            item = {
                 "mercado": "chile", "ticker": tk, "nombre": nombre, "sector": info.get("sector") or info.get("industry"),
                 "moneda": "CLP", "precio": r2(h["precio"]), "dy_pct": dy, "dy_fuente": x["fuente_dy"],
                 "dy_cmf_pct": x["dy_cmf"], "dy_yahoo_pct": x["dy_yahoo"], "dy_umbral_pct": bmin,
@@ -909,11 +912,22 @@ def radar_chile(excluir):
                 "puntaje": puntaje_accion(dy, bmin, b["puntos"] if b["puntos"] is not None else (3 if aprobado else 0),
                                           x["pagando"], b["senal"]),
                 "motivos": motivos, "alertas": alertas,
-            })
+            }
+            if motivo_descarte:
+                item["motivo"] = motivo_descarte
+                descartes.append(item)
+                continue
+            if nivel == "No cumple":
+                # agregadas que hoy no cumplen: el motivo se ve en su tarjeta
+                item["motivo"] = (f"DY {_fmt(dy, 2)}% bajo el benchmark de {CLASIF_TXT.get(clasif, clasif)} "
+                                  f"({_fmt(bmin, 0)}-{_fmt(bmax, 0)}%)" if status == "Bajo benchmark"
+                                  else "; ".join((reparos or faltantes)[:2]) or "puerta de calidad con reparos")
+            cands.append(item)
             log.info(f"  {tk}: {nivel} DY {dy} {status} calidad={aprobado} rep={reparos} falt={faltantes} buffett={b['nota']}")
         except Exception as e:
             log.warning(f"  {tk}: {type(e).__name__} {e}")
-            descartes.append({"ticker": tk, "dy_pct": x.get("dy"), "motivo": f"error al revisar ({type(e).__name__})"})
+            descartes.append({"mercado": "chile", "ticker": tk, "dy_pct": x.get("dy"), "nivel": "No pasa",
+                              "motivo": f"error al revisar ({type(e).__name__})"})
         time.sleep(PAUSA)
     meta = dict(base, pasan_dy=len(pre), descartes=descartes,
                 cmf_periodo=cmf.periodo if cmf else None)
@@ -1017,8 +1031,14 @@ def main():
     nuevas = []
     for x in todas:
         k = (x["mercado"], x["ticker"])
-        x["primera_vez"] = (antes.get(k) or {}).get("primera_vez") or hoy
+        prev = antes.get(k) or {}
+        prev_nueva = bool(prev.get("nueva"))   # leer antes de escribir: puede ser el mismo objeto
+        x["primera_vez"] = prev.get("primera_vez") or hoy
         x["nueva"] = x["nivel"] == "Candidata" and k not in previas_cand
+        if solo:
+            # repaso de una sola seccion: no cambia que es nuevo ni el aviso semanal
+            x["nueva"] = prev_nueva and x["nivel"] == "Candidata"
+            continue
         if x["nueva"]:
             nuevas.append({"mercado": x["mercado"], "ticker": x["ticker"], "nombre": x["nombre"],
                            "puntaje": x["puntaje"], "dy_pct": x.get("dy_pct"),
@@ -1031,7 +1051,7 @@ def main():
     n_cand = sum(1 for x in todas if x["nivel"] == "Candidata")
     data = {
         "fecha": AHORA.isoformat(),
-        "revision_anterior": previo.get("fecha"),
+        "revision_anterior": previo.get("revision_anterior") if solo else previo.get("fecha"),
         "n_candidatas": n_cand,
         "n_observacion": len(todas) - n_cand,
         "secciones": secciones,
@@ -1053,15 +1073,18 @@ def main():
         },
         "candidatas": todas,
     }
+    if solo:
+        data["repaso_solo"] = solo
     escribir(OUT, data)
-    escribir(OUT_NUEVAS, {
-        "revision": AHORA.isoformat(),
-        "revision_anterior": previo.get("fecha"),
-        "primera_revision": not previo,
-        "hay_nuevas": bool(nuevas),
-        "nuevas": sorted(nuevas, key=lambda x: -(x["puntaje"] or 0)),
-        "salieron": salieron,
-    })
+    if not solo:
+        escribir(OUT_NUEVAS, {
+          "revision": AHORA.isoformat(),
+          "revision_anterior": previo.get("fecha"),
+          "primera_revision": not previo,
+          "hay_nuevas": bool(nuevas),
+          "nuevas": sorted(nuevas, key=lambda x: -(x["puntaje"] or 0)),
+          "salieron": salieron,
+        })
     resumen = (f"### Radar de oportunidades\n- Candidatas: {n_cand} (nuevas: {len(nuevas)})\n"
                f"- En observación: {len(todas) - n_cand}\n"
                + "".join(f"- {k}: {json.dumps(v, ensure_ascii=False)[:400]}\n" for k, v in secciones.items())
