@@ -77,11 +77,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           N: ${{ github.event.issue.number }}
-        run: gh issue close "$N" --repo "$GITHUB_REPOSITORY" --comment "Listo: tu seleccion quedo guardada. La pagina la toma en unos minutos."
+        run: |
+          gh issue close "$N" --repo "$GITHUB_REPOSITORY" --comment "Listo, tu seleccion quedo guardada. La pagina la toma en unos minutos."
 
       - name: Avisar error en el issue
         if: github.event_name == 'issues' && failure()
         env:
           GH_TOKEN: ${{ github.token }}
           N: ${{ github.event.issue.number }}
-        run: gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "No pude aplicar esta seleccion. Revisa el registro del flujo 'Seleccion y agregadas del Radar'."
+        run: |
+          gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "No pude aplicar esta seleccion. Revisa el registro del flujo Seleccion y agregadas del Radar."
