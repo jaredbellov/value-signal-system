@@ -1600,7 +1600,8 @@ const GUIDE_HTML = `
     <div class="gm-row"><b>PER razonable</b> — Vaca 8–14 · DGI 15–24.9 · Crecimiento 25–30.</div>
     <div class="gm-row"><b>P/B según ROE</b> — ROE&gt;15% justifica P/B 2–2.5 · ROE 10–15% → 1–2 · ROE&lt;10% → ≤1.</div>
     <div class="gm-row"><b>Número de Graham</b> — PER × P/B &lt; 22.5 = precio razonable. Es el desempate cuando PER y P/B se contradicen.</div>
-    <div class="gm-buy"><b>¿Cuándo es buen momento?</b> Estado <b>Barata</b>: cotiza bajo sus rangos razonables de PER y P/B con Graham bajo 22.5, y la salud del 10-K/10-Q (SEC) sin alertas.</div>
+    <div class="gm-row"><b>Lente Buffett</b> — calidad del negocio (ROIC alto y estable, caja que acompaña a la utilidad, poca deuda) y valor por owner earnings con margen de seguridad. En negocios de poco capital (ROE sobre 25% o patrimonio reducido por recompras) el veredicto sale de ese margen y no del P/B ni de Graham.</div>
+    <div class="gm-buy"><b>¿Cuándo es buen momento?</b> Estado <b>Barata</b>: cotiza bajo sus rangos razonables de PER y P/B con Graham bajo 22.5 (o, en negocios de poco capital, en 80% o menos de su valor conservador por owner earnings), y la salud del 10-K/10-Q (SEC) sin alertas.</div>
   </div>
 
   <div class="gm-foot">Principios transversales: el precio es lo que pagas, el valor es lo que recibes · en etapa temprana el volumen aportado pesa más que la rentabilidad · la diversificación dividendera protege el flujo de caja, no baja el riesgo · las noticias se interpretan como contexto, nunca como señal única.</div>
@@ -1929,6 +1930,7 @@ function clRow(a){
         · <span class="pp ${ppCls}">${fmt.pp(pp)} vs máx</span> ${ev.emoji||""}${edBm.icon}</div>
       <div class="bar">${benchBar(a.dy?.dy_pct||0, a.benchmark_min_pct, a.benchmark_max_pct, ev.status)}</div>
       ${edBm.inline}
+      ${bufChip(a,a.precio_actual_clp)}
       ${newsMiniLine(VS.data.n_chile, clCats(a.sector))}
     </div>
     <div class="right"><span class="pill-link">Ver detalle ›</span></div>
@@ -2660,18 +2662,80 @@ function bpaChart(a){
   }catch(e){ console.warn("bpaChart",e); return ""; }
 }
 
+/* =================== LENTE BUFFETT (cartas 1977-2024) ===================
+   Calidad del negocio, owner earnings y margen de seguridad. Los calcula
+   buffett.py; aqui solo se muestran. La senal se recalcula con el precio
+   que se esta mostrando (en el panel, el precio en vivo). */
+const BUF_COLOR={"Con margen":"var(--z-opp)","Razonable":"var(--z-neu)","Sin margen":"var(--z-caro)","Sin owner earnings":"var(--z-caro)"};
+const BUF_NOTA_COLOR={"Negocio Buffett":"var(--z-opp)","Buena":"var(--z-neu)","No califica":"var(--z-caro)","Sin datos":"var(--tx-3)"};
+function bufSenal(m,precio){
+  if(!m) return null;
+  if(!m.valor_conservador||!precio) return m.senal||null;
+  if(precio<=m.valor_conservador*0.8) return "Con margen";
+  if(precio<=m.valor_base) return "Razonable";
+  return "Sin margen";
+}
+function bufChip(a,precio){
+  const b=a.buffett; if(!b||!b.calidad) return "";
+  const nota=b.calidad.nota, s=bufSenal(b.margen,precio);
+  return `<div style="font-size:12px;margin-top:3px" class="dim">\ud83c\udff0 Lente Buffett: <span style="color:${BUF_NOTA_COLOR[nota]||'var(--tx)'}">${esc(nota)}</span>${s?` \u00b7 <span style="color:${BUF_COLOR[s]||'var(--tx)'}">${esc(s)}</span>`:""}</div>`;
+}
+function buffettBlock(a,precio,money){
+  try{
+    const b=a.buffett; if(!b||!b.calidad) return "";
+    const q=b.calidad, m=b.margen||{}, C=q.criterios||{};
+    const ic={ok:"\u2705",falla:"\ud83d\udea9",sin_datos:"\u00b7"};
+    let filas="";
+    for(const k of ["retorno","estabilidad","caja","deuda"]){
+      const c=C[k]; if(!c) continue;
+      filas+=`<div style="display:flex;gap:9px;align-items:flex-start;margin:7px 0;line-height:1.45">`
+        +`<span style="flex:0 0 1.2em">${ic[c.estado]||"\u00b7"}</span>`
+        +`<span style="flex:1 1 auto;min-width:0"><b>${esc(c.titulo||k)}</b><br><span class="muted">${esc(c.detalle||"")}</span></span></div>`;
+    }
+    const s=bufSenal(m,precio);
+    let mg="";
+    if(m.oe_por_accion!=null){
+      const oey = precio ? m.oe_por_accion/precio*100 : m.oe_yield_pct;
+      mg+=`<div class="kv"><span class="k">Owner earnings por acci\u00f3n</span><span class="v">${money(m.oe_por_accion)}</span></div>`
+        +`<div class="kv"><span class="k">Owner earnings yield</span><span class="v">${fmt.pct(oey,2)}</span></div>`;
+      if(m.valor_conservador){
+        mg+=`<div class="kv"><span class="k">Valor conservador <span class="dim">(sin crecimiento)</span></span><span class="v">${money(m.valor_conservador)}</span></div>`
+          +`<div class="kv"><span class="k">Valor base <span class="dim">(crece ${fmt.num(m.g_base_pct,1)}% al a\u00f1o)</span></span><span class="v">${money(m.valor_base)}</span></div>`
+          +`<div class="kv"><span class="k">Precio con margen de seguridad <span class="dim">(80% del conservador)</span></span><span class="v">${money(m.precio_con_margen)}</span></div>`
+          +`<div class="kv"><span class="k">Precio actual</span><span class="v">${money(precio)} <span class="dim">(${fmt.num(precio/m.valor_conservador,2)}x el valor conservador)</span></span></div>`;
+      }else{
+        mg+=`<div class="hint" style="margin-top:6px;line-height:1.5">El flujo de caja libre promedio no es positivo: no hay owner earnings que valorar.</div>`;
+      }
+    }
+    const rec=b.recompras;
+    const recTxt = rec && rec.variacion_pct!=null
+      ? `<div class="kv"><span class="k">Acciones en circulaci\u00f3n ${rec.desde}\u2013${rec.hasta}</span><span class="v">${fmt.signpct(rec.variacion_pct)}</span></div>` : "";
+    const nota=q.nota, colN=BUF_NOTA_COLOR[nota]||"var(--tx)";
+    return `<div class="panel" style="margin:10px 0 16px;border-left:3px solid ${colN}">
+      <h3>\ud83c\udff0 Lente Buffett \u2014 <span style="color:${colN}">${esc(nota)}</span> <span class="dim" style="font-weight:400;text-transform:none">(${q.puntos||0} de ${q.de||4})</span>${s?` \u00b7 <span style="color:${BUF_COLOR[s]||'var(--tx)'}">${esc(s)}</span>`:""}</h3>
+      <div class="ev-grid">
+        <div class="ev-col"><h4>Calidad del negocio</h4>${filas}</div>
+        <div class="ev-col"><h4>Owner earnings y margen de seguridad</h4>${mg||'<div class="hint">Sin datos suficientes.</div>'}${recTxt}</div>
+      </div>
+      <div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">
+        Criterios de las cartas de Buffett: retorno alto y estable sobre el capital (foso), caja que acompa\u00f1a a la utilidad y poca deuda (1977, 1987, 2007); owner earnings (1986); valor con margen de seguridad (1992, 2012).
+        <b>Con margen</b>: precio en 80% o menos del valor conservador. <b>Razonable</b>: bajo el valor base. ${esc(b.metodo||"")} Fuente: ${esc(b.fuente||"")}. Es una referencia, no una orden de compra.</div>
+    </div>`;
+  }catch(e){ console.warn("buffettBlock",e); return ""; }
+}
+
 function evalChilePanel(a){
   try{
     const sal=evalSaludChile(a), val=evalValorChile(a);
     if(!sal.rows.length && !val.rows.length) return "";
-    return `${calidadBlock(a)}<div class="panel" style="margin-bottom:16px">
+    return `${calidadBlock(a)}${buffettBlock(a,a.precio_actual_clp,fmt.clp)}<div class="panel" style="margin-bottom:16px">
       <h3>🔬 Evaluación fundamental</h3>
       <div class="ev-grid">
         <div class="ev-col"><h4>Salud financiera</h4>${sal.rows.map(r=>evRow(...r)).join("")}${evConcl(sal.concl[0],sal.concl[1])}</div>
         <div class="ev-col"><h4>Valoración</h4>${val.rows.map(r=>evRow(...r)).join("")}${evConcl(val.concl[0],val.concl[1])}</div>
       </div>
       <div class="grid c2" style="margin-top:4px">${fcfChart(a)}${bpaChart(a)}</div>
-      <div class="ev-note">${sal.note} Valoración por múltiplos y dividendo — sin flujo de caja descontado (muy sensible a supuestos para el inversionista minoritario).</div>
+      <div class="ev-note">${sal.note} Valoración por múltiplos y dividendo. El valor por owner earnings está en el bloque Lente Buffett, en rango y con supuestos conservadores.</div>
     </div>`;
   }catch(e){ console.warn("evalChilePanel",e); return ""; }
 }
@@ -2901,6 +2965,7 @@ function usRow(a){
         · Graham <span class="num">${fmt.num(v.graham,1)}</span>
         · <span class="pp ${barata?'pos':'neg'}" style="color:${color}">${esc(v.status||"—")}</span></div>
       <div class="bar">${perBar(a.per, v.per_rango_min, v.per_rango_max, v.status)}</div>
+      ${bufChip(a,a.precio_actual_usd)}
       ${stockNewsMini(VS.data.n_usa, a.ticker)}
     </div>
     <div class="right"><span class="pill-link">Ver detalle ›</span></div>
@@ -2929,7 +2994,7 @@ function renderUSA(param){
 
   const main = `
     <div class="section-title" style="margin-top:0">Watchlist USA<span class="count">${acc.length}</span>
-      <span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400">valoración por múltiplos cruzados (PER · P/B · Graham)</span>
+      <span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400">valoración por múltiplos (PER · P/B · Graham) y, en negocios de poco capital, por owner earnings</span>
       <span class="rule"></span></div>
     <div class="grid rows2">${acc.map(usRow).join("")}</div>
     <div class="hint" style="margin-top:14px;line-height:1.5">Empresas de Crecimiento: la tesis es ganancia por capital, no por dividendo. Una empresa excelente no es buena inversión si el precio es muy caro — si está "Cara", queda en watchlist hasta que el precio corrija.</div>`;
@@ -3009,10 +3074,12 @@ function renderUSADetail(ticker){
         <div class="cl-bm">PER razonable <span class="dim">(${esc(a.clasificacion||"")})</span>: <span class="num">${fmt.num(v.per_rango_min,0)}–${fmt.num(v.per_rango_max,0)}</span>
           · P/B ${fmt.num(a.pb,1)} <span class="dim">(razonable ${fmt.num(v.pb_rango_min,1)}–${fmt.num(v.pb_rango_max,1)} para ROE ${fmt.pct(f.roe_pct)})</span>
           · Graham <span class="num">${fmt.num(v.graham,1)}</span> <span class="dim">vs 22.5</span></div>
+        ${v.metodo==="owner_earnings"?`<div class="hint" style="margin-top:8px;line-height:1.5;text-transform:none;letter-spacing:0">Negocio de poco capital (ROE sobre 25% o patrimonio reducido por recompras): el veredicto <b>${esc(v.status)}</b> sale del margen sobre owner earnings, porque el P/B y Graham castigan a estas empresas (Buffett, carta de 1983). Por múltiplos habría salido <b>${esc(v.status_multiplos||"—")}</b>; quedan como referencia.</div>`:""}
         <div class="bar" style="margin-top:10px">${perBar(a.per, v.per_rango_min, v.per_rango_max, v.status)}</div>
       </div>
     </div>
 
+    ${buffettBlock(a,a.precio_actual_usd,fmt.usd)}
     ${evalUSAPanel(a)}
 
     <div class="panel" style="margin-bottom:16px">
@@ -3104,7 +3171,7 @@ function evalUSAPanel(a){
         <div class="ev-col"><h4>Salud financiera</h4>${sal.rows.map(r=>evRow(...r)).join("")}${evConcl(sal.concl[0],sal.concl[1])}</div>
         <div class="ev-col"><h4>Valoración por múltiplos</h4>${val.rows.map(r=>evRow(...r)).join("")}${evConcl(val.concl[0],val.concl[1])}</div>
       </div>
-      <div class="ev-note">${sal.note} Valoración por múltiplos cruzados — sin flujo de caja descontado (muy sensible a supuestos para el inversionista minoritario).</div>
+      <div class="ev-note">${sal.note} Valoración por múltiplos cruzados. El valor por owner earnings está en el bloque Lente Buffett, en rango y con supuestos conservadores.</div>
     </div>`;
   }catch(e){ console.warn("evalUSAPanel",e); return ""; }
 }

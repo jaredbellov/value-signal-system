@@ -26,6 +26,8 @@ import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import buffett
+
 REPO = Path(__file__).resolve().parent
 JSON_PATH = REPO / "acciones_chilenas.json"
 RESPALDO_PATH = REPO / "dividendos_respaldo.json"
@@ -233,6 +235,12 @@ def main():
             if ev["status"] == "Sobre benchmark" and cal and not cal.get("aprobado", True):
                 ev.update(status_original="Sobre benchmark", status="Con reparos", emoji="⚠️")
             a["evaluacion"] = ev
+
+        # 5. Lente Buffett: calidad, owner earnings y margen de seguridad
+        try:
+            a["buffett"] = buffett.lente_chile(a)
+        except Exception as e:
+            log.warning(f"{tk}: lente Buffett fallo ({e})")
 
     data["fecha_actualizacion"] = ahora.isoformat()
     data["actualizado_en"] = "nube"

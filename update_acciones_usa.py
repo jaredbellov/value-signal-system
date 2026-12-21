@@ -34,6 +34,8 @@ from pathlib import Path
 
 import yfinance as yf
 
+import buffett
+
 REPO = Path(__file__).resolve().parent  # en el PC = C:\value-signal-local\repo; en la nube = checkout
 OUT = REPO / "acciones_usa_data.json"
 
@@ -342,6 +344,16 @@ def procesar(ticker, meta):
     clasif, g = clasificar(roe_pct, payout_pct)
     val = valorar(per, pb, roe_pct, clasif)
 
+    # ---- lente Buffett: calidad, owner earnings y margen de seguridad ----
+    lente = None
+    try:
+        lente = buffett.lente_usa(t, precio, safe(info.get("sharesOutstanding")))
+    except Exception as e:
+        log(f"  aviso lente Buffett {ticker}: {e}")
+    if lente and buffett.capital_liviano(roe_pct, roe_distorsionado):
+        # negocio de poco capital: el P/B y Graham enganan (carta 1983)
+        val = buffett.valoracion_capital_liviano(val, lente)
+
     return {
         "ticker": ticker,
         "nombre": meta["nombre"],
@@ -375,6 +387,7 @@ def procesar(ticker, meta):
             "patrimonio_total": patrimonio,
         },
         "dividendos_recientes": recientes,
+        "buffett": lente,
         "historico": historico,
     }
 
