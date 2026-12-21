@@ -10,6 +10,11 @@ on:
     # sabado 13:00 UTC (10:00 Chile verano): mercados cerrados, semana completa
     - cron: '0 13 * * 6'
   workflow_dispatch:
+    inputs:
+      solo:
+        description: 'Repasar solo una seccion (chile, usa o etf); vacio = todo'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -41,6 +46,8 @@ jobs:
           pip install --upgrade "yfinance>=0.2.61" curl_cffi lxml requests
 
       - name: Radar
+        env:
+          RADAR_SOLO: ${{ github.event.inputs.solo }}
         run: timeout 4800 python radar.py
 
       - name: Publicar
