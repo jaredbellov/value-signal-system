@@ -424,8 +424,15 @@ def evaluar_calidad(resultado):
     fcf = _cal_fcf_cobertura(resultado.get("flujos_5y"))
     cmf = resultado.get("cmf") or {}
 
+    # razon_endeudamiento_pct de la CMF es pasivo / ACTIVO (%). La regla de
+    # calidad es pasivo / PATRIMONIO: como activo = pasivo + patrimonio,
+    # pasivo/patrimonio = r / (1 - r). (Antes se dividia r por 100 y se
+    # comparaba con 1,5x: el filtro de deuda nunca rechazaba.)
     end_pct = cmf.get("razon_endeudamiento_pct")
-    end_x = round(float(end_pct) / 100.0, 2) if isinstance(end_pct, (int, float)) else None
+    if isinstance(end_pct, (int, float)):
+        end_x = round(float(end_pct) / (100.0 - float(end_pct)), 2) if end_pct < 100 else 99.99
+    else:
+        end_x = None
     corr = cmf.get("razon_corriente")
     end_max = CAL_ENDEUD_MAX_FIN_X if fin else CAL_ENDEUD_MAX_X
 
@@ -485,7 +492,7 @@ def evaluar_calidad(resultado):
         faltantes.append(u"Endeudamiento: sin dato en la CMF")
     elif end_x > end_max:
         deuda_falla = True
-        reparos.append(u"Endeudamiento %sx sobre el m\u00e1ximo de %sx%s"
+        reparos.append(u"Endeudamiento %sx (pasivo / patrimonio) sobre el m\u00e1ximo de %sx%s"
                        % (_cal_num(end_x), _cal_num(end_max),
                           u" para financieras" if fin else u""))
 
@@ -519,7 +526,7 @@ def evaluar_calidad(resultado):
     if end_x is None:
         _p_end = u"endeudamiento sin dato en la CMF (%s)" % _tope
     else:
-        _p_end = u"endeudamiento %sx (%s)" % (_cal_num(end_x), _tope)
+        _p_end = u"endeudamiento %sx pasivo / patrimonio (%s)" % (_cal_num(end_x), _tope)
     if fin:
         _p_corr = u""
     elif corr is None:

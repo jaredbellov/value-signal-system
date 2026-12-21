@@ -355,7 +355,23 @@ def aplicar(datos, emitidas, nuevos_cmf, nuevos_flujos):
                     a["per"], a["per_bpa_ano"] = round(px / ult["bpa"], 1), ult["ano"]
         if n or t in nuevos_flujos:
             try:
-                evaluar_calidad(a)
+                # evaluar_calidad DEVUELVE el veredicto: hay que guardarlo
+                # (antes se llamaba sin guardar y la calidad no se renovaba)
+                q = evaluar_calidad(a)
+                a["calidad"] = q
+                ev = a.get("evaluacion") or {}
+                if ev.get("status_original"):
+                    ev["status"] = ev.pop("status_original")
+                    ev["emoji"] = "\U0001f7e2"
+                if ev.get("status") == "Sobre benchmark" and not q.get("aprobado", True):
+                    ev.update(status_original="Sobre benchmark", status="Con reparos", emoji="\u26a0\ufe0f")
+                if ev:
+                    a["evaluacion"] = ev
+                try:
+                    import buffett
+                    a["buffett"] = buffett.lente_chile(a)
+                except Exception as e:
+                    print(f"  {t}: lente Buffett fallo ({type(e).__name__}: {e})")
             except Exception as e:
                 print(f"  {t}: calidad fallo ({type(e).__name__}: {e})")
     return cambios
