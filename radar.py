@@ -75,6 +75,9 @@ USA_RACHA_MIN = 5                # anos sin recortar el dividendo
 USA_DY_RESPALDO = 3.5            # si no se puede leer el DY de SCHD
 TOL_RECORTE = 0.95               # un ano con 5% menos que el anterior cuenta como recorte
 PAUSA = 1.5
+# Modo "seguidas": evalua solo las acciones/ETFs que Jared agrego desde el Radar
+# (seleccion.json), sin filtros previos, y marca "No cumple" en vez de descartarlas.
+SOLO = None   # {"etf": set(), "usa": set(), "chile": set()} o None
 
 # --- ETFs de dividendos (EE. UU.) -----------------------------------------
 ETFS = {
@@ -331,8 +334,9 @@ def radar_etfs(excluir):
     log.info("== ETFs ==")
     umbral, _ = umbral_usa()
     filas, errores = [], []
-    for tk, nombre in ETFS.items():
-        if tk in excluir:
+    lista = {t: ETFS.get(t, t) for t in SOLO["etf"]} if SOLO is not None else ETFS
+    for tk, nombre in lista.items():
+        if tk in excluir and SOLO is None:
             continue
         try:
             df = etfsig.fetch_etf_data(tk, years=5)
@@ -397,6 +401,8 @@ def radar_etfs(excluir):
             nivel = "Candidata"
         elif f["score"] >= 50 or (f["score"] >= 42 and dy_ok):
             nivel = "En observación"
+        elif SOLO is not None:
+            nivel = "No cumple"
         else:
             continue
         f.update(nivel=nivel, puntaje=f["score"], motivos=motivos, alertas=alertas)
@@ -454,9 +460,12 @@ def umbral_usa():
 
 def radar_usa(excluir):
     log.info("== EE. UU. ==")
-    uni, fuentes = universo_usa()
+    if SOLO is not None:
+        uni, fuentes = {t: {"nombre": t, "sector": None, "indice": None} for t in SOLO["usa"]}, ["agregadas desde el Radar"]
+    else:
+        uni, fuentes = universo_usa()
     for tk in list(uni):
-        if tk in excluir:
+        if tk in excluir and SOLO is None:
             uni.pop(tk)
     umbral, umbral_fuente = umbral_usa()
     log.info(f"  universo {len(uni)}; DY minimo {umbral}% ({umbral_fuente})")
@@ -468,9 +477,13 @@ def radar_usa(excluir):
     pre = []
     for tk, df in datos.items():
         h = historia_dividendos(df)
-        if h["dy_pct"] is None or h["precio"] is None:
+        if h["precio"] is None:
             continue
-        if h["dy_pct"] >= umbral * CERCA and h["racha_sin_recorte"] >= USA_RACHA_MIN:
+        if h["dy_pct"] is None:
+            if SOLO is None:
+                continue
+            h["dy_pct"] = 0.0
+        if SOLO is not None or (h["dy_pct"] >= umbral * CERCA and h["racha_sin_recorte"] >= USA_RACHA_MIN):
             pre.append((tk, h))
     pre.sort(key=lambda x: -(x[1]["dy_pct"] or 0))
     log.info(f"  pasan DY y racha: {len(pre)}")
@@ -503,6 +516,8 @@ def radar_usa(excluir):
                 nivel = "Candidata"
             elif cal_ok or (dy_ok and nota == buffett.NOTA_SD):
                 nivel = "En observación"
+            elif SOLO is not None:
+                nivel = "No cumple"
             else:
                 time.sleep(PAUSA)
                 continue
@@ -695,18 +710,21 @@ class CMF:
 
 def radar_chile(excluir):
     log.info("== Chile ==")
-    simbolos, fuentes = universo_chile()
+    if SOLO is not None:
+        simbolos, fuentes = {t: None for t in SOLO["chile"]}, ["agregadas desde el Radar"]
+    else:
+        simbolos, fuentes = universo_chile()
     for t in list(simbolos):
-        if t in excluir:
+        if t in excluir and SOLO is None:
             simbolos.pop(t)
     datos = descargar([f"{s}.SN" for s in simbolos])
     log.info(f"  universo {len(simbolos)}, con precios {len(datos)}")
     liquidas = []
     for sym, df in datos.items():
         liq = liquidez(df)
-        if liq and liq >= LIQ_MIN_CLP:
+        if SOLO is not None or (liq and liq >= LIQ_MIN_CLP):
             h = historia_dividendos(df)
-            h["liquidez_clp"] = liq
+            h["liquidez_clp"] = liq or 0
             liquidas.append((sym[:-3], h))
     log.info(f"  con liquidez: {len(liquidas)}")
     base = {"fuentes": fuentes, "universo": len(simbolos), "con_precios": len(datos),
@@ -774,8 +792,9 @@ def radar_chile(excluir):
             dy, fuente_dy = h["dy_pct"], "yahoo"
         pagando = anos_cmf if anos_cmf is not None else h["anos_pagando"]
         log.info(f"  {tk}: DY cmf {dy_cmf} yahoo {h['dy_pct']} pagando {pagando} cmf={rut} ({sim:.2f}) {nombre}")
-        if dy is None or dy < min_bench * CERCA or pagando < 3:
+        if SOLO is None and (dy is None or dy < min_bench * CERCA or pagando < 3):
             continue
+        dy = dy or 0.0
         pre.append((tk, h, dict(info=info, nombre=nombre, mcap=mcap, n_acc=n_acc, n_fuente=n_fuente,
                                 rut=rut, sim=sim, flujos=flujos, bloque=bloque, dy=dy, fuente_dy=fuente_dy,
                                 dy_yahoo=h["dy_pct"], dy_cmf=dy_cmf, pagando=pagando, divs=divs)))
@@ -813,6 +832,8 @@ def radar_chile(excluir):
                 status = "En rango"
             elif dy >= bmin * CERCA:
                 status = "Cerca"
+            elif SOLO is not None:
+                status = "Bajo benchmark"
             else:
                 descartes.append({"ticker": tk, "nombre": nombre, "dy_pct": dy,
                                   "motivo": f"DY {_fmt(dy, 2)}% bajo el benchmark de {clasif.title()} ({_fmt(bmin, 0)}-{_fmt(bmax, 0)}%)"})
@@ -820,12 +841,16 @@ def radar_chile(excluir):
                 continue
             aprobado = bool(cal.get("aprobado"))
             reparos, faltantes = cal.get("reparos") or [], cal.get("faltantes") or []
-            if status in ("Sobre benchmark", "En rango") and aprobado:
+            if status == "Bajo benchmark":
+                nivel = "No cumple"
+            elif status in ("Sobre benchmark", "En rango") and aprobado:
                 nivel = "Candidata"
             elif aprobado or not flujos or (not reparos and faltantes):
                 nivel = "En observación"
             elif b["nota"] in (buffett.NOTA_TOP, buffett.NOTA_BUENA) and status != "Cerca":
                 nivel = "En observación"
+            elif SOLO is not None:
+                nivel = "No cumple"
             else:
                 rep = "; ".join((reparos or faltantes)[:2]) or "puerta de calidad con reparos"
                 descartes.append({"ticker": tk, "nombre": nombre, "dy_pct": dy, "motivo": rep})
@@ -897,9 +922,69 @@ def radar_chile(excluir):
 # =========================================================================
 # principal
 # =========================================================================
+SELECCION = REPO / "seleccion.json"
+OUT_SEGUIDAS = REPO / "seguidas.json"
+PESTANAS = {"chile": "Chile", "usa": "Acciones USA", "etfs": "ETFs USA"}
+
+
+def agregadas():
+    """Acciones y ETFs que Jared agrego desde el Radar (seleccion.json)."""
+    sel = leer(SELECCION, {})
+    out = []
+    for x in sel.get("agregadas") or []:
+        m, t, p = x.get("mercado"), x.get("ticker"), x.get("pestana")
+        if m in ("chile", "usa", "etf") and t and p in PESTANAS:
+            out.append(x)
+    return out
+
+
+def main_seguidas():
+    """Evalua cada dia las agregadas con los mismos umbrales del Radar."""
+    global SOLO
+    ags = agregadas()
+    SOLO = {"etf": set(), "usa": set(), "chile": set()}
+    for x in ags:
+        SOLO[x["mercado"]].add(x["ticker"])
+    previo = {(x.get("mercado"), x.get("ticker")): x for x in (leer(OUT_SEGUIDAS, {}).get("items") or [])}
+    items, errores = [], []
+    for clave, fn in (("etf", radar_etfs), ("usa", radar_usa), ("chile", radar_chile)):
+        if not SOLO[clave]:
+            continue
+        try:
+            c, _ = fn(set())
+        except Exception as e:
+            log.error(f"seguidas {clave}: {type(e).__name__} {e}")
+            c = None
+        vistos = set()
+        for r in (c or []):
+            vistos.add(r["ticker"])
+            items.append(r)
+        for t in SOLO[clave] - vistos:
+            # sin datos hoy: se conserva lo de ayer, marcado
+            v = previo.get((clave, t))
+            if v:
+                v["sin_actualizar"] = True
+                items.append(v)
+            else:
+                errores.append(f"{clave}:{t}")
+    dest = {(x["mercado"], x["ticker"]): x for x in ags}
+    for r in items:
+        a = dest.get((r["mercado"], r["ticker"])) or {}
+        r["pestana"] = a.get("pestana")
+        r["agregada_desde"] = a.get("desde")
+    escribir(OUT_SEGUIDAS, {"fecha": AHORA.isoformat(), "items": items, "sin_datos": errores})
+    log.info(f"seguidas: {len(items)} evaluadas, sin datos {errores}")
+    return 0
+
+
 def main():
+    if "--seguidas" in sys.argv:
+        return main_seguidas()
     previo = leer(OUT, {})
     ex_ch, ex_us, ex_et = ya_en_value_signal()
+    # las que ya agregaste desde el Radar no vuelven a aparecer como candidatas
+    for x in agregadas():
+        {"chile": ex_ch, "usa": ex_us, "etf": ex_et}[x["mercado"]].add(x["ticker"])
     secciones = {}
     resultados = {}
     solo = os.environ.get("RADAR_SOLO", "").strip()

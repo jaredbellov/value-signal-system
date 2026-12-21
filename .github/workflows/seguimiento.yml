@@ -1,0 +1,87 @@
+name: Seleccion y agregadas del Radar
+
+# 1) Cuando Jared crea el issue "Value Signal: seleccion de acciones" desde la
+#    pagina (boton "Guardar en todos tus equipos"), aplica su seleccion
+#    (fijar / desfijar / agregar desde el Radar) a seleccion.json.
+# 2) Cada dia evalua las acciones y ETFs que agrego desde el Radar con los
+#    mismos umbrales (radar.py --seguidas -> seguidas.json).
+# Solo se aceptan issues creados por el dueno del repo.
+
+on:
+  issues:
+    types: [opened]
+  schedule:
+    - cron: '50 22 * * *'   # 19:50 Chile verano, despues del cierre de Wall Street
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: value-signal-seguimiento
+  cancel-in-progress: false
+
+jobs:
+  seguimiento:
+    if: >-
+      github.event_name != 'issues' ||
+      (github.event.issue.user.login == github.repository_owner &&
+       startsWith(github.event.issue.title, 'Value Signal: seleccion'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install --upgrade "yfinance>=0.2.61" curl_cffi lxml requests
+
+      - name: Aplicar seleccion del issue
+        if: github.event_name == 'issues'
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: python seleccion.py
+
+      - name: Evaluar agregadas desde el Radar
+        run: timeout 1800 python radar.py --seguidas
+
+      - name: Publicar
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add seleccion.json seguidas.json
+          git diff --staged --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -m "data: seleccion y agregadas [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "No se pudo publicar tras 3 intentos"; exit 1
+
+      - name: Cerrar el issue
+        if: github.event_name == 'issues' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+        run: gh issue close "$N" --repo "$GITHUB_REPOSITORY" --comment "Listo: tu seleccion quedo guardada. La pagina la toma en unos minutos."
+
+      - name: Avisar error en el issue
+        if: github.event_name == 'issues' && failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+        run: gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "No pude aplicar esta seleccion. Revisa el registro del flujo 'Seleccion y agregadas del Radar'."

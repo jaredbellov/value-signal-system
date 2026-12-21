@@ -406,6 +406,24 @@ main{padding:26px 0 70px;min-height:60vh}
 .spark{margin-top:12px;height:40px;width:100%;display:block}
 
 
+
+/* ---------- seleccion: fijar / desfijar / pozo ---------- */
+.pin-b{margin-left:8px;font-size:11.5px;padding:4px 10px;border-radius:14px;border:1px solid var(--line-2);background:transparent;color:var(--tx-3);cursor:pointer;font-family:inherit;white-space:nowrap}
+.pin-b:hover{color:var(--tx);border-color:var(--tx-3)}
+.pin-b.on{border-color:var(--z-opp-bd);color:var(--z-opp)}
+.cl-row .right{display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.sel-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:0 0 16px;padding:11px 14px;border:1px solid rgba(224,163,58,.45);background:rgba(224,163,58,.08);border-radius:var(--r);font-size:13px;color:var(--tx-2)}
+.sel-bar a,.sel-bar button{font-size:12.5px;padding:6px 12px;border-radius:16px;border:1px solid var(--z-opp-bd);background:var(--z-opp-bg);color:var(--z-opp);text-decoration:none;font-weight:600;cursor:pointer;font-family:inherit}
+.sel-bar button.sec{border-color:var(--line-2);background:transparent;color:var(--tx-3);font-weight:500}
+.rd-card{cursor:pointer}
+.rd-card:hover{border-color:var(--line-2);background:var(--panel-2)}
+.rd-add{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.rd-add select{font-size:13px;padding:6px 10px;border-radius:8px;background:var(--panel-2);color:var(--tx);border:1px solid var(--line-2);font-family:inherit}
+.rd-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:4px 18px}
+.rd-kv .kv{min-width:0}
+.pz-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;min-width:0}
+.pz-card .t{font-weight:700}
+.pz-card .s{font-size:11.5px;color:var(--tx-3);overflow-wrap:anywhere}
 /* ---------- radar de oportunidades ---------- */
 .rd-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
 .rd-f{font-size:12.5px;padding:6px 13px;border-radius:20px;border:1px solid var(--line);background:var(--panel);color:var(--tx-2);cursor:pointer;font-family:inherit}
@@ -1046,7 +1064,8 @@ async function fetchSource(key){
       if(!r.ok) throw new Error("HTTP "+r.status);
       const j = await r.json();
       _vsCobertura(key, j);
-      VS.data[key] = j;
+      VS.raw[key] = j;
+      VS.data[key] = selFiltrar(key, j);
       VS.updated[key] = _fechaFuente(j);
       VS.status[key] = "ok";
       fallo = null;
@@ -1068,6 +1087,7 @@ async function fetchAll(){
   VS.loadedAt = new Date();
   fetchVigilante();            // sin await: no debe retrasar el tablero
   fetchRadar();                // semanal, fuera de VS.FILES
+  fetchSeleccion();            // fijar / desfijar, Pozo y agregadas
   const claves = Object.keys(VS.FILES);
   for (let i = 0; i < claves.length; i += VS_LOTE){
     await Promise.all(claves.slice(i, i + VS_LOTE).map(fetchSource));
@@ -1854,7 +1874,9 @@ function renderHome(){
   const usRest = usAcc.filter(a=>a.valoracion?.status!=="Barata")
     .sort((a,b)=>({"Razonable":0,"Cara":1}[a.valoracion?.status]??2)-({"Razonable":0,"Cara":1}[b.valoracion?.status]??2));
 
-  const total = opps.length + sobre.length + usBar.length;
+  // agregadas desde el Radar que hoy cumplen (las del Radar mismo y las del Pozo no entran)
+  const agOpp = Object.keys(SEL_PESTANAS).flatMap(p=>agregadasDe(p)).filter(x=>x.nivel==="Candidata");
+  const total = opps.length + sobre.length + usBar.length + agOpp.length;
   const loading = VS.status.gld==="loading" && !scored.length;
   const errs = ["gld","btc","etfs","chile","usa","sp_nq"].filter(k=>VS.status[k]==="error");
 
@@ -1900,6 +1922,11 @@ function renderHome(){
     if(usBar.length){
       html += `<div id="opp-us" class="sub-lbl">${flag('us')} USA baratas por múltiplos</div>`;
       html += `<div class="mini-grid">${usBar.map(a=>oppCardUS(a)).join("")}</div>`;
+    }
+    // 1d. agregadas desde el Radar que cumplen sus umbrales
+    if(agOpp.length){
+      html += `<div id="opp-ag" class="sub-lbl">📌 Agregadas desde el Radar que cumplen</div>`;
+      html += `<div class="rd-grid">${agOpp.map(x=>rdCard(x)).join("")}</div>`;
     }
   }
 
@@ -1979,7 +2006,7 @@ function clRow(a){
       ${bufChip(a,a.precio_actual_clp)}
       ${newsMiniLine(VS.data.n_chile, clCats(a.sector))}
     </div>
-    <div class="right"><span class="pill-link">Ver detalle ›</span></div>
+    <div class="right"><span class="pill-link">Ver detalle ›</span>${pinBtn('chile:'+a.ticker)}</div>
   </div>`;
 }
 
@@ -2185,6 +2212,7 @@ function renderETFs(param){
       <div class="grid rows2">${reitEtfs.map(x=>etfRow(x,"reit")).join("")}</div>`;
   }
 
+  main += agregadasBlock("etfs");
   main += compEtfsBlock();
   const allTk = [...growthEtfs,...divEtfs,...reitEtfs].map(x=>x.ticker).join(" · ");
   return viewHead("📊","ETFs USA", srcStamp("etfs"),
@@ -2216,7 +2244,7 @@ function etfRow(x, kind){
       <div class="bar">${scoreBar(x.score, x.zona)}</div>
       ${newsMiniLine(VS.data.n_etfs, ETF_NEWS_CATS[x.ticker])}
     </div>
-    <div class="right"><span class="pill-link">Ver detalle ›</span></div>
+    <div class="right"><span class="pill-link">Ver detalle ›</span>${pinBtn('etfs:'+x.ticker)}</div>
   </div>`;
 }
 
@@ -3028,7 +3056,7 @@ function usRow(a){
       ${bufChip(a,a.precio_actual_usd)}
       ${stockNewsMini(VS.data.n_usa, a.ticker)}
     </div>
-    <div class="right"><span class="pill-link">Ver detalle ›</span></div>
+    <div class="right"><span class="pill-link">Ver detalle ›</span>${pinBtn('usa:'+a.ticker)}</div>
   </div>`;
 }
 
@@ -3061,7 +3089,7 @@ function renderUSA(param){
 
   return viewHead(flag("us"),"Acciones USA", srcStamp("usa"),
     "Crecimiento USA · PER por clasificación, P/B según ROE y Graham (<22.5) como desempate") +
-    `<div class="layout-split"><div>${main}</div>${sidebar}</div>`;
+    `<div class="layout-split"><div>${main}${agregadasBlock("usa")}</div>${sidebar}</div>`;
 }
 
 function usaAlign(acc, news){
@@ -3269,7 +3297,7 @@ function renderChile(param){
 
   return viewHead(flag("cl"),"Acciones Chilenas", srcStamp("chile"),
     "Dividend Yield (promedio 3 años, definitivos+provisorios) vs rango sectorial") +
-    `<div class="layout-split"><div>${main}</div>${sidebar}</div>`;
+    `<div class="layout-split"><div>${main}${agregadasBlock("chile")}</div>${sidebar}</div>`;
 }
 
 function chileAlign(nSobre, total, news){
@@ -3379,6 +3407,118 @@ function renderChileDetail(ticker){
 }
 
 
+
+/* =================== SELECCION: fijar / desfijar, Pozo y agregadas =================== */
+/* La pagina es estatica y no puede escribir en el repo. Cada cambio se guarda al
+   instante en este equipo (localStorage). "Guardar en todos tus equipos" abre un
+   issue de GitHub ya escrito; al crearlo, el flujo seguimiento.yml lo aplica a
+   seleccion.json y la pagina lo toma de ahi en todos los equipos. */
+const VS_REPO = "jaredbellov/value-signal-system";
+const SEL_LS = "vs_seleccion_local_v1";
+const SEL_PESTANAS = {chile:"Chile", usa:"Acciones USA", etfs:"ETFs USA"};
+VS.raw = {}; VS.sel = null; VS.seg = null;
+const jsq = s => String(s??"").replace(/[^A-Za-z0-9:.\- ]/g,"");
+async function fetchJsonExtra(nombre){
+  const cb = Math.floor(Date.now() / VS_CB_MS);
+  const r = await fetch(VS.BASE + nombre + "?t=" + cb, {cache:"no-store"});
+  if(!r.ok) throw new Error("HTTP " + r.status);
+  return await r.json();
+}
+async function fetchSeleccion(){
+  try{ VS.sel = await fetchJsonExtra("seleccion.json"); }catch(e){ VS.sel = VS.sel || {pozo:[], agregadas:[]}; }
+  try{ VS.seg = await fetchJsonExtra("seguidas.json"); }catch(e){ VS.seg = VS.seg || {items:[]}; }
+  const l = selLeerLocal();
+  if(l && l.estado && selFirma(l.estado)===selFirma(selRepo())) selBorrarLocal();
+  selAplicarTodo(); if (typeof scheduleRender==="function") scheduleRender();
+}
+function selLeerLocal(){ try{ const v = localStorage.getItem(SEL_LS); return v ? JSON.parse(v) : (VS._selMem||null); }catch(e){ return VS._selMem||null; } }
+function selGuardarLocal(v){ VS._selMem = v; try{ localStorage.setItem(SEL_LS, JSON.stringify(v)); }catch(e){} }
+function selBorrarLocal(){ VS._selMem = null; try{ localStorage.removeItem(SEL_LS); }catch(e){} }
+function selRepo(){ const s = VS.sel||{}; return {pozo:(s.pozo||[]).slice(), agregadas:(s.agregadas||[]).map(x=>Object.assign({},x))}; }
+function selActual(){ const l = selLeerLocal(); return (l && l.estado) ? l.estado : selRepo(); }
+function selFirma(s){ return JSON.stringify({p:[...(s.pozo||[])].sort(), a:(s.agregadas||[]).map(x=>x.mercado+":"+x.ticker+">"+x.pestana).sort()}); }
+function selPendientes(){
+  const l = selLeerLocal(); if(!(l && l.estado)) return 0;
+  const a = selActual(), r = selRepo();
+  const pa = new Set(a.pozo), pr = new Set(r.pozo);
+  let n = [...pa].filter(x=>!pr.has(x)).length + [...pr].filter(x=>!pa.has(x)).length;
+  const fa = new Set(a.agregadas.map(x=>x.mercado+":"+x.ticker+">"+x.pestana)), fr = new Set(r.agregadas.map(x=>x.mercado+":"+x.ticker+">"+x.pestana));
+  n += [...fa].filter(x=>!fr.has(x)).length + [...fr].filter(x=>!fa.has(x)).length;
+  return n;
+}
+function selCambiar(fn){
+  const s = selActual(); fn(s);
+  if(selFirma(s)===selFirma(selRepo())) selBorrarLocal(); else selGuardarLocal({estado:s, at:new Date().toISOString()});
+  selAplicarTodo(); render();
+}
+function selPozoSet(){ return new Set(selActual().pozo); }
+function selFiltrar(key, j){
+  if(!j) return j;
+  const pz = selPozoSet();
+  if((key==="chile"||key==="usa") && Array.isArray(j.acciones))
+    return Object.assign({}, j, {acciones: j.acciones.filter(a=>!pz.has(key+":"+a.ticker))});
+  if((key==="etfs"||key==="sp_nq") && j.etfs && typeof j.etfs==="object")
+    return Object.assign({}, j, {etfs: Object.fromEntries(Object.entries(j.etfs).filter(([t])=>!pz.has("etfs:"+t)))});
+  return j;
+}
+function selAplicarTodo(){ for(const k of Object.keys(VS.raw)) VS.data[k] = selFiltrar(k, VS.raw[k]); }
+function desfijar(k){ selCambiar(s=>{ if(!s.pozo.includes(k)) s.pozo.push(k); }); }
+function fijar(k){ selCambiar(s=>{ s.pozo = s.pozo.filter(x=>x!==k); }); }
+function agregarRadar(mercado, ticker){
+  const el = document.getElementById("rdDest"); const pestana = el ? el.value : ({etf:"etfs"}[mercado]||mercado);
+  selCambiar(s=>{ s.agregadas = s.agregadas.filter(x=>!(x.mercado===mercado && x.ticker===ticker));
+    s.agregadas.push({mercado, ticker, pestana, desde:new Date().toISOString().slice(0,10)}); });
+}
+function quitarAgregada(mercado, ticker){ selCambiar(s=>{ s.agregadas = s.agregadas.filter(x=>!(x.mercado===mercado && x.ticker===ticker)); }); }
+function selDescartar(){ selBorrarLocal(); selAplicarTodo(); render(); }
+function pinBtn(key){
+  return `<button class="pin-b" title="Sacar de esta pestaña y mandarla al Pozo" onclick="event.stopPropagation();desfijar('${jsq(key)}')">📌 Desfijar</button>`;
+}
+function selLinkGitHub(){
+  const s = selActual();
+  const datos = {pozo:s.pozo, agregadas:s.agregadas};
+  const body = "Creado desde la página de Value Signal para guardar tu selección en todos tus equipos. "
+    + "Al crear este issue, GitHub la guarda y lo cierra solo.\n\n```json\n" + JSON.stringify(datos) + "\n```\n";
+  return `https://github.com/${VS_REPO}/issues/new?title=${encodeURIComponent("Value Signal: seleccion de acciones")}&body=${encodeURIComponent(body)}`;
+}
+function selBarra(){
+  const n = selPendientes(); if(!n) return "";
+  return `<div class="sel-bar"><span>Tienes ${n} cambio${n>1?"s":""} en tus pestañas guardado${n>1?"s":""} solo en este equipo.</span>
+    <a href="${esc(selLinkGitHub())}" target="_blank" rel="noopener">Guardar en todos tus equipos</a>
+    <button class="sec" onclick="selDescartar()">Deshacer</button></div>`;
+}
+/* agregadas desde el Radar: dato diario de seguidas.json, o el del Radar mientras tanto */
+function agregadaDato(x){
+  const seg = (VS.seg&&VS.seg.items)||[], rad = (VS.radar&&VS.radar.candidatas)||[];
+  return seg.find(r=>r.mercado===x.mercado && r.ticker===x.ticker)
+      || rad.find(r=>r.mercado===x.mercado && r.ticker===x.ticker)
+      || {mercado:x.mercado, ticker:x.ticker, nombre:"", nivel:"Pendiente", motivos:["Se evalúa en la próxima revisión diaria."], alertas:[]};
+}
+function agregadasDe(pestana){ return selActual().agregadas.filter(x=>x.pestana===pestana).map(x=>Object.assign({}, agregadaDato(x), {pestana:x.pestana})); }
+function agregadasBlock(pestana){
+  const ag = agregadasDe(pestana); if(!ag.length) return "";
+  return sectionTitle("Agregadas desde el Radar", ag.length, "se evalúan cada día con los mismos umbrales del Radar")
+    + `<div class="rd-grid">${ag.map(x=>rdCard(x)).join("")}</div>`;
+}
+function renderPozo(){
+  const pz = selActual().pozo;
+  const head = viewHead("🗃️","Pozo","", "Acciones y ETFs que sacaste de sus pestañas. No aparecen en Oportunidades. Fíjalas para que vuelvan.");
+  if(!pz.length) return head + `<div class="empty">El Pozo está vacío. Usa <b>📌 Desfijar</b> en cualquier acción o ETF para mandarlo aquí.</div>`;
+  const card = k => {
+    const [tab, tk] = [k.split(":")[0], k.slice(k.indexOf(":")+1)];
+    let nombre="", dato="";
+    if(tab==="chile"){ const a=((VS.raw.chile||{}).acciones||[]).find(x=>x.ticker===tk);
+      if(a){ nombre=a.nombre; dato=`DY ${fmt.pct(a.dy?.dy_pct)} · ${a.evaluacion?.status||"—"}`; } }
+    else if(tab==="usa"){ const a=((VS.raw.usa||{}).acciones||[]).find(x=>x.ticker===tk);
+      if(a){ nombre=a.nombre; dato=`PER ${fmt.num(a.per,1)} · ${a.valoracion?.status||"—"}`; } }
+    else { const a=((VS.raw.etfs||{}).etfs||{})[tk] || ((VS.raw.sp_nq||{}).etfs||{})[tk];
+      if(a){ nombre=a.long_name||a.name||a.indice||""; dato=`score ${fmt.score(a.score)} · ${a.zona||"—"}`; } }
+    return `<div class="pz-card"><div style="min-width:0"><div class="t">${esc(tk)}</div>
+      <div class="s">${esc(nombre)} · ${esc(SEL_PESTANAS[tab]||tab)}${dato?` · ${esc(dato)}`:""}</div></div>
+      <button class="pin-b on" onclick="fijar('${jsq(k)}')">📌 Fijar</button></div>`;
+  };
+  return head + `<div class="rd-grid">${pz.map(card).join("")}</div>`;
+}
 /* =================== RADAR DE OPORTUNIDADES =================== */
 /* radar.json lo escribe radar.py una vez por semana (GitHub Actions). No entra
    en VS.FILES a proposito: es semanal y no debe contar en la frescura diaria
@@ -3387,10 +3527,7 @@ VS.radar = null; VS.radarEstado = "idle"; VS.radarFiltro = "todas"; VS.radarObs 
 async function fetchRadar(){
   VS.radarEstado = "loading";
   try{
-    const cb = Math.floor(Date.now() / VS_CB_MS);
-    const r = await fetch(VS.BASE + "radar.json?t=" + cb, {cache:"no-store"});
-    if(!r.ok) throw new Error("HTTP " + r.status);
-    VS.radar = await r.json();
+    VS.radar = await fetchJsonExtra("radar.json");
     VS.radarEstado = "ok";
   }catch(e){
     VS.radarEstado = "error";
@@ -3405,9 +3542,10 @@ function rdMoney(x){ return x.moneda==="CLP" ? fmt.clp(x.precio) : fmt.usd(x.pre
 function rdCard(x){
   const m = RD_MERC[x.mercado]||{l:x.mercado,f:()=>""};
   const cand = x.nivel==="Candidata";
+  const ag = selActual().agregadas.find(a=>a.mercado===x.mercado && a.ticker===x.ticker);
   const badges = [
-    x.nueva ? `<span class="rd-b new">Nueva</span>` : "",
-    cand ? "" : `<span class="rd-b obs">En observación</span>`,
+    ag ? `<span class="rd-b new">En ${esc(SEL_PESTANAS[ag.pestana]||ag.pestana)}</span>` : (x.nueva ? `<span class="rd-b new">Nueva</span>` : ""),
+    cand ? "" : `<span class="rd-b obs">${esc(x.nivel||"En observación")}</span>`,
     x.sin_actualizar ? `<span class="rd-b old">De la revisión anterior</span>` : "",
   ].join("");
   let met = "";
@@ -3424,7 +3562,7 @@ function rdCard(x){
       ${b.senal?`<span>Valor <b style="color:${BUF_COLOR[b.senal]||'var(--tx)'}">${esc(b.senal)}</b></span>`:""}`;
   }
   const sub = [x.nombre, x.sector, m.l].filter(Boolean).map(esc).join(" · ");
-  return `<div class="rd-card ${cand?'cand':''}">
+  return `<div class="rd-card ${cand?'cand':''}" onclick="go('radar','${jsq(x.mercado+":"+x.ticker)}')">
     <div class="rd-top">
       <div class="rd-id"><div class="t">${m.f()}${esc(x.ticker)} ${badges}</div><div class="s">${sub} · ${esc(rdMoney(x))}</div></div>
       <div class="rd-pt"><div class="v" style="color:${cand?'var(--z-opp)':'var(--tx)'}">${fmt.num(x.puntaje,0)}</div><div class="l">${x.mercado==="etf"?"score":"puntaje"}</div></div>
@@ -3434,7 +3572,78 @@ function rdCard(x){
     ${(x.alertas||[]).length?`<div class="rd-al">${x.alertas.map(t=>`<div>⚠ ${esc(t)}</div>`).join("")}</div>`:""}
   </div>`;
 }
-function renderRadar(){
+function rdBuscar(key){
+  const i = key.indexOf(":"); const m = key.slice(0,i), t = key.slice(i+1);
+  const seg = (VS.seg&&VS.seg.items)||[], rad = (VS.radar&&VS.radar.candidatas)||[];
+  return rad.find(r=>r.mercado===m && r.ticker===t) || seg.find(r=>r.mercado===m && r.ticker===t) || null;
+}
+function rdKV(k, v){ return v==null||v===""||v==="—" ? "" : `<div class="kv"><span class="k">${esc(k)}</span><span class="v">${v}</span></div>`; }
+function renderRadarDetail(key){
+  const x = rdBuscar(key);
+  const back = `<div class="detail-back" onclick="go('radar')">‹ Volver al Radar</div>`;
+  if(!x) return back + `<div class="empty">No encontré esa acción en la última revisión del Radar.</div>`;
+  const m = RD_MERC[x.mercado]||{l:x.mercado,f:()=>""};
+  const ag = selActual().agregadas.find(a=>a.mercado===x.mercado && a.ticker===x.ticker);
+  const defecto = ag ? ag.pestana : ({etf:"etfs"}[x.mercado]||x.mercado);
+  const opts = Object.entries(SEL_PESTANAS).map(([k,l])=>`<option value="${k}" ${k===defecto?"selected":""}>${esc(l)}</option>`).join("");
+  const accion = ag
+    ? `<div class="rd-add"><span>Está en <b>${esc(SEL_PESTANAS[ag.pestana]||ag.pestana)}</b> desde el ${esc(fmt.date?fmt.date(ag.desde):ag.desde)}.</span>
+        <button class="pin-b" onclick="quitarAgregada('${jsq(x.mercado)}','${jsq(x.ticker)}')">Quitar de esa pestaña</button></div>`
+    : `<div class="rd-add"><span>Agregar a</span><select id="rdDest">${opts}</select>
+        <button class="pin-b on" onclick="agregarRadar('${jsq(x.mercado)}','${jsq(x.ticker)}')">📌 Agregar</button></div>`;
+  const b = x.buffett||{};
+  let datos = "";
+  if(x.mercado==="etf"){
+    const c = x.componentes||{};
+    datos = `<div class="panel" style="margin-top:16px"><h3>Score y componentes</h3><div class="rd-kv">
+      ${rdKV("Score", `${fmt.score(x.score)} · ${esc(x.zona||"")}`)}
+      ${rdKV("DY 12 meses", fmt.pct(x.dy_pct,2))}${rdKV("DY promedio 3 años", fmt.pct(x.dy_hist_3y_pct,2))}
+      ${rdKV("Caída desde máximo 12m", fmt.pct(x.drawdown_pct,1))}${rdKV("CAGR precio 3 años", fmt.pct(x.cagr_3y_pct,1))}
+      ${rdKV("Crecimiento dividendo 3a", x.dgr_3y_pct!=null?fmt.pct(x.dgr_3y_pct,1)+(x.dgr_confiable?"":" (irregular)"):null)}
+      ${rdKV("Momentum 12-1", fmt.pct(x.momentum_pct,1))}${rdKV("Años de historia", fmt.num(x.anos_historia,1))}
+      ${Object.entries(c).map(([k,v])=>rdKV("Componente "+k.replace(/_/g," "), fmt.num(v,1))).join("")}
+    </div></div>`;
+  }else{
+    const yrs = x.dy_detalle ? Object.keys(x.dy_detalle).sort() : [];
+    const money = v => x.moneda==="CLP" ? fmt.clp(v) : fmt.usd(v,2);
+    const C = b.criterios||{};
+    const crit = Object.values(C).map(c=>`<div style="margin:5px 0;line-height:1.45">${c.estado==="ok"?"✅":c.estado==="falla"?"🚩":"·"} <span class="dim">${esc(c.detalle||"")}</span></div>`).join("");
+    const Q = (x.calidad&&x.calidad.criterios)||{};
+    const critQ = Object.values(Q).map(c=>`<div style="margin:5px 0;line-height:1.45">${c.estado==="ok"?"✅":c.estado==="falla"?"🚩":"·"} <span class="dim">${esc(c.detalle||"")}</span></div>`).join("");
+    datos = `<div class="panel" style="margin-top:16px"><h3>Dividendo</h3><div class="rd-kv">
+        ${rdKV("DY usado", fmt.pct(x.dy_pct,2))}${rdKV("Mínimo", fmt.pct(x.dy_umbral_pct,2))}
+        ${x.benchmark?rdKV("Benchmark", `${fmt.num(x.benchmark[0],0)}–${fmt.num(x.benchmark[1],0)}% · ${esc(x.evaluacion||"")}`):""}
+        ${rdKV("DY según CMF", x.dy_cmf_pct!=null?fmt.pct(x.dy_cmf_pct,2):null)}${rdKV("DY según Yahoo", x.dy_yahoo_pct!=null?fmt.pct(x.dy_yahoo_pct,2):null)}
+        ${rdKV("Años pagando", x.anos_pagando)}${rdKV("Años sin recortar", x.racha_sin_recorte)}
+        ${rdKV("Payout", x.payout_pct!=null?fmt.pct(x.payout_pct,0):null)}${rdKV("Clasificación", esc(x.clasificacion||""))}
+        ${yrs.map(y=>rdKV("Dividendo "+y+" (Yahoo)", money(x.dy_detalle[y]))).join("")}
+      </div></div>
+      <div class="panel" style="margin-top:16px"><h3>Valoración y calidad</h3><div class="rd-kv">
+        ${rdKV("PER", fmt.num(x.per,1))}${rdKV("P/B", fmt.num(x.pb,2))}${rdKV("Valoración", esc(x.valoracion||""))}
+        ${rdKV("ROE", x.roe_pct!=null?fmt.pct(x.roe_pct,1):null)}
+        ${rdKV("Lente Buffett", b.nota?`${esc(b.nota)} (${b.puntos} de 4)`:null)}${rdKV("Owner earnings", esc(b.senal||""))}
+        ${rdKV("Valor conservador", b.valor_conservador!=null?money(b.valor_conservador):null)}${rdKV("Valor base", b.valor_base!=null?money(b.valor_base):null)}
+        ${x.cmf&&x.cmf.razon_social?rdKV("CMF", `${esc(x.cmf.razon_social)} (${esc(x.cmf.periodo||"")})`):""}
+        ${x.cmf&&x.cmf.pasivo_patrimonio_x!=null?rdKV("Pasivo / patrimonio", fmt.num(x.cmf.pasivo_patrimonio_x,2)+"x"):""}
+      </div>
+      ${critQ?`<div style="margin-top:12px"><b>Puerta de calidad de Value Signal</b>${critQ}</div>`:""}
+      ${crit?`<div style="margin-top:12px"><b>Lente Buffett</b>${crit}</div>`:""}
+      </div>`;
+  }
+  const sub = [x.nombre, x.sector, m.l].filter(Boolean).join(" · ");
+  return back + viewHead("📡", x.ticker, `<span class="stamp">${esc(x.nivel||"")}</span>`, sub) + `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start">
+        <div><div class="price">${esc(rdMoney(x))}</div></div>
+        <div style="text-align:right"><div class="score-num" style="font-size:34px">${fmt.num(x.puntaje,0)}</div><div class="mult">${x.mercado==="etf"?"score":"puntaje del radar"}</div></div>
+      </div>
+      <ul class="rd-why">${(x.motivos||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+      ${(x.alertas||[]).length?`<div class="rd-al">${x.alertas.map(t=>`<div>⚠ ${esc(t)}</div>`).join("")}</div>`:""}
+      ${accion}
+    </div>${datos}`;
+}
+function renderRadar(param){
+  if(param) return renderRadarDetail(param);
   const R = VS.radar;
   const head = (stamp)=>viewHead("📡","Radar de oportunidades", stamp||"",
     "Acciones y ETFs que no están en tus listas y cumplen los umbrales de Value Signal. Tú decides cuáles incorporar.");
@@ -3502,7 +3711,8 @@ const ROUTES = {
   usa:     {label:"Acciones USA",  ico:FLAGS.us, render:p=>renderUSA(p)},
   oro:     {label:"Oro",           ico:"🥇", render:()=>renderAsset("oro")},
   bitcoin: {label:"Bitcoin",       ico:"₿",  render:()=>renderAsset("bitcoin")},
-  radar:   {label:"Radar",         ico:"📡", render:()=>renderRadar()},
+  radar:   {label:"Radar",         ico:"📡", render:p=>renderRadar(p)},
+  pozo:    {label:"Pozo",          ico:"🗃️", render:()=>renderPozo()},
 };
 
 function parseHash(){
@@ -3533,7 +3743,7 @@ function render(){
   // content
   const view = document.getElementById("view");
   try{
-    view.innerHTML = ROUTES[route].render(param);
+    view.innerHTML = selBarra() + ROUTES[route].render(param);
   }catch(e){
     view.innerHTML = `<div class="err-box"><span class="msg">⚠️ Error al renderizar la vista: ${esc(e.message)}</span></div>`;
     console.error(e);
