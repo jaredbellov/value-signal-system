@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-22T07:26:54.949265+00:00",
+  "updated_at_utc": "2026-12-22T09:26:54.609552+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "fed_tasas": {
@@ -28,7 +28,22 @@
     }
   },
   "noticias_por_categoria": {
-    "fed_tasas": [],
+    "fed_tasas": [
+      {
+        "title": "US Dollar: Fed rate hikes and debt ceiling shape 2027 outlook - BNY",
+        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQXzQxbE1RTUtZLTdWSmtoWl9XMzQ5dDZ6Ti14UXNBakcxTnkwSUpSQlFnSzN6eDFBaEFfSnRBZEJPeUR2eHJLMi1WcUs3SllDS0l1Q3ZWSy1xclZ0a0RMeElGc3c4TGtaeGJoRlJVaWZvT3p1dm8tcHhTaS1JQm45bEd0ODhBVmJkUWlkaDN4NVUtdEhiUVdSQll1Um85al9jN0sxaDlTVDNzX2dQWkFmbGU5bm4ydktBM3R6TTdzWFNWWjZTMVk0dDFB?oc=5",
+        "source": "tmgm.com",
+        "pubdate": "Tue, 22 Dec 2026 08:04:31 GMT",
+        "pubdate_iso": "2026-12-22T08:04:31+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Fed hawkish: rate hike presiona equities"
+        }
+      }
+    ],
     "mercado": [
       {
         "title": "Ideas de trading para futuros del S&P 500 hoy: Cómo un pequeño cambio redujo mi riesgo planificado en un 47%",
@@ -36,6 +51,20 @@
         "source": "investingLive",
         "pubdate": "Tue, 22 Dec 2026 00:47:52 GMT",
         "pubdate_iso": "2026-12-22T00:47:52+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Wall Street ends in the green as the holiday-shortened week begins",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZEZBLVVHc1JtVVJGMXVKbzZGenJvSERid1d2Nld1OEZwMHFVejVsNEZtQ3ZtWlVSOEhqNFNqZFVIUzh1aGY2VURYdUVTVE90MUtCY19HZ2pSSVY1WFZKV2llSHFlVzh5V3h0TmNRVEhUaElDaUpKUUxCd2ZyS0owTHl2Q1RRNmh6LUgtaDNKSGVGRk5KWnVuNFFDZzluWHVKQ1BlRjNzd2FlMmlFRWc1OS1neUNIQl9UdDJoX0ZsN1ltWVN5Zzkw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Mon, 21 Dec 2026 21:03:40 GMT",
+        "pubdate_iso": "2026-12-21T21:03:40+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -85,37 +114,9 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
-      },
-      {
-        "title": "TradFi News | S&P 500 and Nasdaq Post Biggest Three-Day Gains Since April 2025",
-        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPY1lWYUZFUlNucWp1ZmxHUUowVU50VnFZdFZYZV9nS0w1Q0hLQnpEYjNSM2dHelU5d3RSZGZ2bVpWa1NfOUhWNjREVDc4YlZHNDc3WHVXMWZTeHVCLTd5LTZLQjJ4OW1VV2R5ZkxCVHhGYi1BT0ZKbFAzNjdsOXZ4enhSNktrampRLVRxZ3RpOVpnLVRwNF9OdG5Tc2hpM1VveldtZGFjNW95RVJfNWZyTy1HQjcwSlQyeUJpOWxCM2NUWjJzLUpIbzQ5M290WGpGa0YwbA?oc=5",
-        "source": "TradingView",
-        "pubdate": "Sat, 19 Dec 2026 13:41:17 GMT",
-        "pubdate_iso": "2026-12-19T13:41:17+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
       }
     ],
     "tech_nasdaq": [
-      {
-        "title": "Stocks Supported by AI Optimism and Positive Seasonal Trends",
-        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUGo1OW5HLTVaMXVrbmY2VWFjajlxNnNiT29tUUQ0Q2dtbDVqOGJ1NEpCdlEtYWpCZzVMTkQweFRPQzIyTnRqbE5IVWdnRnFyS180Q3Bwa0VHYnNnRUxqV0hCMS1heVpLclhhbVZaQmZucjZobUFQNl9BUmVmVkVOLUhENVQtcjlWc2U1XzBmSjJiLWZwZWVHVXZ0UFVBRC1fejJMUWdueTZVdVllWGRxUzBNNHdmaW90S1E?oc=5",
-        "source": "TradingView",
-        "pubdate": "Mon, 21 Dec 2026 15:08:13 GMT",
-        "pubdate_iso": "2026-12-21T15:08:13+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
       {
         "title": "Wall St set to open higher as megacaps, AI stocks fuel year-end rally hopes",
         "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNVU94WEEzeFotZ2N5cm1VYUh4X2o3NmstLXpjQ1NsaHdGZEZZTHVBeXpuVjlZcllFNHhFeTNBSUVKZ2haejh1a016eE9GSE1GZTVPNlhHUnVudG8yQ3JfaGJ5dENEYTFfWVdCQV9ubFpVTmU5Qm9TczdVVktQV01MWG1zTDc4SDgzREZoS25ndmZOOGZLd28wUk9yZ1Z2U09aaU9vdjlCQ2E3bDFlYnFJUWlSSS1ZMWQyR2RGUHZPeXJKMl9QaGxPWlNuSnE3cWZuMkFVWndJNWEyZ3c?oc=5",
@@ -351,9 +352,9 @@
   "stats": {
     "total_noticias": 22,
     "por_categoria": {
-      "fed_tasas": 0,
+      "fed_tasas": 1,
       "mercado": 5,
-      "tech_nasdaq": 2,
+      "tech_nasdaq": 1,
       "economia": 5,
       "earnings": 5,
       "sentimiento": 5
@@ -361,11 +362,11 @@
   },
   "resumen_ejecutivo": {
     "sentimiento": "bajista",
-    "score_neto": -5,
+    "score_neto": -8,
     "n_positivas": 1,
-    "n_negativas": 3,
-    "n_neutrales": 18,
-    "narrativa": "El feed muestra 1 senales positivas y 3 negativas (neto -5). Factores dominantes: Riesgo de recesion: muy negativo; Fed dovish: rate cut impulsa acciones.",
+    "n_negativas": 4,
+    "n_neutrales": 17,
+    "narrativa": "El feed muestra 1 senales positivas y 4 negativas (neto -8). Factores dominantes: Fed hawkish: rate hike presiona equities; Riesgo de recesion: muy negativo.",
     "narrativa_fuente": "plantilla",
     "veredicto": "BAJISTA a corto plazo"
   }
