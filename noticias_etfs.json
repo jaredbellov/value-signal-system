@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-22T15:26:56.296541+00:00",
+  "updated_at_utc": "2026-12-22T17:26:56.444576+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "fed_tasas": {
@@ -41,6 +41,34 @@
           "intensidad_label": "fuerte",
           "emoji": "🔴🔴",
           "razonamiento": "Fed hawkish: rate hike presiona equities"
+        }
+      },
+      {
+        "title": "Dollar Falls Back as Stocks Rally",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbjk3bVhidXE4QkxNak5md2xBX2VGTmdoNFVUdXB2blEtT3lTSUFpZDB2ZTMwbjJBNUJNU3B0RXZBTlhQX2tWODB2b0NEUkJHMkF0RlhEdC03X2ZTZTBoRFdqdERZTGNUMHVxaXA0aURPVE54cTQ3WHk1NHgyY0tZT2dmRFpRYjcxclRLZ29kRnY1X2FPLWc?oc=5",
+        "source": "TradingView",
+        "pubdate": "Mon, 21 Dec 2026 20:34:50 GMT",
+        "pubdate_iso": "2026-12-21T20:34:50+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Rally accionario"
+        }
+      },
+      {
+        "title": "Dollar Slips on Stock Strength",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdFVreGxETEVSZTQ4MlUxY1o1M2xfZmV2TjV0OGhwNHl3VkVveG93R1RJdXZ6bjYtNzdLR0djLXdLYlpyTS1EYzZ2Nk9oMlc4ZzZuUHNiSVVuQWVxSjF5VzBXZk5JM0htSGM0UF9ZTWtoaFRJUnMwVXhCbk9FOHFhM0FzWWd0Uk9LU3FKYnhPNE44UQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Mon, 21 Dec 2026 15:34:47 GMT",
+        "pubdate_iso": "2026-12-21T15:34:47+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
         }
       }
     ],
@@ -321,9 +349,9 @@
     ]
   },
   "stats": {
-    "total_noticias": 20,
+    "total_noticias": 22,
     "por_categoria": {
-      "fed_tasas": 1,
+      "fed_tasas": 3,
       "mercado": 5,
       "tech_nasdaq": 0,
       "economia": 4,
@@ -333,11 +361,11 @@
   },
   "resumen_ejecutivo": {
     "sentimiento": "bajista",
-    "score_neto": -8,
-    "n_positivas": 1,
+    "score_neto": -6,
+    "n_positivas": 2,
     "n_negativas": 4,
-    "n_neutrales": 15,
-    "narrativa": "El feed muestra 1 senales positivas y 4 negativas (neto -8). Factores dominantes: Fed hawkish: rate hike presiona equities; Riesgo de recesion: muy negativo.",
+    "n_neutrales": 16,
+    "narrativa": "El feed muestra 2 senales positivas y 4 negativas (neto -6). Factores dominantes: Fed hawkish: rate hike presiona equities; Riesgo de recesion: muy negativo.",
     "narrativa_fuente": "plantilla",
     "veredicto": "BAJISTA a corto plazo"
   }
