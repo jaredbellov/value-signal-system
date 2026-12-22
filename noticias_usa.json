@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-22T01:33:25.726216+00:00",
+  "updated_at_utc": "2026-12-22T02:03:25.915440+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -96,20 +96,6 @@
     ],
     "ia_semis": [
       {
-        "title": "Dan Ives Says Market Is Mispricing These 5 AI Tech Winners For 2027 — Names MSFT, PLTR, AAPL, CRWD, AMZN",
-        "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPYVMzMDM1S1d6NjF3Vnp3NFFtY0ZwVUhlTWhwNmtVNWhsVThUWXZlR2VmUDRteFZuMVAtbGgwLUJuMklqUmtyREV2b3FHbXBBbVFUV0IyUjh6VnJSemZ2TjV4WjJpMTREczNGOWxUeUFYZEpVVjhyMUJKMFJQMnBCaXYwbm9fQUVyclhDcDRVNlExNXpOY3VQd1pyaVk3bG4tVG1hZko0Um9rSTBXZi1mRWtEeUNrWlNMdE1BcWxlRHI3SXp5YWNqaDlpYm0xakFnTGEtSFVpd0R6eXdhSlFKVVR4VWlwcU4ySjhfdGxJTQ?oc=5",
-        "source": "TradingView",
-        "pubdate": "Mon, 21 Dec 2026 14:18:25 GMT",
-        "pubdate_iso": "2026-12-21T14:18:25+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
         "title": "Export Controls Modernization Act 2026, qué establece la ley",
         "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNbzRKYUFuVC1qSlRnc2hjaEdLS3FGQm5PTXhia2d0U3BEZDNwS0ZJOEp3bFl5SDZscFk5MUFGcjFNWXQ3NU80eUNSMDB6czlJMXBZazJlT04tc3ZsQldTbkRDbmhXOGlfaE8wRG1YaHdtam4zSTBLQlhJMFFmdm1oYy03eldpNTdVeEZyaWNLNHN2SFhC?oc=5",
         "source": "Meteora Web",
@@ -164,6 +150,20 @@
           "emoji": "🔴",
           "razonamiento": "Controles de exportacion: riesgo China"
         }
+      },
+      {
+        "title": "US Senate passes chip export restrictions in wake of Nvidia scandal",
+        "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9PaXh3bWYxT252M1o2dmJEZzZNTFhoaEVhalZIbWtrQ1ZGX1Y3OENOX080d1hkVXNLeGNobW1PdHNaQ2x1Z21Bc2pfcw?oc=5",
+        "source": "AFP.com",
+        "pubdate": "Sun, 20 Dec 2026 20:51:40 GMT",
+        "pubdate_iso": "2026-12-20T20:51:40+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Restricciones de exportacion: riesgo China"
+        }
       }
     ],
     "macro_tech": [
@@ -194,11 +194,11 @@
   },
   "resumen_ejecutivo": {
     "sentimiento": "bajista",
-    "score_neto": -4,
+    "score_neto": -6,
     "n_positivas": 0,
-    "n_negativas": 2,
-    "n_neutrales": 9,
-    "narrativa": "El feed muestra 0 senales positivas y 2 negativas (neto -4). Factores dominantes: Controles de exportacion: riesgo China; Controles de exportacion: riesgo China.",
+    "n_negativas": 3,
+    "n_neutrales": 8,
+    "narrativa": "El feed muestra 0 senales positivas y 3 negativas (neto -6). Factores dominantes: Controles de exportacion: riesgo China; Controles de exportacion: riesgo China.",
     "narrativa_fuente": "plantilla",
     "veredicto": "BAJISTA a corto plazo"
   }
