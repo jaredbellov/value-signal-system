@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-23T02:03:25.364003+00:00",
+  "updated_at_utc": "2026-12-23T02:33:26.012164+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -166,20 +166,6 @@
     ],
     "ia_semis": [
       {
-        "title": "Stifel Says AI Chip Boom Is Slowing but Not Breaking",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNTlJNUlVRE1HMlJxaTZJYkJhN0JZYWlUREx0YW9ybW1fY29TUHJSWUt1Sm03ZThkMDhnMk5GMFRzVnBsNGI5S19RSkw4RW9JV1BzNm11WnAzRVBiV2ZxNGNvcnhON0UxY3BLbnFsd3lwRlFaOXQ3TWlHU0IxVWdUdFdYMTF0bmh3S3N0YWlHT3RTcnR4RVpMNmRhcktXU2d6Z2hnUXRtOGVDbHFYRmZydg?oc=5",
-        "source": "TradingView",
-        "pubdate": "Tue, 22 Dec 2026 19:00:16 GMT",
-        "pubdate_iso": "2026-12-22T19:00:16+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
         "title": "Congreso EEUU aprueba 331-0 controles a chips de Nvidia",
         "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNTmpUX3ZQZkxPa3hnT2d2VEpLVXdlaXVKLThrbjlFUWlhaXZCaTAzb21IQlBlazF4cHk4RTJvNTJfd0lTLTJNUzhkT2J2QU9jYXFMU185NEJSdjZtSnFXTHJ5M2RDYUVyY1VSWDFia3I1SE5aYWZWVVNzb3FzRk1MWDctUW1PanFEQjFoekN0NA?oc=5",
         "source": "El Ecosistema Startup",
@@ -233,6 +219,20 @@
           "intensidad_label": "neutral",
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "China warns of countermeasures if US proceeds with AI export controls passed by Congress",
+        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOOE54bGpiakd1MEszSmZvTnE1VGI5TWVFTEI1S1kxNkRjWDM5dzM4OWUwdHpMWDZLNjJKTzRvMnFpNzBvbTMxVjdockFTQXZxb0t2UkhsNDRHblYxd3czT29nbGNjaWZOS2c2c2xubFBtNl9qSG12WlZsQm9DLVZEX3RiSy10bl9MR0Z5aXVIUGVlLXkycHZUcm0xNjE0NVEyLXVnSGZscjJlT0VSem55LU5zbnAtTDNrU01qNGJ5bm9McmNBSGVLM2NsNnM3Zw?oc=5",
+        "source": "La Nación",
+        "pubdate": "Tue, 22 Dec 2026 09:21:00 GMT",
+        "pubdate_iso": "2026-12-22T09:21:00+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Controles de exportacion: riesgo China"
         }
       }
     ],
@@ -319,13 +319,13 @@
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "levemente alcista",
-    "score_neto": 2,
+    "sentimiento": "neutral",
+    "score_neto": 0,
     "n_positivas": 1,
-    "n_negativas": 0,
-    "n_neutrales": 19,
-    "narrativa": "El feed muestra 1 senales positivas y 0 negativas (neto +2). Factores dominantes: Acciones al alza.",
+    "n_negativas": 1,
+    "n_neutrales": 18,
+    "narrativa": "El feed muestra 1 senales positivas y 1 negativas (neto +0). Factores dominantes: Controles de exportacion: riesgo China; Acciones al alza.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "Levemente ALCISTA"
+    "veredicto": "NEUTRAL - sin sesgo dominante"
   }
 }
