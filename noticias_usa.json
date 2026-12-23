@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-23T06:03:25.201580+00:00",
+  "updated_at_utc": "2026-12-23T06:33:25.365063+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -194,6 +194,20 @@
         }
       },
       {
+        "title": "China warns of countermeasures if US proceeds with AI export controls passed by Congress",
+        "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOOE54bGpiakd1MEszSmZvTnE1VGI5TWVFTEI1S1kxNkRjWDM5dzM4OWUwdHpMWDZLNjJKTzRvMnFpNzBvbTMxVjdockFTQXZxb0t2UkhsNDRHblYxd3czT29nbGNjaWZOS2c2c2xubFBtNl9qSG12WlZsQm9DLVZEX3RiSy10bl9MR0Z5aXVIUGVlLXkycHZUcm0xNjE0NVEyLXVnSGZscjJlT0VSem55LU5zbnAtTDNrU01qNGJ5bm9McmNBSGVLM2NsNnM3Zw?oc=5",
+        "source": "La Nación",
+        "pubdate": "Tue, 22 Dec 2026 15:35:00 GMT",
+        "pubdate_iso": "2026-12-22T15:35:00+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Controles de exportacion: riesgo China"
+        }
+      },
+      {
         "title": "Caterpillar’s AI-driven rally nearly evaporates as data center spending concerns mount",
         "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQTzF6TlU5OVNqalZEX3Y3NkxKS1ZycFRDX0ZWQkZRa1BKSG1saWhSQmZjQlBtU2lzTWg5eFgzN2xpTmNoNlpqTUlxOWUtSjc0em9KSjdfLUkyRjJ5bXZrbjBVdFlvQ2c4UlJCYVdLLWoxTVpkYVBxbDFpWkNXVUZLXzBHVnFlX0wzU0RXVVBVQTVDNzBYcHFSQW1MOTRXSC1mbS1TS2dlWThEU2d6T3VzWEUzM1pUSXd1b2hkNm9xMVNPMllsczY1SVg4eUVXb0I2aElULTJrY0pzMDlhczVNaDRn?oc=5",
         "source": "TradingView",
@@ -213,20 +227,6 @@
         "source": "TradingView",
         "pubdate": "Tue, 22 Dec 2026 11:33:03 GMT",
         "pubdate_iso": "2026-12-22T11:33:03+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "US Congress approves tighter curbs on microchip exports to China",
-        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQT2RRZVVKTUpjYXBNUEJGNjNIdi03MFF6Z0dUWWV3TERWT2JwZ0QwdEoxZnVYbG92WW01cDdhUnRfSXR2UTJhNTlDcU9sVGtIT29fTzdldWY1YlpWQm1UQnphNF8tcWltRGtFUFFscjVyREpyWWdueHUyY3pDdlFzWi1WTjJjNkdBa1FrTlpXQWNPVHRr0gGaAUFVX3lxTFAyV2VZcFZuSXN3MjZ5Y0Q0NE50STY2LWo1aXJmX0l3YlhjSzBXbERYWHU4cWpWTUNrTG9sMFo0MWxYdzl6aDAtcUlNTzhnd29OMmpaYjBQbzJDYzltVUY2b2ZSc1V5Z3R5NFdxWTFkT19UbkJxWW5ocmlrNS1ScVdiV21vS3pMeDdCUDBxZmlfaGwtN0FnVWdqbWc?oc=5",
-        "source": "todoalicante.es",
-        "pubdate": "Tue, 22 Dec 2026 09:36:20 GMT",
-        "pubdate_iso": "2026-12-22T09:36:20+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -319,13 +319,13 @@
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "neutral",
-    "score_neto": -1,
+    "sentimiento": "levemente bajista",
+    "score_neto": -3,
     "n_positivas": 1,
-    "n_negativas": 1,
-    "n_neutrales": 18,
-    "narrativa": "El feed muestra 1 senales positivas y 1 negativas (neto -1). Factores dominantes: Selloff: presion vendedora; Acciones al alza.",
+    "n_negativas": 2,
+    "n_neutrales": 17,
+    "narrativa": "El feed muestra 1 senales positivas y 2 negativas (neto -3). Factores dominantes: Selloff: presion vendedora; Controles de exportacion: riesgo China.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "NEUTRAL - sin sesgo dominante"
+    "veredicto": "Levemente BAJISTA"
   }
 }
