@@ -3374,7 +3374,7 @@ function renderChileDetail(ticker){
           <div class="ticker" style="font-size:24px">${esc(a.ticker)}</div>
           <div class="name" style="max-width:none">${esc(a.nombre)} · ${esc(a.sector)} · <span class="dim">${esc(a.clasificacion||"")}</span>${edCl.icon}</div>
           <div class="price" style="margin-top:8px">${fmt.clp(a.precio_actual_clp)}
-            <span class="chg ${a.variacion_pct>=0?'up':'down'}">${fmt.signpct(a.variacion_pct)}</span>${a.per?`<span class="per-badge dim" style="font-size:13px;font-weight:600;margin-left:10px" title="PER = precio \u00f7 BPA ${a.per_bpa_ano||""} (utilidad por acci\u00f3n, CMF). Referencia: 8\u201314 vaca lechera \u00b7 15\u201324,9 DGI \u00b7 25+ crecimiento.${gananciaPapel(a).si?" \u26a0 OJO: la utilidad de esta empresa incluye ganancia de papel, el PER se ve mas bajo de lo real.":""}">PER ${a.per.toLocaleString("es-CL")}${gananciaPapel(a).si?" \u26a0":""}</span>`:""}${(()=>{const p5=per5(a);return p5?`<span class="per-badge dim" style="font-size:13px;font-weight:600;margin-left:10px" title="PER normalizado (Casanegra): precio \u00f7 utilidad por acci\u00f3n promedio ${p5.desde}-${p5.hasta}. Evita juzgar con un solo a\u00f1o.">PER 5 a\u00f1os ${p5.per.toLocaleString("es-CL",{maximumFractionDigits:1})}</span>`:""})()}</div>
+            <span class="chg ${a.variacion_pct>=0?'up':'down'}">${fmt.signpct(a.variacion_pct)}</span>${(()=>{const pa=perAct(a);return pa?`<span class="per-badge dim" style="font-size:13px;font-weight:600;margin-left:10px" title="${pa.txt} = precio de hoy \u00f7 utilidad por acci\u00f3n (${esc(pa.base)}, CMF). Referencia: 8\u201314 vaca lechera \u00b7 15\u201324,9 DGI \u00b7 25+ crecimiento.${gananciaPapel(a).si?" \u26a0 OJO: la utilidad de esta empresa incluye ganancia de papel, el PER se ve mas bajo de lo real.":""}">${pa.txt} ${pa.per.toLocaleString("es-CL",{maximumFractionDigits:1})}${gananciaPapel(a).si?" \u26a0":""}</span>`:""})()}${(()=>{const p5=per5(a);return p5?`<span class="per-badge dim" style="font-size:13px;font-weight:600;margin-left:10px" title="PER normalizado (Casanegra): precio \u00f7 utilidad por acci\u00f3n promedio ${p5.desde}-${p5.hasta}. Evita juzgar con un solo a\u00f1o.">PER 5 a\u00f1os ${p5.per.toLocaleString("es-CL",{maximumFractionDigits:1})}</span>`:""})()}</div>
         </div>
         <div class="score-wrap">
           <div class="score-num" style="font-size:40px;color:${sobre?'var(--z-opp)':'var(--tx)'}">${fmt.pct(dy.dy_pct)}</div>
@@ -3565,10 +3565,18 @@ function per5(a){
   const m=b.reduce((s,r)=>s+r.bpa,0)/b.length;
   return m>0 ? {per:a.precio_actual_clp/m, anos:b.length, desde:b[0].ano, hasta:b[b.length-1].ano} : null;
 }
+/* PER actual: precio de hoy / utilidad por accion de los ultimos 12 meses
+   (ultimo estado CMF, lo calcula casanegra.py). Sin ese dato, el del ultimo cierre anual. */
+function perAct(a){
+  const l=casaDe("chile", a.ticker), d=l&&l.datos||{};
+  if(d.per_actual!=null) return {per:d.per_actual, txt:"PER actual", base:d.per_actual_base||"\u00faltimos 12 meses"};
+  if(a.per!=null) return {per:a.per, txt:`PER ${a.per_bpa_ano||""}`.trim(), base:`utilidad del a\u00f1o ${a.per_bpa_ano||""}`};
+  return null;
+}
 function perLinea(a){
-  const p5=per5(a);
-  if(a.per==null && !p5) return "";
-  return `<div style="font-size:12px;margin-top:3px" class="dim">PER ${a.per_bpa_ano||"\u00faltimo a\u00f1o"} <span class="num">${fmt.num(a.per,1)}</span>${p5?` \u00b7 PER con utilidad promedio ${p5.desde}-${p5.hasta} <span class="num">${fmt.num(p5.per,1)}</span>`:""}</div>`;
+  const p5=per5(a), pa=perAct(a);
+  if(!pa && !p5) return "";
+  return `<div style="font-size:12px;margin-top:3px" class="dim">${pa?`${pa.txt} <span class="num">${fmt.num(pa.per,1)}</span>`:""}${pa&&p5?" \u00b7 ":""}${p5?`PER con utilidad promedio ${p5.desde}-${p5.hasta} <span class="num">${fmt.num(p5.per,1)}</span>`:""}</div>`;
 }
 /* Aviso en Oportunidades cuando la Lente Casanegra descarta la accion */
 function casaAviso(mercado, a){
@@ -3629,7 +3637,8 @@ function casaBlock(mercado, a){
     const kv=(k,v)=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
     let num = "";
     if(d.per_1_ano!=null || d.per_normalizado!=null)
-      num += kv(`PER con utilidad de un a\u00f1o${d.per_bpa_ano?` <span class="dim">(${d.per_bpa_ano})</span>`:""}`, fmt.num(d.per_1_ano,1))
+      num += d.per_actual!=null ? kv(`PER actual <span class="dim">(${esc(d.per_actual_base||"")})</span>`, fmt.num(d.per_actual,1))
+        : kv(`PER con utilidad de un a\u00f1o${d.per_bpa_ano?` <span class="dim">(${d.per_bpa_ano})</span>`:""}`, fmt.num(d.per_1_ano,1))
            + kv(`PER con utilidad promedio de 5 a\u00f1os <span class="dim">(el que usa Casanegra)</span>`, fmt.num(d.per_normalizado,1));
     const roe = d.roe_prom_pct!=null ? d.roe_prom_pct : d.roe_pct;
     if(roe!=null) num += kv(d.roe_prom_pct!=null?"ROE promedio 5 a\u00f1os":"ROE", fmt.pct(roe));
@@ -4077,7 +4086,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-24.casanegra2";
+const VS_BUILD = "v2026-12-24.casanegra3";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);

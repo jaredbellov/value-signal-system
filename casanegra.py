@@ -450,6 +450,9 @@ def cmf_detalle(tickers):
                 "plusvalia": k1["plusvalia"], "imp_diferidos": k1["imp_diferidos"], "patrimonio": k1["patrimonio"],
                 "ct": k1["ct"], "ct_ant": k0["ct"], "ventas": k1["ventas"], "ventas_ant": k0["ventas"],
                 "periodo_ct": "%s/%s contra %s/%s" % (mm, aa, mm, aa - 1),
+                # utilidad 12 meses = acumulado del periodo + ano anterior completo - acumulado del ano anterior
+                "util_per": k1["utilidad"], "util_per_ant": k0["utilidad"], "util_anual": kd["utilidad"],
+                "periodo_anual": dic,
             }
             if _ok(kd["intereses"]) and _ok(kd["flujo_op"]) and _ok(kd["flujo_inv"]):
                 fcf = kd["flujo_op"] + kd["flujo_inv"]
@@ -976,6 +979,32 @@ def main():
             res_us[t] = ant_us[t]
 
     tc = (merc.get("dolar") or {}).get("valor") or ((anterior.get("mercado") or {}).get("dolar") or {}).get("valor") or 945.0
+    # PER actual: precio de hoy / utilidad por accion de los ultimos 12 meses (ultimo estado CMF)
+    for a in chile:
+        t = a["ticker"]
+        l = res_cl.get(t)
+        ce = (l or {}).get("_cmf") or {}
+        try:
+            u1, u0, ud = ce.get("util_per"), ce.get("util_per_ant"), ce.get("util_anual")
+            n, px = a.get("n_acciones"), a.get("precio_actual_clp")
+            if not (l and n and px and _ok(u1) and _ok(ud)):
+                continue
+            mm = (ce.get("periodo") or "")[:2]
+            if mm == "12":
+                u12 = ud
+            elif _ok(u0):
+                u12 = u1 + ud - u0
+            else:
+                continue
+            if ce.get("moneda") == "USD":
+                u12 = u12 * tc
+            bpa = u12 / n
+            d = l.setdefault("datos", {})
+            d["bpa_12m"] = round(bpa, 2)
+            d["per_actual"] = round(px / bpa, 1) if bpa > 0 else None
+            d["per_actual_base"] = "12 meses a %s" % ce.get("periodo")
+        except Exception as e:
+            print("  %s: PER actual fallo (%s)" % (t, type(e).__name__))
     term = termometro_chile(chile, u9m, tc)
     ant_m = anterior.get("mercado") or {}
     if not term.get("utilidad_trimestre") and (ant_m.get("termometro") or {}).get("utilidad_trimestre"):
