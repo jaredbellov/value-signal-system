@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T23:27:30+00:00",
+ "actualizado": "2026-12-24T23:29:04+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -4656,7 +4656,7 @@
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
-     "variacion_pct": -0.1
+     "variacion_pct": -0.0
     },
     "capex_ultimo": {
      "ano": 2026,
@@ -5147,7 +5147,7 @@
   "chile": {
    "HABITAT": {
     "tono": "pos",
-    "conclusion": "HABITAT pasa el método y al precio de hoy rinde 12,3% esperado al año: calidad a precio razonable.",
+    "conclusion": "HABITAT pasa las pruebas de caja del método y al precio de hoy rinde 12,3% esperado al año: buena relación entre lo que genera y lo que cuesta.",
     "fundamentos": [
      "Caja: FCF acumulado 0,86x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 1,38x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
@@ -5178,7 +5178,7 @@
    },
    "PEHUENCHE": {
     "tono": "pos",
-    "conclusion": "PEHUENCHE pasa el método y al precio de hoy rinde 13,3% esperado al año: calidad a precio razonable.",
+    "conclusion": "PEHUENCHE pasa las pruebas de caja del método y al precio de hoy rinde 13,3% esperado al año: buena relación entre lo que genera y lo que cuesta.",
     "fundamentos": [
      "Caja: FCF acumulado 1,35x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 1,84x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
@@ -5225,7 +5225,7 @@
    },
    "ENELGXCH": {
     "tono": "pos",
-    "conclusion": "ENELGXCH pasa el método y al precio de hoy rinde 11,2% esperado al año: calidad a precio razonable.",
+    "conclusion": "ENELGXCH pasa las pruebas de caja del método y al precio de hoy rinde 11,2% esperado al año: buena relación entre lo que genera y lo que cuesta.",
     "fundamentos": [
      "Caja: FCF acumulado 1,10x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 2,59x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
@@ -5275,7 +5275,7 @@
    },
    "SOQUICOM": {
     "tono": "pos",
-    "conclusion": "SOQUICOM pasa el método y al precio de hoy rinde 11,1% esperado al año: calidad a precio razonable.",
+    "conclusion": "SOQUICOM pasa las pruebas de caja del método y al precio de hoy rinde 11,1% esperado al año: buena relación entre lo que genera y lo que cuesta.",
     "fundamentos": [
      "Caja: FCF acumulado 0,86x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 1,28x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
@@ -5291,7 +5291,7 @@
    },
    "QUINENCO": {
     "tono": "pos",
-    "conclusion": "QUINENCO pasa el método y al precio de hoy rinde 14,6% esperado al año: calidad a precio razonable.",
+    "conclusion": "QUINENCO pasa las pruebas de caja del método y al precio de hoy rinde 14,6% esperado al año: buena relación entre lo que genera y lo que cuesta.",
     "fundamentos": [
      "Caja: FCF acumulado 1,10x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 3,27x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
@@ -5301,6 +5301,7 @@
     ],
     "conexiones": [
      "Su valor depende de las filiales y de los dividendos que suben al holding; la bolsa suele cobrarle un descuento (inferido).",
+     "Consolida filiales grandes, entre ellas un banco: su flujo de caja total mezcla movimientos de esas filiales, así que la prueba de caja es menos precisa que en una empresa simple (inferido).",
      "Se transa a 0,48x su libro: el mercado le cobra descuento; el método no compra holdings solo por ese descuento."
     ],
     "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero."
@@ -5489,7 +5490,7 @@
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 48% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
-     "Acciones en circulación 2023-2026: 0,1% menos; sin cambio relevante.",
+     "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas."
