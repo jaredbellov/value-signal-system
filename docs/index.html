@@ -1980,8 +1980,8 @@ function renderHome(){
 
   // ====== BLOQUE 2: resto en grillas anchas dentro de acordeones ======
   const restTotal = rest.length + clRest.length + usRest.length;
-  html += `<div class="acc" id="accRest" style="margin-top:22px">
-    <div class="acc-head" onclick="document.getElementById('accRest').classList.toggle('open')">
+  html += `<div class="acc ${(VS.accOpen||{}).accRest?'open':''}" id="accRest" style="margin-top:22px">
+    <div class="acc-head" onclick="accToggle('accRest',event)">
       Resto del universo — sin señal de compra activa
       <span class="section-title" style="margin:0"><span class="count">${restTotal}</span></span>
       <span class="chev">›</span>
@@ -2064,6 +2064,15 @@ function clRow(a){
   </div>`;
 }
 
+/* Acordeon que recuerda si esta abierto: los refrescos de datos y de precios en vivo
+   vuelven a dibujar la pagina y antes lo cerraban apenas se abria. */
+function accToggle(id, ev){
+  if(ev) ev.stopPropagation();
+  VS.accOpen = VS.accOpen||{};
+  VS.accOpen[id] = !VS.accOpen[id];
+  const el = document.getElementById(id);
+  if(el) el.classList.toggle("open", VS.accOpen[id]);
+}
 function sectionTitle(txt, count, hint){
   return `<div class="section-title">${esc(txt)}${count!=null?`<span class="count">${count}</span>`:""}
     ${hint?`<span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400">${esc(hint)}</span>`:""}
@@ -4158,7 +4167,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-24.casanegra6";
+const VS_BUILD = "v2026-12-24.casanegra7";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);
