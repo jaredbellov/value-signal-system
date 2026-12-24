@@ -2634,10 +2634,18 @@ function calcCasa(mercado, a, l){
     if(chile && K.div_tot!=null) h += calcItem("Dividendo pagado con caja", "\u03a3 FCF \u00f7 \u03a3 dividendos de los a\u00f1os con pago; dividendos = dividendo por acci\u00f3n \u00d7 acciones",
       `${calcPesos(K.fcf_tot_div)} \u00f7 ${calcPesos(K.div_tot)} = <b>${calcN(K.fcf_tot_div/K.div_tot,2)}x</b> (${(K.anos_div||[]).join(", ")}; ${Math.round(K.n_acciones||0).toLocaleString("es-CL")} acciones)`,
       "dividendos pagados por a\u00f1o (Bolsa de Santiago) y FCF de la CMF");
-    else if(!chile && C.dividendo && C.dividendo.valor!=null) h += calcItem("Dividendo pagado con caja", "\u03a3 FCF \u00f7 \u03a3 dividendos pagados (tabla)", esc(C.dividendo.detalle||""), "10-K v\u00eda Yahoo Finance");
+    else if(!chile && C.dividendo){
+      const Td=T.filter(r=>r.fcf!=null&&r.dividendos), sd=calcSum(Td.map(r=>Math.abs(r.dividendos))), sf=calcSum(Td.map(r=>r.fcf));
+      h += calcItem("Dividendo pagado con caja", "\u03a3 FCF \u00f7 \u03a3 dividendos pagados",
+        sd ? `${calcUsd(sf)} \u00f7 ${calcUsd(sd)} = <b>${calcN(sf/sd,2)}x</b> (${Td.map(r=>r.ano).join(", ")})` : esc(C.dividendo.detalle||""), "10-K v\u00eda Yahoo Finance");
+    }
     if(chile && K.op_tot) h += calcItem("Negocio liviano: CAPEX", "inversi\u00f3n neta (\u2212 flujo de inversi\u00f3n, m\u00ednimo 0) \u00f7 flujo de la operaci\u00f3n, sumas de 5 a\u00f1os (aproximaci\u00f3n del CAPEX)",
       K.inv_tot>=0 ? `${calcPesos(K.inv_tot)} \u00f7 ${calcPesos(K.op_tot)} = <b>${calcN(K.inv_tot/K.op_tot*100,0)}%</b>` : `el flujo de inversi\u00f3n de los 5 a\u00f1os sum\u00f3 un ingreso de ${calcPesos(-K.inv_tot)} (ventas de activos o cobros mayores que lo invertido), as\u00ed que la inversi\u00f3n neta cuenta como 0 \u00f7 ${calcPesos(K.op_tot)} = <b>0%</b>`, CALC_FUENTE_CMF);
-    else if(!chile && C.capex) h += calcItem("Negocio liviano: CAPEX", "\u03a3 CAPEX \u00f7 \u03a3 flujo de la operaci\u00f3n", esc(C.capex.detalle||""), "10-K v\u00eda Yahoo Finance");
+    else if(!chile && C.capex){
+      const Tc=T.filter(r=>r.capex!=null&&r.flujo_op!=null), sc=calcSum(Tc.map(r=>-r.capex)), so=calcSum(Tc.map(r=>r.flujo_op));
+      h += calcItem("Negocio liviano: CAPEX", "\u03a3 CAPEX \u00f7 \u03a3 flujo de la operaci\u00f3n",
+        so ? `${calcUsd(sc)} \u00f7 ${calcUsd(so)} = <b>${calcN(sc/so*100,0)}%</b> (${Tc.map(r=>r.ano).join(", ")})` : esc(C.capex.detalle||""), "10-K v\u00eda Yahoo Finance");
+    }
     const pl = chile ? {p:X.plusvalia, i:X.imp_diferidos, pat:X.patrimonio, per:X.periodo, f:v=>calcPesos(v/1000)} : {p:K.plusvalia, i:K.imp_diferidos, pat:K.patrimonio, per:K.ano_balance, f:calcUsd};
     if(pl.pat) h += calcItem("Activos de papel", "(plusval\u00eda + activos por impuestos diferidos) \u00f7 patrimonio; bien hasta 30%",
       `(${pl.f(pl.p||0)} + ${pl.f(pl.i||0)}) \u00f7 ${pl.f(pl.pat)} = <b>${calcN(((pl.p||0)+(pl.i||0))/pl.pat*100,0)}%</b> (balance ${esc(String(pl.per||""))})`,
@@ -2645,11 +2653,17 @@ function calcCasa(mercado, a, l){
     if(chile && X.ct!=null && X.ct_ant && X.ventas_ant) h += calcItem("Capital de trabajo", "crecimiento de (cuentas por cobrar + inventario) \u2212 crecimiento de las ventas; bandera sobre 25 puntos",
       `por cobrar + inventario ${calcPesos(X.ct_ant/1000)} \u2192 ${calcPesos(X.ct/1000)} (${fmt.signpct((X.ct/X.ct_ant-1)*100,0)}); ventas ${calcPesos(X.ventas_ant/1000)} \u2192 ${calcPesos(X.ventas/1000)} (${fmt.signpct((X.ventas/X.ventas_ant-1)*100,0)}) \u00b7 ${esc(X.periodo_ct||"")}`,
       "estados de 9 meses, CMF");
-    else if(!chile && C.capital_trabajo) h += calcItem("Capital de trabajo", "crecimiento de (cuentas por cobrar + inventario) \u2212 crecimiento de las ventas", esc(C.capital_trabajo.detalle||""), "10-K v\u00eda Yahoo Finance");
+    else if(!chile && C.capital_trabajo){
+      const ci=K.cxc_inv||{}, ve=K.ventas||{}, ys=Object.keys(ci).filter(y=>ve[y]!=null).sort();
+      const y0=ys[ys.length-2], y1=ys[ys.length-1];
+      h += calcItem("Capital de trabajo", "crecimiento de (cuentas por cobrar + inventario) \u2212 crecimiento de las ventas; bandera sobre 25 puntos",
+        y0&&y1 ? `por cobrar + inventario ${calcUsd(ci[y0])} \u2192 ${calcUsd(ci[y1])} (${fmt.signpct((ci[y1]/ci[y0]-1)*100,0)}); ventas ${calcUsd(ve[y0])} \u2192 ${calcUsd(ve[y1])} (${fmt.signpct((ve[y1]/ve[y0]-1)*100,0)}) \u00b7 ${y1} contra ${y0}` : esc(C.capital_trabajo.detalle||""), "10-K v\u00eda Yahoo Finance");
+    }
     if(chile && K.roe_prom!=null && K.pb) h += calcItem("Retorno que compras", "ROE promedio de 5 a\u00f1os \u00f7 (bolsa/libro); bolsa/libro = precio \u00d7 acciones \u00f7 patrimonio",
       `bolsa/libro = $${calcN(K.precio,1)} \u00d7 ${Math.round(K.n_acciones).toLocaleString("es-CL")} \u00f7 ${calcPesos(K.patrimonio)} = ${calcN(K.pb,2)}x; ${calcN(K.roe_prom,1)}% \u00f7 ${calcN(K.pb,2)} = <b>${calcN(K.roe_prom/K.pb,1)}%</b>`,
       "precio de cierre y patrimonio de la CMF");
-    else if(!chile && K.roe!=null && K.pb) h += calcItem("Retorno que compras", "ROE \u00f7 (bolsa/libro)", `${calcN(K.roe,1)}% \u00f7 ${calcN(K.pb,2)} = <b>${calcN(K.roe/K.pb,1)}%</b>`, "Yahoo Finance");
+    else if(!chile && K.roe!=null && K.pb) h += calcItem("Retorno que compras", "ROE de los \u00faltimos 12 meses \u00f7 (bolsa/libro)",
+      `${calcN(K.roe,1)}% \u00f7 ${calcN(K.pb,2)} = <b>${calcN(K.roe/K.pb,1)}%</b>`, "10-K y precio v\u00eda Yahoo Finance");
     if(K.g!=null || K.g_bruto!=null){
       const roeG = chile?K.roe_prom:K.roe, pay = K.payout, dy = K.dy;
       h += calcItem("Retorno esperado (dividendo + crecimiento)",
