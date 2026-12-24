@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T23:11:27+00:00",
+ "actualizado": "2026-12-24T23:29:04+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -138,8 +138,8 @@
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
    "tipo": {
-    "categoria": "Le gusta",
-    "texto": "Ingresos recurrentes y poco capital; crecimiento vegetativo. La reforma libera encaje desde 2027 según él. Su utilidad supera al FCF por la rentabilidad del encaje, que no pasa por caja.",
+    "categoria": "Buen negocio para el método",
+    "texto": "Ingresos recurrentes y poco capital; crecimiento vegetativo. La reforma de pensiones libera encaje desde 2027. Su utilidad supera al FCF por la rentabilidad del encaje, que no pasa por caja.",
     "inferido": true
    },
    "fuente": "CMF (flujos 2021-2025) y precio de cierre",
@@ -2070,7 +2070,7 @@
    "grafico_unidad": "miles de millones de CLP, acumulado",
    "tipo": {
     "categoria": "Cíclico",
-    "texto": "No le gustan las cíclicas de commodities: el momento del ciclo es difícil y en los años malos llegan los aumentos de capital.",
+    "texto": "El método evita las cíclicas de commodities: el momento del ciclo es difícil y en los años malos llegan los aumentos de capital.",
     "inferido": true
    },
    "fuente": "CMF (flujos 2021-2025) y precio de cierre; balance CMF 09/2026",
@@ -2325,7 +2325,7 @@
    "grafico_unidad": "miles de millones de CLP, acumulado",
    "tipo": {
     "categoria": "Descuento holding",
-    "texto": "No lo compra como arbitraje: aprendió con Madeco que los aumentos de capital en las filiales se comen el descuento.",
+    "texto": "El método no lo compra como arbitraje: los aumentos de capital en las filiales suelen comerse el descuento.",
     "inferido": true
    },
    "fuente": "CMF (flujos 2021-2025) y precio de cierre; balance CMF 09/2026",
@@ -5040,7 +5040,7 @@
    "lectura": "Precio y utilidades se mueven parecido."
   },
   "ipsa": {
-   "nombre": "iShares MSCI Chile (ECH, en USD)",
+   "nombre": "ETF de Chile en dólares (ECH)",
    "valor": 34.51,
    "fecha": "2026-12-24",
    "var_12m_pct": -11.6,
@@ -5066,67 +5066,635 @@
    "capex_musd": 432515,
    "capex_var_pct": 63.4,
    "capex_sobre_flujo_op_pct": 50.0
+  },
+  "tasa_usa": {
+   "nombre": "Bono del Tesoro de EE. UU. a 10 años (%)",
+   "valor": 5.03,
+   "fecha": "2026-12-24",
+   "var_12m_pp": 0.89
+  },
+  "sp500": {
+   "nombre": "S&P 500",
+   "valor": 7430.93,
+   "fecha": "2026-12-24",
+   "var_12m_pct": 7.2,
+   "var_ano_pct": 8.3
   }
  },
- "lectura_casanegra": [
-  {
-   "tema": "Chile 2026",
-   "dice": "El IPSA termina 2026 casi donde empezó, pero las utilidades de las empresas a septiembre van casi 20% arriba del año anterior: las empresas hicieron la pega y el mercado se tomó una pausa.",
-   "fuente": "pausa"
+ "lectura_hoy": {
+  "titular": "En Chile, tu lista se compra a cerca de 10,1% de retorno anual con utilidades que acompañan al precio; en EE. UU. tus acciones ofrecen 6,2% esperado, caras para el método.",
+  "puntos": [
+   {
+    "tema": "Empresas contra precio",
+    "tono": "neu",
+    "conclusion": "Precio y utilidades avanzan juntos: el mercado paga lo que las empresas ganan, sin descuento ni euforia.",
+    "datos": "Utilidades 09/2026 contra 09/2025: mediana +3%, 9 de 16 empresas crecieron. Precio en 12 meses: +5%.",
+    "metodo": "La utilidad, no el precio, debe explicar la subida."
+   },
+   {
+    "tema": "Valorización Chile",
+    "tono": "pos",
+    "conclusion": "Comprar tu lista chilena hoy rinde cerca de 10,1% al año sobre lo que pagas: precio razonable tirando a barato.",
+    "datos": "Bolsa/libro 0,91x, ROE 9,2%, PER con utilidad promedio de 5 años 10,3 (rinde 9,7% sobre el precio). Eso es 5,1 puntos sobre el bono del Tesoro a 10 años (5,03%).",
+    "metodo": "ROE dividido por bolsa/libro es el retorno que realmente compras; el PER se mide con 5 años, nunca con uno."
+   },
+   {
+    "tema": "Dónde está el valor",
+    "tono": "neu",
+    "conclusion": "7 de 17 acciones de tu lista chilena ofrecen 10% o más al año entre dividendo y crecimiento.",
+    "datos": "Mediana 9,2%. Las que pasan el filtro y más ofrecen: QUINENCO (14,6%), PEHUENCHE (13,3%), HABITAT (12,3%).",
+    "metodo": "Retorno esperado = dividendo de hoy + crecimiento que la empresa financia con lo que retiene."
+   },
+   {
+    "tema": "Calidad de las utilidades",
+    "tono": "neg",
+    "conclusion": "3 empresas de tu lista chilena no pasan la prueba de caja: su utilidad contable vale menos de lo que parece.",
+    "datos": "COLBUN (paga más dividendos que su caja libre); MALLPLAZA (la caja no acompaña a la utilidad); PARAUCO (paga más dividendos que su caja libre). Caja libre tras intereses contra utilidad de 5 años: mediana 1,02x.",
+    "metodo": "Gráfico amigo: la caja debe acompañar a la utilidad, y el dividendo salir de esa caja y no de deuda."
+   },
+   {
+    "tema": "Tasas",
+    "tono": "neg",
+    "conclusion": "Tus acciones de EE. UU. ofrecen apenas 1,2 puntos más que un bono sin riesgo: no compensan el riesgo de la acción. Tu lista chilena ofrece 4,2 puntos más.",
+    "datos": "Bono del Tesoro a 10 años: 5,03% (+0,89 puntos en 12 meses). Retorno esperado mediano: Chile 9,2%, EE. UU. 6,2%.",
+    "metodo": "Comparar el retorno esperado de la acción con lo que paga una alternativa sin riesgo."
+   },
+   {
+    "tema": "Inteligencia artificial",
+    "tono": "neg",
+    "conclusion": "Las 7 grandes de EE. UU. que sigues gastan 50% de su flujo operacional en inversión, 63% más que el año anterior: esa caja no vuelve al accionista.",
+    "datos": "Retorno esperado mediano al precio de hoy: 6,2%, bajo el 10% exigido.",
+    "metodo": "Cuando todos invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar."
+   },
+   {
+    "tema": "Peso y dólar",
+    "tono": "neu",
+    "conclusion": "El peso se debilitó 12% en un año: lo que ganaste en tus inversiones en dólares vino en parte del tipo de cambio, no de las empresas.",
+    "datos": "Dólar 1013 pesos (+12% en 12 meses). ETF de Chile en dólares (ECH): -12%. Tu lista en pesos: +5%.",
+    "metodo": "Separar lo que gana la empresa de lo que mueve la moneda."
+   },
+   {
+    "tema": "Cobre",
+    "tono": "neu",
+    "conclusion": "El cobre está plano en el año: no empuja ni frena a las empresas chilenas.",
+    "datos": "Cobre 5,51 USD/lb (+0% en 12 meses).",
+    "metodo": "No pagar por un precio de materia prima que la empresa no controla: los cíclicos se compran en el fondo, no en el auge."
+   }
+  ],
+  "nota": "Lectura de Value Signal con el método de Tomás Casanegra aplicado a los datos de esta corrida. No son palabras suyas."
+ },
+ "analisis": {
+  "chile": {
+   "HABITAT": {
+    "tono": "pos",
+    "conclusion": "HABITAT pasa las pruebas de caja del método y al precio de hoy rinde 12,3% esperado al año: buena relación entre lo que genera y lo que cuesta.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,86x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,38x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 41,4% a 3,24x libro = 12,8% sobre lo que pagas.",
+     "Retorno esperado: DY 6,28% + crecimiento 6,0% = 12,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 7,2 puntos de premio."
+    ],
+    "conexiones": [
+     "Sus ingresos son comisiones sobre sueldos, pero su utilidad incluye la rentabilidad del encaje, que sube y baja con las bolsas (inferido).",
+     "Bolsas en 12 meses: S&P 500 +7%, tu lista chilena +5%; eso mueve la rentabilidad del encaje."
+    ],
+    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero."
+   },
+   "ZOFRI": {
+    "tono": "neu",
+    "conclusion": "ZOFRI tiene reparos (capital de trabajo que crece más que las ventas) y rinde 11,7% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,02x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,04x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 32,3% a 3,62x libro = 8,9% sobre lo que pagas.",
+     "PER actual 11,8 y PER con utilidad de 5 años 12,0: la utilidad de hoy está en línea con su historia.",
+     "Retorno esperado: DY 7,14% + crecimiento 4,5% = 11,7% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 6,7 puntos de premio.",
+     "Cuentas por cobrar e inventario acompañan a las ventas (no cumple): cobrar + inventario +48% contra ventas -3% (09/2026 contra 09/2025)."
+    ],
+    "conexiones": [
+     "Vive del comercio de importación de la zona franca: un dólar alto encarece lo que se importa (inferido)."
+    ],
+    "vigilar": "Cuentas por cobrar e inventario acompañan a las ventas: cobrar + inventario +48% contra ventas -3% (09/2026 contra 09/2025)."
+   },
+   "PEHUENCHE": {
+    "tono": "pos",
+    "conclusion": "PEHUENCHE pasa las pruebas de caja del método y al precio de hoy rinde 13,3% esperado al año: buena relación entre lo que genera y lo que cuesta.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,35x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,84x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas.",
+     "PER actual 14,2 contra 11,3 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 7,31% + crecimiento 6,0% = 13,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 8,3 puntos de premio."
+    ],
+    "conexiones": [
+     "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
+     "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas."
+   },
+   "TRICAHUE": {
+    "tono": "neu",
+    "conclusion": "TRICAHUE tiene reparos (dividendo pagado con caja) y rinde 9,7% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,82x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 0,81x los dividendos pagados (2024 a 2025, aprox.). Paga más de lo que genera: lo financia con deuda o caja acumulada.",
+     "Precio: ROE 13,3% a 1,18x libro = 11,3% sobre lo que pagas.",
+     "PER actual 21,7 contra 12,3 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 5,67% + crecimiento 4,1% = 9,7% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 4,7 puntos de premio."
+    ],
+    "conexiones": [
+     "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido)."
+    ],
+    "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,81x los dividendos pagados (2024 a 2025, aprox.)."
+   },
+   "COLBUN": {
+    "tono": "neg",
+    "conclusion": "COLBUN queda fuera para el método: no pasa la prueba de dividendo pagado con caja.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,99x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.). Paga más de lo que genera: lo financia con deuda o caja acumulada.",
+     "Precio: ROE 11,1% a 0,90x libro = 12,3% sobre lo que pagas.",
+     "PER actual 15,8 contra 8,9 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 5,30% + crecimiento 5,9% = 11,2% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 6,2 puntos de premio."
+    ],
+    "conexiones": [
+     "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
+     "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+    ],
+    "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.)."
+   },
+   "ENELGXCH": {
+    "tono": "pos",
+    "conclusion": "ENELGXCH pasa las pruebas de caja del método y al precio de hoy rinde 11,2% esperado al año: buena relación entre lo que genera y lo que cuesta.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,10x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 2,59x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 19,0% a 2,11x libro = 9,0% sobre lo que pagas.",
+     "PER actual 9,8 contra 12,0 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 5,21% + crecimiento 6,0% = 11,2% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 6,2 puntos de premio."
+    ],
+    "conexiones": [
+     "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
+     "Los intereses pagados equivalen a 5% de su caja libre antes de intereses: la deuda no le pesa mucho.",
+     "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 19,0% a 2,11x libro = 9,0% sobre lo que pagas."
+   },
+   "LIPIGAS": {
+    "tono": "neu",
+    "conclusion": "LIPIGAS tiene reparos (precio alto para su rentabilidad) y rinde 8,8% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,41x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 2,63x los dividendos pagados (2024 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 25,4% a 4,73x libro = 5,4% sobre lo que pagas.",
+     "PER actual 14,0 contra 22,8 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 2,83% + crecimiento 6,0% = 8,8% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 3,8 puntos de premio.",
+     "Cuentas por cobrar e inventario acompañan a las ventas (a medias): cobrar + inventario +23% contra ventas +6% (09/2026 contra 09/2025)."
+    ],
+    "conexiones": [
+     "Vende un combustible que se compra en dólares: un dólar alto sube sus costos si no logra traspasarlo al precio (inferido).",
+     "Los intereses pagados equivalen a 14% de su caja libre antes de intereses: la deuda no le pesa mucho."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 25,4% a 4,73x libro = 5,4% sobre lo que pagas."
+   },
+   "NTGCLGAS": {
+    "tono": "neu",
+    "conclusion": "NTGCLGAS tiene reparos (precio alto para su rentabilidad) y rinde 6,2% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 2,07x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 2,86x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 6,4% a 1,02x libro = 6,3% sobre lo que pagas.",
+     "PER actual 10,0 contra 16,1 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 5,46% + crecimiento 0,8% = 6,2% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 1,2 puntos de premio."
+    ],
+    "conexiones": [
+     "Vende un combustible que se compra en dólares: un dólar alto sube sus costos si no logra traspasarlo al precio (inferido).",
+     "Los intereses pagados equivalen a 15% de su caja libre antes de intereses: la deuda no le pesa mucho."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 6,4% a 1,02x libro = 6,3% sobre lo que pagas."
+   },
+   "SOQUICOM": {
+    "tono": "pos",
+    "conclusion": "SOQUICOM pasa las pruebas de caja del método y al precio de hoy rinde 11,1% esperado al año: buena relación entre lo que genera y lo que cuesta.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,86x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,28x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 16,6% a 1,77x libro = 9,4% sobre lo que pagas.",
+     "PER actual 11,5 y PER con utilidad de 5 años 10,8: la utilidad de hoy está en línea con su historia.",
+     "Retorno esperado: DY 6,98% + crecimiento 4,1% = 11,1% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 6,1 puntos de premio."
+    ],
+    "conexiones": [
+     "Su utilidad sigue el precio de los fertilizantes y del ciclo agrícola, que la empresa no controla (inferido).",
+     "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 16,6% a 1,77x libro = 9,4% sobre lo que pagas."
+   },
+   "QUINENCO": {
+    "tono": "pos",
+    "conclusion": "QUINENCO pasa las pruebas de caja del método y al precio de hoy rinde 14,6% esperado al año: buena relación entre lo que genera y lo que cuesta.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,10x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 3,27x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 11,3% a 0,48x libro = 23,5% sobre lo que pagas.",
+     "PER actual 11,0 contra 5,1 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 8,60% + crecimiento 6,0% = 14,6% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 9,6 puntos de premio."
+    ],
+    "conexiones": [
+     "Su valor depende de las filiales y de los dividendos que suben al holding; la bolsa suele cobrarle un descuento (inferido).",
+     "Consolida filiales grandes, entre ellas un banco: su flujo de caja total mezcla movimientos de esas filiales, así que la prueba de caja es menos precisa que en una empresa simple (inferido).",
+     "Se transa a 0,48x su libro: el mercado le cobra descuento; el método no compra holdings solo por ese descuento."
+    ],
+    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero."
+   },
+   "CENCOMALLS": {
+    "tono": "neu",
+    "conclusion": "CENCOMALLS tiene reparos (precio alto para su rentabilidad) y rinde 5,7% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,06x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,33x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 7,2% a 1,25x libro = 5,8% sobre lo que pagas.",
+     "PER actual 9,9 contra 18,4 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 4,62% + crecimiento 1,1% = 5,7% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 0,7 puntos de premio."
+    ],
+    "conexiones": [
+     "Los malls dependen del consumo y de la deuda: con tasas altas, la revalorización de sus propiedades no se transforma en caja (inferido).",
+     "Los intereses pagados equivalen a 6% de su caja libre antes de intereses: la deuda no le pesa mucho."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 7,2% a 1,25x libro = 5,8% sobre lo que pagas."
+   },
+   "ENELAM": {
+    "tono": "neu",
+    "conclusion": "ENELAM es buena empresa para el método, pero al precio de hoy rinde 8,0% esperado: conviene esperar mejor precio.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,84x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 6,41x los dividendos pagados (2022 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 6,1% a 0,50x libro = 12,2% sobre lo que pagas.",
+     "PER actual 6,8 contra 8,8 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 4,04% + crecimiento 4,0% = 8,0% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 3,0 puntos de premio."
+    ],
+    "conexiones": [
+     "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
+     "Los intereses pagados equivalen a 33% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro.",
+     "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+    ],
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 4,04% + crecimiento 4,0% = 8,0% al año (vara 10%)."
+   },
+   "AGUAS-A": {
+    "tono": "neu",
+    "conclusion": "AGUAS-A tiene reparos (retorno esperado bajo el 10%) y rinde 7,3% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,04x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,39x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 11,5% a 1,37x libro = 8,3% sobre lo que pagas.",
+     "PER actual 12,3 contra 15,6 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 5,36% + crecimiento 1,9% = 7,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 2,2 puntos de premio.",
+     "Negocio liviano: poco CAPEX (a medias): la inversión neta se lleva el 51% del flujo operacional."
+    ],
+    "conexiones": [
+     "Su tarifa es regulada y su inversión es permanente y con deuda: las tasas pesan más que el ciclo económico (inferido).",
+     "Los intereses pagados equivalen a 25% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro."
+    ],
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 5,36% + crecimiento 1,9% = 7,3% al año (vara 10%)."
+   },
+   "PARAUCO": {
+    "tono": "neg",
+    "conclusion": "PARAUCO queda fuera para el método: no pasa la prueba de dividendo pagado con caja.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,11x la utilidad acumulada de 5 años (2021 a 2025). La utilidad contable no se está transformando en caja.",
+     "Dividendo: pagó dividendos con flujo de caja libre negativo (2023 a 2025, aprox.). Paga más de lo que genera: lo financia con deuda o caja acumulada.",
+     "Precio: ROE 6,1% a 1,68x libro = 3,6% sobre lo que pagas.",
+     "PER actual 20,2 contra 32,4 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,62% + crecimiento 4,9% = 5,5% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 0,5 puntos de premio.",
+     "Negocio liviano: poco CAPEX (no cumple): la inversión neta se lleva el 73% del flujo operacional."
+    ],
+    "conexiones": [
+     "Los malls dependen del consumo y de la deuda: con tasas altas, la revalorización de sus propiedades no se transforma en caja (inferido)."
+    ],
+    "vigilar": "Negocio liviano: poco CAPEX: la inversión neta se lleva el 73% del flujo operacional."
+   },
+   "MALLPLAZA": {
+    "tono": "neg",
+    "conclusion": "MALLPLAZA queda fuera para el método: no pasa la prueba de caja contra utilidad.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,28x la utilidad acumulada de 5 años (2021 a 2025). La utilidad contable no se está transformando en caja.",
+     "Dividendo: el FCF cubre 1,17x los dividendos pagados (2022 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 12,2% a 1,59x libro = 7,7% sobre lo que pagas.",
+     "PER actual 5,6 contra 16,2 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 1,36% + crecimiento 6,0% = 7,4% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 2,3 puntos de premio.",
+     "Negocio liviano: poco CAPEX (a medias): la inversión neta se lleva el 48% del flujo operacional."
+    ],
+    "conexiones": [
+     "Los malls dependen del consumo y de la deuda: con tasas altas, la revalorización de sus propiedades no se transforma en caja (inferido).",
+     "Los intereses pagados equivalen a 16% de su caja libre antes de intereses: la deuda no le pesa mucho."
+    ],
+    "vigilar": "Gráfico amigo: la caja acompaña a la utilidad: FCF acumulado 0,28x la utilidad acumulada de 5 años (2021 a 2025)."
+   },
+   "CCU": {
+    "tono": "neu",
+    "conclusion": "CCU tiene reparos (caja contra utilidad) y rinde 8,7% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,58x la utilidad acumulada de 5 años (2021 a 2025). Parte de la utilidad no llega a caja.",
+     "Dividendo: el FCF cubre 2,69x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 9,4% a 1,09x libro = 8,6% sobre lo que pagas.",
+     "PER actual 16,8 contra 12,6 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 2,70% + crecimiento 6,0% = 8,7% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 3,7 puntos de premio.",
+     "Negocio liviano: poco CAPEX (a medias): la inversión neta se lleva el 55% del flujo operacional."
+    ],
+    "conexiones": [
+     "Consumo masivo estable, con insumos que se pagan en dólares como envases y azúcar (inferido).",
+     "Los intereses pagados equivalen a 32% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro."
+    ],
+    "vigilar": "Gráfico amigo: la caja acompaña a la utilidad: FCF acumulado 0,58x la utilidad acumulada de 5 años (2021 a 2025)."
+   },
+   "OXIQUIM": {
+    "tono": "neu",
+    "conclusion": "OXIQUIM tiene reparos (capital de trabajo que crece más que las ventas) y rinde 9,2% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,91x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 2,18x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
+     "Precio: ROE 24,0% a 3,29x libro = 7,3% sobre lo que pagas.",
+     "PER actual 15,3 y PER con utilidad de 5 años 15,9: la utilidad de hoy está en línea con su historia.",
+     "Retorno esperado: DY 3,24% + crecimiento 6,0% = 9,2% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 4,2 puntos de premio.",
+     "Cuentas por cobrar e inventario acompañan a las ventas (a medias): cobrar + inventario +19% contra ventas -0% (09/2026 contra 09/2025)."
+    ],
+    "conexiones": [
+     "Vende insumos industriales y mineros: su volumen sigue a la industria y a la minería (inferido).",
+     "Los intereses pagados equivalen a 4% de su caja libre antes de intereses: la deuda no le pesa mucho."
+    ],
+    "vigilar": "Cuentas por cobrar e inventario acompañan a las ventas: cobrar + inventario +19% contra ventas -0% (09/2026 contra 09/2025)."
+   }
   },
-  {
-   "tema": "Valorización",
-   "dice": "Hace 20 años el IPSA transaba a 2 a 2,5 veces libro con ROE de 5% a 7%; hoy transa a 1,2 a 1,3 veces con ROE cerca de 10%.",
-   "fuente": "pausa"
+  "usa": {
+   "TSLA": {
+    "tono": "neu",
+    "conclusion": "TSLA tiene reparos (precio alto para su rentabilidad) y rinde 3,8% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,56x la utilidad acumulada de 4 años (2022 a 2025). Parte de la utilidad no llega a caja.",
+     "Precio: ROE 3,8% a 17,42x libro = 0,2% sobre lo que pagas.",
+     "PER actual 432,4 contra 153,3 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 0,00% + crecimiento 3,8% = 3,8% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son -1,2 puntos de premio.",
+     "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 62% del flujo operacional."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 62% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2022-2025: 18,6% más; diluye al accionista.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 3,8% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 3,8% a 17,42x libro = 0,2% sobre lo que pagas."
+   },
+   "NVDA": {
+    "tono": "neu",
+    "conclusion": "NVDA tiene reparos (retorno esperado bajo el 10%) y rinde 6,0% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,83x la utilidad acumulada de 4 años (2023 a 2026). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 72,42x los dividendos pagados (2023 a 2026). Se paga con caja que la empresa genera.",
+     "Precio: ROE 117,4% a 12,80x libro = 9,2% sobre lo que pagas.",
+     "PER actual 15,2 contra 60,7 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,02% + crecimiento 6,0% = 6,0% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 1,0 puntos de premio.",
+     "Cuentas por cobrar e inventario acompañan a las ventas (a medias): cobrar + inventario +81% contra ventas +65% (2026 contra 2025)."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 6% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2023-2026: 1,4% menos; la empresa recompra y aumenta tu parte.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 6,0% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,02% + crecimiento 6,0% = 6,0% al año (vara 10%)."
+   },
+   "AMZN": {
+    "tono": "neu",
+    "conclusion": "AMZN tiene reparos (mucha inversión) y rinde 6,0% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,34x la utilidad acumulada de 4 años (2022 a 2025). La utilidad contable no se está transformando en caja.",
+     "Precio: ROE 27,4% a 4,83x libro = 5,7% sobre lo que pagas.",
+     "PER actual 22,2 contra 71,5 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,00% + crecimiento 6,0% = 6,0% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 1,0 puntos de premio.",
+     "Negocio liviano: poco CAPEX (no cumple): el CAPEX se lleva el 86% del flujo operacional."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 86% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2022-2025: 4,8% más; diluye al accionista.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 6,0% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Negocio liviano: poco CAPEX: el CAPEX se lleva el 86% del flujo operacional."
+   },
+   "MSFT": {
+    "tono": "neu",
+    "conclusion": "MSFT tiene reparos (precio alto para su rentabilidad) y rinde 6,7% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,69x la utilidad acumulada de 4 años (2023 a 2026). Parte de la utilidad no llega a caja.",
+     "Dividendo: el FCF cubre 2,95x los dividendos pagados (2023 a 2026). Se paga con caja que la empresa genera.",
+     "Precio: ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas.",
+     "PER actual 24,4 contra 35,0 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,66% + crecimiento 6,0% = 6,7% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 1,6 puntos de premio.",
+     "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 48% del flujo operacional."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 48% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas."
+   },
+   "GOOGL": {
+    "tono": "neu",
+    "conclusion": "GOOGL tiene reparos (retorno esperado bajo el 10%) y rinde 6,2% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,75x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 8,39x los dividendos pagados (2024 a 2025). Se paga con caja que la empresa genera.",
+     "Precio: ROE 44,3% a 5,46x libro = 8,1% sobre lo que pagas.",
+     "PER actual 15,2 contra 38,7 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,24% + crecimiento 6,0% = 6,2% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 1,2 puntos de premio.",
+     "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 43% del flujo operacional."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 43% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2022-2025: 5,9% menos; la empresa recompra y aumenta tu parte.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 6,2% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,24% + crecimiento 6,0% = 6,2% al año (vara 10%)."
+   },
+   "META": {
+    "tono": "neu",
+    "conclusion": "META tiene reparos (precio alto para su rentabilidad) y rinde 6,3% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,88x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 9,64x los dividendos pagados (2024 a 2025). Se paga con caja que la empresa genera.",
+     "Precio: ROE 32,3% a 6,91x libro = 4,7% sobre lo que pagas.",
+     "PER actual 25,1 contra 40,3 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,28% + crecimiento 6,0% = 6,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 1,2 puntos de premio.",
+     "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 50% del flujo operacional."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 50% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2022-2025: 3,2% menos; la empresa recompra y aumenta tu parte.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 6,3% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 32,3% a 6,91x libro = 4,7% sobre lo que pagas."
+   },
+   "AAPL": {
+    "tono": "neu",
+    "conclusion": "AAPL tiene reparos (precio alto para su rentabilidad) y rinde 6,3% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,02x la utilidad acumulada de 4 años (2023 a 2026). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 7,22x los dividendos pagados (2023 a 2026). Se paga con caja que la empresa genera.",
+     "Precio: ROE 142,3% a 44,82x libro = 3,2% sobre lo que pagas.",
+     "PER actual 38,5 contra 46,2 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,29% + crecimiento 6,0% = 6,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 1,3 puntos de premio.",
+     "Cuentas por cobrar e inventario acompañan a las ventas (a medias): cobrar + inventario +28% contra ventas +15% (2026 contra 2025)."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 9% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2023-2026: 6,5% menos; la empresa recompra y aumenta tu parte.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 6,3% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 142,3% a 44,82x libro = 3,2% sobre lo que pagas."
+   }
   },
-  {
-   "tema": "Recesión de actividad",
-   "dice": "La minería produce 7% menos pero vende el cobre 35% más caro: el PIB mide actividad, no plata. Chile pasa por primera vez los 400 mil millones de dólares.",
-   "fuente": "lecciones"
+  "etf": {
+   "SCHD": {
+    "tono": "neu",
+    "conclusion": "SCHD rinde 9,1% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método.",
+    "fundamentos": [
+     "Retorno esperado: dividendo 3,06% + crecimiento del dividendo 6,0% (3 años, con tope 6%) = 9,1% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,06% contra su promedio de 3 años 3,61%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Costo anual 0,06%: bajo, adecuado para un inversionista pasivo."
+    ],
+    "conexiones": [
+     "Contra el bono del Tesoro a 10 años (5,03%) el premio es 4,0 puntos.",
+     "La señal de compra de Value Signal hoy: Atractivo (puntaje 50)."
+    ],
+    "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
+   },
+   "JEPQ": {
+    "tono": "neu",
+    "conclusion": "JEPQ paga 12,7% al año, pero es renta de opciones que no crece con las empresas: sirve para flujo, no para que el capital crezca.",
+    "fundamentos": [
+     "Retorno esperado: el dividendo de 12,70%, sin sumar crecimiento, porque gran parte de lo que paga es prima por vender opciones y no utilidad que crece.",
+     "Dividendo de hoy 12,70% contra su promedio de 3 años 10,98%: rinde más que lo normal, o sea, está más barato que su historia.",
+     "Costo anual 0,35%: alto para un fondo pasivo; resta directo al retorno."
+    ],
+    "conexiones": [
+     "Gran parte de su dividendo viene de vender opciones sobre el Nasdaq: es renta que cambia con la volatilidad, no utilidades de empresas que crecen (inferido).",
+     "Contra el bono del Tesoro a 10 años (5,03%) el premio es 7,7 puntos.",
+     "La señal de compra de Value Signal hoy: Atractivo (puntaje 62)."
+    ],
+    "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
+   },
+   "DGRO": {
+    "tono": "neu",
+    "conclusion": "DGRO rinde 8,0% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método.",
+    "fundamentos": [
+     "Retorno esperado: dividendo 2,00% + crecimiento del dividendo 6,2% (3 años, con tope 6%) = 8,0% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 2,00% contra su promedio de 3 años 2,23%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Costo anual 0,08%: bajo, adecuado para un inversionista pasivo."
+    ],
+    "conexiones": [
+     "Contra el bono del Tesoro a 10 años (5,03%) el premio es 3,0 puntos.",
+     "La señal de compra de Value Signal hoy: Atractivo (puntaje 51)."
+    ],
+    "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
+   },
+   "VNQ": {
+    "tono": "neg",
+    "conclusion": "VNQ rinde 3,5% esperado, menos que un bono sin riesgo (5,03%): hoy no compensa ser renta variable.",
+    "fundamentos": [
+     "Retorno esperado: dividendo 3,51% + crecimiento del dividendo -0,9% (3 años) = 3,5% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,51% contra su promedio de 3 años 3,78%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Costo anual 0,13%: bajo, adecuado para un inversionista pasivo."
+    ],
+    "conexiones": [
+     "Es un fondo de bienes raíces: con tasas altas su deuda cuesta más y sus propiedades valen menos, por eso el dividendo no crece (inferido).",
+     "Contra el bono del Tesoro a 10 años (5,03%) el premio es -1,5 puntos.",
+     "La señal de compra de Value Signal hoy: Neutral (puntaje 31)."
+    ],
+    "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
+   },
+   "VNQI": {
+    "tono": "neg",
+    "conclusion": "VNQI rinde 3,8% esperado, menos que un bono sin riesgo (5,03%): hoy no compensa ser renta variable.",
+    "fundamentos": [
+     "Retorno esperado: dividendo 3,75% + crecimiento del dividendo -0,4% (3 años) = 3,8% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,75% contra su promedio de 3 años 4,38%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Costo anual 0,12%: bajo, adecuado para un inversionista pasivo."
+    ],
+    "conexiones": [
+     "Es un fondo de bienes raíces: con tasas altas su deuda cuesta más y sus propiedades valen menos, por eso el dividendo no crece (inferido).",
+     "Contra el bono del Tesoro a 10 años (5,03%) el premio es -1,3 puntos.",
+     "La señal de compra de Value Signal hoy: Neutral (puntaje 30)."
+    ],
+    "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
+   },
+   "CFISPETF": {
+    "tono": "neg",
+    "conclusion": "CFISPETF está caro para el método: con PER de Shiller 38, sus utilidades rinden 2,6%, menos que un bono sin riesgo (5,03%).",
+    "fundamentos": [
+     "PER con utilidad promedio de 10 años (Shiller) del S&P 500: 38,3. Sus utilidades rinden 2,6% sobre el precio.",
+     "Es un fondo indexado: compras todo el índice, sin elegir empresas. Para el inversionista pasivo es una buena forma de estar en la bolsa."
+    ],
+    "conexiones": [
+     "El bono del Tesoro a 10 años paga 5,03%: más de lo que rinden hoy las utilidades del índice; para que convenga, esas utilidades tienen que crecer bastante.",
+     "Las 7 grandes tecnológicas pesan mucho en este índice y aumentaron su inversión 63% este año, sobre todo en IA (inferido el peso).",
+     "Está 3% bajo su máximo.",
+     "La señal de compra de Value Signal hoy: Caro (puntaje 14)."
+    ],
+    "vigilar": "El PER de Shiller: si baja hacia 20, el índice vuelve a precio razonable."
+   },
+   "CFINASDAQ": {
+    "tono": "neg",
+    "conclusion": "CFINASDAQ depende sobre todo de las grandes tecnológicas: las 7 que sigues rinden 6,2% esperado mediano al precio de hoy, bajo el 10% del método (inferido para el índice completo).",
+    "fundamentos": [
+     "Es un fondo indexado: compras todo el índice, sin elegir empresas. Para el inversionista pasivo es una buena forma de estar en la bolsa."
+    ],
+    "conexiones": [
+     "Las 7 grandes tecnológicas pesan mucho en este índice y aumentaron su inversión 63% este año, sobre todo en IA (inferido el peso).",
+     "Está 8% bajo su máximo.",
+     "La señal de compra de Value Signal hoy: Neutral (puntaje 29)."
+    ],
+    "vigilar": "El PER de Shiller: si baja hacia 20, el índice vuelve a precio razonable."
+   },
+   "MTUM": {
+    "tono": "neu",
+    "conclusion": "MTUM compra las acciones que más subieron: el método no compra por impulso de precio sino por caja y retorno esperado, así que aquí no tiene una lectura de valor.",
+    "fundamentos": [
+     "Es un fondo indexado: compras todo el índice, sin elegir empresas. Para el inversionista pasivo es una buena forma de estar en la bolsa.",
+     "Una estrategia de impulso cambia de empresas según el precio: no hay utilidades estables que medir para el fondo completo (inferido)."
+    ],
+    "conexiones": [
+     "Está 21% bajo su máximo.",
+     "La señal de compra de Value Signal hoy: Neutral (puntaje 32)."
+    ],
+    "vigilar": "El PER de Shiller: si baja hacia 20, el índice vuelve a precio razonable."
+   }
   },
-  {
-   "tema": "Inteligencia artificial",
-   "dice": "Lo pone en el canasto de “muy complicado”. Toda innovación se pasa de rosca, el que invierte el CAPEX suele perder, y la IA no es ventaja competitiva si todos la usan.",
-   "fuente": "pausa"
+  "oro": {
+   "tono": "neu",
+   "conclusion": "Para el método el oro es un seguro, no una inversión: con tasa real de 2,9%, tenerlo cuesta caro en oportunidad, así que el método lo deja como una porción chica de la cartera.",
+   "fundamentos": [
+    "El oro no genera utilidades ni dividendos: no tiene retorno esperado que calcular, así que el método lo trata como seguro, no como inversión.",
+    "Ha sobrevivido milenios como reserva de valor: es el activo con más historia, y por eso se le tiene confianza como refugio."
+   ],
+   "conexiones": [
+    "Tasa real de EE. UU. 2,86%: es lo que dejas de ganar cada año por tener oro en vez de un bono protegido de inflación.",
+    "Está 33% bajo su máximo de 52 semanas: el seguro está más barato que hace un año.",
+    "Índice del dólar 106,1: un dólar fuerte suele presionar al oro (inferido).",
+    "La señal de compra de Value Signal hoy: Atractivo (puntaje 56)."
+   ],
+   "vigilar": "La tasa real: si baja, el costo de tener oro baja y suele subir su precio (inferido)."
   },
-  {
-   "tema": "Dónde mirar",
-   "dice": "La empresa buena de la industria fome, no la empresa mala de la industria caliente. En Chile solo ve crecimiento confiable en la industria financiera (bancos, seguros).",
-   "fuente": "pausa"
-  },
-  {
-   "tema": "AFP",
-   "dice": "Negocio de crecimiento vegetativo; la reforma libera encaje (entiende que 20% por año desde 2027), lo que deja el mismo negocio con menos capital. Habrá más competencia.",
-   "fuente": "lecciones"
-  },
-  {
-   "tema": "Retail y malls",
-   "dice": "Mirar Perú y Colombia: Ripley gana más en Perú que en Chile y Falabella al menos un tercio. Los malls se sienten caros por múltiplos.",
-   "fuente": "lecciones"
-  },
-  {
-   "tema": "Bancos",
-   "dice": "El spread mejora con tasas más altas; la banca es donde en Chile se puede apostar al crecimiento con confianza.",
-   "fuente": "lecciones"
-  },
-  {
-   "tema": "Dividendos",
-   "dice": "El mejor detector del dividendo es el ROE, porque trae el crecimiento. Más que el yield de hoy, importa cuánto crece.",
-   "fuente": "lecciones"
-  },
-  {
-   "tema": "Concentración",
-   "dice": "Según el informe Síntesis de la Bolsa de Santiago, las 10 acciones más transadas mueven el 99% de los montos y son el 50% del valor bursátil.",
-   "fuente": "lecciones"
+  "bitcoin": {
+   "tono": "neu",
+   "conclusion": "Para el método bitcoin no es inversión de ahorro: su precio puede estar bajo, pero sin flujos no hay forma de saber si está barato. Para el método, a lo más una parte chica de la cartera.",
+   "fundamentos": [
+    "Bitcoin no tiene utilidades, dividendos ni flujo de caja: no hay retorno esperado que calcular, así que para el método no es ahorro sino especulación.",
+    "Su precio depende solo de lo que el próximo comprador esté dispuesto a pagar."
+   ],
+   "conexiones": [
+    "Está 61% bajo su máximo histórico.",
+    "Índice de miedo y codicia: 13 (Extreme Fear).",
+    "Con el bono del Tesoro en 5,03%, el dinero sin riesgo rinde bien: eso le quita atractivo a los activos que no pagan nada (inferido).",
+    "La señal de compra de Value Signal hoy: Oportunidad (puntaje 85). Ese puntaje mide ciclo y sentimiento, no valor."
+   ],
+   "vigilar": "Que su peso en tu cartera no crezca por encima de lo que aceptarías perder."
   }
- ],
- "fuentes": {
-  "mira": "¿Qué mira Tomás Casanegra antes de invertir en una acción? (webinar Patrimore)",
-  "estrategia": "La estrategia para construir patrimonio que pocos tienen paciencia de seguir (entrevista)",
-  "peras": "EP 33 · Así invierte un experto (Peras y Finanzas)",
-  "quever": "¿Qué ver para evaluar una acción? (webinar Patrimore)",
-  "pausa": "Tomás Casanegra y 2027: las empresas están haciendo la pega (dic 2026)",
-  "lecciones": "Lecciones 2026: ¿qué esperar de los mercados en 2027? (webinar Patrimore, dic 2026)",
-  "mente": "Value investing con Tomás Casanegra (Mente de Inversionista)"
  }
 }

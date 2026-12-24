@@ -1753,6 +1753,31 @@ function sentimientoOf(newsKey){
 }
 
 /* the default asset card — variante C (gauge) + franja contrarian de A */
+/* Etiqueta del metodo (Lente Casanegra, analisis diario) para las tarjetas de Oportunidades */
+function metodoDe(tipo, key){
+  const A=(VS.casa||{}).analisis||{};
+  if(tipo==="oro"||tipo==="bitcoin") return A[tipo]||null;
+  return (A[tipo]||{})[key]||null;
+}
+function metodoTag(tipo, key){
+  const x=metodoDe(tipo,key); if(!x||!x.etiqueta) return "";
+  const col={pos:"var(--z-opp)",neg:"var(--z-caro)",neu:"var(--tx-2,var(--tx))"}[x.tono]||"var(--tx)";
+  return `<div style="font-size:12px;margin-top:6px;line-height:1.4" title="${esc(x.conclusion||"")}">\ud83e\udded <span class="dim">M\u00e9todo:</span> <span style="color:${col}">${esc(x.etiqueta)}</span></div>`;
+}
+function valCard(x){
+  const pz=selPozoSet();
+  const k=(x.mercado==="etf"?"etfs":x.mercado)+":"+x.ticker;
+  if(pz.has(k)) return "";
+  const ruta = x.mercado==="etf" ? `go('etfs','${jsq(x.ticker)}')` : `go('${x.mercado}','${jsq(x.ticker)}')`;
+  const flagH = x.mercado==="chile"?flag('cl'):x.mercado==="usa"?flag('us'):"\ud83d\udcca";
+  return `<div class="mcard opp" onclick="${ruta}">
+    <div class="mcard-top">
+      <div><div class="mc-tk">${flagH} ${esc(x.ticker)}</div><div class="mc-sub">${esc(x.nombre||(x.mercado==="etf"?"ETF":""))}</div></div>
+      <div class="mc-val"><div class="v" style="color:var(--z-opp)">${fmt.num(x.retorno,1)}%</div><div class="l">retorno esperado</div></div>
+    </div>
+    ${(x.razones||[]).filter(Boolean).map(r=>`<div style="font-size:12px;line-height:1.45;margin-top:4px">\u2022 ${esc(r)}</div>`).join("")}
+  </div>`;
+}
 function assetCard(a, opts){
   opts = opts||{};
   const opp = isBuyZone(a.zona);
@@ -1774,6 +1799,7 @@ function assetCard(a, opts){
       <span class="num">${a.price}</span>
       <span class="mult" onclick="openEduStatic('mult',event)" title="¿Cómo se calcula el aporte?">aporte <b>x${a.mult}</b></span>
     </div>
+    ${metodoTag(a.route==="oro"?"oro":a.route==="bitcoin"?"bitcoin":"etf", a.ticker)}
     ${opts.contra!==false ? contrarianStrip(a.zona, sent) : ""}
   </div>`;
 }
@@ -1890,6 +1916,10 @@ function renderHome(){
   // agregadas desde el Radar que hoy cumplen (las del Radar mismo y las del Pozo no entran)
   const agOpp = Object.keys(SEL_PESTANAS).flatMap(p=>agregadasDe(p)).filter(x=>x.nivel==="Candidata");
   const total = opps.length + sobre.length + usBar.length + agOpp.length;
+  // Nivel 1 (decision de Jared, 24-dic-2026): oportunidades de valor segun el metodo
+  if(!VS.casa && VS.casaEstado==="idle") setTimeout(fetchCasanegra,0);
+  const valHtml = ((VS.casa||{}).oportunidades_valor||[]).map(valCard).filter(Boolean);
+  const nVal = valHtml.length;
   const loading = VS.status.gld==="loading" && !scored.length;
   const errs = ["gld","btc","etfs","chile","usa","sp_nq"].filter(k=>VS.status[k]==="error");
 
@@ -1897,13 +1927,14 @@ function renderHome(){
   if(errs.length) html += `<div style="margin-bottom:16px">${errs.map(k=>errBox(k,VS.FILES[k])).join("")}</div>`;
 
   // ---- HERO full-width (sin sparkline; degradado + número grande) ----
-  html += `<div class="hero ${total===0?'zero':''}">
+  html += `<div class="hero ${nVal===0?'zero':''}">
     <div class="hero-inner">
-      <div class="hero-num"><div class="big">${total}</div><div class="hl">señal${total!==1?'es':''}<br>activa${total!==1?'s':''}</div></div>
+      <div class="hero-num"><div class="big">${nVal}</div><div class="hl">de<br>valor</div></div>
       <div class="btxt">
-        <h2>${total>0?`${total} oportunidad${total>1?'es':''} de compra hoy`:"sin oportunidades activas hoy"}</h2>
-        <p>Activos con score en zona de compra, acciones chilenas sobre su benchmark sectorial y acciones USA baratas por múltiplos. Es timing de aportes (DCA), no trading: nunca hay señal de vender.</p>
+        <h2>${nVal>0?`${nVal} oportunidad${nVal>1?'es':''} de valor hoy`:"sin oportunidades de valor hoy"} \u00b7 ${total} se\u00f1al${total!==1?'es':''} de aporte</h2>
+        <p>Arriba, lo que el m\u00e9todo aprueba hoy: pasa la Lente Casanegra con 10% o m\u00e1s de retorno esperado (ETFs: 3 puntos sobre el bono de EE. UU.) y tiene margen de seguridad en la Lente Buffett. Abajo, las se\u00f1ales de aporte por precio (DCA), cada una con lo que dice el m\u00e9todo. Nunca hay se\u00f1al de vender.</p>
         <div class="bbreak">
+          ${nVal?`<span class="chip" onclick="document.getElementById('opp-valor')?.scrollIntoView({behavior:'smooth'})">${nVal} de valor \u00b7 m\u00e9todo</span>`:""}
           ${opps.length?`<span class="chip" onclick="document.getElementById('opp-score')?.scrollIntoView({behavior:'smooth'})">${opps.length} con score · ATRACTIVO / OPORTUNIDAD</span>`:""}
           ${sobre.length?`<span class="chip cl" onclick="document.getElementById('opp-cl')?.scrollIntoView({behavior:'smooth'})">${sobre.length} chilenas · sobre benchmark</span>`:""}
           ${usBar.length?`<span class="chip us" onclick="document.getElementById('opp-us')?.scrollIntoView({behavior:'smooth'})">${usBar.length} USA · baratas</span>`:""}
@@ -1915,8 +1946,12 @@ function renderHome(){
 
   if(loading){ return html + skeletonCards(3); }
 
-  // ====== BLOQUE 1: TODAS las oportunidades activas en una grilla ancha ======
-  html += `<div id="opp-active">` + sectionTitle("Oportunidades activas", total, "todo lo que está en zona de compra hoy") + `</div>`;
+  // ====== NIVEL 1: oportunidades de valor (metodo) ======
+  html += `<div id="opp-valor">` + sectionTitle("Oportunidades de valor", nVal, "pasan la Lente Casanegra y tienen margen en la Lente Buffett, de mayor a menor retorno esperado") + `</div>`;
+  html += nVal ? `<div class="mini-grid" style="margin-bottom:18px">${valHtml.join("")}</div>`
+    : `<div class="empty" style="margin-bottom:18px">${VS.casa?"Ning\u00fan activo cumple hoy el m\u00e9todo completo.":"Cargando la lectura del m\u00e9todo\u2026"}</div>`;
+  // ====== NIVEL 2: senales de aporte por precio (DCA) ======
+  html += `<div id="opp-active">` + sectionTitle("Se\u00f1ales de aporte (precio)", total, "en zona de compra hoy; cada tarjeta dice lo que opina el m\u00e9todo") + `</div>`;
 
   if(total===0){
     html += `<div class="empty">Nada en zona de compra ahora mismo. Se acumula el aporte base para cuando aparezcan señales.</div>`;
@@ -1979,6 +2014,7 @@ function oppCardCL(a){
       · <span class="pp ${ppCls}">${fmt.pp(pp)} vs máx</span></div>
     <div class="mc-bar">${benchBar(a.dy?.dy_pct||0, a.benchmark_min_pct, a.benchmark_max_pct, ev.status)}</div>
     ${casaAviso('chile',a)}
+    ${metodoTag('chile',a.ticker)}
     ${news||""}
   </div>`;
 }
@@ -1999,6 +2035,7 @@ function oppCardUS(a){
       · <span class="pp ${barata?'pos':'neg'}" style="color:${col}">${esc(v.status||"—")}</span></div>
     <div class="mc-bar">${perBar(a.per, v.per_rango_min, v.per_rango_max, v.status)}</div>
     ${casaAviso('usa',a)}
+    ${metodoTag('usa',a.ticker)}
     ${news||""}
   </div>`;
 }
@@ -2113,8 +2150,9 @@ function renderAsset(which){
     </div>`;
 
   const sidebar = newsSidebar(news, newsKey, meta.title, {zona:d.zona, label:meta.title});
+  if(!VS.casa && VS.casaEstado==="idle") setTimeout(fetchCasanegra,0);
   return viewHead(meta.em, meta.title, srcStamp(key)) +
-    `<div class="layout-split"><div>${main}</div>${sidebar}</div>`;
+    `<div class="layout-split"><div>${main}${casaAnalisis(which, null)}</div>${sidebar}</div>`;
 }
 
 function subDetailRows(det, which){
@@ -2283,7 +2321,7 @@ function renderETFsDetail(ticker){
   const sidebar = newsSidebar(news, "n_etfs", x.ticker, {zona:x.zona, label:x.ticker});
   return viewHead("📊", x.ticker, srcStamp("etfs"),
     (kind==="growth"?`${esc(x.indice||"")} · Growth ETF`:esc(x.long_name||x.name||"")) ) +
-    `<div class="layout-split"><div>${back}${panel}</div>${sidebar}</div>`;
+    `<div class="layout-split"><div>${back}${panel}${casaAnalisis("etf", x.ticker)}</div>${sidebar}</div>`;
 }
 
 function etfPanel(x){
@@ -3619,6 +3657,25 @@ function casaGrafico(l){
       <span style="color:#5eead4">\u25cf</span> Utilidad acumulada ${fmt.num(u,1)} \u00b7 <span style="color:#eab308">\u25cf</span> FCF acumulado ${fmt.num(f,1)} (${esc(l.grafico_unidad||"")}).
       En la vida de un negocio las dos l\u00edneas deben juntarse; si se separan a\u00f1o a a\u00f1o, la utilidad no est\u00e1 llegando a caja.</div></div>`;
 }
+/* Analisis por activo con el metodo, recalculado cada dia (casanegra.json > analisis) */
+function casaAnalisis(tipo, key){
+  try{
+    const A=((VS.casa||{}).analisis||{}); const x = (tipo==="oro"||tipo==="bitcoin") ? A[tipo] : (A[tipo]||{})[key];
+    if(!x) return "";
+    const COL={pos:"var(--z-opp)",neg:"var(--z-caro)",neu:"var(--tx)"};
+    const li = arr => (arr||[]).map(t=>`<li style="margin:5px 0;line-height:1.5">${esc(t)}</li>`).join("");
+    return `<div class="panel" style="margin:10px 0 16px;border-left:3px solid ${COL[x.tono]||'var(--line)'}">
+      <h3>\ud83e\udded An\u00e1lisis con la Lente Casanegra <span class="dim" style="font-size:12px;font-weight:400">${VS.casa.actualizado?"\u00b7 datos de "+fmt.ago(VS.casa.actualizado):""}</span></h3>
+      <div style="font-size:16px;font-weight:600;line-height:1.5;margin:6px 0 10px;color:${COL[x.tono]||'var(--tx)'}">${esc(x.conclusion)}</div>
+      <div class="ev-grid">
+        <div class="ev-col"><h4>Fundamentos</h4><ul style="margin:0;padding-left:18px">${li(x.fundamentos)}</ul></div>
+        <div class="ev-col"><h4>C\u00f3mo se conecta con el mercado</h4><ul style="margin:0;padding-left:18px">${li(x.conexiones)}</ul></div>
+      </div>
+      ${x.vigilar?`<div style="margin-top:10px;line-height:1.5"><b>Qu\u00e9 vigilar:</b> ${esc(x.vigilar)}</div>`:""}
+      <div class="hint" style="margin-top:8px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">Lectura de Value Signal con el m\u00e9todo de Tom\u00e1s Casanegra aplicado a los datos de hoy; no son palabras suyas. Lo marcado \u201cinferido\u201d es una relaci\u00f3n del negocio, no un dato medido.</div>
+    </div>`;
+  }catch(e){ console.warn("casaAnalisis", e); return ""; }
+}
 function casaBlock(mercado, a){
   try{
     const l = casaDe(mercado, a.ticker);
@@ -3637,9 +3694,9 @@ function casaBlock(mercado, a){
     const kv=(k,v)=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
     let num = "";
     if(d.per_1_ano!=null || d.per_normalizado!=null)
-      num += d.per_actual!=null ? kv(`PER actual <span class="dim">(${esc(d.per_actual_base||"")})</span>`, fmt.num(d.per_actual,1))
-        : kv(`PER con utilidad de un a\u00f1o${d.per_bpa_ano?` <span class="dim">(${d.per_bpa_ano})</span>`:""}`, fmt.num(d.per_1_ano,1))
-           + kv(`PER con utilidad promedio de 5 a\u00f1os <span class="dim">(el que usa Casanegra)</span>`, fmt.num(d.per_normalizado,1));
+      num += (d.per_actual!=null ? kv(`PER actual <span class="dim">(${esc(d.per_actual_base||"")})</span>`, fmt.num(d.per_actual,1))
+        : kv(`PER con utilidad de un a\u00f1o${d.per_bpa_ano?` <span class="dim">(${d.per_bpa_ano})</span>`:""}`, fmt.num(d.per_1_ano,1)))
+           + kv(`PER con utilidad promedio de 5 a\u00f1os <span class="dim">(el que usa el m\u00e9todo)</span>`, fmt.num(d.per_normalizado,1));
     const roe = d.roe_prom_pct!=null ? d.roe_prom_pct : d.roe_pct;
     if(roe!=null) num += kv(d.roe_prom_pct!=null?"ROE promedio 5 a\u00f1os":"ROE", fmt.pct(roe));
     if(d.pb!=null) num += kv("Bolsa / libro", fmt.num(d.pb,2)+"x");
@@ -3651,14 +3708,14 @@ function casaBlock(mercado, a){
     const tipo = l.tipo ? `<div class="hint" style="margin-top:8px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5"><b>Tipo de negocio: ${esc(l.tipo.categoria)}.</b> ${esc(l.tipo.texto)} <span class="dim">(lectura del sector, no un dato de la empresa)</span></div>` : "";
     const col = CASA_COLOR[l.veredicto]||"var(--tx)";
     const p = (VS.casa||{}).parametros||{};
-    return `<div class="panel" style="margin:10px 0 16px;border-left:3px solid ${col}">
+    return casaAnalisis(mercado, a.ticker) + `<div class="panel" style="margin:10px 0 16px;border-left:3px solid ${col}">
       <h3>\ud83e\udded Lente Casanegra \u2014 <span style="color:${col}">${esc(l.veredicto)}</span></h3>
       <div class="ev-grid">
         <div class="ev-col"><h4>Lo que mira antes de invertir</h4>${filas}</div>
         <div class="ev-col"><h4>N\u00fameros clave</h4>${num||'<div class="hint">Sin datos suficientes.</div>'}${casaGrafico(l)}</div>
       </div>${tipo}
       <div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">
-        Criterios de Tom\u00e1s Casanegra: la caja debe acompa\u00f1ar a la utilidad (\u201cla utilidad es una opini\u00f3n, la caja es la realidad\u201d), el dividendo debe salir del flujo libre y no de deuda, negocios livianos en capital, balance sin activos de papel, y retorno esperado = dividend yield + crecimiento (R = D/P + G), con crecimiento = ROE \u00d7 (1 \u2212 payout) y tope ${fmt.num(p.g_tope_pct,0)}%. Vara de retorno ${fmt.num(p.r_exigido_pct,0)}% nominal.
+        Criterios del m\u00e9todo de Casanegra: la caja debe acompa\u00f1ar a la utilidad, el dividendo debe salir del flujo libre y no de deuda, negocios livianos en capital, balance sin activos de papel, y retorno esperado = dividend yield + crecimiento (R = D/P + G), con crecimiento = ROE \u00d7 (1 \u2212 payout) y tope ${fmt.num(p.g_tope_pct,0)}%. Vara de retorno ${fmt.num(p.r_exigido_pct,0)}% nominal.
         <b>Descartada</b>: falla un criterio marcado \u201cdescarta\u201d. <b>Pasa el filtro</b>: sin banderas y a lo m\u00e1s un criterio a medias. Fuente: ${esc(l.fuente||"")}. Si la lente la descarta, Oportunidades muestra un aviso, pero la regla \u201cSobre benchmark\u201d sigue igual.</div>
     </div>`;
   }catch(e){ console.warn("casaBlock", e); return ""; }
@@ -4101,7 +4158,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-24.casanegra4";
+const VS_BUILD = "v2026-12-24.casanegra6";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);
