@@ -87,17 +87,17 @@ LECTURA = [
 # Tipo de negocio segun lo que Casanegra dice que le gusta y no le gusta.
 # Es una lectura del sector (inferida), no un dato de la empresa.
 TIPO_SECTOR = {
-    "AFP": ("Le gusta", "Ingresos recurrentes y poco capital; crecimiento vegetativo. La reforma libera encaje desde 2027 seg\u00fan \u00e9l. Su utilidad supera al FCF por la rentabilidad del encaje, que no pasa por caja."),
-    "BANCO": ("Le gusta", "Gana con sus pasivos; en Chile el peor banco no pierde plata. \u00danica industria donde ve crecimiento confiable."),
-    "SEGUROS": ("Le gusta", "Cobra por adelantado y presta el servicio despu\u00e9s: el float es un buen negocio."),
+    "AFP": ("Buen negocio para el m\u00e9todo", "Ingresos recurrentes y poco capital; crecimiento vegetativo. La reforma de pensiones libera encaje desde 2027. Su utilidad supera al FCF por la rentabilidad del encaje, que no pasa por caja."),
+    "BANCO": ("Buen negocio para el m\u00e9todo", "Gana con sus pasivos; en Chile el peor banco no pierde plata. La industria con el crecimiento m\u00e1s confiable para el m\u00e9todo."),
+    "SEGUROS": ("Buen negocio para el m\u00e9todo", "Cobra por adelantado y presta el servicio despu\u00e9s: el float es un buen negocio."),
     "ELECTRICA": ("Regulado e intensivo en capital", "Ingresos estables, pero revisa cu\u00e1nto CAPEX necesita para seguir andando."),
     "SANITARIA": ("Regulado e intensivo en capital", "Ingresos estables, pero revisa cu\u00e1nto CAPEX necesita para seguir andando."),
     "GAS": ("Recurrente", "Industria consolidada; mira qu\u00e9 hace frente a la transici\u00f3n energ\u00e9tica y sus compras en Per\u00fa y Colombia."),
     "CONCESION": ("Recurrente", "Ingresos de concesi\u00f3n: mira el plazo y la renovaci\u00f3n."),
     "INMOBILIARIO": ("Activos reales, m\u00faltiplos exigentes", "Para malls el margen EBITDA enga\u00f1a: lo que pesa son la inversi\u00f3n y los intereses. Mira la exposici\u00f3n a Per\u00fa y Colombia."),
-    "FERTILIZANTES": ("C\u00edclico", "No le gustan las c\u00edclicas de commodities: el momento del ciclo es dif\u00edcil y en los a\u00f1os malos llegan los aumentos de capital."),
+    "FERTILIZANTES": ("C\u00edclico", "El m\u00e9todo evita las c\u00edclicas de commodities: el momento del ciclo es dif\u00edcil y en los a\u00f1os malos llegan los aumentos de capital."),
     "QUIMICA": ("Industrial", "Revisa si la utilidad depende del ciclo y si el capital de trabajo acompa\u00f1a a las ventas."),
-    "HOLDING": ("Descuento holding", "No lo compra como arbitraje: aprendi\u00f3 con Madeco que los aumentos de capital en las filiales se comen el descuento."),
+    "HOLDING": ("Descuento holding", "El m\u00e9todo no lo compra como arbitraje: los aumentos de capital en las filiales suelen comerse el descuento."),
     "EMBOTELLADORA": ("Consumo masivo", "Negocio estable; revisa CAPEX y capital de trabajo."),
 }
 
@@ -800,6 +800,330 @@ def lectura_hoy(res_cl, res_us, mercado):
     return {"titular": titular, "puntos": puntos,
             "nota": "Lectura de Value Signal con el m\u00e9todo de Tom\u00e1s Casanegra aplicado a los datos de esta corrida. No son palabras suyas."}
 
+
+# ---------------------------------------------------------------- analisis por activo
+# Como se conecta cada sector con las variables de mercado que mide esta corrida.
+# Son relaciones del negocio (inferidas), no datos medidos; los datos van aparte.
+SECTOR_CONEXION = {
+    "ELECTRICA": "Generar electricidad exige mucha inversi\u00f3n financiada con deuda, as\u00ed que las tasas pesan en su caja (inferido).",
+    "SANITARIA": "Su tarifa es regulada y su inversi\u00f3n es permanente y con deuda: las tasas pesan m\u00e1s que el ciclo econ\u00f3mico (inferido).",
+    "GAS": "Vende un combustible que se compra en d\u00f3lares: un d\u00f3lar alto sube sus costos si no logra traspasarlo al precio (inferido).",
+    "INMOBILIARIO": "Los malls dependen del consumo y de la deuda: con tasas altas, la revalorizaci\u00f3n de sus propiedades no se transforma en caja (inferido).",
+    "FERTILIZANTES": "Su utilidad sigue el precio de los fertilizantes y del ciclo agr\u00edcola, que la empresa no controla (inferido).",
+    "HOLDING": "Su valor depende de las filiales y de los dividendos que suben al holding; la bolsa suele cobrarle un descuento (inferido).",
+    "AFP": "Sus ingresos son comisiones sobre sueldos, pero su utilidad incluye la rentabilidad del encaje, que sube y baja con las bolsas (inferido).",
+    "EMBOTELLADORA": "Consumo masivo estable, con insumos que se pagan en d\u00f3lares como envases y az\u00facar (inferido).",
+    "QUIMICA": "Vende insumos industriales y mineros: su volumen sigue a la industria y a la miner\u00eda (inferido).",
+    "CONCESION": "Vive del comercio de importaci\u00f3n de la zona franca: un d\u00f3lar alto encarece lo que se importa (inferido).",
+}
+
+
+def _sector_key(sector):
+    s = (sector or "").upper()
+    for k in SECTOR_CONEXION:
+        if k in s:
+            return k
+    return None
+
+
+def _cr(l, k):
+    return ((l or {}).get("criterios") or {}).get(k) or {}
+
+
+def _peor(l, claves):
+    orden = {"falla": 0, "mid": 1}
+    malos = [(orden[_cr(l, k).get("estado")], k) for k in claves if _cr(l, k).get("estado") in orden]
+    return sorted(malos)[0][1] if malos else None
+
+
+CORTO = {"caja": "caja contra utilidad", "dividendo": "dividendo pagado con caja", "papel": "activos de papel",
+         "capital_trabajo": "capital de trabajo que crece m\u00e1s que las ventas", "capex": "mucha inversi\u00f3n",
+         "retorno_compras": "precio alto para su rentabilidad", "retorno_esperado": "retorno esperado bajo el 10%"}
+
+
+def _conclusion_accion(t, l):
+    v = l.get("veredicto")
+    r = _cr(l, "retorno_esperado").get("valor")
+    peor = _peor(l, ("caja", "dividendo", "papel", "capital_trabajo", "capex", "retorno_compras", "retorno_esperado"))
+    motivo = CORTO.get(peor, "") if peor else ""
+    if v == "Descartada":
+        crit_m = [CORTO[k] for k in ("caja", "dividendo", "papel") if _cr(l, k).get("estado") == "falla" and _cr(l, k).get("critico")]
+        return "neg", "%s queda fuera para el m\u00e9todo: no pasa la prueba de %s." % (t, " ni ".join(crit_m) or motivo or "caja")
+    if v == "Pasa el filtro":
+        if r is not None and r >= R_EXIGIDO:
+            return "pos", "%s pasa el m\u00e9todo y al precio de hoy rinde %s%% esperado al a\u00f1o: calidad a precio razonable." % (t, _n(r))
+        return "neu", "%s es buena empresa para el m\u00e9todo, pero al precio de hoy rinde %s%% esperado: conviene esperar mejor precio." % (t, _n(r))
+    if v == "Con reparos":
+        return "neu", "%s tiene reparos (%s) y rinde %s%% esperado al precio de hoy." % (t, motivo or "datos parciales", _n(r))
+    return "neu", "%s no tiene datos suficientes para el m\u00e9todo." % t
+
+
+def _fund_comunes(l, tasa, per_actual=None, per_actual_base=None, moneda="CLP"):
+    f = []
+    C = lambda k: _cr(l, k)
+    d = l.get("datos") or {}
+    caja, div = C("caja"), C("dividendo")
+    if caja.get("valor") is not None:
+        x = caja["valor"]
+        f.append("Caja: %s. %s" % (caja.get("detalle", ""),
+                 "La utilidad est\u00e1 respaldada por caja." if x >= CAJA_OK else
+                 "Parte de la utilidad no llega a caja." if x >= CAJA_MID else
+                 "La utilidad contable no se est\u00e1 transformando en caja."))
+    if div.get("valor") is not None:
+        x = div["valor"]
+        f.append("Dividendo: %s. %s" % (div.get("detalle", ""),
+                 "Se paga con caja que la empresa genera." if x >= DIV_OK else
+                 "Paga m\u00e1s de lo que genera: lo financia con deuda o caja acumulada."))
+    rc = C("retorno_compras")
+    if rc.get("valor") is not None:
+        f.append("Precio: %s." % rc.get("detalle", ""))
+    pn = d.get("per_normalizado")
+    if per_actual and pn:
+        if per_actual < pn * 0.85:
+            f.append("PER actual %s contra %s con la utilidad promedio de 5 a\u00f1os: la utilidad de hoy est\u00e1 sobre su promedio (por crecimiento o por un buen a\u00f1o); medida con la utilidad promedio, la acci\u00f3n se ve m\u00e1s cara." % (_n(per_actual), _n(pn)))
+        elif per_actual > pn * 1.15:
+            f.append("PER actual %s contra %s con la utilidad promedio de 5 a\u00f1os: la utilidad de hoy est\u00e1 bajo su promedio; si se recupera, la acci\u00f3n est\u00e1 m\u00e1s barata de lo que parece, y si no, el PER alto es el real." % (_n(per_actual), _n(pn)))
+        else:
+            f.append("PER actual %s y PER con utilidad de 5 a\u00f1os %s: la utilidad de hoy est\u00e1 en l\u00ednea con su historia." % (_n(per_actual), _n(pn)))
+    re_ = C("retorno_esperado")
+    if re_.get("valor") is not None:
+        extra = (" Contra el bono del Tesoro a 10 a\u00f1os (%s%%) son %s puntos de premio." % (_n(tasa, 2), _n(re_["valor"] - tasa))) if tasa else ""
+        f.append("Retorno esperado: %s.%s" % (re_.get("detalle", ""), extra))
+    for k in ("papel", "capital_trabajo", "capex"):
+        c = C(k)
+        if c.get("estado") in ("falla", "mid"):
+            f.append("%s (%s): %s." % (c.get("titulo", k), "no cumple" if c["estado"] == "falla" else "a medias", c.get("detalle", "")))
+    return f
+
+
+def _vigilar(l):
+    peor = _peor(l, ("caja", "dividendo", "papel", "capital_trabajo", "capex", "retorno_compras", "retorno_esperado"))
+    if not peor:
+        return "Que la caja siga acompa\u00f1ando a la utilidad en el pr\u00f3ximo estado financiero."
+    c = _cr(l, peor)
+    return "%s: %s." % (c.get("titulo", peor), c.get("detalle", ""))
+
+
+def analisis_chile(a, l, mercado):
+    tasa = (mercado.get("tasa_usa") or {}).get("valor")
+    d = l.get("datos") or {}
+    ce = l.get("_cmf") or {}
+    tono, concl = _conclusion_accion(a["ticker"], l)
+    fund = _fund_comunes(l, tasa, d.get("per_actual"), d.get("per_actual_base"))
+    con = []
+    sk = _sector_key(a.get("sector"))
+    if sk:
+        con.append(SECTOR_CONEXION[sk])
+    ip = d.get("intereses_pagados_pct_fcf")
+    if ip is not None and sk != "HOLDING":
+        con.append("Los intereses pagados equivalen a %s%% de su caja libre antes de intereses: %s" % (
+            _n(ip, 0), "con tasas altas, refinanciar le cuesta caro." if ip >= 25 else "la deuda no le pesa mucho."))
+    if ce.get("moneda") == "USD":
+        dol = mercado.get("dolar") or {}
+        con.append("Reporta en d\u00f3lares: con el d\u00f3lar a %s pesos (%s%% en 12 meses), la misma utilidad vale m\u00e1s en pesos y el PER en pesos baja." % (
+            _n(dol.get("valor"), 0), _s(dol.get("var_12m_pct"))))
+    if sk == "AFP":
+        sp, ch = mercado.get("sp500") or {}, (mercado.get("termometro") or {}).get("precio_12m_pct")
+        con.append("Bolsas en 12 meses: S&P 500 %s%%, tu lista chilena %s%%; eso mueve la rentabilidad del encaje." % (_s(sp.get("var_12m_pct")), _s(ch)))
+    if sk == "HOLDING" and (d.get("pb") or 9) < 1:
+        con.append("Se transa a %sx su libro: el mercado le cobra descuento; el m\u00e9todo no compra holdings solo por ese descuento." % _n(d.get("pb"), 2))
+    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "vigilar": _vigilar(l)}
+
+
+def analisis_usa(a, l, mercado):
+    tasa = (mercado.get("tasa_usa") or {}).get("valor")
+    d = l.get("datos") or {}
+    tono, concl = _conclusion_accion(a["ticker"], l)
+    fund = _fund_comunes(l, tasa, a.get("per"), None)
+    con = []
+    mg = mercado.get("megacaps_usa") or {}
+    cx = _cr(l, "capex")
+    if cx.get("valor") is not None and mg.get("capex_var_pct") is not None:
+        con.append("Inversi\u00f3n: %s. Las %s grandes que sigues aumentaron su inversi\u00f3n %s%% este a\u00f1o, sobre todo en IA: cuando todas invierten a la vez para no quedarse atr\u00e1s, el retorno de ese capital tiende a bajar." % (
+            cx.get("detalle", ""), mg.get("empresas"), _n(mg["capex_var_pct"], 0)))
+    dd = d.get("dilucion") or {}
+    if dd.get("variacion_pct") is not None:
+        dl = dd["variacion_pct"]
+        con.append("Acciones en circulaci\u00f3n %s-%s: %s%% %s; %s" % (
+            dd.get("desde"), dd.get("hasta"), _n(abs(dl)), "m\u00e1s" if dl > 0 else "menos",
+            "diluye al accionista." if dl > 1 else "la empresa recompra y aumenta tu parte." if dl < -1 else "sin cambio relevante."))
+    if tasa:
+        con.append("Con el bono del Tesoro en %s%%, una acci\u00f3n que rinde %s%% esperado entrega poco premio por su riesgo." % (
+            _n(tasa, 2), _n(_cr(l, "retorno_esperado").get("valor"))) if (_cr(l, "retorno_esperado").get("valor") or 0) - tasa < 3 else
+            "Con el bono del Tesoro en %s%%, el retorno esperado deja un premio razonable por el riesgo." % _n(tasa, 2))
+    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "vigilar": _vigilar(l)}
+
+
+def analisis_etf(e, mercado):
+    tasa = (mercado.get("tasa_usa") or {}).get("valor")
+    t = e.get("ticker")
+    dy, dyh, g = e.get("dy_actual_pct"), e.get("dy_historico_3y_pct"), e.get("dgr_3y_pct")
+    opciones = t in ("JEPQ", "JEPI") or "covered" in (e.get("type") or "").lower() or "opcion" in (e.get("type") or "").lower()
+    gr = 0.0 if opciones else (max(0.0, min(G_TOPE, g)) if g is not None else None)
+    r = (dy + gr) if (dy is not None and gr is not None) else None
+    fund, con = [], []
+    if r is not None and opciones:
+        fund.append("Retorno esperado: el dividendo de %s%%, sin sumar crecimiento, porque gran parte de lo que paga es prima por vender opciones y no utilidad que crece." % _n(dy, 2))
+    elif r is not None:
+        fund.append("Retorno esperado: dividendo %s%% + crecimiento del dividendo %s%% (3 a\u00f1os%s) = %s%% al a\u00f1o, contra 10%% que exige el m\u00e9todo." % (
+            _n(dy, 2), _n(g), ", con tope %s%%" % _n(G_TOPE, 0) if g is not None and g > G_TOPE else "", _n(r)))
+    if dy is not None and dyh:
+        fund.append("Dividendo de hoy %s%% contra su promedio de 3 a\u00f1os %s%%: %s" % (
+            _n(dy, 2), _n(dyh, 2),
+            "rinde m\u00e1s que lo normal, o sea, est\u00e1 m\u00e1s barato que su historia." if dy > dyh * 1.05 else
+            "rinde menos que lo normal, o sea, est\u00e1 m\u00e1s caro que su historia." if dy < dyh * 0.95 else
+            "en l\u00ednea con su historia."))
+    if e.get("expense_ratio") is not None:
+        fund.append("Costo anual %s%%: %s" % (_n(e["expense_ratio"] * 100, 2),
+                    "bajo, adecuado para un inversionista pasivo." if e["expense_ratio"] <= 0.002 else "alto para un fondo pasivo; resta directo al retorno."))
+    if e.get("categoria") == "reit":
+        con.append("Es un fondo de bienes ra\u00edces: con tasas altas su deuda cuesta m\u00e1s y sus propiedades valen menos, por eso el dividendo no crece (inferido).")
+    if t == "JEPQ":
+        con.append("Gran parte de su dividendo viene de vender opciones sobre el Nasdaq: es renta que cambia con la volatilidad, no utilidades de empresas que crecen (inferido).")
+    if tasa and r is not None:
+        con.append("Contra el bono del Tesoro a 10 a\u00f1os (%s%%) el premio es %s puntos." % (_n(tasa, 2), _n(r - tasa)))
+    if e.get("zona"):
+        con.append("La se\u00f1al de compra de Value Signal hoy: %s (puntaje %s)." % (e["zona"].capitalize(), _n(e.get("score"), 0)))
+    if r is None:
+        tono, concl = "neu", "%s: sin datos suficientes para calcular el retorno esperado." % t
+    elif tasa and r < tasa:
+        tono, concl = "neg", "%s rinde %s%% esperado, menos que un bono sin riesgo (%s%%): hoy no compensa ser renta variable." % (t, _n(r), _n(tasa, 2))
+    elif tasa and r - tasa < 2:
+        tono, concl = "neg", "%s rinde %s%% esperado: apenas sobre un bono sin riesgo, no compensa ser renta variable." % (t, _n(r))
+    elif opciones:
+        tono, concl = "neu", "%s paga %s%% al a\u00f1o, pero es renta de opciones que no crece con las empresas: sirve para flujo, no para que el capital crezca." % (t, _n(r))
+    elif r >= R_EXIGIDO:
+        tono, concl = "pos", "%s rinde %s%% esperado entre dividendo y crecimiento: cumple la vara del m\u00e9todo para un inversionista pasivo." % (t, _n(r))
+    else:
+        tono, concl = "neu", "%s rinde %s%% esperado: razonable para ahorro pasivo, bajo el 10%% que exige el m\u00e9todo." % (t, _n(r))
+    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con,
+            "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."}
+
+
+
+def analisis_growth(e, mercado, med_us=None):
+    tasa = (mercado.get("tasa_usa") or {}).get("valor")
+    t, idx = e.get("ticker"), e.get("indice") or ""
+    cape = e.get("cape") if e.get("cape_oficial") else None
+    fund, con = [], []
+    ey = (100.0 / cape) if cape else None
+    if cape:
+        fund.append("PER con utilidad promedio de 10 a\u00f1os (Shiller) del %s: %s%s. Sus utilidades rinden %s%% sobre el precio." % (
+            idx, _n(cape), "" if e.get("cape_oficial") else " (aproximado)", _n(ey)))
+    fund.append("Es un fondo indexado: compras todo el \u00edndice, sin elegir empresas. Para el inversionista pasivo es una buena forma de estar en la bolsa.")
+    if tasa and ey is not None:
+        con.append("El bono del Tesoro a 10 a\u00f1os paga %s%%: %s" % (_n(tasa, 2),
+                   "m\u00e1s de lo que rinden hoy las utilidades del \u00edndice; para que convenga, esas utilidades tienen que crecer bastante." if ey < tasa
+                   else "menos de lo que rinden las utilidades del \u00edndice."))
+    mg = mercado.get("megacaps_usa") or {}
+    if "S&P" in idx or "NASDAQ" in idx.upper():
+        con.append("Las 7 grandes tecnol\u00f3gicas pesan mucho en este \u00edndice y aumentaron su inversi\u00f3n %s%% este a\u00f1o, sobre todo en IA (inferido el peso)." % _n(mg.get("capex_var_pct"), 0))
+    if e.get("drawdown_pct") is not None:
+        con.append("Est\u00e1 %s%% bajo su m\u00e1ximo." % _n(abs(e["drawdown_pct"]), 0))
+    if e.get("zona"):
+        con.append("La se\u00f1al de compra de Value Signal hoy: %s (puntaje %s)." % (e["zona"].capitalize(), _n(e.get("score"), 0)))
+    if ey is None and "MOMENTUM" in idx.upper():
+        tono, concl = "neu", ("%s compra las acciones que m\u00e1s subieron: el m\u00e9todo no compra por impulso de precio sino por caja y retorno esperado, "
+                              "as\u00ed que aqu\u00ed no tiene una lectura de valor." % t)
+        fund.append("Una estrategia de impulso cambia de empresas seg\u00fan el precio: no hay utilidades estables que medir para el fondo completo (inferido).")
+    elif ey is None and "NASDAQ" in idx.upper() and med_us is not None:
+        tono = "neg" if med_us < R_EXIGIDO else "neu"
+        concl = ("%s depende sobre todo de las grandes tecnol\u00f3gicas: las 7 que sigues rinden %s%% esperado mediano al precio de hoy, %s el 10%% del m\u00e9todo (inferido para el \u00edndice completo)." % (
+            t, _n(med_us), "bajo" if med_us < R_EXIGIDO else "sobre"))
+    elif ey is None:
+        tono, concl = "neu", "%s: sin PER de Shiller para medir su precio con el m\u00e9todo." % t
+    elif tasa and ey < tasa:
+        tono, concl = "neg", "%s est\u00e1 caro para el m\u00e9todo: con PER de Shiller %s, sus utilidades rinden %s%%, menos que un bono sin riesgo (%s%%)." % (t, _n(cape, 0), _n(ey), _n(tasa, 2))
+    elif cape > 25:
+        tono, concl = "neu", "%s est\u00e1 en precio exigente: PER de Shiller %s; el retorno depende de que las utilidades sigan creciendo." % (t, _n(cape, 0))
+    else:
+        tono, concl = "pos", "%s est\u00e1 en precio razonable: PER de Shiller %s, sus utilidades rinden %s%% sobre el precio." % (t, _n(cape, 0), _n(ey))
+    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con,
+            "vigilar": "El PER de Shiller: si baja hacia 20, el \u00edndice vuelve a precio razonable."}
+
+
+def analisis_oro(g, mercado):
+    det = g.get("sub_detalles") or {}
+    ry = (det.get("real_yield") or {}).get("real_yield_pct")
+    dd = (det.get("drawdown") or {}).get("drawdown_pct")
+    dxy = (det.get("dxy") or {}).get("dxy_actual")
+    fund = ["El oro no genera utilidades ni dividendos: no tiene retorno esperado que calcular, as\u00ed que el m\u00e9todo lo trata como seguro, no como inversi\u00f3n.",
+            "Ha sobrevivido milenios como reserva de valor: es el activo con m\u00e1s historia, y por eso se le tiene confianza como refugio."]
+    con = []
+    if ry is not None:
+        con.append("Tasa real de EE. UU. %s%%: es lo que dejas de ganar cada a\u00f1o por tener oro en vez de un bono protegido de inflaci\u00f3n." % _n(ry, 2))
+    if dd is not None:
+        con.append("Est\u00e1 %s%% bajo su m\u00e1ximo de 52 semanas: el seguro est\u00e1 m\u00e1s barato que hace un a\u00f1o." % _n(abs(dd), 0))
+    if dxy is not None:
+        con.append("\u00cdndice del d\u00f3lar %s: un d\u00f3lar fuerte suele presionar al oro (inferido)." % _n(dxy, 1))
+    con.append("La se\u00f1al de compra de Value Signal hoy: %s (puntaje %s)." % ((g.get("zona") or "").capitalize(), _n(g.get("score_final"), 0)))
+    return {"tono": "neu",
+            "conclusion": "Para el m\u00e9todo el oro es un seguro, no una inversi\u00f3n: %s" % (
+                "con tasa real de %s%%, tenerlo cuesta caro en oportunidad, as\u00ed que el m\u00e9todo lo deja como una porci\u00f3n chica de la cartera." % _n(ry, 1) if (ry or 0) >= 2 else
+                "con tasa real baja, tenerlo cuesta poco y una porci\u00f3n chica protege la cartera."),
+            "fundamentos": fund, "conexiones": con,
+            "vigilar": "La tasa real: si baja, el costo de tener oro baja y suele subir su precio (inferido)."}
+
+
+def analisis_btc(b, mercado):
+    det = b.get("sub_detalles") or {}
+    dd = (det.get("drawdown") or {}).get("drawdown_pct")
+    fg = det.get("fear_greed") or {}
+    fund = ["Bitcoin no tiene utilidades, dividendos ni flujo de caja: no hay retorno esperado que calcular, as\u00ed que para el m\u00e9todo no es ahorro sino especulaci\u00f3n.",
+            "Su precio depende solo de lo que el pr\u00f3ximo comprador est\u00e9 dispuesto a pagar."]
+    con = []
+    if dd is not None:
+        con.append("Est\u00e1 %s%% bajo su m\u00e1ximo hist\u00f3rico." % _n(abs(dd), 0))
+    if fg.get("fg_value") is not None:
+        con.append("\u00cdndice de miedo y codicia: %s (%s)." % (fg["fg_value"], fg.get("classification", "")))
+    tasa = (mercado.get("tasa_usa") or {}).get("valor")
+    if tasa:
+        con.append("Con el bono del Tesoro en %s%%, el dinero sin riesgo rinde bien: eso le quita atractivo a los activos que no pagan nada (inferido)." % _n(tasa, 2))
+    con.append("La se\u00f1al de compra de Value Signal hoy: %s (puntaje %s). Ese puntaje mide ciclo y sentimiento, no valor." % ((b.get("zona") or "").capitalize(), _n(b.get("score_final"), 0)))
+    return {"tono": "neu",
+            "conclusion": "Para el m\u00e9todo bitcoin no es inversi\u00f3n de ahorro: su precio puede estar bajo, pero sin flujos no hay forma de saber si est\u00e1 barato. Para el m\u00e9todo, a lo m\u00e1s una parte chica de la cartera.",
+            "fundamentos": fund, "conexiones": con,
+            "vigilar": "Que su peso en tu cartera no crezca por encima de lo que aceptar\u00edas perder."}
+
+
+def analisis_todos(chile, usa, res_cl, res_us, mercado):
+    out = {"chile": {}, "usa": {}, "etf": {}, "oro": None, "bitcoin": None}
+    for a in chile:
+        l = res_cl.get(a["ticker"])
+        if l:
+            try:
+                out["chile"][a["ticker"]] = analisis_chile(a, l, mercado)
+            except Exception as e:
+                print("  analisis %s fallo (%s: %s)" % (a["ticker"], type(e).__name__, e))
+    for a in usa:
+        l = res_us.get(a["ticker"])
+        if l:
+            try:
+                out["usa"][a["ticker"]] = analisis_usa(a, l, mercado)
+            except Exception as e:
+                print("  analisis %s fallo (%s: %s)" % (a["ticker"], type(e).__name__, e))
+    etfs = ((_leer("dividend_etfs_data.json") or {}).get("etfs") or {})
+    for k, e in (etfs.items() if isinstance(etfs, dict) else []):
+        try:
+            out["etf"][k] = analisis_etf(e, mercado)
+        except Exception as ex:
+            print("  analisis %s fallo (%s)" % (k, type(ex).__name__))
+    rus = sorted(v for v in (_cr(l, "retorno_esperado").get("valor") for l in res_us.values()) if v is not None)
+    med_us = rus[len(rus) // 2] if rus else None
+    gro = ((_leer("sp_nq_data.json") or {}).get("etfs") or {})
+    for k, e in (gro.items() if isinstance(gro, dict) else []):
+        try:
+            out["etf"][k] = analisis_growth(e, mercado, med_us)
+        except Exception as ex:
+            print("  analisis %s fallo (%s)" % (k, type(ex).__name__))
+    g, b = _leer("gld_data.json"), _leer("btc_data.json")
+    try:
+        out["oro"] = analisis_oro(g, mercado) if g else None
+        out["bitcoin"] = analisis_btc(b, mercado) if b else None
+    except Exception as ex:
+        print("  analisis oro/btc fallo (%s)" % type(ex).__name__)
+    return out
+
 # ---------------------------------------------------------------- USA
 def estados_usa(tickers):
     import yfinance as yf
@@ -1224,6 +1548,7 @@ def main():
         "usa": res_us,
         "mercado": mercado,
         "lectura_hoy": lectura_hoy(res_cl, res_us, mercado),
+        "analisis": analisis_todos(chile, usa, res_cl, res_us, mercado),
     }
     tmp = SALIDA.with_suffix(".tmp")
     tmp.write_text(json.dumps(salida, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")

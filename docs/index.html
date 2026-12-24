@@ -2113,8 +2113,9 @@ function renderAsset(which){
     </div>`;
 
   const sidebar = newsSidebar(news, newsKey, meta.title, {zona:d.zona, label:meta.title});
+  if(!VS.casa && VS.casaEstado==="idle") setTimeout(fetchCasanegra,0);
   return viewHead(meta.em, meta.title, srcStamp(key)) +
-    `<div class="layout-split"><div>${main}</div>${sidebar}</div>`;
+    `<div class="layout-split"><div>${main}${casaAnalisis(which, null)}</div>${sidebar}</div>`;
 }
 
 function subDetailRows(det, which){
@@ -2283,7 +2284,7 @@ function renderETFsDetail(ticker){
   const sidebar = newsSidebar(news, "n_etfs", x.ticker, {zona:x.zona, label:x.ticker});
   return viewHead("📊", x.ticker, srcStamp("etfs"),
     (kind==="growth"?`${esc(x.indice||"")} · Growth ETF`:esc(x.long_name||x.name||"")) ) +
-    `<div class="layout-split"><div>${back}${panel}</div>${sidebar}</div>`;
+    `<div class="layout-split"><div>${back}${panel}${casaAnalisis("etf", x.ticker)}</div>${sidebar}</div>`;
 }
 
 function etfPanel(x){
@@ -3619,6 +3620,25 @@ function casaGrafico(l){
       <span style="color:#5eead4">\u25cf</span> Utilidad acumulada ${fmt.num(u,1)} \u00b7 <span style="color:#eab308">\u25cf</span> FCF acumulado ${fmt.num(f,1)} (${esc(l.grafico_unidad||"")}).
       En la vida de un negocio las dos l\u00edneas deben juntarse; si se separan a\u00f1o a a\u00f1o, la utilidad no est\u00e1 llegando a caja.</div></div>`;
 }
+/* Analisis por activo con el metodo, recalculado cada dia (casanegra.json > analisis) */
+function casaAnalisis(tipo, key){
+  try{
+    const A=((VS.casa||{}).analisis||{}); const x = (tipo==="oro"||tipo==="bitcoin") ? A[tipo] : (A[tipo]||{})[key];
+    if(!x) return "";
+    const COL={pos:"var(--z-opp)",neg:"var(--z-caro)",neu:"var(--tx)"};
+    const li = arr => (arr||[]).map(t=>`<li style="margin:5px 0;line-height:1.5">${esc(t)}</li>`).join("");
+    return `<div class="panel" style="margin:10px 0 16px;border-left:3px solid ${COL[x.tono]||'var(--line)'}">
+      <h3>\ud83e\udded An\u00e1lisis con la Lente Casanegra <span class="dim" style="font-size:12px;font-weight:400">${VS.casa.actualizado?"\u00b7 datos de "+fmt.ago(VS.casa.actualizado):""}</span></h3>
+      <div style="font-size:16px;font-weight:600;line-height:1.5;margin:6px 0 10px;color:${COL[x.tono]||'var(--tx)'}">${esc(x.conclusion)}</div>
+      <div class="ev-grid">
+        <div class="ev-col"><h4>Fundamentos</h4><ul style="margin:0;padding-left:18px">${li(x.fundamentos)}</ul></div>
+        <div class="ev-col"><h4>C\u00f3mo se conecta con el mercado</h4><ul style="margin:0;padding-left:18px">${li(x.conexiones)}</ul></div>
+      </div>
+      ${x.vigilar?`<div style="margin-top:10px;line-height:1.5"><b>Qu\u00e9 vigilar:</b> ${esc(x.vigilar)}</div>`:""}
+      <div class="hint" style="margin-top:8px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">Lectura de Value Signal con el m\u00e9todo de Tom\u00e1s Casanegra aplicado a los datos de hoy; no son palabras suyas. Lo marcado \u201cinferido\u201d es una relaci\u00f3n del negocio, no un dato medido.</div>
+    </div>`;
+  }catch(e){ console.warn("casaAnalisis", e); return ""; }
+}
 function casaBlock(mercado, a){
   try{
     const l = casaDe(mercado, a.ticker);
@@ -3637,9 +3657,9 @@ function casaBlock(mercado, a){
     const kv=(k,v)=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
     let num = "";
     if(d.per_1_ano!=null || d.per_normalizado!=null)
-      num += d.per_actual!=null ? kv(`PER actual <span class="dim">(${esc(d.per_actual_base||"")})</span>`, fmt.num(d.per_actual,1))
-        : kv(`PER con utilidad de un a\u00f1o${d.per_bpa_ano?` <span class="dim">(${d.per_bpa_ano})</span>`:""}`, fmt.num(d.per_1_ano,1))
-           + kv(`PER con utilidad promedio de 5 a\u00f1os <span class="dim">(el que usa Casanegra)</span>`, fmt.num(d.per_normalizado,1));
+      num += (d.per_actual!=null ? kv(`PER actual <span class="dim">(${esc(d.per_actual_base||"")})</span>`, fmt.num(d.per_actual,1))
+        : kv(`PER con utilidad de un a\u00f1o${d.per_bpa_ano?` <span class="dim">(${d.per_bpa_ano})</span>`:""}`, fmt.num(d.per_1_ano,1)))
+           + kv(`PER con utilidad promedio de 5 a\u00f1os <span class="dim">(el que usa el m\u00e9todo)</span>`, fmt.num(d.per_normalizado,1));
     const roe = d.roe_prom_pct!=null ? d.roe_prom_pct : d.roe_pct;
     if(roe!=null) num += kv(d.roe_prom_pct!=null?"ROE promedio 5 a\u00f1os":"ROE", fmt.pct(roe));
     if(d.pb!=null) num += kv("Bolsa / libro", fmt.num(d.pb,2)+"x");
@@ -3651,14 +3671,14 @@ function casaBlock(mercado, a){
     const tipo = l.tipo ? `<div class="hint" style="margin-top:8px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5"><b>Tipo de negocio: ${esc(l.tipo.categoria)}.</b> ${esc(l.tipo.texto)} <span class="dim">(lectura del sector, no un dato de la empresa)</span></div>` : "";
     const col = CASA_COLOR[l.veredicto]||"var(--tx)";
     const p = (VS.casa||{}).parametros||{};
-    return `<div class="panel" style="margin:10px 0 16px;border-left:3px solid ${col}">
+    return casaAnalisis(mercado, a.ticker) + `<div class="panel" style="margin:10px 0 16px;border-left:3px solid ${col}">
       <h3>\ud83e\udded Lente Casanegra \u2014 <span style="color:${col}">${esc(l.veredicto)}</span></h3>
       <div class="ev-grid">
         <div class="ev-col"><h4>Lo que mira antes de invertir</h4>${filas}</div>
         <div class="ev-col"><h4>N\u00fameros clave</h4>${num||'<div class="hint">Sin datos suficientes.</div>'}${casaGrafico(l)}</div>
       </div>${tipo}
       <div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">
-        Criterios de Tom\u00e1s Casanegra: la caja debe acompa\u00f1ar a la utilidad (\u201cla utilidad es una opini\u00f3n, la caja es la realidad\u201d), el dividendo debe salir del flujo libre y no de deuda, negocios livianos en capital, balance sin activos de papel, y retorno esperado = dividend yield + crecimiento (R = D/P + G), con crecimiento = ROE \u00d7 (1 \u2212 payout) y tope ${fmt.num(p.g_tope_pct,0)}%. Vara de retorno ${fmt.num(p.r_exigido_pct,0)}% nominal.
+        Criterios del m\u00e9todo de Casanegra: la caja debe acompa\u00f1ar a la utilidad, el dividendo debe salir del flujo libre y no de deuda, negocios livianos en capital, balance sin activos de papel, y retorno esperado = dividend yield + crecimiento (R = D/P + G), con crecimiento = ROE \u00d7 (1 \u2212 payout) y tope ${fmt.num(p.g_tope_pct,0)}%. Vara de retorno ${fmt.num(p.r_exigido_pct,0)}% nominal.
         <b>Descartada</b>: falla un criterio marcado \u201cdescarta\u201d. <b>Pasa el filtro</b>: sin banderas y a lo m\u00e1s un criterio a medias. Fuente: ${esc(l.fuente||"")}. Si la lente la descarta, Oportunidades muestra un aviso, pero la regla \u201cSobre benchmark\u201d sigue igual.</div>
     </div>`;
   }catch(e){ console.warn("casaBlock", e); return ""; }
@@ -4101,7 +4121,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-24.casanegra4";
+const VS_BUILD = "v2026-12-24.casanegra5";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);
