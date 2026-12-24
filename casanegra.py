@@ -149,8 +149,10 @@ def _media(xs):
 
 
 # ---------------------------------------------------------------- criterios comunes
-def c_grafico_amigo(anos, util, fcf, es_afp=False, inmob=False):
-    """util/fcf: listas alineadas por ano (misma unidad)."""
+def c_grafico_amigo(anos, util, fcf, es_afp=False, inmob=False, ocf=None):
+    """util/fcf/ocf: listas alineadas por ano (misma unidad). Si la caja libre
+    queda bajo la utilidad pero el flujo operacional si la acompana, la brecha
+    es CAPEX (eso lo mide otro criterio) y no utilidades que no se cobran."""
     pares = [(a, u, f) for a, u, f in zip(anos, util, fcf) if _ok(u) and _ok(f)]
     t = "Gr\u00e1fico amigo: la caja acompa\u00f1a a la utilidad"
     if len(pares) < 3:
@@ -169,10 +171,20 @@ def c_grafico_amigo(anos, util, fcf, es_afp=False, inmob=False):
     brechas = [s["utilidad_acum"] - s["fcf_acum"] for s in serie]
     crece = len(brechas) >= 3 and all(brechas[i] > brechas[i - 1] > 0 for i in range(len(brechas) - 2, len(brechas)))
     estado = _nivel(ratio, CAJA_OK, CAJA_MID)
+    ocf_ratio = None
+    if ocf:
+        po = [o for (a_, u_, f_), o in zip([(a, u, f) for a, u, f in zip(anos, util, fcf)], ocf)
+              if _ok(u_) and _ok(f_) and _ok(o)]
+        if len(po) == len(pares):
+            ocf_ratio = sum(po) / cu
     det = "FCF acumulado %sx la utilidad acumulada de %d a\u00f1os (%s a %s)" % (
         _num(ratio, 2), len(pares), pares[0][0], pares[-1][0])
     nota = None
-    if crece and ratio < CAJA_OK:
+    if ocf_ratio is not None and ocf_ratio >= 1.0 and estado != "ok":
+        estado = "mid"
+        nota = ("El flujo operacional s\u00ed acompa\u00f1a a la utilidad (%sx): la brecha la abre el CAPEX, "
+                "no utilidades que no se cobran." % _num(ocf_ratio, 2))
+    elif crece and ratio < CAJA_OK:
         estado = "falla"
         nota = "La brecha entre utilidad y caja crece a\u00f1o a a\u00f1o: es el patr\u00f3n La Polar que Casanegra ense\u00f1a a detectar."
     elif crece:
@@ -215,7 +227,7 @@ def c_papel(plusvalia, imp_dif, patrimonio, periodo):
     if not _ok(patrimonio) or patrimonio <= 0:
         return _sd(t, "sin patrimonio positivo", critico=True)
     if plusvalia is None and imp_dif is None:
-        return _sd(t, "sin el detalle de plusval\u00eda e impuestos diferidos", critico=True)
+        return _crit(t, "ok", "no informa plusval\u00eda ni activos por impuestos diferidos (%s)" % periodo, 0.0, critico=True)
     papel = (plusvalia or 0.0) + (imp_dif or 0.0)
     pct = papel / patrimonio * 100
     return _crit(t, _nivel(pct, PAPEL_OK, PAPEL_MID, False),
@@ -287,7 +299,8 @@ def lente_chile(a, cmf_extra=None):
     es_fin = es_afp or "BANCO" in sector or "SEGURO" in sector
     crit = {}
 
-    crit["caja"], serie = c_grafico_amigo(anos, util, fcf, es_afp, "INMOBILIARIO" in sector)
+    crit["caja"], serie = c_grafico_amigo(anos, util, fcf, es_afp, "INMOBILIARIO" in sector,
+                                         [r.get("flujo_op") for r in flujos])
     es_holding = a.get("ticker") in HOLDINGS or "HOLDING" in sector
     nota_hold = ("Es un holding: su caja llega como dividendos de las filiales y el flujo que usa Value Signal "
                  "(l\u00ednea \u201coperaciones\u201d de la CMF) los deja fuera. No se usa para descartar.")
@@ -507,7 +520,8 @@ def lente_usa(a, est):
     fcf = _f(cf, "Free Cash Flow") or {y: ocf[y] + capex.get(y, 0.0) for y in ocf}
     divs = _f(cf, "Cash Dividends Paid", "Common Stock Dividend Paid")
     anos = sorted(set(ni) & set(fcf))
-    crit["caja"], serie = c_grafico_amigo(anos, [ni[y] for y in anos], [fcf[y] for y in anos])
+    crit["caja"], serie = c_grafico_amigo(anos, [ni[y] for y in anos], [fcf[y] for y in anos],
+                                         ocf=[ocf.get(y) for y in anos] if all(y in ocf for y in anos) else None)
 
     anos_d = [y for y in anos if abs(divs.get(y, 0.0)) > 0]
     if anos_d:
@@ -588,11 +602,24 @@ def lente_usa(a, est):
 def yahoo_mercado():
     import yfinance as yf
     out = {}
-    for clave, tk, nombre in (("ipsa", "^IPSA", "IPSA"), ("cobre", "HG=F", "Cobre (USD/lb)"),
-                              ("dolar", "CLP=X", "D\u00f3lar en pesos")):
+    candidatos = (("ipsa", ("^IPSA", "^SPIPSA", "SPIPSA.SN", "^IPSA.SN"), "IPSA"),
+                  ("ipsa", ("ECH",), "iShares MSCI Chile (ECH, en USD)"),
+                  ("cobre", ("HG=F",), "Cobre (USD/lb)"),
+                  ("dolar", ("CLP=X", "USDCLP=X"), "D\u00f3lar en pesos"))
+    for clave, tks, nombre in candidatos:
+        if clave in out:
+            continue
         try:
-            h = yf.Ticker(tk).history(period="2y")["Close"].dropna()
-            if h.empty:
+            h = None
+            for tk in tks:
+                try:
+                    h = yf.Ticker(tk).history(period="2y")["Close"].dropna()
+                except Exception:
+                    h = None
+                if h is not None and len(h) > 200:
+                    break
+                h = None
+            if h is None:
                 continue
             ult = float(h.iloc[-1])
             fecha = h.index[-1]
@@ -604,7 +631,7 @@ def yahoo_mercado():
                 "var_ano_pct": _r((ult / float(ini.iloc[0]) - 1) * 100) if not ini.empty else None,
             }
         except Exception as e:
-            print("  Yahoo %s: %s" % (tk, type(e).__name__))
+            print("  Yahoo %s: %s" % (clave, type(e).__name__))
     return out
 
 

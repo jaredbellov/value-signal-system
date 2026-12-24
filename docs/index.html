@@ -893,6 +893,15 @@ a[href]:not(nav.tabs a):not(.rf-btn):hover{color:var(--teal-2)}
 .top-row.stack nav.tabs{flex:1;min-width:0;margin-left:0;overflow-x:auto;height:52px;scroll-behavior:smooth}
 .top-row.stack nav.tabs a{height:auto;padding:9px 14px}
 .top-row.stack .refresh{margin-left:auto;border-left:0;padding-left:0}
+
+/* Lente Casanegra: tabla */
+.casa-t{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.casa-t th{text-align:right;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx-3);font-weight:500;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.casa-t td{text-align:right;padding:8px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-variant-numeric:tabular-nums;vertical-align:top}
+.casa-t th:first-child,.casa-t td:first-child,.casa-t th:nth-child(2),.casa-t td:nth-child(2){text-align:left}
+.casa-t td:first-child{font-family:var(--f-sans)}
+.casa-t tbody tr:hover{background:rgba(255,255,255,.03)}
+@media (max-width:640px){.casa-t{font-size:12px}.casa-t td,.casa-t th{padding:6px 5px}}
 </style>
 </head>
 <body>
@@ -1090,6 +1099,7 @@ async function fetchAll(){
   VS.loadedAt = new Date();
   fetchVigilante();            // sin await: no debe retrasar el tablero
   fetchRadar();                // semanal, fuera de VS.FILES
+  fetchCasanegra();            // lente Casanegra, fuera de VS.FILES
   fetchSeleccion();            // fijar / desfijar, Pozo y agregadas
   const claves = Object.keys(VS.FILES);
   for (let i = 0; i < claves.length; i += VS_LOTE){
@@ -2007,6 +2017,7 @@ function clRow(a){
       <div class="bar">${benchBar(a.dy?.dy_pct||0, a.benchmark_min_pct, a.benchmark_max_pct, ev.status)}</div>
       ${edBm.inline}
       ${bufChip(a,a.precio_actual_clp)}
+      ${casaChip('chile',a)}
       ${newsMiniLine(VS.data.n_chile, clCats(a.sector))}
     </div>
     <div class="right"><span class="pill-link">Ver detalle ›</span>${pinBtn('chile:'+a.ticker)}</div>
@@ -2753,13 +2764,13 @@ function bufSenal(m,precio){
   return "Sin margen";
 }
 function bufChip(a,precio){
-  const b=a.buffett; if(!b||!b.calidad) return "";
+  const b=bufDe(a); if(!b||!b.calidad) return "";
   const nota=b.calidad.nota, s=bufSenal(b.margen,precio);
   return `<div style="font-size:12px;margin-top:3px" class="dim">\ud83c\udff0 Lente Buffett: <span style="color:${BUF_NOTA_COLOR[nota]||'var(--tx)'}">${esc(nota)}</span>${s?` \u00b7 <span style="color:${BUF_COLOR[s]||'var(--tx)'}">${esc(s)}</span>`:""}</div>`;
 }
 function buffettBlock(a,precio,money){
   try{
-    const b=a.buffett; if(!b||!b.calidad) return "";
+    const b=bufDe(a); if(!b||!b.calidad) return "";
     const q=b.calidad, m=b.margen||{}, C=q.criterios||{};
     const ic={ok:"\u2705",falla:"\ud83d\udea9",sin_datos:"\u00b7"};
     let filas="";
@@ -2805,7 +2816,7 @@ function evalChilePanel(a){
   try{
     const sal=evalSaludChile(a), val=evalValorChile(a);
     if(!sal.rows.length && !val.rows.length) return "";
-    return `${calidadBlock(a)}${buffettBlock(a,a.precio_actual_clp,fmt.clp)}<div class="panel" style="margin-bottom:16px">
+    return `${calidadBlock(a)}${buffettBlock(a,a.precio_actual_clp,fmt.clp)}${casaBlock('chile',a)}<div class="panel" style="margin-bottom:16px">
       <h3>🔬 Evaluación fundamental</h3>
       <div class="ev-grid">
         <div class="ev-col"><h4>Salud financiera</h4>${sal.rows.map(r=>evRow(...r)).join("")}${evConcl(sal.concl[0],sal.concl[1])}</div>
@@ -3057,6 +3068,7 @@ function usRow(a){
         · <span class="pp ${barata?'pos':'neg'}" style="color:${color}">${esc(v.status||"—")}</span></div>
       <div class="bar">${perBar(a.per, v.per_rango_min, v.per_rango_max, v.status)}</div>
       ${bufChip(a,a.precio_actual_usd)}
+      ${casaChip('usa',a)}
       ${stockNewsMini(VS.data.n_usa, a.ticker)}
     </div>
     <div class="right"><span class="pill-link">Ver detalle ›</span>${pinBtn('usa:'+a.ticker)}</div>
@@ -3171,6 +3183,7 @@ function renderUSADetail(ticker){
     </div>
 
     ${buffettBlock(a,a.precio_actual_usd,fmt.usd)}
+    ${casaBlock('usa',a)}
     ${evalUSAPanel(a)}
 
     <div class="panel" style="margin-bottom:16px">
@@ -3526,6 +3539,160 @@ function renderPozo(){
   };
   return head + `<div class="rd-grid">${pz.map(card).join("")}</div>`;
 }
+/* =================== LENTE CASANEGRA =================== */
+/* casanegra.json lo escribe casanegra.py (GitHub Actions, diario y tras los
+   flujos de Chile, CMF y calculos). No entra en VS.FILES a proposito, igual que
+   el Radar: es una lectura adicional y no debe tocar la frescura del tablero.
+   Criterios tomados de entrevistas y webinars de Tomas Casanegra (2026). */
+VS.casa = null; VS.casaEstado = "idle";
+async function fetchCasanegra(){
+  VS.casaEstado = "loading";
+  try{ VS.casa = await fetchJsonExtra("casanegra.json"); VS.casaEstado = "ok"; }
+  catch(e){ VS.casaEstado = "error"; console.warn("casanegra: sin datos", e.message); }
+  if (typeof scheduleRender==="function") scheduleRender();
+}
+const CASA_COLOR = {"Pasa el filtro":"var(--z-opp)","Con reparos":"var(--amber)","Descartada":"var(--z-caro)","Sin datos":"var(--tx-3)"};
+const CASA_IC = {ok:"\u2705", mid:"\ud83d\udfe1", falla:"\ud83d\udea9", sin_datos:"\u00b7"};
+const CASA_ORDEN = ["caja","dividendo","papel","capex","capital_trabajo","retorno_compras","retorno_esperado"];
+function casaDe(mercado, ticker){ const c=VS.casa; return c && c[mercado] ? c[mercado][ticker]||null : null; }
+/* La publicacion del PC borra el bloque Buffett de Chile: si falta, se usa el
+   que recalcula casanegra.py con los mismos datos y el mismo codigo. */
+function bufDe(a){
+  if(a && a.buffett) return a.buffett;
+  const l = a && casaDe("chile", a.ticker);
+  return l && l.buffett_respaldo ? l.buffett_respaldo : null;
+}
+function casaChip(mercado, a){
+  const l = casaDe(mercado, a.ticker); if(!l) return "";
+  const c = l.criterios||{};
+  const banderas = CASA_ORDEN.filter(k=>c[k] && c[k].estado==="falla").length;
+  return `<div style="font-size:12px;margin-top:3px" class="dim">\ud83e\udded Lente Casanegra: <span style="color:${CASA_COLOR[l.veredicto]||'var(--tx)'}">${esc(l.veredicto)}</span>${banderas?` \u00b7 ${banderas} bandera${banderas>1?"s":""}`:""}</div>`;
+}
+function casaGrafico(l){
+  const g = (l.grafico_amigo||[]).filter(r=>r.u!=null && r.f!=null);
+  if(g.length<2) return "";
+  const W=520,H=150,pL=12,pR=12,pT=14,pB=22;
+  const all=g.map(r=>r.u).concat(g.map(r=>r.f)).concat([0]);
+  const mn=Math.min(...all), mx=Math.max(...all);
+  const X=i=>pL+(W-pL-pR)*(i/(g.length-1)), Y=v=>pT+(H-pT-pB)*(1-(v-mn)/((mx-mn)||1));
+  const ln=k=>g.map((r,i)=>`${X(i).toFixed(1)},${Y(r[k]).toFixed(1)}`).join(" ");
+  const xl=g.map((r,i)=>`<text x="${X(i).toFixed(1)}" y="${H-5}" font-size="10" fill="#7c8aa0" text-anchor="middle">${r.ano}</text>`).join("");
+  const u=g[g.length-1].u, f=g[g.length-1].f;
+  return `<div style="margin-top:10px"><h4 style="margin:0 0 4px">Gr\u00e1fico amigo \u00b7 utilidad y caja libre acumuladas</h4>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" role="img" aria-label="Utilidad acumulada contra flujo de caja libre acumulado">
+      <line x1="${pL}" y1="${Y(0).toFixed(1)}" x2="${W-pR}" y2="${Y(0).toFixed(1)}" stroke="#3a4556" stroke-dasharray="4 4"/>
+      <polyline points="${ln('u')}" fill="none" stroke="#5eead4" stroke-width="2"/>
+      <polyline points="${ln('f')}" fill="none" stroke="#eab308" stroke-width="2"/>${xl}
+    </svg>
+    <div class="hint" style="text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">
+      <span style="color:#5eead4">\u25cf</span> Utilidad acumulada ${fmt.num(u,1)} \u00b7 <span style="color:#eab308">\u25cf</span> FCF acumulado ${fmt.num(f,1)} (${esc(l.grafico_unidad||"")}).
+      En la vida de un negocio las dos l\u00edneas deben juntarse; si se separan a\u00f1o a a\u00f1o, la utilidad no est\u00e1 llegando a caja.</div></div>`;
+}
+function casaBlock(mercado, a){
+  try{
+    const l = casaDe(mercado, a.ticker);
+    if(!l){
+      if(VS.casaEstado==="loading"||VS.casaEstado==="idle") return "";
+      return "";
+    }
+    const C = l.criterios||{}, d = l.datos||{};
+    let filas = "";
+    for(const k of CASA_ORDEN){
+      const c = C[k]; if(!c) continue;
+      filas += `<div style="display:flex;gap:9px;align-items:flex-start;margin:7px 0;line-height:1.45">
+        <span style="flex:0 0 1.2em">${CASA_IC[c.estado]||"\u00b7"}</span>
+        <span style="flex:1 1 auto;min-width:0"><b>${esc(c.titulo||k)}</b>${c.critico?` <span class="dim" style="font-size:11px">(descarta)</span>`:""}<br><span class="muted">${esc(c.detalle||"")}</span>${c.nota?`<br><span class="dim" style="font-size:12px">${esc(c.nota)}</span>`:""}</span></div>`;
+    }
+    const kv=(k,v)=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+    let num = "";
+    if(d.per_1_ano!=null || d.per_normalizado!=null)
+      num += kv(`PER con utilidad de un a\u00f1o${d.per_bpa_ano?` <span class="dim">(${d.per_bpa_ano})</span>`:""}`, fmt.num(d.per_1_ano,1))
+           + kv(`PER con utilidad promedio de 5 a\u00f1os <span class="dim">(el que usa Casanegra)</span>`, fmt.num(d.per_normalizado,1));
+    const roe = d.roe_prom_pct!=null ? d.roe_prom_pct : d.roe_pct;
+    if(roe!=null) num += kv(d.roe_prom_pct!=null?"ROE promedio 5 a\u00f1os":"ROE", fmt.pct(roe));
+    if(d.pb!=null) num += kv("Bolsa / libro", fmt.num(d.pb,2)+"x");
+    if(d.payout_pct!=null) num += kv("Payout (dividendo \u00f7 utilidad)", fmt.pct(d.payout_pct,0));
+    if(d.g_pct!=null) num += kv("Crecimiento sostenible usado", fmt.pct(d.g_pct,1));
+    if(d.intereses_pagados_pct_fcf!=null) num += kv("Intereses pagados sobre el FCF", fmt.pct(d.intereses_pagados_pct_fcf,0));
+    if(d.dilucion) num += kv(`Acciones en circulaci\u00f3n ${d.dilucion.desde}\u2013${d.dilucion.hasta} <span class="dim">(el \u201cdenominador\u201d)</span>`, fmt.signpct(d.dilucion.variacion_pct,1));
+    if(d.capex_ultimo && d.capex_ultimo.var_pct!=null) num += kv(`CAPEX ${d.capex_ultimo.ano} contra el a\u00f1o anterior`, fmt.signpct(d.capex_ultimo.var_pct,0));
+    const tipo = l.tipo ? `<div class="hint" style="margin-top:8px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5"><b>Tipo de negocio: ${esc(l.tipo.categoria)}.</b> ${esc(l.tipo.texto)} <span class="dim">(lectura del sector, no un dato de la empresa)</span></div>` : "";
+    const col = CASA_COLOR[l.veredicto]||"var(--tx)";
+    const p = (VS.casa||{}).parametros||{};
+    return `<div class="panel" style="margin:10px 0 16px;border-left:3px solid ${col}">
+      <h3>\ud83e\udded Lente Casanegra \u2014 <span style="color:${col}">${esc(l.veredicto)}</span></h3>
+      <div class="ev-grid">
+        <div class="ev-col"><h4>Lo que mira antes de invertir</h4>${filas}</div>
+        <div class="ev-col"><h4>N\u00fameros clave</h4>${num||'<div class="hint">Sin datos suficientes.</div>'}${casaGrafico(l)}</div>
+      </div>${tipo}
+      <div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">
+        Criterios de Tom\u00e1s Casanegra: la caja debe acompa\u00f1ar a la utilidad (\u201cla utilidad es una opini\u00f3n, la caja es la realidad\u201d), el dividendo debe salir del flujo libre y no de deuda, negocios livianos en capital, balance sin activos de papel, y retorno esperado = dividend yield + crecimiento (R = D/P + G), con crecimiento = ROE \u00d7 (1 \u2212 payout) y tope ${fmt.num(p.g_tope_pct,0)}%. Vara de retorno ${fmt.num(p.r_exigido_pct,0)}% nominal.
+        <b>Descartada</b>: falla un criterio marcado \u201cdescarta\u201d. <b>Pasa el filtro</b>: sin banderas y a lo m\u00e1s un criterio a medias. Fuente: ${esc(l.fuente||"")}. Es una referencia aparte: no cambia la regla \u201cSobre benchmark\u201d ni la Lente Buffett.</div>
+    </div>`;
+  }catch(e){ console.warn("casaBlock", e); return ""; }
+}
+function casaMercado(){
+  const m = (VS.casa||{}).mercado||{}, t = m.termometro||{};
+  const box=(l,v,s)=>`<div class="b"><div class="l">${l}</div><div class="v">${v}</div>${s?`<div class="dim" style="font-size:11.5px;margin-top:2px">${s}</div>`:""}</div>`;
+  const ut = t.utilidad_trimestre, ua = t.utilidad_anual;
+  let k = "";
+  if(ut) k += box(`Utilidades ${esc(ut.periodo)} vs ${esc(ut.comparado)}`, fmt.signpct(ut.mediana_pct,0), `mediana de ${ut.de}; ${ut.crecieron} crecieron \u00b7 suma ${fmt.signpct(ut.var_pct,0)}`);
+  if(ua) k += box(`Utilidades ${ua.ano} vs ${ua.ano-1}`, fmt.signpct(ua.mediana_pct,0), `mediana de ${ua.de}; ${ua.crecieron} crecieron \u00b7 suma ${fmt.signpct(ua.var_pct,0)}`);
+  if(t.precio_12m_pct!=null) k += box("Precio 12 meses", fmt.signpct(t.precio_12m_pct,0), "ponderado por valor burs\u00e1til");
+  if(t.bolsa_libro!=null) k += box("Bolsa / libro", fmt.num(t.bolsa_libro,2)+"x", `ROE ${fmt.pct(t.roe_pct)}`);
+  if(t.per_normalizado!=null) k += box("PER (utilidad prom. 5 a\u00f1os)", fmt.num(t.per_normalizado,1), "nunca con la de un a\u00f1o");
+  let ext = "";
+  for(const [key,lab] of [["ipsa","IPSA"],["cobre","Cobre"],["dolar","D\u00f3lar"]]){
+    const x = m[key]; if(!x) continue;
+    ext += box(lab, key==="ipsa"?Math.round(x.valor).toLocaleString("es-CL"):fmt.num(x.valor,2), `12 meses ${fmt.signpct(x.var_12m_pct,0)} \u00b7 en el a\u00f1o ${fmt.signpct(x.var_ano_pct,0)} \u00b7 ${esc(x.fecha||"")}`);
+  }
+  const mg = m.megacaps_usa;
+  if(mg) ext += box(`CAPEX acciones USA ${mg.ano}`, fmt.signpct(mg.capex_var_pct,0), `${mg.empresas} empresas \u00b7 ${fmt.pct(mg.capex_sobre_flujo_op_pct,0)} del flujo operacional`);
+  return `<div class="panel" style="margin-bottom:16px">
+    <h3>\ud83c\udde8\ud83c\uddf1 Tu lista chilena: \u00bfhacen la pega las empresas?</h3>
+    <div class="align" style="margin-top:8px"><div class="mx">${k||'<div class="hint">Sin datos.</div>'}</div>
+    ${t.lectura?`<div class="desc">${esc(t.lectura)}${t.brecha_pp!=null?` <span class="dim">(utilidades ${fmt.signpct(t.brecha_pp,0)} pp sobre el precio; ${esc(t.brecha_base||"")})</span>`:""}</div>`:""}</div>
+    ${ext?`<h4 style="margin:14px 0 6px">Mercado</h4><div class="align"><div class="mx">${ext}</div>
+      <div class="desc">Casanegra recuerda que la bolsa se adelanta y despu\u00e9s corrige; y que en la IA el que pone el CAPEX suele pasarlo mal. Mira si las utilidades acompa\u00f1an.</div></div>`:""}
+    <div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">Son las ${t.empresas||"\u2014"} acciones de tu lista chilena, no el IPSA completo. Utilidades de la CMF; precios de cierre. Mercado: Yahoo Finance.</div>
+  </div>`;
+}
+function casaFilas(mercado){
+  const lista = mercado==="chile" ? ((VS.data.chile||{}).acciones||[]) : ((VS.data.usa||{}).acciones||[]);
+  const orden = {"Pasa el filtro":0,"Con reparos":1,"Descartada":2,"Sin datos":3};
+  const filas = lista.map(a=>({a, l:casaDe(mercado,a.ticker)})).filter(x=>x.l)
+    .sort((x,y)=>(orden[x.l.veredicto]??4)-(orden[y.l.veredicto]??4) || ((y.l.criterios.retorno_esperado||{}).valor||0)-((x.l.criterios.retorno_esperado||{}).valor||0));
+  if(!filas.length) return `<div class="hint">Sin datos de la lente para esta lista.</div>`;
+  const ic = c => c ? `<span title="${esc(c.titulo+': '+c.detalle)}">${CASA_IC[c.estado]||"\u00b7"}</span>` : "\u00b7";
+  return `<div style="overflow-x:auto"><table class="lv-t casa-t">
+    <thead><tr><th>Acci\u00f3n</th><th>Veredicto</th><th title="Caja vs utilidad">Caja</th><th title="Dividendo con caja libre">Div.</th><th title="Activos de papel">Papel</th><th title="CAPEX">CAPEX</th><th title="Capital de trabajo">C. trab.</th><th>Retorno que compras</th><th>Retorno esperado</th><th>PER 5a</th></tr></thead>
+    <tbody>${filas.map(({a,l})=>{const C=l.criterios||{}, d=l.datos||{};
+      return `<tr onclick="go('${mercado}','${jsq(a.ticker)}')" style="cursor:pointer">
+        <td><b>${esc(a.ticker)}</b><div class="lv-n dim">${esc(a.sector||"")}</div></td>
+        <td style="color:${CASA_COLOR[l.veredicto]||'var(--tx)'};font-family:var(--f-sans)">${esc(l.veredicto)}</td>
+        ${["caja","dividendo","papel","capex","capital_trabajo"].map(k=>`<td style="text-align:center">${ic(C[k])}</td>`).join("")}
+        <td>${(C.retorno_compras||{}).valor!=null?fmt.pct(C.retorno_compras.valor):"\u2014"}</td>
+        <td>${(C.retorno_esperado||{}).valor!=null?fmt.pct(C.retorno_esperado.valor):"\u2014"}</td>
+        <td>${fmt.num(d.per_normalizado,1)}</td></tr>`;}).join("")}</tbody></table></div>`;
+}
+function renderCasanegra(){
+  const head = viewHead("\ud83e\udded","Lente Casanegra", VS.casa&&VS.casa.actualizado?`<div class="hint">calculado ${fmt.ago(VS.casa.actualizado)}</div>`:"",
+    "Lo que Tom\u00e1s Casanegra mira antes de invertir, aplicado a tus listas, y su lectura del mercado");
+  if(!VS.casa){
+    if(VS.casaEstado==="idle"){ setTimeout(fetchCasanegra,0); }
+    if(VS.casaEstado==="error") return head+`<div class="err-box"><span class="msg">\u26a0\ufe0f No se pudo leer casanegra.json.</span> <button class="rf-btn" onclick="fetchCasanegra()">Reintentar</button></div>`;
+    return head+skeletonCards(2);
+  }
+  const fu = VS.casa.fuentes||{};
+  const lect = (VS.casa.lectura_casanegra||[]).map(x=>`<div style="margin:9px 0;line-height:1.5"><b>${esc(x.tema)}.</b> ${esc(x.dice)} <span class="dim" style="font-size:12px">\u2014 ${esc(fu[x.fuente]||x.fuente)}</span></div>`).join("");
+  const ley = `<div class="hint" style="margin:6px 0 10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">\u2705 cumple \u00b7 \ud83d\udfe1 a medias \u00b7 \ud83d\udea9 bandera \u00b7 \u00b7 sin dato. Toca una fila para ver el detalle y el gr\u00e1fico amigo. Pasa el puntero sobre un icono para leer el criterio.</div>`;
+  return head + casaMercado()
+    + `<div class="section-title">Acciones chilenas<span class="rule"></span></div>${ley}${casaFilas("chile")}`
+    + `<div class="section-title" style="margin-top:22px">Acciones USA<span class="rule"></span></div>${casaFilas("usa")}`
+    + `<div class="panel" style="margin-top:22px"><h3>\ud83d\udde3\ufe0f Lo que dijo Casanegra a fin de 2026</h3>
+        <div class="hint" style="text-transform:none;letter-spacing:0;font-weight:400;margin-bottom:4px">Son sus dichos en entrevistas, citados como los dijo; no son datos medidos por Value Signal.</div>${lect}</div>`;
+}
+
 /* =================== RADAR DE OPORTUNIDADES =================== */
 /* radar.json lo escribe radar.py una vez por semana (GitHub Actions). No entra
    en VS.FILES a proposito: es semanal y no debe contar en la frescura diaria
@@ -3768,6 +3935,7 @@ const ROUTES = {
   oro:     {label:"Oro",           ico:"🥇", render:()=>renderAsset("oro")},
   bitcoin: {label:"Bitcoin",       ico:"₿",  render:()=>renderAsset("bitcoin")},
   radar:   {label:"Radar",         ico:"📡", render:p=>renderRadar(p)},
+  casanegra:{label:"Casanegra",    ico:"🧭", render:()=>renderCasanegra()},
   pozo:    {label:"Pozo",          ico:"🗃️", render:()=>renderPozo()},
 };
 
@@ -3886,7 +4054,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-06-14.4";
+const VS_BUILD = "v2026-12-24.casanegra";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);
