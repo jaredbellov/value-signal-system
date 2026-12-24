@@ -1,28 +1,28 @@
 {
-  "updated_at_utc": "2026-12-23T23:57:05.712622+00:00",
+  "updated_at_utc": "2026-12-24T13:47:13.351264+00:00",
   "precio_gld": 331.31,
-  "score_final": 56.6,
+  "score_final": 56.1,
   "zona": "ATRACTIVO",
   "multiplicador": 1.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-12-23T23:57:05.684618+00:00",
-    "momentum": "2026-12-23T23:57:05.684618+00:00",
-    "ratio_sp500": "2026-12-23T23:57:05.684618+00:00",
-    "ratio_silver": "2026-12-23T23:57:05.684618+00:00",
-    "dxy": "2026-12-23T23:57:05.684618+00:00",
-    "real_yield": "2026-12-23T23:57:05.684618+00:00",
-    "vix": "2026-12-23T23:57:05.684618+00:00"
+    "drawdown": "2026-12-24T13:47:13.304448+00:00",
+    "momentum": "2026-12-24T13:47:13.304448+00:00",
+    "ratio_sp500": "2026-12-24T13:47:13.304448+00:00",
+    "ratio_silver": "2026-12-24T13:47:13.304448+00:00",
+    "dxy": "2026-12-24T13:47:13.304448+00:00",
+    "real_yield": "2026-12-24T13:47:13.304448+00:00",
+    "vix": "2026-12-24T13:47:13.304448+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
     "drawdown": 100,
-    "momentum": 3.9,
+    "momentum": 0,
     "ratio_sp500": 92.0,
-    "ratio_silver": 39.9,
-    "dxy": 90.7,
+    "ratio_silver": 42.7,
+    "dxy": 90.1,
     "real_yield": 28.5,
-    "vix": 3.4
+    "vix": 2.4
   },
   "sub_detalles": {
     "drawdown": {
@@ -31,25 +31,25 @@
       "precio_actual": 331.31
     },
     "momentum": {
-      "ret_12_1_pct": -18.42
+      "ret_12_1_pct": -21.32
     },
     "ratio_sp500": {
       "ratio_actual": 0.0449,
       "percentil_2y": 8.0
     },
     "ratio_silver": {
-      "ratio_actual": 7.85,
-      "percentil_2y": 60.1
+      "ratio_actual": 7.73,
+      "percentil_2y": 57.3
     },
     "dxy": {
-      "dxy_actual": 106.35,
-      "percentil_2y": 90.7
+      "dxy_actual": 106.18,
+      "percentil_2y": 90.1
     },
     "real_yield": {
       "real_yield_pct": 2.86
     },
     "vix": {
-      "vix_actual": 15.68
+      "vix_actual": 15.47
     }
   },
   "pesos": {
@@ -5069,6 +5069,10 @@
     {
       "fecha": "2026-12-21",
       "precio": 331.29
+    },
+    {
+      "fecha": "2026-12-22",
+      "precio": 329.68
     },
     {
       "fecha": "2026-12-23",
