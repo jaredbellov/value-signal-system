@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T23:11:27+00:00",
+ "actualizado": "2026-12-24T23:21:58+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -4656,7 +4656,7 @@
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
-     "variacion_pct": -0.0
+     "variacion_pct": -0.1
     },
     "capex_ultimo": {
      "ano": 2026,
@@ -5040,7 +5040,7 @@
    "lectura": "Precio y utilidades se mueven parecido."
   },
   "ipsa": {
-   "nombre": "iShares MSCI Chile (ECH, en USD)",
+   "nombre": "ETF de Chile en dólares (ECH)",
    "valor": 34.51,
    "fecha": "2026-12-24",
    "var_12m_pct": -11.6,
@@ -5066,67 +5066,81 @@
    "capex_musd": 432515,
    "capex_var_pct": 63.4,
    "capex_sobre_flujo_op_pct": 50.0
+  },
+  "tasa_usa": {
+   "nombre": "Bono del Tesoro de EE. UU. a 10 años (%)",
+   "valor": 5.03,
+   "fecha": "2026-12-24",
+   "var_12m_pp": 0.89
+  },
+  "sp500": {
+   "nombre": "S&P 500",
+   "valor": 7430.93,
+   "fecha": "2026-12-24",
+   "var_12m_pct": 7.2,
+   "var_ano_pct": 8.3
   }
  },
- "lectura_casanegra": [
-  {
-   "tema": "Chile 2026",
-   "dice": "El IPSA termina 2026 casi donde empezó, pero las utilidades de las empresas a septiembre van casi 20% arriba del año anterior: las empresas hicieron la pega y el mercado se tomó una pausa.",
-   "fuente": "pausa"
-  },
-  {
-   "tema": "Valorización",
-   "dice": "Hace 20 años el IPSA transaba a 2 a 2,5 veces libro con ROE de 5% a 7%; hoy transa a 1,2 a 1,3 veces con ROE cerca de 10%.",
-   "fuente": "pausa"
-  },
-  {
-   "tema": "Recesión de actividad",
-   "dice": "La minería produce 7% menos pero vende el cobre 35% más caro: el PIB mide actividad, no plata. Chile pasa por primera vez los 400 mil millones de dólares.",
-   "fuente": "lecciones"
-  },
-  {
-   "tema": "Inteligencia artificial",
-   "dice": "Lo pone en el canasto de “muy complicado”. Toda innovación se pasa de rosca, el que invierte el CAPEX suele perder, y la IA no es ventaja competitiva si todos la usan.",
-   "fuente": "pausa"
-  },
-  {
-   "tema": "Dónde mirar",
-   "dice": "La empresa buena de la industria fome, no la empresa mala de la industria caliente. En Chile solo ve crecimiento confiable en la industria financiera (bancos, seguros).",
-   "fuente": "pausa"
-  },
-  {
-   "tema": "AFP",
-   "dice": "Negocio de crecimiento vegetativo; la reforma libera encaje (entiende que 20% por año desde 2027), lo que deja el mismo negocio con menos capital. Habrá más competencia.",
-   "fuente": "lecciones"
-  },
-  {
-   "tema": "Retail y malls",
-   "dice": "Mirar Perú y Colombia: Ripley gana más en Perú que en Chile y Falabella al menos un tercio. Los malls se sienten caros por múltiplos.",
-   "fuente": "lecciones"
-  },
-  {
-   "tema": "Bancos",
-   "dice": "El spread mejora con tasas más altas; la banca es donde en Chile se puede apostar al crecimiento con confianza.",
-   "fuente": "lecciones"
-  },
-  {
-   "tema": "Dividendos",
-   "dice": "El mejor detector del dividendo es el ROE, porque trae el crecimiento. Más que el yield de hoy, importa cuánto crece.",
-   "fuente": "lecciones"
-  },
-  {
-   "tema": "Concentración",
-   "dice": "Según el informe Síntesis de la Bolsa de Santiago, las 10 acciones más transadas mueven el 99% de los montos y son el 50% del valor bursátil.",
-   "fuente": "lecciones"
-  }
- ],
- "fuentes": {
-  "mira": "¿Qué mira Tomás Casanegra antes de invertir en una acción? (webinar Patrimore)",
-  "estrategia": "La estrategia para construir patrimonio que pocos tienen paciencia de seguir (entrevista)",
-  "peras": "EP 33 · Así invierte un experto (Peras y Finanzas)",
-  "quever": "¿Qué ver para evaluar una acción? (webinar Patrimore)",
-  "pausa": "Tomás Casanegra y 2027: las empresas están haciendo la pega (dic 2026)",
-  "lecciones": "Lecciones 2026: ¿qué esperar de los mercados en 2027? (webinar Patrimore, dic 2026)",
-  "mente": "Value investing con Tomás Casanegra (Mente de Inversionista)"
+ "lectura_hoy": {
+  "titular": "En Chile, tu lista se compra a cerca de 10,1% de retorno anual con utilidades que acompañan al precio; en EE. UU. tus acciones ofrecen 6,2% esperado, caras para el método.",
+  "puntos": [
+   {
+    "tema": "Empresas contra precio",
+    "tono": "neu",
+    "conclusion": "Precio y utilidades avanzan juntos: el mercado paga lo que las empresas ganan, sin descuento ni euforia.",
+    "datos": "Utilidades 09/2026 contra 09/2025: mediana +3%, 9 de 16 empresas crecieron. Precio en 12 meses: +5%.",
+    "metodo": "La utilidad, no el precio, debe explicar la subida."
+   },
+   {
+    "tema": "Valorización Chile",
+    "tono": "pos",
+    "conclusion": "Comprar tu lista chilena hoy rinde cerca de 10,1% al año sobre lo que pagas: precio razonable tirando a barato.",
+    "datos": "Bolsa/libro 0,91x, ROE 9,2%, PER con utilidad promedio de 5 años 10,3 (rinde 9,7% sobre el precio). Eso es 5,1 puntos sobre el bono del Tesoro a 10 años (5,03%).",
+    "metodo": "ROE dividido por bolsa/libro es el retorno que realmente compras; el PER se mide con 5 años, nunca con uno."
+   },
+   {
+    "tema": "Dónde está el valor",
+    "tono": "neu",
+    "conclusion": "7 de 17 acciones de tu lista chilena ofrecen 10% o más al año entre dividendo y crecimiento.",
+    "datos": "Mediana 9,2%. Las que pasan el filtro y más ofrecen: QUINENCO (14,6%), PEHUENCHE (13,3%), HABITAT (12,3%).",
+    "metodo": "Retorno esperado = dividendo de hoy + crecimiento que la empresa financia con lo que retiene."
+   },
+   {
+    "tema": "Calidad de las utilidades",
+    "tono": "neg",
+    "conclusion": "3 empresas de tu lista chilena no pasan la prueba de caja: su utilidad contable vale menos de lo que parece.",
+    "datos": "COLBUN (paga más dividendos que su caja libre); MALLPLAZA (la caja no acompaña a la utilidad); PARAUCO (paga más dividendos que su caja libre). Caja libre tras intereses contra utilidad de 5 años: mediana 1,02x.",
+    "metodo": "Gráfico amigo: la caja debe acompañar a la utilidad, y el dividendo salir de esa caja y no de deuda."
+   },
+   {
+    "tema": "Tasas",
+    "tono": "neg",
+    "conclusion": "Tus acciones de EE. UU. ofrecen apenas 1,2 puntos más que un bono sin riesgo: no compensan el riesgo de la acción. Tu lista chilena ofrece 4,2 puntos más.",
+    "datos": "Bono del Tesoro a 10 años: 5,03% (+0,89 puntos en 12 meses). Retorno esperado mediano: Chile 9,2%, EE. UU. 6,2%.",
+    "metodo": "Comparar el retorno esperado de la acción con lo que paga una alternativa sin riesgo."
+   },
+   {
+    "tema": "Inteligencia artificial",
+    "tono": "neg",
+    "conclusion": "Las 7 grandes de EE. UU. que sigues gastan 50% de su flujo operacional en inversión, 63% más que el año anterior: esa caja no vuelve al accionista.",
+    "datos": "Retorno esperado mediano al precio de hoy: 6,2%, bajo el 10% exigido.",
+    "metodo": "Cuando todos invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar."
+   },
+   {
+    "tema": "Peso y dólar",
+    "tono": "neu",
+    "conclusion": "El peso se debilitó 12% en un año: lo que ganaste en tus inversiones en dólares vino en parte del tipo de cambio, no de las empresas.",
+    "datos": "Dólar 1013 pesos (+12% en 12 meses). ETF de Chile en dólares (ECH): -12%. Tu lista en pesos: +5%.",
+    "metodo": "Separar lo que gana la empresa de lo que mueve la moneda."
+   },
+   {
+    "tema": "Cobre",
+    "tono": "neu",
+    "conclusion": "El cobre está plano en el año: no empuja ni frena a las empresas chilenas.",
+    "datos": "Cobre 5,51 USD/lb (+0% en 12 meses).",
+    "metodo": "No pagar por un precio de materia prima que la empresa no controla: los cíclicos se compran en el fondo, no en el auge."
+   }
+  ],
+  "nota": "Lectura de Value Signal con el método de Tomás Casanegra aplicado a los datos de esta corrida. No son palabras suyas."
  }
 }
