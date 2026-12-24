@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T23:29:04+00:00",
+ "actualizado": "2026-12-24T23:37:38+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -4656,7 +4656,7 @@
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
-     "variacion_pct": -0.0
+     "variacion_pct": -0.1
     },
     "capex_ultimo": {
      "ano": 2026,
@@ -5158,7 +5158,9 @@
      "Sus ingresos son comisiones sobre sueldos, pero su utilidad incluye la rentabilidad del encaje, que sube y baja con las bolsas (inferido).",
      "Bolsas en 12 meses: S&P 500 +7%, tu lista chilena +5%; eso mueve la rentabilidad del encaje."
     ],
-    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero."
+    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero.",
+    "etiqueta": "Pasa el filtro · 12,3% esperado",
+    "retorno": 12.28
    },
    "ZOFRI": {
     "tono": "neu",
@@ -5174,7 +5176,9 @@
     "conexiones": [
      "Vive del comercio de importación de la zona franca: un dólar alto encarece lo que se importa (inferido)."
     ],
-    "vigilar": "Cuentas por cobrar e inventario acompañan a las ventas: cobrar + inventario +48% contra ventas -3% (09/2026 contra 09/2025)."
+    "vigilar": "Cuentas por cobrar e inventario acompañan a las ventas: cobrar + inventario +48% contra ventas -3% (09/2026 contra 09/2025).",
+    "etiqueta": "Con reparos · 11,7% esperado",
+    "retorno": 11.6801
    },
    "PEHUENCHE": {
     "tono": "pos",
@@ -5190,7 +5194,9 @@
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas.",
+    "etiqueta": "Pasa el filtro · 13,3% esperado",
+    "retorno": 13.31
    },
    "TRICAHUE": {
     "tono": "neu",
@@ -5205,7 +5211,9 @@
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido)."
     ],
-    "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,81x los dividendos pagados (2024 a 2025, aprox.)."
+    "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,81x los dividendos pagados (2024 a 2025, aprox.).",
+    "etiqueta": "Con reparos · 9,7% esperado",
+    "retorno": 9.7305
    },
    "COLBUN": {
     "tono": "neg",
@@ -5221,7 +5229,9 @@
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.)."
+    "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.).",
+    "etiqueta": "Descartada · 11,2% esperado",
+    "retorno": 11.1966
    },
    "ENELGXCH": {
     "tono": "pos",
@@ -5238,7 +5248,9 @@
      "Los intereses pagados equivalen a 5% de su caja libre antes de intereses: la deuda no le pesa mucho.",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 19,0% a 2,11x libro = 9,0% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 19,0% a 2,11x libro = 9,0% sobre lo que pagas.",
+    "etiqueta": "Pasa el filtro · 11,2% esperado",
+    "retorno": 11.21
    },
    "LIPIGAS": {
     "tono": "neu",
@@ -5255,7 +5267,9 @@
      "Vende un combustible que se compra en dólares: un dólar alto sube sus costos si no logra traspasarlo al precio (inferido).",
      "Los intereses pagados equivalen a 14% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 25,4% a 4,73x libro = 5,4% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 25,4% a 4,73x libro = 5,4% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 8,8% esperado",
+    "retorno": 8.83
    },
    "NTGCLGAS": {
     "tono": "neu",
@@ -5271,7 +5285,9 @@
      "Vende un combustible que se compra en dólares: un dólar alto sube sus costos si no logra traspasarlo al precio (inferido).",
      "Los intereses pagados equivalen a 15% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 6,4% a 1,02x libro = 6,3% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 6,4% a 1,02x libro = 6,3% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 6,2% esperado",
+    "retorno": 6.248
    },
    "SOQUICOM": {
     "tono": "pos",
@@ -5287,7 +5303,9 @@
      "Su utilidad sigue el precio de los fertilizantes y del ciclo agrícola, que la empresa no controla (inferido).",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 16,6% a 1,77x libro = 9,4% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 16,6% a 1,77x libro = 9,4% sobre lo que pagas.",
+    "etiqueta": "Pasa el filtro · 11,1% esperado",
+    "retorno": 11.0844
    },
    "QUINENCO": {
     "tono": "pos",
@@ -5304,7 +5322,9 @@
      "Consolida filiales grandes, entre ellas un banco: su flujo de caja total mezcla movimientos de esas filiales, así que la prueba de caja es menos precisa que en una empresa simple (inferido).",
      "Se transa a 0,48x su libro: el mercado le cobra descuento; el método no compra holdings solo por ese descuento."
     ],
-    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero."
+    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero.",
+    "etiqueta": "Pasa el filtro · 14,6% esperado",
+    "retorno": 14.6
    },
    "CENCOMALLS": {
     "tono": "neu",
@@ -5320,7 +5340,9 @@
      "Los malls dependen del consumo y de la deuda: con tasas altas, la revalorización de sus propiedades no se transforma en caja (inferido).",
      "Los intereses pagados equivalen a 6% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 7,2% a 1,25x libro = 5,8% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 7,2% a 1,25x libro = 5,8% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 5,7% esperado",
+    "retorno": 5.7117
    },
    "ENELAM": {
     "tono": "neu",
@@ -5337,7 +5359,9 @@
      "Los intereses pagados equivalen a 33% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro.",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 4,04% + crecimiento 4,0% = 8,0% al año (vara 10%)."
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 4,04% + crecimiento 4,0% = 8,0% al año (vara 10%).",
+    "etiqueta": "Pasa el filtro · 8,0% esperado",
+    "retorno": 8.0059
    },
    "AGUAS-A": {
     "tono": "neu",
@@ -5354,7 +5378,9 @@
      "Su tarifa es regulada y su inversión es permanente y con deuda: las tasas pesan más que el ciclo económico (inferido).",
      "Los intereses pagados equivalen a 25% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 5,36% + crecimiento 1,9% = 7,3% al año (vara 10%)."
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 5,36% + crecimiento 1,9% = 7,3% al año (vara 10%).",
+    "etiqueta": "Con reparos · 7,3% esperado",
+    "retorno": 7.2508
    },
    "PARAUCO": {
     "tono": "neg",
@@ -5370,7 +5396,9 @@
     "conexiones": [
      "Los malls dependen del consumo y de la deuda: con tasas altas, la revalorización de sus propiedades no se transforma en caja (inferido)."
     ],
-    "vigilar": "Negocio liviano: poco CAPEX: la inversión neta se lleva el 73% del flujo operacional."
+    "vigilar": "Negocio liviano: poco CAPEX: la inversión neta se lleva el 73% del flujo operacional.",
+    "etiqueta": "Descartada · 5,5% esperado",
+    "retorno": 5.5051
    },
    "MALLPLAZA": {
     "tono": "neg",
@@ -5387,7 +5415,9 @@
      "Los malls dependen del consumo y de la deuda: con tasas altas, la revalorización de sus propiedades no se transforma en caja (inferido).",
      "Los intereses pagados equivalen a 16% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Gráfico amigo: la caja acompaña a la utilidad: FCF acumulado 0,28x la utilidad acumulada de 5 años (2021 a 2025)."
+    "vigilar": "Gráfico amigo: la caja acompaña a la utilidad: FCF acumulado 0,28x la utilidad acumulada de 5 años (2021 a 2025).",
+    "etiqueta": "Descartada · 7,4% esperado",
+    "retorno": 7.36
    },
    "CCU": {
     "tono": "neu",
@@ -5404,7 +5434,9 @@
      "Consumo masivo estable, con insumos que se pagan en dólares como envases y azúcar (inferido).",
      "Los intereses pagados equivalen a 32% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro."
     ],
-    "vigilar": "Gráfico amigo: la caja acompaña a la utilidad: FCF acumulado 0,58x la utilidad acumulada de 5 años (2021 a 2025)."
+    "vigilar": "Gráfico amigo: la caja acompaña a la utilidad: FCF acumulado 0,58x la utilidad acumulada de 5 años (2021 a 2025).",
+    "etiqueta": "Con reparos · 8,7% esperado",
+    "retorno": 8.7
    },
    "OXIQUIM": {
     "tono": "neu",
@@ -5421,7 +5453,9 @@
      "Vende insumos industriales y mineros: su volumen sigue a la industria y a la minería (inferido).",
      "Los intereses pagados equivalen a 4% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Cuentas por cobrar e inventario acompañan a las ventas: cobrar + inventario +19% contra ventas -0% (09/2026 contra 09/2025)."
+    "vigilar": "Cuentas por cobrar e inventario acompañan a las ventas: cobrar + inventario +19% contra ventas -0% (09/2026 contra 09/2025).",
+    "etiqueta": "Con reparos · 9,2% esperado",
+    "retorno": 9.24
    }
   },
   "usa": {
@@ -5440,7 +5474,9 @@
      "Acciones en circulación 2022-2025: 18,6% más; diluye al accionista.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 3,8% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 3,8% a 17,42x libro = 0,2% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 3,8% a 17,42x libro = 0,2% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 3,8% esperado",
+    "retorno": 3.84
    },
    "NVDA": {
     "tono": "neu",
@@ -5458,7 +5494,9 @@
      "Acciones en circulación 2023-2026: 1,4% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,0% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,02% + crecimiento 6,0% = 6,0% al año (vara 10%)."
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,02% + crecimiento 6,0% = 6,0% al año (vara 10%).",
+    "etiqueta": "Con reparos · 6,0% esperado",
+    "retorno": 6.02
    },
    "AMZN": {
     "tono": "neu",
@@ -5475,7 +5513,9 @@
      "Acciones en circulación 2022-2025: 4,8% más; diluye al accionista.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,0% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Negocio liviano: poco CAPEX: el CAPEX se lleva el 86% del flujo operacional."
+    "vigilar": "Negocio liviano: poco CAPEX: el CAPEX se lleva el 86% del flujo operacional.",
+    "etiqueta": "Con reparos · 6,0% esperado",
+    "retorno": 6.0
    },
    "MSFT": {
     "tono": "neu",
@@ -5490,10 +5530,12 @@
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 48% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
-     "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
+     "Acciones en circulación 2023-2026: 0,1% menos; sin cambio relevante.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 6,7% esperado",
+    "retorno": 6.66
    },
    "GOOGL": {
     "tono": "neu",
@@ -5511,7 +5553,9 @@
      "Acciones en circulación 2022-2025: 5,9% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,2% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,24% + crecimiento 6,0% = 6,2% al año (vara 10%)."
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,24% + crecimiento 6,0% = 6,2% al año (vara 10%).",
+    "etiqueta": "Con reparos · 6,2% esperado",
+    "retorno": 6.24
    },
    "META": {
     "tono": "neu",
@@ -5529,7 +5573,9 @@
      "Acciones en circulación 2022-2025: 3,2% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,3% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 32,3% a 6,91x libro = 4,7% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 32,3% a 6,91x libro = 4,7% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 6,3% esperado",
+    "retorno": 6.28
    },
    "AAPL": {
     "tono": "neu",
@@ -5547,7 +5593,9 @@
      "Acciones en circulación 2023-2026: 6,5% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,3% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 142,3% a 44,82x libro = 3,2% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 142,3% a 44,82x libro = 3,2% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 6,3% esperado",
+    "retorno": 6.29
    }
   },
   "etf": {
@@ -5563,6 +5611,9 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es 4,0 puntos.",
      "La señal de compra de Value Signal hoy: Atractivo (puntaje 50)."
     ],
+    "retorno": 9.1,
+    "etiqueta": "Retorno esperado 9,1%",
+    "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "JEPQ": {
@@ -5578,6 +5629,9 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es 7,7 puntos.",
      "La señal de compra de Value Signal hoy: Atractivo (puntaje 62)."
     ],
+    "retorno": 12.7,
+    "etiqueta": "Renta de opciones, 12,7% sin crecimiento",
+    "opciones": true,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "DGRO": {
@@ -5592,6 +5646,9 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es 3,0 puntos.",
      "La señal de compra de Value Signal hoy: Atractivo (puntaje 51)."
     ],
+    "retorno": 8.0,
+    "etiqueta": "Retorno esperado 8,0%",
+    "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "VNQ": {
@@ -5607,6 +5664,9 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es -1,5 puntos.",
      "La señal de compra de Value Signal hoy: Neutral (puntaje 31)."
     ],
+    "retorno": 3.5,
+    "etiqueta": "Retorno esperado 3,5%",
+    "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "VNQI": {
@@ -5622,6 +5682,9 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es -1,3 puntos.",
      "La señal de compra de Value Signal hoy: Neutral (puntaje 30)."
     ],
+    "retorno": 3.8,
+    "etiqueta": "Retorno esperado 3,8%",
+    "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "CFISPETF": {
@@ -5637,6 +5700,8 @@
      "Está 3% bajo su máximo.",
      "La señal de compra de Value Signal hoy: Caro (puntaje 14)."
     ],
+    "retorno": 2.6,
+    "etiqueta": "Utilidades rinden 2,6% (PER Shiller 38)",
     "vigilar": "El PER de Shiller: si baja hacia 20, el índice vuelve a precio razonable."
    },
    "CFINASDAQ": {
@@ -5650,6 +5715,8 @@
      "Está 8% bajo su máximo.",
      "La señal de compra de Value Signal hoy: Neutral (puntaje 29)."
     ],
+    "retorno": null,
+    "etiqueta": "Depende de las tecnológicas",
     "vigilar": "El PER de Shiller: si baja hacia 20, el índice vuelve a precio razonable."
    },
    "MTUM": {
@@ -5663,11 +5730,14 @@
      "Está 21% bajo su máximo.",
      "La señal de compra de Value Signal hoy: Neutral (puntaje 32)."
     ],
+    "retorno": null,
+    "etiqueta": "Sin lectura de valor",
     "vigilar": "El PER de Shiller: si baja hacia 20, el índice vuelve a precio razonable."
    }
   },
   "oro": {
    "tono": "neu",
+   "etiqueta": "Seguro, no inversión de valor",
    "conclusion": "Para el método el oro es un seguro, no una inversión: con tasa real de 2,9%, tenerlo cuesta caro en oportunidad, así que el método lo deja como una porción chica de la cartera.",
    "fundamentos": [
     "El oro no genera utilidades ni dividendos: no tiene retorno esperado que calcular, así que el método lo trata como seguro, no como inversión.",
@@ -5683,6 +5753,7 @@
   },
   "bitcoin": {
    "tono": "neu",
+   "etiqueta": "Especulación, sin flujos que valorar",
    "conclusion": "Para el método bitcoin no es inversión de ahorro: su precio puede estar bajo, pero sin flujos no hay forma de saber si está barato. Para el método, a lo más una parte chica de la cartera.",
    "fundamentos": [
     "Bitcoin no tiene utilidades, dividendos ni flujo de caja: no hay retorno esperado que calcular, así que para el método no es ahorro sino especulación.",
@@ -5696,5 +5767,50 @@
    ],
    "vigilar": "Que su peso en tu cartera no crezca por encima de lo que aceptarías perder."
   }
- }
+ },
+ "oportunidades_valor": [
+  {
+   "mercado": "chile",
+   "ticker": "PEHUENCHE",
+   "nombre": "Empresa Electrica Pehuenche",
+   "retorno": 13.3,
+   "razones": [
+    "Lente Casanegra: pasa el filtro, 13,3% esperado al año",
+    "Lente Buffett: Negocio Buffett, precio razonable",
+    "Retorno que compras: ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas"
+   ]
+  },
+  {
+   "mercado": "chile",
+   "ticker": "HABITAT",
+   "nombre": "AFP Habitat",
+   "retorno": 12.3,
+   "razones": [
+    "Lente Casanegra: pasa el filtro, 12,3% esperado al año",
+    "Lente Buffett: Negocio Buffett, precio razonable",
+    "Retorno que compras: ROE 41,4% a 3,24x libro = 12,8% sobre lo que pagas"
+   ]
+  },
+  {
+   "mercado": "chile",
+   "ticker": "ENELGXCH",
+   "nombre": "Enel Generacion Chile",
+   "retorno": 11.2,
+   "razones": [
+    "Lente Casanegra: pasa el filtro, 11,2% esperado al año",
+    "Lente Buffett: Buena, precio razonable",
+    "Retorno que compras: ROE 19,0% a 2,11x libro = 9,0% sobre lo que pagas"
+   ]
+  },
+  {
+   "mercado": "etf",
+   "ticker": "SCHD",
+   "nombre": null,
+   "retorno": 9.1,
+   "razones": [
+    "Retorno esperado 9,1%, 4,1 puntos sobre el bono de EE. UU. (5,03%)",
+    "SCHD rinde 9,1% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método."
+   ]
+  }
+ ]
 }
