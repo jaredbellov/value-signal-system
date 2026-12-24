@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T22:44:12+00:00",
+ "actualizado": "2026-12-24T22:47:15+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -219,9 +219,9 @@
     },
     "papel": {
      "titulo": "Activos de papel bajo control",
-     "estado": "sin_datos",
-     "detalle": "sin el detalle de plusvalía e impuestos diferidos",
-     "valor": null,
+     "estado": "ok",
+     "detalle": "no informa plusvalía ni activos por impuestos diferidos (09/2026)",
+     "valor": 0.0,
      "nota": null,
      "critico": true
     },
@@ -384,9 +384,9 @@
     },
     "papel": {
      "titulo": "Activos de papel bajo control",
-     "estado": "sin_datos",
-     "detalle": "sin el detalle de plusvalía e impuestos diferidos",
-     "valor": null,
+     "estado": "ok",
+     "detalle": "no informa plusvalía ni activos por impuestos diferidos (09/2026)",
+     "valor": 0.0,
      "nota": null,
      "critico": true
     },
@@ -549,9 +549,9 @@
     },
     "papel": {
      "titulo": "Activos de papel bajo control",
-     "estado": "sin_datos",
-     "detalle": "sin el detalle de plusvalía e impuestos diferidos",
-     "valor": null,
+     "estado": "ok",
+     "detalle": "no informa plusvalía ni activos por impuestos diferidos (09/2026)",
+     "valor": 0.0,
      "nota": null,
      "critico": true
     },
@@ -2185,7 +2185,7 @@
      "estado": "mid",
      "detalle": "FCF acumulado 0,66x la utilidad acumulada de 5 años (2021 a 2025)",
      "valor": 0.6616,
-     "nota": "En inmobiliarias parte de la utilidad es revalorización de propiedades, que no es caja: Casanegra diría que esa utilidad es una opinión.",
+     "nota": "El flujo operacional sí acompaña a la utilidad (2,49x): la brecha la abre el CAPEX, no utilidades que no se cobran. En inmobiliarias parte de la utilidad es revalorización de propiedades, que no es caja: Casanegra diría que esa utilidad es una opinión.",
      "critico": true
     },
     "dividendo": {
@@ -2850,7 +2850,7 @@
      "estado": "mid",
      "detalle": "FCF acumulado 0,56x la utilidad acumulada de 4 años (2022 a 2025)",
      "valor": 0.5638,
-     "nota": null,
+     "nota": "El flujo operacional sí acompaña a la utilidad (1,50x): la brecha la abre el CAPEX, no utilidades que no se cobran.",
      "critico": true
     },
     "dividendo": {
@@ -3055,14 +3055,14 @@
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
   },
   "AMZN": {
-   "veredicto": "Descartada",
+   "veredicto": "Con reparos",
    "criterios": {
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
-     "estado": "falla",
+     "estado": "mid",
      "detalle": "FCF acumulado 0,34x la utilidad acumulada de 4 años (2022 a 2025)",
      "valor": 0.3395,
-     "nota": "La brecha entre utilidad y caja crece año a año: es el patrón La Polar que Casanegra enseña a detectar.",
+     "nota": "El flujo operacional sí acompaña a la utilidad (2,35x): la brecha la abre el CAPEX, no utilidades que no se cobran.",
      "critico": true
     },
     "dividendo": {
@@ -3161,14 +3161,14 @@
    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)"
   },
   "MSFT": {
-   "veredicto": "Descartada",
+   "veredicto": "Con reparos",
    "criterios": {
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
-     "estado": "falla",
+     "estado": "mid",
      "detalle": "FCF acumulado 0,69x la utilidad acumulada de 4 años (2023 a 2026)",
      "valor": 0.6871,
-     "nota": "La brecha entre utilidad y caja crece año a año: es el patrón La Polar que Casanegra enseña a detectar.",
+     "nota": "El flujo operacional sí acompaña a la utilidad (1,33x): la brecha la abre el CAPEX, no utilidades que no se cobran.",
      "critico": true
     },
     "dividendo": {
@@ -3613,7 +3613,13 @@
    "brecha_base": "mediana de las utilidades contra precio ponderado de 12 meses",
    "lectura": "Precio y utilidades se mueven parecido."
   },
-  "ipsa": null,
+  "ipsa": {
+   "nombre": "iShares MSCI Chile (ECH, en USD)",
+   "valor": 34.51,
+   "fecha": "2026-12-24",
+   "var_12m_pct": -11.6,
+   "var_ano_pct": -12.5
+  },
   "cobre": {
    "nombre": "Cobre (USD/lb)",
    "valor": 5.51,
