@@ -289,7 +289,7 @@ def tipo_negocio(sector):
 
 
 # ---------------------------------------------------------------- Chile
-def lente_chile(a, cmf_extra=None):
+def lente_chile(a, cmf_extra=None, ajustado=False):
     flujos = sorted([r for r in (a.get("flujos_5y") or []) if r.get("ano")], key=lambda r: r["ano"])
     anos = [r["ano"] for r in flujos]
     util = [r.get("utilidad") for r in flujos]
@@ -316,7 +316,12 @@ def lente_chile(a, cmf_extra=None):
         crit["dividendo"] = c_dividendo(div_tot, fcf_tot, "%s a %s, aprox." % (anos_div[0], anos_div[-1]))
     else:
         crit["dividendo"] = c_dividendo(None, None, "")
-    if es_holding:
+    if es_holding and ajustado:
+        nota_h2 = ("Holding: se usa el flujo total de operaci\u00f3n, que incluye los dividendos que recibe "
+                   "de sus filiales, menos intereses.")
+        for k in ("caja", "dividendo"):
+            crit[k]["nota"] = nota_h2
+    elif es_holding:
         for k in ("caja", "dividendo"):
             c = crit[k]
             c["critico"] = False
@@ -375,6 +380,7 @@ def lente_chile(a, cmf_extra=None):
             "g_pct": _r(g), "per_1_ano": a.get("per"), "per_bpa_ano": a.get("per_bpa_ano"),
             "per_normalizado": _r(per_norm), "bpa_prom": _r(bpa_prom, 2), "capitalizacion_clp": cap,
             "intereses_pagados_pct_fcf": ce.get("intereses_pct_fcf"),
+            "flujo": "tras intereses" if ajustado else "antes de intereses (sin ajuste disponible)",
         },
         "grafico_amigo": [{"ano": s["ano"], "u": _r(s["utilidad_acum"] / 1e6, 2), "f": _r(s["fcf_acum"] / 1e6, 2)}
                           for s in (serie or [])],
@@ -466,6 +472,146 @@ def _intereses(c, reportes):
             hay = True
     return tot if hay else None
 
+
+
+# ---------------------------------------------------------------- flujo tras intereses (Casanegra)
+def _secciones_ef(filas, rut):
+    """Recorre el estado de flujo de una empresa en el orden del archivo CMF y
+    separa los intereses pagados y dividendos recibidos por seccion
+    (operacion, inversion, financiacion). La seccion se lee del nombre de la
+    cuenta si lo dice; si no, del total de seccion que ya paso."""
+    import cmf_nube as cn
+    N = cn._norm
+    T_OPS = N("Flujos de efectivo netos procedentes de (utilizados en) operaciones")
+    T_OP = N("Flujos de efectivo netos procedentes de (utilizados en) actividades de operaci\u00f3n")
+    T_INV = N("Flujos de efectivo netos procedentes de (utilizados en) actividades de inversi\u00f3n")
+    T_FIN = N("Flujos de efectivo netos procedentes de (utilizados en) actividades de financiaci\u00f3n")
+    tipo = rep_ef = None
+    sec = "op"
+    r = {"op_ops": None, "op_total": None, "inv": None, "int": {"op": 0.0, "inv": 0.0, "fin": 0.0},
+         "div_rec": {"op": 0.0, "inv": 0.0, "fin": 0.0}, "hay_int": False, "orden_ok": True}
+    vistos = []
+    for f in filas:
+        if f[1] != rut:
+            continue
+        rep = f[8].strip()
+        if rep not in cn.EF:
+            continue
+        tipo = tipo or f[3]
+        rep_ef = rep_ef or rep
+        if f[3] != tipo or rep != rep_ef:
+            continue
+        try:
+            v = float(f[6])
+        except ValueError:
+            continue
+        cta = N(f[5])
+        if cta == T_OPS and r["op_ops"] is None:
+            r["op_ops"] = v; vistos.append("ops")
+        elif cta == T_OP and r["op_total"] is None:
+            r["op_total"] = v; sec = "inv"; vistos.append("op")
+        elif cta == T_INV and r["inv"] is None:
+            r["inv"] = v; sec = "fin"; vistos.append("inv")
+        elif cta == T_FIN:
+            vistos.append("fin")
+        elif cta.startswith(N("Intereses pagados")) or cta.startswith(N("Dividendos recibidos")):
+            s_ = "op" if "operacion" in cta else "inv" if "inversion" in cta else "fin" if "financiacion" in cta else sec
+            k = "int" if cta.startswith(N("Intereses pagados")) else "div_rec"
+            r[k][s_] += abs(v)
+            if k == "int":
+                r["hay_int"] = True
+    orden = [x for x in vistos if x in ("op", "inv", "fin")]
+    r["orden_ok"] = orden == sorted(orden, key=["op", "inv", "fin"].index)
+    r["tipo"], r["reporte"] = tipo, rep_ef
+    return r
+
+
+def flujos_tras_intereses(tickers_anos):
+    """{ticker: {ano: {...}}} con el flujo de caja libre que pide Casanegra:
+    - empresas: flujo de la operacion (antes de intereses) - TODOS los intereses
+      pagados + flujo de inversion;
+    - holdings: flujo total de actividades de operacion (incluye dividendos de
+      filiales) - intereses pagados fuera de operacion + flujo de inversion.
+    Montos en la moneda de origen (pesos o dolares, sin dividir por mil)."""
+    import cmf_nube as cn
+    out = {}
+    anos = sorted({a for v in tickers_anos.values() for a in v})
+    for ano in anos:
+        try:
+            filas = cn.filas_periodo("%d12" % ano)
+        except Exception as e:
+            print("  CMF %d12 (flujo tras intereses) fallo: %s" % (ano, type(e).__name__))
+            continue
+        for t, anos_t in tickers_anos.items():
+            rut = cn.RUTS.get(t)
+            if not rut or ano not in anos_t:
+                continue
+            try:
+                s = _secciones_ef(filas, rut)
+            except Exception as e:
+                print("  %s %d: secciones fallo (%s)" % (t, ano, type(e).__name__))
+                continue
+            inv = s["inv"]
+            if inv is None:
+                continue
+            holding = t in HOLDINGS
+            fcf = metodo = None
+            if holding and s["op_total"] is not None and s["orden_ok"]:
+                fcf = s["op_total"] + inv - s["int"]["fin"]
+                metodo = "holding: flujo total de operaci\u00f3n - intereses de financiamiento + inversi\u00f3n"
+            elif s["op_ops"] is not None:
+                fcf = s["op_ops"] - (s["int"]["op"] + s["int"]["inv"] + s["int"]["fin"]) + inv
+                metodo = "operaci\u00f3n antes de intereses - intereses pagados + inversi\u00f3n"
+            elif s["op_total"] is not None and s["orden_ok"]:
+                fcf = s["op_total"] + inv - s["int"]["fin"] - s["int"]["inv"]
+                metodo = "flujo total de operaci\u00f3n - intereses fuera de operaci\u00f3n + inversi\u00f3n"
+            if fcf is None:
+                continue
+            base = (s["op_ops"] if s["op_ops"] is not None else s["op_total"])
+            out.setdefault(t, {})[ano] = {
+                "fcf": fcf, "fcf_base": (base + inv) if base is not None else None,
+                "intereses": s["int"], "dividendos_recibidos": s["div_rec"], "metodo": metodo,
+                "orden_ok": s["orden_ok"],
+            }
+            print("  %s %d: base %s -> tras intereses %s | int op/inv/fin %s/%s/%s | div rec op/inv %s/%s | orden %s | %s" % (
+                t, ano, _m(out[t][ano]["fcf_base"]), _m(fcf), _m(s["int"]["op"]), _m(s["int"]["inv"]),
+                _m(s["int"]["fin"]), _m(s["div_rec"]["op"]), _m(s["div_rec"]["inv"]), s["orden_ok"], metodo), flush=True)
+    return out
+
+
+def _m(v):
+    return "s/d" if v is None else "%.0f" % (v / 1e6)
+
+
+def ajustar_flujos(a, ajuste):
+    """Copia de la accion con flujos_5y.fcf tras intereses (miles de CLP
+    normalizados, como cmf_nube) y la cobertura de caja recalculada."""
+    import copy
+    a2 = copy.deepcopy(a)
+    if not ajuste:
+        return a2, False
+    cambio = False
+    for r in a2.get("flujos_5y") or []:
+        aj = ajuste.get(r.get("ano"))
+        if not aj:
+            continue
+        usd = r.get("moneda_origen") == "USD"
+        if usd and not r.get("tc"):
+            continue
+        f = (r["tc"] if usd else 1.0) / 1000.0
+        r["fcf_antes_intereses"] = r.get("fcf")
+        r["fcf"] = aj["fcf"] * f
+        cambio = True
+    if cambio:
+        u = fc = 0.0
+        n = 0
+        for r in a2["flujos_5y"]:
+            if _ok(r.get("utilidad")) and _ok(r.get("fcf")):
+                u += r["utilidad"]; fc += r["fcf"]; n += 1
+        cal = a2.setdefault("calidad", {})
+        cal["fcf_cobertura"] = round(fc / u, 2) if (n >= 3 and u > 0) else None
+        cal["fcf_anos"] = n
+    return a2, cambio
 
 # ---------------------------------------------------------------- USA
 def estados_usa(tickers):
@@ -785,16 +931,32 @@ def main():
     ant_us = {k: v for k, v in ((anterior.get("usa") or {}).items())}
 
     import buffett
+    ajustes = {}
+    if not sin_red:
+        try:
+            ajustes = flujos_tras_intereses({a["ticker"]: [r["ano"] for r in (a.get("flujos_5y") or []) if r.get("ano")]
+                                              for a in chile})
+        except Exception as e:
+            print("Flujo tras intereses fallo: %s %s" % (type(e).__name__, e))
     res_cl = {}
     for a in chile:
         t = a["ticker"]
         extra = cmf.get(t) or (ant_cl.get(t) or {}).get("_cmf")
+        aj = ajustes.get(t)
+        if aj is None and (ant_cl.get(t) or {}).get("_ajuste"):
+            aj = {int(k): v for k, v in ant_cl[t]["_ajuste"].items()}
         try:
-            l = lente_chile(a, extra)
+            a2, ajustado = ajustar_flujos(a, aj)
+            l = lente_chile(a2, extra, ajustado)
             l["_cmf"] = extra
-            if not a.get("buffett"):
-                # la publicacion del PC no trae el bloque Buffett: se recalcula aqui
-                l["buffett_respaldo"] = buffett.lente_chile(a)
+            l["_ajuste"] = {str(k): v for k, v in (aj or {}).items()}
+            # Lente Buffett con el flujo tras intereses (decision de Jared, 24-dic-2026).
+            # Se calcula siempre: la publicacion del PC usa el flujo antes de intereses.
+            b = buffett.lente_chile(a2)
+            if ajustado:
+                b["fuente"] = b.get("fuente", "") + "; flujo de caja libre tras intereses" + (
+                    " (holding: flujo total de operaci\u00f3n)" if t in HOLDINGS else "")
+            l["buffett_respaldo"] = b
             res_cl[t] = l
         except Exception as e:
             print("  %s: lente fallo (%s: %s)" % (t, type(e).__name__, e))
