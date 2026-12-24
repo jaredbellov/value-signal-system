@@ -1978,6 +1978,7 @@ function oppCardCL(a){
     <div class="mc-bm">Benchmark <span class="num">${fmt.num(a.benchmark_min_pct,1)}–${fmt.num(a.benchmark_max_pct,1)}%</span>
       · <span class="pp ${ppCls}">${fmt.pp(pp)} vs máx</span></div>
     <div class="mc-bar">${benchBar(a.dy?.dy_pct||0, a.benchmark_min_pct, a.benchmark_max_pct, ev.status)}</div>
+    ${casaAviso('chile',a)}
     ${news||""}
   </div>`;
 }
@@ -1997,6 +1998,7 @@ function oppCardUS(a){
       · Graham <span class="num">${fmt.num(v.graham,1)}</span>
       · <span class="pp ${barata?'pos':'neg'}" style="color:${col}">${esc(v.status||"—")}</span></div>
     <div class="mc-bar">${perBar(a.per, v.per_rango_min, v.per_rango_max, v.status)}</div>
+    ${casaAviso('usa',a)}
     ${news||""}
   </div>`;
 }
@@ -2016,6 +2018,7 @@ function clRow(a){
         · <span class="pp ${ppCls}">${fmt.pp(pp)} vs máx</span> ${ev.emoji||""}${edBm.icon}</div>
       <div class="bar">${benchBar(a.dy?.dy_pct||0, a.benchmark_min_pct, a.benchmark_max_pct, ev.status)}</div>
       ${edBm.inline}
+      ${perLinea(a)}
       ${bufChip(a,a.precio_actual_clp)}
       ${casaChip('chile',a)}
       ${newsMiniLine(VS.data.n_chile, clCats(a.sector))}
@@ -3371,7 +3374,7 @@ function renderChileDetail(ticker){
           <div class="ticker" style="font-size:24px">${esc(a.ticker)}</div>
           <div class="name" style="max-width:none">${esc(a.nombre)} · ${esc(a.sector)} · <span class="dim">${esc(a.clasificacion||"")}</span>${edCl.icon}</div>
           <div class="price" style="margin-top:8px">${fmt.clp(a.precio_actual_clp)}
-            <span class="chg ${a.variacion_pct>=0?'up':'down'}">${fmt.signpct(a.variacion_pct)}</span>${a.per?`<span class="per-badge dim" style="font-size:13px;font-weight:600;margin-left:10px" title="PER = precio \u00f7 BPA ${a.per_bpa_ano||""} (utilidad por acci\u00f3n, CMF). Referencia: 8\u201314 vaca lechera \u00b7 15\u201324,9 DGI \u00b7 25+ crecimiento.${gananciaPapel(a).si?" \u26a0 OJO: la utilidad de esta empresa incluye ganancia de papel, el PER se ve mas bajo de lo real.":""}">PER ${a.per.toLocaleString("es-CL")}${gananciaPapel(a).si?" \u26a0":""}</span>`:""}</div>
+            <span class="chg ${a.variacion_pct>=0?'up':'down'}">${fmt.signpct(a.variacion_pct)}</span>${a.per?`<span class="per-badge dim" style="font-size:13px;font-weight:600;margin-left:10px" title="PER = precio \u00f7 BPA ${a.per_bpa_ano||""} (utilidad por acci\u00f3n, CMF). Referencia: 8\u201314 vaca lechera \u00b7 15\u201324,9 DGI \u00b7 25+ crecimiento.${gananciaPapel(a).si?" \u26a0 OJO: la utilidad de esta empresa incluye ganancia de papel, el PER se ve mas bajo de lo real.":""}">PER ${a.per.toLocaleString("es-CL")}${gananciaPapel(a).si?" \u26a0":""}</span>`:""}${(()=>{const p5=per5(a);return p5?`<span class="per-badge dim" style="font-size:13px;font-weight:600;margin-left:10px" title="PER normalizado (Casanegra): precio \u00f7 utilidad por acci\u00f3n promedio ${p5.desde}-${p5.hasta}. Evita juzgar con un solo a\u00f1o.">PER 5 a\u00f1os ${p5.per.toLocaleString("es-CL",{maximumFractionDigits:1})}</span>`:""})()}</div>
         </div>
         <div class="score-wrap">
           <div class="score-num" style="font-size:40px;color:${sobre?'var(--z-opp)':'var(--tx)'}">${fmt.pct(dy.dy_pct)}</div>
@@ -3555,12 +3558,32 @@ const CASA_COLOR = {"Pasa el filtro":"var(--z-opp)","Con reparos":"var(--amber)"
 const CASA_IC = {ok:"\u2705", mid:"\ud83d\udfe1", falla:"\ud83d\udea9", sin_datos:"\u00b7"};
 const CASA_ORDEN = ["caja","dividendo","papel","capex","capital_trabajo","retorno_compras","retorno_esperado"];
 function casaDe(mercado, ticker){ const c=VS.casa; return c && c[mercado] ? c[mercado][ticker]||null : null; }
+/* PER normalizado (Casanegra): precio sobre la utilidad por accion promedio de 5 anos */
+function per5(a){
+  const b=(a&&a.bpa_5y||[]).filter(r=>r&&r.bpa!=null);
+  if(b.length<3 || !a.precio_actual_clp) return null;
+  const m=b.reduce((s,r)=>s+r.bpa,0)/b.length;
+  return m>0 ? {per:a.precio_actual_clp/m, anos:b.length, desde:b[0].ano, hasta:b[b.length-1].ano} : null;
+}
+function perLinea(a){
+  const p5=per5(a);
+  if(a.per==null && !p5) return "";
+  return `<div style="font-size:12px;margin-top:3px" class="dim">PER ${a.per_bpa_ano||"\u00faltimo a\u00f1o"} <span class="num">${fmt.num(a.per,1)}</span>${p5?` \u00b7 PER con utilidad promedio ${p5.desde}-${p5.hasta} <span class="num">${fmt.num(p5.per,1)}</span>`:""}</div>`;
+}
+/* Aviso en Oportunidades cuando la Lente Casanegra descarta la accion */
+function casaAviso(mercado, a){
+  const l=casaDe(mercado, a.ticker); if(!l || l.veredicto!=="Descartada") return "";
+  const c=l.criterios||{}; const f=CASA_ORDEN.filter(k=>c[k]&&c[k].estado==="falla"&&c[k].critico).map(k=>c[k].titulo);
+  return `<div style="font-size:12px;margin-top:6px;padding:5px 8px;border-radius:6px;border:1px solid var(--z-caro);color:var(--z-caro)">\u26a0 Lente Casanegra: descartada${f.length?` \u00b7 ${esc(f.join(" \u00b7 "))}`:""}</div>`;
+}
 /* La publicacion del PC borra el bloque Buffett de Chile: si falta, se usa el
    que recalcula casanegra.py con los mismos datos y el mismo codigo. */
 function bufDe(a){
-  if(a && a.buffett) return a.buffett;
+  /* Desde el 24-dic-2026 la Lente Buffett de Chile usa el flujo de caja libre
+     tras intereses (y el flujo total en holdings) que calcula casanegra.py. */
   const l = a && casaDe("chile", a.ticker);
-  return l && l.buffett_respaldo ? l.buffett_respaldo : null;
+  if(l && l.buffett_respaldo) return l.buffett_respaldo;
+  return a && a.buffett ? a.buffett : null;
 }
 function casaChip(mercado, a){
   const l = casaDe(mercado, a.ticker); if(!l) return "";
@@ -3627,7 +3650,7 @@ function casaBlock(mercado, a){
       </div>${tipo}
       <div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">
         Criterios de Tom\u00e1s Casanegra: la caja debe acompa\u00f1ar a la utilidad (\u201cla utilidad es una opini\u00f3n, la caja es la realidad\u201d), el dividendo debe salir del flujo libre y no de deuda, negocios livianos en capital, balance sin activos de papel, y retorno esperado = dividend yield + crecimiento (R = D/P + G), con crecimiento = ROE \u00d7 (1 \u2212 payout) y tope ${fmt.num(p.g_tope_pct,0)}%. Vara de retorno ${fmt.num(p.r_exigido_pct,0)}% nominal.
-        <b>Descartada</b>: falla un criterio marcado \u201cdescarta\u201d. <b>Pasa el filtro</b>: sin banderas y a lo m\u00e1s un criterio a medias. Fuente: ${esc(l.fuente||"")}. Es una referencia aparte: no cambia la regla \u201cSobre benchmark\u201d ni la Lente Buffett.</div>
+        <b>Descartada</b>: falla un criterio marcado \u201cdescarta\u201d. <b>Pasa el filtro</b>: sin banderas y a lo m\u00e1s un criterio a medias. Fuente: ${esc(l.fuente||"")}. Si la lente la descarta, Oportunidades muestra un aviso, pero la regla \u201cSobre benchmark\u201d sigue igual.</div>
     </div>`;
   }catch(e){ console.warn("casaBlock", e); return ""; }
 }
@@ -4054,7 +4077,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-24.casanegra";
+const VS_BUILD = "v2026-12-24.casanegra2";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);

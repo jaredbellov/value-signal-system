@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T22:47:15+00:00",
+ "actualizado": "2026-12-24T22:58:09+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -106,7 +106,8 @@
     "per_normalizado": 9.6,
     "bpa_prom": 135.88,
     "capitalizacion_clp": 1300000000000,
-    "intereses_pagados_pct_fcf": null
+    "intereses_pagados_pct_fcf": null,
+    "flujo": "antes de intereses (sin ajuste disponible)"
    },
    "grafico_amigo": [
     {
@@ -143,6 +144,7 @@
    },
    "fuente": "CMF (flujos 2021-2025) y precio de cierre",
    "_cmf": null,
+   "_ajuste": {},
    "buffett_respaldo": {
     "calidad": {
      "nota": "Negocio Buffett",
@@ -260,7 +262,8 @@
     "per_normalizado": 12.0,
     "bpa_prom": 80.54,
     "capitalizacion_clp": 213952177350,
-    "intereses_pagados_pct_fcf": null
+    "intereses_pagados_pct_fcf": null,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
@@ -308,6 +311,88 @@
     "ventas_ant": 43053097000.0,
     "periodo_ct": "09/2026 contra 09/2025"
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 22621765000.0,
+     "fcf_base": 22621765000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 20230278000.0,
+     "fcf_base": 20230278000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 18506053000.0,
+     "fcf_base": 18506053000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 14278992000.0,
+     "fcf_base": 14278992000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 14976698000.0,
+     "fcf_base": 14976698000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "Negocio Buffett",
@@ -351,7 +436,7 @@
      "margen_pct": -20.4,
      "senal": "Razonable"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -425,7 +510,8 @@
     "per_normalizado": 11.3,
     "bpa_prom": 237.57,
     "capitalizacion_clp": 1641836717880,
-    "intereses_pagados_pct_fcf": null
+    "intereses_pagados_pct_fcf": null,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
@@ -473,6 +559,88 @@
     "ventas_ant": 155523000.0,
     "periodo_ct": "09/2026 contra 09/2025"
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 147902160000.0,
+     "fcf_base": 147902160000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 171676258000.0,
+     "fcf_base": 171676258000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 259371348000.0,
+     "fcf_base": 259371348000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 220268794000.0,
+     "fcf_base": 220268794000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 202557000.0,
+     "fcf_base": 202557000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "Negocio Buffett",
@@ -516,7 +684,7 @@
      "margen_pct": -12.8,
      "senal": "Razonable"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -525,19 +693,19 @@
    "criterios": {
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
-     "estado": "mid",
-     "detalle": "FCF acumulado -0,05x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": -0.0496,
-     "nota": "Es un holding: su caja llega como dividendos de las filiales y el flujo que usa Value Signal (línea “operaciones” de la CMF) los deja fuera. No se usa para descartar.",
-     "critico": false
+     "estado": "ok",
+     "detalle": "FCF acumulado 0,82x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 0.8201,
+     "nota": "Holding: se usa el flujo total de operación, que incluye los dividendos que recibe de sus filiales, menos intereses.",
+     "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "mid",
-     "detalle": "pagó dividendos con flujo de caja libre negativo (2024 a 2025, aprox.)",
-     "valor": -0.0451,
-     "nota": "Es un holding: su caja llega como dividendos de las filiales y el flujo que usa Value Signal (línea “operaciones” de la CMF) los deja fuera. No se usa para descartar.",
-     "critico": false
+     "detalle": "el FCF cubre 0,81x los dividendos pagados (2024 a 2025, aprox.)",
+     "valor": 0.8057,
+     "nota": "Holding: se usa el flujo total de operación, que incluye los dividendos que recibe de sus filiales, menos intereses.",
+     "critico": true
     },
     "capex": {
      "titulo": "Negocio liviano: poco CAPEX",
@@ -590,33 +758,34 @@
     "per_normalizado": 12.3,
     "bpa_prom": 114.05,
     "capitalizacion_clp": 46749050600,
-    "intereses_pagados_pct_fcf": null
+    "intereses_pagados_pct_fcf": null,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 2.65,
-     "f": -0.18
+     "f": 2.61
     },
     {
      "ano": 2022,
      "u": 7.01,
-     "f": -0.46
+     "f": 5.96
     },
     {
      "ano": 2023,
      "u": 11.52,
-     "f": -0.71
+     "f": 11.35
     },
     {
      "ano": 2024,
      "u": 15.93,
-     "f": -0.84
+     "f": 15.73
     },
     {
      "ano": 2025,
      "u": 19.04,
-     "f": -0.95
+     "f": 15.62
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -638,10 +807,76 @@
     "ventas_ant": 3223093000.0,
     "periodo_ct": "09/2026 contra 09/2025"
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 2607809000.0,
+     "fcf_base": -175833000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 66000.0
+     },
+     "dividendos_recibidos": {
+      "op": 2767291000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "holding: flujo total de operación - intereses de financiamiento + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 3350997000.0,
+     "fcf_base": -286046000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 5470000.0
+     },
+     "dividendos_recibidos": {
+      "op": 3627513000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "holding: flujo total de operación - intereses de financiamiento + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 5387514000.0,
+     "fcf_base": -244270000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 5556643000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "holding: flujo total de operación - intereses de financiamiento + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 4379724000.0,
+     "fcf_base": -129272000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 4476747000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "holding: flujo total de operación - intereses de financiamiento + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
-     "nota": "No califica",
-     "puntos": 2,
+     "nota": "Buena",
+     "puntos": 3,
      "de": 4,
      "criterios": {
       "retorno": {
@@ -658,9 +893,9 @@
       },
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
-       "estado": "falla",
-       "detalle": "flujo de caja libre -0,05x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": -0.05
+       "estado": "ok",
+       "detalle": "flujo de caja libre 0,82x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 0.82
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -671,37 +906,37 @@
      }
     },
     "margen": {
-     "oe_por_accion": -5.6621,
-     "oe_yield_pct": -0.4,
+     "oe_por_accion": 93.5316,
+     "oe_yield_pct": 6.68,
      "r_pct": 10.0,
      "g_base_pct": 4.1,
-     "valor_conservador": null,
-     "valor_base": null,
-     "precio_con_margen": null,
-     "margen_pct": null,
-     "senal": "Sin owner earnings"
+     "valor_conservador": 935.32,
+     "valor_base": 1650.28,
+     "precio_con_margen": 748.25,
+     "margen_pct": -49.7,
+     "senal": "Razonable"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses (holding: flujo total de operación)",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
   "COLBUN": {
-   "veredicto": "Pasa el filtro",
+   "veredicto": "Descartada",
    "criterios": {
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "ok",
-     "detalle": "FCF acumulado 1,25x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 1.2514,
+     "detalle": "FCF acumulado 0,99x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 0.9908,
      "nota": null,
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
-     "estado": "ok",
-     "detalle": "el FCF cubre 1,34x los dividendos pagados (2023 a 2025, aprox.)",
-     "valor": 1.3437,
-     "nota": null,
+     "estado": "falla",
+     "detalle": "el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.)",
+     "valor": 0.7444,
+     "nota": "Parte del dividendo salió de deuda o de la caja acumulada.",
      "critico": true
     },
     "capex": {
@@ -755,33 +990,34 @@
     "per_normalizado": 8.9,
     "bpa_prom": 16.94,
     "capitalizacion_clp": 2629548349614.0,
-    "intereses_pagados_pct_fcf": null
+    "intereses_pagados_pct_fcf": null,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 464.32,
-     "f": 893.38
+     "f": 828.26
     },
     {
      "ano": 2022,
      "u": 717.67,
-     "f": 1296.82
+     "f": 1160.33
     },
     {
      "ano": 2023,
      "u": 1065.77,
-     "f": 1660.51
+     "f": 1447.01
     },
     {
      "ano": 2024,
      "u": 1316.54,
-     "f": 2144.08
+     "f": 1843.89
     },
     {
      "ano": 2025,
      "u": 1485.02,
-     "f": 1858.35
+     "f": 1471.41
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -802,6 +1038,88 @@
     "ventas": 1326127000.0,
     "ventas_ant": 1203003000.0,
     "periodo_ct": "09/2026 contra 09/2025"
+   },
+   "_ajuste": {
+    "2021": {
+     "fcf": 972703000.0,
+     "fcf_base": 1049179000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 76476000.0
+     },
+     "dividendos_recibidos": {
+      "op": 15697000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 387939000.0,
+     "fcf_base": 471319000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 83380000.0
+     },
+     "dividendos_recibidos": {
+      "op": 9880000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 324066000.0,
+     "fcf_base": 411108000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 87042000.0
+     },
+     "dividendos_recibidos": {
+      "op": 17134000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 399534000.0,
+     "fcf_base": 486814000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 87280000.0
+     },
+     "dividendos_recibidos": {
+      "op": 12161000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": -413898000.0,
+     "fcf_base": -317509000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 96389000.0
+     },
+     "dividendos_recibidos": {
+      "op": 14750000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
    },
    "buffett_respaldo": {
     "calidad": {
@@ -824,8 +1142,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "ok",
-       "detalle": "flujo de caja libre 1,25x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 1.25
+       "detalle": "flujo de caja libre 0,99x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 0.99
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -836,17 +1154,17 @@
      }
     },
     "margen": {
-     "oe_por_accion": 16.9367,
-     "oe_yield_pct": 11.29,
+     "oe_por_accion": 16.7814,
+     "oe_yield_pct": 11.19,
      "r_pct": 10.0,
      "g_base_pct": 0.0,
-     "valor_conservador": 169.37,
-     "valor_base": 169.37,
-     "precio_con_margen": 135.49,
-     "margen_pct": 11.5,
+     "valor_conservador": 167.81,
+     "valor_base": 167.81,
+     "precio_con_margen": 134.25,
+     "margen_pct": 10.6,
      "senal": "Razonable"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -856,16 +1174,16 @@
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "ok",
-     "detalle": "FCF acumulado 1,24x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 1.2361,
+     "detalle": "FCF acumulado 1,10x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 1.0969,
      "nota": null,
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 2,80x los dividendos pagados (2023 a 2025, aprox.)",
-     "valor": 2.7998,
+     "detalle": "el FCF cubre 2,59x los dividendos pagados (2023 a 2025, aprox.)",
+     "valor": 2.5929,
      "nota": null,
      "critico": true
     },
@@ -920,33 +1238,34 @@
     "per_normalizado": 12.0,
     "bpa_prom": 53.6,
     "capitalizacion_clp": 5290131704100,
-    "intereses_pagados_pct_fcf": 5.3
+    "intereses_pagados_pct_fcf": 5.3,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 115.94,
-     "f": 215.19
+     "f": 158.57
     },
     {
      "ano": 2022,
      "u": 713.51,
-     "f": 403.3
+     "f": 268.21
     },
     {
      "ano": 2023,
      "u": 1219.26,
-     "f": 939.0
+     "f": 739.13
     },
     {
      "ano": 2024,
      "u": 1710.24,
-     "f": 1945.53
+     "f": 1680.44
     },
     {
      "ano": 2025,
      "u": 2198.02,
-     "f": 2717.08
+     "f": 2411.0
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -969,6 +1288,88 @@
     "periodo_ct": "09/2026 contra 09/2025",
     "intereses_pct_fcf": 5.3
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 158573924000.0,
+     "fcf_base": 215192304000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 56618380000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 6386740000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 109635079000.0,
+     "fcf_base": 188109189000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 78474110000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 12591000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 470918264000.0,
+     "fcf_base": 535701639000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 64783375000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 27540000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 941316152000.0,
+     "fcf_base": 1006528879000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 65212727000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 811781000.0,
+     "fcf_base": 857328000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 45547000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 1001000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "Buena",
@@ -990,8 +1391,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "ok",
-       "detalle": "flujo de caja libre 1,24x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 1.24
+       "detalle": "flujo de caja libre 1,10x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 1.1
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -1012,7 +1413,7 @@
      "margen_pct": -20.3,
      "senal": "Razonable"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -1022,16 +1423,16 @@
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "ok",
-     "detalle": "FCF acumulado 1,69x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 1.6924,
+     "detalle": "FCF acumulado 1,41x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 1.4061,
      "nota": null,
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 3,14x los dividendos pagados (2024 a 2025, aprox.)",
-     "valor": 3.1429,
+     "detalle": "el FCF cubre 2,63x los dividendos pagados (2024 a 2025, aprox.)",
+     "valor": 2.6275,
      "nota": null,
      "critico": true
     },
@@ -1086,33 +1487,34 @@
     "per_normalizado": 22.8,
     "bpa_prom": 465.14,
     "capitalizacion_clp": 1203889859000,
-    "intereses_pagados_pct_fcf": 14.1
+    "intereses_pagados_pct_fcf": 14.1,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 46.0,
-     "f": 63.9
+     "f": 53.26
     },
     {
      "ano": 2022,
      "u": 85.22,
-     "f": 123.84
+     "f": 98.69
     },
     {
      "ano": 2023,
      "u": 123.21,
-     "f": 232.51
+     "f": 192.06
     },
     {
      "ano": 2024,
      "u": 185.21,
-     "f": 319.26
+     "f": 261.68
     },
     {
      "ano": 2025,
      "u": 264.14,
-     "f": 447.04
+     "f": 371.41
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -1135,6 +1537,88 @@
     "periodo_ct": "09/2026 contra 09/2025",
     "intereses_pct_fcf": 14.1
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 53258296000.0,
+     "fcf_base": 63900019000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 10641723000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 45433292000.0,
+     "fcf_base": 59938882000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 14505590000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 93369863000.0,
+     "fcf_base": 108674509000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 15304646000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 69615389000.0,
+     "fcf_base": 86749924000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 17134535000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 109730653000.0,
+     "fcf_base": 127778697000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 18048044000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "Buena",
@@ -1156,8 +1640,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "ok",
-       "detalle": "flujo de caja libre 1,69x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 1.69
+       "detalle": "flujo de caja libre 1,41x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 1.41
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -1178,7 +1662,7 @@
      "margen_pct": -127.9,
      "senal": "Sin margen"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -1188,16 +1672,16 @@
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "ok",
-     "detalle": "FCF acumulado 2,38x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 2.3764,
+     "detalle": "FCF acumulado 2,07x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 2.0653,
      "nota": null,
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 3,28x los dividendos pagados (2023 a 2025, aprox.)",
-     "valor": 3.2803,
+     "detalle": "el FCF cubre 2,86x los dividendos pagados (2023 a 2025, aprox.)",
+     "valor": 2.864,
      "nota": null,
      "critico": true
     },
@@ -1252,33 +1736,34 @@
     "per_normalizado": 16.1,
     "bpa_prom": 45.96,
     "capitalizacion_clp": 1550649174534,
-    "intereses_pagados_pct_fcf": 14.7
+    "intereses_pagados_pct_fcf": 14.7,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 47.82,
-     "f": 123.34
+     "f": 104.19
     },
     {
      "ano": 2022,
      "u": 21.6,
-     "f": 313.42
+     "f": 269.05
     },
     {
      "ano": 2023,
      "u": 116.05,
-     "f": 562.08
+     "f": 482.51
     },
     {
      "ano": 2024,
      "u": 335.86,
-     "f": 875.18
+     "f": 764.98
     },
     {
      "ano": 2025,
      "u": 482.83,
-     "f": 1147.41
+     "f": 997.19
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -1301,6 +1786,88 @@
     "periodo_ct": "09/2026 contra 09/2025",
     "intereses_pct_fcf": 14.7
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 104192445000.0,
+     "fcf_base": 123338827000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 19146382000.0
+     },
+     "dividendos_recibidos": {
+      "op": 2917939000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 164860494000.0,
+     "fcf_base": 190081495000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 25221001000.0
+     },
+     "dividendos_recibidos": {
+      "op": 15969020000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 213459431000.0,
+     "fcf_base": 248664264000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 35204833000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 282468841000.0,
+     "fcf_base": 313097352000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 30628511000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 14807493000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 232209922000.0,
+     "fcf_base": 272231929000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 40022007000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 19205688000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "No califica",
@@ -1322,8 +1889,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "ok",
-       "detalle": "flujo de caja libre 2,38x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 2.38
+       "detalle": "flujo de caja libre 2,07x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 2.07
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -1344,7 +1911,7 @@
      "margen_pct": -60.6,
      "senal": "Razonable"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -1354,16 +1921,16 @@
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "ok",
-     "detalle": "FCF acumulado 0,87x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 0.8739,
+     "detalle": "FCF acumulado 0,86x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 0.8609,
      "nota": null,
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 1,30x los dividendos pagados (2023 a 2025, aprox.)",
-     "valor": 1.3018,
+     "detalle": "el FCF cubre 1,28x los dividendos pagados (2023 a 2025, aprox.)",
+     "valor": 1.285,
      "nota": null,
      "critico": true
     },
@@ -1418,33 +1985,34 @@
     "per_normalizado": 10.8,
     "bpa_prom": 36.15,
     "capitalizacion_clp": 106152721159.1,
-    "intereses_pagados_pct_fcf": null
+    "intereses_pagados_pct_fcf": null,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 12.82,
-     "f": 10.75
+     "f": 10.63
     },
     {
      "ano": 2022,
      "u": 24.91,
-     "f": 14.04
+     "f": 13.78
     },
     {
      "ano": 2023,
      "u": 33.53,
-     "f": 34.47
+     "f": 34.07
     },
     {
      "ano": 2024,
      "u": 42.27,
-     "f": 45.45
+     "f": 44.91
     },
     {
      "ano": 2025,
      "u": 49.18,
-     "f": 42.98
+     "f": 42.34
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -1465,6 +2033,88 @@
     "ventas": 104792000.0,
     "ventas_ant": 97414000.0,
     "periodo_ct": "09/2026 contra 09/2025"
+   },
+   "_ajuste": {
+    "2021": {
+     "fcf": 12482000.0,
+     "fcf_base": 12630000.0,
+     "intereses": {
+      "op": 148000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 3680000.0,
+     "fcf_base": 3842000.0,
+     "intereses": {
+      "op": 162000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 22932000.0,
+     "fcf_base": 23093000.0,
+     "intereses": {
+      "op": 161000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 10918000.0,
+     "fcf_base": 11053000.0,
+     "intereses": {
+      "op": 135000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": -2858000.0,
+     "fcf_base": -2750000.0,
+     "intereses": {
+      "op": 108000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
    },
    "buffett_respaldo": {
     "calidad": {
@@ -1487,8 +2137,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "ok",
-       "detalle": "flujo de caja libre 0,87x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 0.87
+       "detalle": "flujo de caja libre 0,86x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 0.86
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -1499,17 +2149,17 @@
      }
     },
     "margen": {
-     "oe_por_accion": 31.5871,
-     "oe_yield_pct": 8.1,
+     "oe_por_accion": 31.1179,
+     "oe_yield_pct": 7.98,
      "r_pct": 10.0,
      "g_base_pct": 0.0,
-     "valor_conservador": 315.87,
-     "valor_base": 315.87,
-     "precio_con_margen": 252.7,
-     "margen_pct": -23.5,
+     "valor_conservador": 311.18,
+     "valor_base": 311.18,
+     "precio_con_margen": 248.94,
+     "margen_pct": -25.4,
      "senal": "Sin margen"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -1518,19 +2168,19 @@
    "criterios": {
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
-     "estado": "mid",
-     "detalle": "FCF acumulado 0,47x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 0.4655,
-     "nota": "Es un holding: su caja llega como dividendos de las filiales y el flujo que usa Value Signal (línea “operaciones” de la CMF) los deja fuera. No se usa para descartar.",
-     "critico": false
+     "estado": "ok",
+     "detalle": "FCF acumulado 1,10x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 1.0987,
+     "nota": "Holding: se usa el flujo total de operación, que incluye los dividendos que recibe de sus filiales, menos intereses.",
+     "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 3,01x los dividendos pagados (2023 a 2025, aprox.)",
-     "valor": 3.0077,
-     "nota": "Es un holding: su caja llega como dividendos de las filiales y el flujo que usa Value Signal (línea “operaciones” de la CMF) los deja fuera. No se usa para descartar.",
-     "critico": false
+     "detalle": "el FCF cubre 3,27x los dividendos pagados (2023 a 2025, aprox.)",
+     "valor": 3.2657,
+     "nota": "Holding: se usa el flujo total de operación, que incluye los dividendos que recibe de sus filiales, menos intereses.",
+     "critico": true
     },
     "capex": {
      "titulo": "Negocio liviano: poco CAPEX",
@@ -1583,33 +2233,34 @@
     "per_normalizado": 5.1,
     "bpa_prom": 915.95,
     "capitalizacion_clp": 7804827253582.699,
-    "intereses_pagados_pct_fcf": 84.7
+    "intereses_pagados_pct_fcf": 84.7,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 1893.15,
-     "f": -2759.1
+     "f": 1140.46
     },
     {
      "ano": 2022,
      "u": 5428.47,
-     "f": -2509.94
+     "f": 1791.97
     },
     {
      "ano": 2023,
      "u": 6270.43,
-     "f": 635.52
+     "f": 5396.01
     },
     {
      "ano": 2024,
      "u": 6934.67,
-     "f": 3428.36
+     "f": 5940.08
     },
     {
      "ano": 2025,
      "u": 7615.03,
-     "f": 3545.14
+     "f": 8366.47
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -1632,10 +2283,92 @@
     "periodo_ct": "09/2026 contra 09/2025",
     "intereses_pct_fcf": 84.7
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 1140464049000.0,
+     "fcf_base": -2759104695000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 68832595000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 272362753000.0,
+      "fin": 0.0
+     },
+     "metodo": "holding: flujo total de operación - intereses de financiamiento + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 651507458000.0,
+     "fcf_base": 249161878000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 87506001000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 1292887275000.0,
+      "fin": 0.0
+     },
+     "metodo": "holding: flujo total de operación - intereses de financiamiento + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 3604043111000.0,
+     "fcf_base": 3145466403000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 115706152000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 3018424043000.0,
+      "fin": 0.0
+     },
+     "metodo": "holding: flujo total de operación - intereses de financiamiento + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 544069934000.0,
+     "fcf_base": 2792836885000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 100945451000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 516390024000.0,
+      "fin": 0.0
+     },
+     "metodo": "holding: flujo total de operación - intereses de financiamiento + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 2426388835000.0,
+     "fcf_base": 116775481000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 98854638000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 486380428000.0,
+      "fin": 0.0
+     },
+     "metodo": "holding: flujo total de operación - intereses de financiamiento + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "No califica",
-     "puntos": 0,
+     "puntos": 1,
      "de": 4,
      "criterios": {
       "retorno": {
@@ -1652,9 +2385,9 @@
       },
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
-       "estado": "falla",
-       "detalle": "flujo de caja libre 0,47x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 0.47
+       "estado": "ok",
+       "detalle": "flujo de caja libre 1,10x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 1.1
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -1665,17 +2398,17 @@
      }
     },
     "margen": {
-     "oe_por_accion": 426.4159,
-     "oe_yield_pct": 9.08,
+     "oe_por_accion": 915.9512,
+     "oe_yield_pct": 19.51,
      "r_pct": 10.0,
      "g_base_pct": 0.0,
-     "valor_conservador": 4264.16,
-     "valor_base": 4264.16,
-     "precio_con_margen": 3411.33,
-     "margen_pct": -10.1,
-     "senal": "Sin margen"
+     "valor_conservador": 9159.51,
+     "valor_base": 9159.51,
+     "precio_con_margen": 7327.61,
+     "margen_pct": 48.8,
+     "senal": "Con margen"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses (holding: flujo total de operación)",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -1685,16 +2418,16 @@
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "ok",
-     "detalle": "FCF acumulado 1,11x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 1.1136,
+     "detalle": "FCF acumulado 1,06x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 1.0633,
      "nota": null,
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 1,40x los dividendos pagados (2023 a 2025, aprox.)",
-     "valor": 1.3969,
+     "detalle": "el FCF cubre 1,33x los dividendos pagados (2023 a 2025, aprox.)",
+     "valor": 1.3336,
      "nota": null,
      "critico": true
     },
@@ -1749,33 +2482,34 @@
     "per_normalizado": 18.4,
     "bpa_prom": 119.73,
     "capitalizacion_clp": 3752657788492.2,
-    "intereses_pagados_pct_fcf": 6.3
+    "intereses_pagados_pct_fcf": 6.3,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 81.06,
-     "f": 185.18
+     "f": 176.47
     },
     {
      "ano": 2022,
      "u": 262.93,
-     "f": 410.38
+     "f": 391.98
     },
     {
      "ano": 2023,
      "u": 450.26,
-     "f": 634.53
+     "f": 605.61
     },
     {
      "ano": 2024,
      "u": 717.21,
-     "f": 954.01
+     "f": 914.13
     },
     {
      "ano": 2025,
      "u": 1021.18,
-     "f": 1137.17
+     "f": 1085.83
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -1798,6 +2532,88 @@
     "periodo_ct": "09/2026 contra 09/2025",
     "intereses_pct_fcf": 6.3
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 176466081000.0,
+     "fcf_base": 185180393000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 8714312000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 215515203000.0,
+     "fcf_base": 225199706000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 9684503000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 213630957000.0,
+     "fcf_base": 224151217000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 10520260000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 308517652000.0,
+     "fcf_base": 319480931000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 10963279000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 171696319000.0,
+     "fcf_base": 183161253000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 11464934000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "No califica",
@@ -1819,8 +2635,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "ok",
-       "detalle": "flujo de caja libre 1,11x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 1.11
+       "detalle": "flujo de caja libre 1,06x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 1.06
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -1841,7 +2657,7 @@
      "margen_pct": -83.7,
      "senal": "Razonable"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -1851,16 +2667,16 @@
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "ok",
-     "detalle": "FCF acumulado 2,46x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 2.4556,
+     "detalle": "FCF acumulado 1,84x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 1.8423,
      "nota": null,
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 8,27x los dividendos pagados (2022 a 2025, aprox.)",
-     "valor": 8.2655,
+     "detalle": "el FCF cubre 6,41x los dividendos pagados (2022 a 2025, aprox.)",
+     "valor": 6.4073,
      "nota": null,
      "critico": true
     },
@@ -1915,33 +2731,34 @@
     "per_normalizado": 8.8,
     "bpa_prom": 9.31,
     "capitalizacion_clp": 8394608443782.99,
-    "intereses_pagados_pct_fcf": 32.6
+    "intereses_pagados_pct_fcf": 32.6,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 630.84,
-     "f": 1434.26
+     "f": 1145.6
     },
     {
      "ano": 2022,
      "u": 593.05,
-     "f": 2604.14
+     "f": 1666.51
     },
     {
      "ano": 2023,
      "u": 1357.62,
-     "f": 4522.16
+     "f": 2826.02
     },
     {
      "ano": 2024,
      "u": 3929.54,
-     "f": 10203.64
+     "f": 7774.19
     },
     {
      "ano": 2025,
      "u": 4793.54,
-     "f": 11771.21
+     "f": 8831.3
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -1964,6 +2781,88 @@
     "periodo_ct": "09/2026 contra 09/2025",
     "intereses_pct_fcf": 32.6
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 1345394000.0,
+     "fcf_base": 1684389000.0,
+     "intereses": {
+      "op": 17000.0,
+      "inv": 0.0,
+      "fin": 338978000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 1089000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 608534000.0,
+     "fcf_base": 1366689000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 758155000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 541000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 1310717000.0,
+     "fcf_base": 2168130000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 857413000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 127000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 4981294000.0,
+     "fcf_base": 5719522000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 738228000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 69000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 1174645000.0,
+     "fcf_base": 1741850000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 567205000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 451000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "No califica",
@@ -1985,8 +2884,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "ok",
-       "detalle": "flujo de caja libre 2,46x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 2.46
+       "detalle": "flujo de caja libre 1,84x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 1.84
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -2007,7 +2906,7 @@
      "margen_pct": 12.4,
      "senal": "Razonable"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -2017,16 +2916,16 @@
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "ok",
-     "detalle": "FCF acumulado 1,39x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 1.3875,
+     "detalle": "FCF acumulado 1,04x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 1.0388,
      "nota": null,
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 1,87x los dividendos pagados (2023 a 2025, aprox.)",
-     "valor": 1.8707,
+     "detalle": "el FCF cubre 1,39x los dividendos pagados (2023 a 2025, aprox.)",
+     "valor": 1.3911,
      "nota": null,
      "critico": true
     },
@@ -2081,33 +2980,34 @@
     "per_normalizado": 15.6,
     "bpa_prom": 20.08,
     "capitalizacion_clp": 1818868999658,
-    "intereses_pagados_pct_fcf": 25.1
+    "intereses_pagados_pct_fcf": 25.1,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 100.64,
-     "f": 127.99
+     "f": 101.42
     },
     {
      "ano": 2022,
      "u": 185.89,
-     "f": 262.57
+     "f": 199.39
     },
     {
      "ano": 2023,
      "u": 319.28,
-     "f": 439.95
+     "f": 328.77
     },
     {
      "ano": 2024,
      "u": 443.62,
-     "f": 625.58
+     "f": 468.39
     },
     {
      "ano": 2025,
      "u": 583.43,
-     "f": 809.49
+     "f": 606.09
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -2130,6 +3030,88 @@
     "periodo_ct": "09/2026 contra 09/2025",
     "intereses_pct_fcf": 25.1
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 101420688000.0,
+     "fcf_base": 127993116000.0,
+     "intereses": {
+      "op": 26572428000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 97966593000.0,
+     "fcf_base": 134578549000.0,
+     "intereses": {
+      "op": 36611956000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 129381058000.0,
+     "fcf_base": 177382877000.0,
+     "intereses": {
+      "op": 48001819000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 139625688000.0,
+     "fcf_base": 185629699000.0,
+     "intereses": {
+      "op": 46004011000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 137699328000.0,
+     "fcf_base": 183904184000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 46204856000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "Buena",
@@ -2151,8 +3133,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "ok",
-       "detalle": "flujo de caja libre 1,39x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 1.39
+       "detalle": "flujo de caja libre 1,04x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 1.04
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -2173,26 +3155,26 @@
      "margen_pct": -55.9,
      "senal": "Razonable"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
   "PARAUCO": {
-   "veredicto": "Con reparos",
+   "veredicto": "Descartada",
    "criterios": {
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "mid",
-     "detalle": "FCF acumulado 0,66x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 0.6616,
+     "detalle": "FCF acumulado 0,11x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 0.111,
      "nota": "El flujo operacional sí acompaña a la utilidad (2,49x): la brecha la abre el CAPEX, no utilidades que no se cobran. En inmobiliarias parte de la utilidad es revalorización de propiedades, que no es caja: Casanegra diría que esa utilidad es una opinión.",
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
-     "estado": "ok",
-     "detalle": "el FCF cubre 1,69x los dividendos pagados (2023 a 2025, aprox.)",
-     "valor": 1.6863,
+     "estado": "falla",
+     "detalle": "pagó dividendos con flujo de caja libre negativo (2023 a 2025, aprox.)",
+     "valor": -1.3605,
      "nota": null,
      "critico": true
     },
@@ -2247,33 +3229,34 @@
     "per_normalizado": 32.4,
     "bpa_prom": 110.51,
     "capitalizacion_clp": 3283474230027.1,
-    "intereses_pagados_pct_fcf": null
+    "intereses_pagados_pct_fcf": null,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 23.44,
-     "f": 84.54
+     "f": 35.23
     },
     {
      "ano": 2022,
      "u": 124.47,
-     "f": 232.57
+     "f": 139.51
     },
     {
      "ano": 2023,
      "u": 236.82,
-     "f": 311.99
+     "f": 168.44
     },
     {
      "ano": 2024,
      "u": 357.39,
-     "f": 416.88
+     "f": 203.28
     },
     {
      "ano": 2025,
      "u": 507.36,
-     "f": 335.66
+     "f": 56.34
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -2294,6 +3277,88 @@
     "ventas": 316624588000.0,
     "ventas_ant": 266311438000.0,
     "periodo_ct": "09/2026 contra 09/2025"
+   },
+   "_ajuste": {
+    "2021": {
+     "fcf": 35233278000.0,
+     "fcf_base": 84535767000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 49302489000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 104281411000.0,
+     "fcf_base": 148030857000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 43749446000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 3518960000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 28922147000.0,
+     "fcf_base": 79419365000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 50497218000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 34847096000.0,
+     "fcf_base": 104891978000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 70044882000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 15383635000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": -146944721000.0,
+     "fcf_base": -81215846000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 65728875000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 14575073000.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
    },
    "buffett_respaldo": {
     "calidad": {
@@ -2316,8 +3381,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "falla",
-       "detalle": "flujo de caja libre 0,66x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 0.66
+       "detalle": "flujo de caja libre 0,11x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 0.11
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -2328,17 +3393,17 @@
      }
     },
     "margen": {
-     "oe_por_accion": 73.1112,
-     "oe_yield_pct": 2.04,
+     "oe_por_accion": 12.2714,
+     "oe_yield_pct": 0.34,
      "r_pct": 10.0,
      "g_base_pct": 5.0,
-     "valor_conservador": 731.11,
-     "valor_base": 1535.34,
-     "precio_con_margen": 584.89,
-     "margen_pct": -389.1,
+     "valor_conservador": 122.71,
+     "valor_base": 257.7,
+     "precio_con_margen": 98.17,
+     "margen_pct": -2814.0,
      "senal": "Sin margen"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -2348,16 +3413,16 @@
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "falla",
-     "detalle": "FCF acumulado 0,39x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 0.3916,
-     "nota": "En inmobiliarias parte de la utilidad es revalorización de propiedades, que no es caja: Casanegra diría que esa utilidad es una opinión.",
+     "detalle": "FCF acumulado 0,28x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 0.2762,
+     "nota": "La brecha entre utilidad y caja crece año a año: es el patrón La Polar que Casanegra enseña a detectar. En inmobiliarias parte de la utilidad es revalorización de propiedades, que no es caja: Casanegra diría que esa utilidad es una opinión.",
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 1,74x los dividendos pagados (2022 a 2025, aprox.)",
-     "valor": 1.7363,
+     "detalle": "el FCF cubre 1,17x los dividendos pagados (2022 a 2025, aprox.)",
+     "valor": 1.1678,
      "nota": null,
      "critico": true
     },
@@ -2412,33 +3477,34 @@
     "per_normalizado": 16.2,
     "bpa_prom": 203.63,
     "capitalizacion_clp": 7211013000000.0,
-    "intereses_pagados_pct_fcf": 15.9
+    "intereses_pagados_pct_fcf": 15.9,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 46.56,
-     "f": 137.13
+     "f": 103.11
     },
     {
      "ano": 2022,
      "u": 113.0,
-     "f": 321.68
+     "f": 242.47
     },
     {
      "ano": 2023,
      "u": 462.76,
-     "f": 545.21
+     "f": 410.43
     },
     {
      "ano": 2024,
      "u": 798.69,
-     "f": 444.36
+     "f": 255.14
     },
     {
      "ano": 2025,
      "u": 2229.71,
-     "f": 873.13
+     "f": 615.74
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -2461,6 +3527,88 @@
     "periodo_ct": "09/2026 contra 09/2025",
     "intereses_pct_fcf": 15.9
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 103107459000.0,
+     "fcf_base": 137134681000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 34027222000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 139362454000.0,
+     "fcf_base": 184546742000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 45184288000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 167959349000.0,
+     "fcf_base": 223527381000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 55568032000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": -155285624000.0,
+     "fcf_base": -100853798000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 54431826000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 360596177000.0,
+     "fcf_base": 428770009000.0,
+     "intereses": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 68173832000.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "No califica",
@@ -2482,8 +3630,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "falla",
-       "detalle": "flujo de caja libre 0,39x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 0.39
+       "detalle": "flujo de caja libre 0,28x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 0.28
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -2494,17 +3642,17 @@
      }
     },
     "margen": {
-     "oe_por_accion": 79.7374,
-     "oe_yield_pct": 2.42,
+     "oe_por_accion": 56.2319,
+     "oe_yield_pct": 1.71,
      "r_pct": 10.0,
      "g_base_pct": 5.0,
-     "valor_conservador": 797.37,
-     "valor_base": 1674.49,
-     "precio_con_margen": 637.9,
-     "margen_pct": -312.9,
+     "valor_conservador": 562.32,
+     "valor_base": 1180.87,
+     "precio_con_margen": 449.86,
+     "margen_pct": -485.6,
      "senal": "Sin margen"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -2513,17 +3661,17 @@
    "criterios": {
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
-     "estado": "ok",
-     "detalle": "FCF acumulado 0,97x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 0.9668,
-     "nota": null,
+     "estado": "mid",
+     "detalle": "FCF acumulado 0,58x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 0.5812,
+     "nota": "El flujo operacional sí acompaña a la utilidad (2,16x): la brecha la abre el CAPEX, no utilidades que no se cobran.",
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 4,06x los dividendos pagados (2023 a 2025, aprox.)",
-     "valor": 4.0554,
+     "detalle": "el FCF cubre 2,69x los dividendos pagados (2023 a 2025, aprox.)",
+     "valor": 2.6943,
      "nota": null,
      "critico": true
     },
@@ -2578,33 +3726,34 @@
     "per_normalizado": 12.6,
     "bpa_prom": 379.47,
     "capitalizacion_clp": 1760237781633.6,
-    "intereses_pagados_pct_fcf": 32.2
+    "intereses_pagados_pct_fcf": 32.2,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 199.16,
-     "f": 210.29
+     "f": 181.3
     },
     {
      "ano": 2022,
      "u": 317.33,
-     "f": 99.07
+     "f": 22.98
     },
     {
      "ano": 2023,
      "u": 422.98,
-     "f": 287.25
+     "f": 140.71
     },
     {
      "ano": 2024,
      "u": 583.93,
-     "f": 506.82
+     "f": 291.47
     },
     {
      "ano": 2025,
      "u": 701.08,
-     "f": 677.83
+     "f": 407.49
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -2627,10 +3776,92 @@
     "periodo_ct": "09/2026 contra 09/2025",
     "intereses_pct_fcf": 32.2
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 181303803000.0,
+     "fcf_base": 210288413000.0,
+     "intereses": {
+      "op": 28984610000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 1841000000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": -158319387000.0,
+     "fcf_base": -111217154000.0,
+     "intereses": {
+      "op": 47102233000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 3377750000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 117725162000.0,
+     "fcf_base": 188177837000.0,
+     "intereses": {
+      "op": 70452675000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 1231164000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 150755708000.0,
+     "fcf_base": 219566849000.0,
+     "intereses": {
+      "op": 68811141000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 942895000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 116028420000.0,
+     "fcf_base": 171014207000.0,
+     "intereses": {
+      "op": 54985787000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 910245000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
-     "nota": "Buena",
-     "puntos": 3,
+     "nota": "No califica",
+     "puntos": 2,
      "de": 4,
      "criterios": {
       "retorno": {
@@ -2647,9 +3878,9 @@
       },
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
-       "estado": "ok",
-       "detalle": "flujo de caja libre 0,97x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 0.97
+       "estado": "falla",
+       "detalle": "flujo de caja libre 0,58x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 0.58
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -2660,17 +3891,17 @@
      }
     },
     "margen": {
-     "oe_por_accion": 366.8876,
-     "oe_yield_pct": 7.7,
+     "oe_por_accion": 220.5632,
+     "oe_yield_pct": 4.63,
      "r_pct": 10.0,
      "g_base_pct": 0.0,
-     "valor_conservador": 3668.88,
-     "valor_base": 3668.88,
-     "precio_con_margen": 2935.1,
-     "margen_pct": -29.8,
+     "valor_conservador": 2205.63,
+     "valor_base": 2205.63,
+     "precio_con_margen": 1764.51,
+     "margen_pct": -116.0,
      "senal": "Sin margen"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   },
@@ -2680,16 +3911,16 @@
     "caja": {
      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
      "estado": "ok",
-     "detalle": "FCF acumulado 0,95x la utilidad acumulada de 5 años (2021 a 2025)",
-     "valor": 0.9476,
+     "detalle": "FCF acumulado 0,91x la utilidad acumulada de 5 años (2021 a 2025)",
+     "valor": 0.9104,
      "nota": null,
      "critico": true
     },
     "dividendo": {
      "titulo": "Dividendo pagado con caja libre, no con deuda",
      "estado": "ok",
-     "detalle": "el FCF cubre 2,27x los dividendos pagados (2023 a 2025, aprox.)",
-     "valor": 2.2661,
+     "detalle": "el FCF cubre 2,18x los dividendos pagados (2023 a 2025, aprox.)",
+     "valor": 2.175,
      "nota": null,
      "critico": true
     },
@@ -2744,33 +3975,34 @@
     "per_normalizado": 15.9,
     "bpa_prom": 1013.1,
     "capitalizacion_clp": 401920285750,
-    "intereses_pagados_pct_fcf": 4.4
+    "intereses_pagados_pct_fcf": 4.4,
+    "flujo": "tras intereses"
    },
    "grafico_amigo": [
     {
      "ano": 2021,
      "u": 20.7,
-     "f": 14.19
+     "f": 13.69
     },
     {
      "ano": 2022,
      "u": 49.76,
-     "f": 30.98
+     "f": 29.84
     },
     {
      "ano": 2023,
      "u": 73.66,
-     "f": 62.55
+     "f": 60.47
     },
     {
      "ano": 2024,
      "u": 99.98,
-     "f": 88.17
+     "f": 84.85
     },
     {
      "ano": 2025,
      "u": 126.06,
-     "f": 119.46
+     "f": 114.77
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
@@ -2793,6 +4025,88 @@
     "periodo_ct": "09/2026 contra 09/2025",
     "intereses_pct_fcf": 4.4
    },
+   "_ajuste": {
+    "2021": {
+     "fcf": 13687517000.0,
+     "fcf_base": 14185909000.0,
+     "intereses": {
+      "op": 498392000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2022": {
+     "fcf": 16156598000.0,
+     "fcf_base": 16789516000.0,
+     "intereses": {
+      "op": 632918000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2023": {
+     "fcf": 30629399000.0,
+     "fcf_base": 31573140000.0,
+     "intereses": {
+      "op": 943741000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2024": {
+     "fcf": 24376772000.0,
+     "fcf_base": 25623054000.0,
+     "intereses": {
+      "op": 1246282000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    },
+    "2025": {
+     "fcf": 29923342000.0,
+     "fcf_base": 31287891000.0,
+     "intereses": {
+      "op": 1364549000.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "dividendos_recibidos": {
+      "op": 0.0,
+      "inv": 0.0,
+      "fin": 0.0
+     },
+     "metodo": "operación antes de intereses - intereses pagados + inversión",
+     "orden_ok": true
+    }
+   },
    "buffett_respaldo": {
     "calidad": {
      "nota": "Negocio Buffett",
@@ -2814,8 +4128,8 @@
       "caja": {
        "titulo": "La caja acompaña a la utilidad",
        "estado": "ok",
-       "detalle": "flujo de caja libre 0,95x la utilidad de 5 años (mínimo 0,7x)",
-       "valor": 0.95
+       "detalle": "flujo de caja libre 0,91x la utilidad de 5 años (mínimo 0,7x)",
+       "valor": 0.91
       },
       "deuda": {
        "titulo": "Poca deuda",
@@ -2826,17 +4140,17 @@
      }
     },
     "margen": {
-     "oe_por_accion": 960.0267,
-     "oe_yield_pct": 5.94,
+     "oe_por_accion": 922.369,
+     "oe_yield_pct": 5.71,
      "r_pct": 10.0,
      "g_base_pct": 5.0,
-     "valor_conservador": 9600.27,
-     "valor_base": 20160.56,
-     "precio_con_margen": 7680.21,
-     "margen_pct": -68.2,
+     "valor_conservador": 9223.69,
+     "valor_base": 19369.75,
+     "precio_con_margen": 7378.95,
+     "margen_pct": -75.1,
      "senal": "Razonable"
     },
-    "fuente": "CMF (flujos de 5 años) y precio de cierre",
+    "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
     "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
    }
   }
