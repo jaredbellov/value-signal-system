@@ -1,0 +1,862 @@
+# -*- coding: utf-8 -*-
+"""
+LENTE CASANEGRA
+===============
+Lo que Tomas Casanegra dice que mira antes de invertir en una accion, aplicado
+a las listas de Value Signal, mas un termometro del mercado chileno con su
+lectura de fin de 2026. Fuentes: 7 entrevistas y webinars de Casanegra que Jared
+entrego el 24-12-2026 (las otras 2 del paquete no son de el: una es de Gregorio
+Hernandez y otra un modulo de curso sobre Lipigas).
+
+Ideas que se calculan (con la transcripcion de origen):
+  1. Grafico amigo: utilidad acumulada contra flujo de caja libre acumulado. En
+     la vida de un negocio deben converger; si la brecha crece ano a ano es el
+     patron La Polar. ("Que mira...", "QUE VER...", "Estrategia...")
+  2. Dividendo pagado con caja libre y no con deuda. ("Que mira...",
+     "Estrategia...")
+  3. Negocio liviano: poco CAPEX para seguir andando. ("Estrategia...", "QUE VER")
+  4. Activos de papel: plusvalia + impuestos diferidos contra el patrimonio.
+     ("Estrategia...": "ando buscando razones para decir que no")
+  5. Capital de trabajo: cuentas por cobrar e inventario no deben crecer mas
+     que las ventas. ("QUE VER...")
+  6. Retorno que compras = ROE / (bolsa/libro). ("Peras y Finanzas")
+  7. Retorno esperado sin vender = DY + crecimiento (R = D/P + G). El
+     crecimiento sostenible es ROE x (1 - payout), con tope. ("Que mira...",
+     "QUE VER...", "Lecciones 2026")
+  Ademas: PER con utilidad promedio de 5 anos (nunca la de un ano), dilucion
+  (el "denominador"), tipo de negocio y el termometro del mercado.
+
+Solo calcula y escribe casanegra.json. No toca acciones_chilenas.json ni
+acciones_usa_data.json, no compra ni envia avisos.
+
+Uso:
+  python casanegra.py            # con red: CMF (Chile), Yahoo (USA y mercado)
+  python casanegra.py --sin-red  # solo con los JSON del repo
+"""
+import json
+import math
+import os
+import sys
+import time
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent
+SALIDA = REPO / "casanegra.json"
+
+R_EXIGIDO = 10.0      # % nominal: vara de retorno (equivale a ~7% real que cita Casanegra)
+G_TOPE = 6.0          # % crecimiento perpetuo maximo: nadie crece mas que la economia para siempre
+CAJA_OK, CAJA_MID = 0.7, 0.4
+DIV_OK, DIV_MID = 1.0, 0.8
+CAPEX_OK, CAPEX_MID = 40.0, 70.0
+PAPEL_OK, PAPEL_MID = 30.0, 60.0
+CT_OK, CT_MID = 10.0, 25.0
+RC_OK, RC_MID = 10.0, 7.0
+RE_OK, RE_MID = 10.0, 8.0
+
+# Holdings: su caja llega como dividendos de filiales, que la linea "operaciones"
+# de la CMF deja fuera (hallazgo del 12-12-2026, ver memoria del canal).
+HOLDINGS = {"QUINENCO", "TRICAHUE"}
+
+PASA, REPAROS, DESCARTADA, SD = "Pasa el filtro", "Con reparos", "Descartada", "Sin datos"
+
+FUENTES = {
+    "mira": "\u00bfQu\u00e9 mira Tom\u00e1s Casanegra antes de invertir en una acci\u00f3n? (webinar Patrimore)",
+    "estrategia": "La estrategia para construir patrimonio que pocos tienen paciencia de seguir (entrevista)",
+    "peras": "EP 33 \u00b7 As\u00ed invierte un experto (Peras y Finanzas)",
+    "quever": "\u00bfQu\u00e9 ver para evaluar una acci\u00f3n? (webinar Patrimore)",
+    "pausa": "Tom\u00e1s Casanegra y 2027: las empresas est\u00e1n haciendo la pega (dic 2026)",
+    "lecciones": "Lecciones 2026: \u00bfqu\u00e9 esperar de los mercados en 2027? (webinar Patrimore, dic 2026)",
+    "mente": "Value investing con Tom\u00e1s Casanegra (Mente de Inversionista)",
+}
+
+# Lo que Casanegra dijo de fin de 2026. Son SUS dichos, citados, no datos medidos.
+LECTURA = [
+    {"tema": "Chile 2026", "dice": "El IPSA termina 2026 casi donde empez\u00f3, pero las utilidades de las empresas a septiembre van casi 20% arriba del a\u00f1o anterior: las empresas hicieron la pega y el mercado se tom\u00f3 una pausa.", "fuente": "pausa"},
+    {"tema": "Valorizaci\u00f3n", "dice": "Hace 20 a\u00f1os el IPSA transaba a 2 a 2,5 veces libro con ROE de 5% a 7%; hoy transa a 1,2 a 1,3 veces con ROE cerca de 10%.", "fuente": "pausa"},
+    {"tema": "Recesi\u00f3n de actividad", "dice": "La miner\u00eda produce 7% menos pero vende el cobre 35% m\u00e1s caro: el PIB mide actividad, no plata. Chile pasa por primera vez los 400 mil millones de d\u00f3lares.", "fuente": "lecciones"},
+    {"tema": "Inteligencia artificial", "dice": "Lo pone en el canasto de \u201cmuy complicado\u201d. Toda innovaci\u00f3n se pasa de rosca, el que invierte el CAPEX suele perder, y la IA no es ventaja competitiva si todos la usan.", "fuente": "pausa"},
+    {"tema": "D\u00f3nde mirar", "dice": "La empresa buena de la industria fome, no la empresa mala de la industria caliente. En Chile solo ve crecimiento confiable en la industria financiera (bancos, seguros).", "fuente": "pausa"},
+    {"tema": "AFP", "dice": "Negocio de crecimiento vegetativo; la reforma libera encaje (entiende que 20% por a\u00f1o desde 2027), lo que deja el mismo negocio con menos capital. Habr\u00e1 m\u00e1s competencia.", "fuente": "lecciones"},
+    {"tema": "Retail y malls", "dice": "Mirar Per\u00fa y Colombia: Ripley gana m\u00e1s en Per\u00fa que en Chile y Falabella al menos un tercio. Los malls se sienten caros por m\u00faltiplos.", "fuente": "lecciones"},
+    {"tema": "Bancos", "dice": "El spread mejora con tasas m\u00e1s altas; la banca es donde en Chile se puede apostar al crecimiento con confianza.", "fuente": "lecciones"},
+    {"tema": "Dividendos", "dice": "El mejor detector del dividendo es el ROE, porque trae el crecimiento. M\u00e1s que el yield de hoy, importa cu\u00e1nto crece.", "fuente": "lecciones"},
+    {"tema": "Concentraci\u00f3n", "dice": "Seg\u00fan el informe S\u00edntesis de la Bolsa de Santiago, las 10 acciones m\u00e1s transadas mueven el 99% de los montos y son el 50% del valor bursátil.", "fuente": "lecciones"},
+]
+
+# Tipo de negocio segun lo que Casanegra dice que le gusta y no le gusta.
+# Es una lectura del sector (inferida), no un dato de la empresa.
+TIPO_SECTOR = {
+    "AFP": ("Le gusta", "Ingresos recurrentes y poco capital; crecimiento vegetativo. La reforma libera encaje desde 2027 seg\u00fan \u00e9l. Su utilidad supera al FCF por la rentabilidad del encaje, que no pasa por caja."),
+    "BANCO": ("Le gusta", "Gana con sus pasivos; en Chile el peor banco no pierde plata. \u00danica industria donde ve crecimiento confiable."),
+    "SEGUROS": ("Le gusta", "Cobra por adelantado y presta el servicio despu\u00e9s: el float es un buen negocio."),
+    "ELECTRICA": ("Regulado e intensivo en capital", "Ingresos estables, pero revisa cu\u00e1nto CAPEX necesita para seguir andando."),
+    "SANITARIA": ("Regulado e intensivo en capital", "Ingresos estables, pero revisa cu\u00e1nto CAPEX necesita para seguir andando."),
+    "GAS": ("Recurrente", "Industria consolidada; mira qu\u00e9 hace frente a la transici\u00f3n energ\u00e9tica y sus compras en Per\u00fa y Colombia."),
+    "CONCESION": ("Recurrente", "Ingresos de concesi\u00f3n: mira el plazo y la renovaci\u00f3n."),
+    "INMOBILIARIO": ("Activos reales, m\u00faltiplos exigentes", "Para malls el margen EBITDA enga\u00f1a: lo que pesa son la inversi\u00f3n y los intereses. Mira la exposici\u00f3n a Per\u00fa y Colombia."),
+    "FERTILIZANTES": ("C\u00edclico", "No le gustan las c\u00edclicas de commodities: el momento del ciclo es dif\u00edcil y en los a\u00f1os malos llegan los aumentos de capital."),
+    "QUIMICA": ("Industrial", "Revisa si la utilidad depende del ciclo y si el capital de trabajo acompa\u00f1a a las ventas."),
+    "HOLDING": ("Descuento holding", "No lo compra como arbitraje: aprendi\u00f3 con Madeco que los aumentos de capital en las filiales se comen el descuento."),
+    "EMBOTELLADORA": ("Consumo masivo", "Negocio estable; revisa CAPEX y capital de trabajo."),
+}
+
+
+# ---------------------------------------------------------------- utilidades
+def _num(v, d=1):
+    if v is None:
+        return "s/d"
+    return ("%.*f" % (d, float(v))).replace(".", ",")
+
+
+def _ok(v):
+    return v is not None and isinstance(v, (int, float)) and math.isfinite(v)
+
+
+def _crit(titulo, estado, detalle, valor=None, nota=None, critico=False):
+    return {"titulo": titulo, "estado": estado, "detalle": detalle,
+            "valor": None if valor is None else round(float(valor), 4),
+            "nota": nota, "critico": critico}
+
+
+def _sd(titulo, detalle, critico=False):
+    return _crit(titulo, "sin_datos", detalle, critico=critico)
+
+
+def _nivel(v, ok, mid, mayor_mejor=True):
+    if mayor_mejor:
+        return "ok" if v >= ok else ("mid" if v >= mid else "falla")
+    return "ok" if v <= ok else ("mid" if v <= mid else "falla")
+
+
+def veredicto(criterios):
+    est = [c["estado"] for c in criterios.values()]
+    con_dato = [e for e in est if e != "sin_datos"]
+    if len(con_dato) < 3:
+        return SD
+    if any(c["critico"] and c["estado"] == "falla" for c in criterios.values()):
+        return DESCARTADA
+    fallas = con_dato.count("falla")
+    oks = con_dato.count("ok")
+    if fallas == 0 and oks >= len(con_dato) - 1:
+        return PASA
+    return REPAROS
+
+
+def _media(xs):
+    xs = [x for x in xs if _ok(x)]
+    return sum(xs) / len(xs) if xs else None
+
+
+# ---------------------------------------------------------------- criterios comunes
+def c_grafico_amigo(anos, util, fcf, es_afp=False, inmob=False, ocf=None):
+    """util/fcf/ocf: listas alineadas por ano (misma unidad). Si la caja libre
+    queda bajo la utilidad pero el flujo operacional si la acompana, la brecha
+    es CAPEX (eso lo mide otro criterio) y no utilidades que no se cobran."""
+    pares = [(a, u, f) for a, u, f in zip(anos, util, fcf) if _ok(u) and _ok(f)]
+    t = "Gr\u00e1fico amigo: la caja acompa\u00f1a a la utilidad"
+    if len(pares) < 3:
+        return _sd(t, "menos de 3 a\u00f1os con utilidad y flujo", critico=True), None
+    cu = cf = 0.0
+    serie = []
+    for a, u, f in pares:
+        cu += u
+        cf += f
+        serie.append({"ano": a, "utilidad_acum": cu, "fcf_acum": cf})
+    if cu <= 0:
+        c = _crit(t, "mid", "utilidad acumulada no positiva en %d a\u00f1os: el negocio no gan\u00f3 plata en el per\u00edodo" % len(pares),
+                  None, critico=True)
+        return c, serie
+    ratio = cf / cu
+    brechas = [s["utilidad_acum"] - s["fcf_acum"] for s in serie]
+    crece = len(brechas) >= 3 and all(brechas[i] > brechas[i - 1] > 0 for i in range(len(brechas) - 2, len(brechas)))
+    estado = _nivel(ratio, CAJA_OK, CAJA_MID)
+    ocf_ratio = None
+    if ocf:
+        po = [o for (a_, u_, f_), o in zip([(a, u, f) for a, u, f in zip(anos, util, fcf)], ocf)
+              if _ok(u_) and _ok(f_) and _ok(o)]
+        if len(po) == len(pares):
+            ocf_ratio = sum(po) / cu
+    det = "FCF acumulado %sx la utilidad acumulada de %d a\u00f1os (%s a %s)" % (
+        _num(ratio, 2), len(pares), pares[0][0], pares[-1][0])
+    nota = None
+    if ocf_ratio is not None and ocf_ratio >= 1.0 and estado != "ok":
+        estado = "mid"
+        nota = ("El flujo operacional s\u00ed acompa\u00f1a a la utilidad (%sx): la brecha la abre el CAPEX, "
+                "no utilidades que no se cobran." % _num(ocf_ratio, 2))
+    elif crece and ratio < CAJA_OK:
+        estado = "falla"
+        nota = "La brecha entre utilidad y caja crece a\u00f1o a a\u00f1o: es el patr\u00f3n La Polar que Casanegra ense\u00f1a a detectar."
+    elif crece:
+        nota = "La brecha entre utilidad y caja creci\u00f3 los \u00faltimos a\u00f1os: vigilar."
+    if inmob and estado != "ok":
+        nota = (nota + " " if nota else "") + "En inmobiliarias parte de la utilidad es revalorizaci\u00f3n de propiedades, que no es caja: Casanegra dir\u00eda que esa utilidad es una opini\u00f3n."
+    if es_afp and estado != "ok":
+        estado = "mid"
+        nota = "En una AFP la utilidad incluye la rentabilidad del encaje, que no pasa por caja (Casanegra lo explica con Habitat)."
+    return _crit(t, estado, det, ratio, nota, critico=True), serie
+
+
+def c_dividendo(div_total, fcf_total, anos_txt):
+    t = "Dividendo pagado con caja libre, no con deuda"
+    if not _ok(div_total) or div_total <= 0:
+        return _sd(t, "sin dividendos registrados en los a\u00f1os con flujo", critico=True)
+    if not _ok(fcf_total):
+        return _sd(t, "sin flujo de caja libre en esos a\u00f1os", critico=True)
+    cob = fcf_total / div_total
+    if fcf_total <= 0:
+        return _crit(t, "falla", "pag\u00f3 dividendos con flujo de caja libre negativo (%s)" % anos_txt, cob, critico=True)
+    return _crit(t, _nivel(cob, DIV_OK, DIV_MID),
+                 "el FCF cubre %sx los dividendos pagados (%s)" % (_num(cob, 2), anos_txt), cob,
+                 None if cob >= DIV_OK else "Parte del dividendo sali\u00f3 de deuda o de la caja acumulada.",
+                 critico=True)
+
+
+def c_capex(capex_total, flujo_op_total, proxy=False):
+    t = "Negocio liviano: poco CAPEX"
+    if not _ok(capex_total) or not _ok(flujo_op_total) or flujo_op_total <= 0:
+        return _sd(t, "flujo operacional acumulado no positivo o sin dato")
+    pct = max(0.0, capex_total) / flujo_op_total * 100
+    det = "%s el %s%% del flujo operacional" % ("la inversi\u00f3n neta se lleva" if proxy else "el CAPEX se lleva", _num(pct, 0))
+    nota = "Aproximado con todo el flujo de inversi\u00f3n (incluye compras de empresas e inversiones financieras)." if proxy else None
+    return _crit(t, _nivel(pct, CAPEX_OK, CAPEX_MID, False), det, pct, nota)
+
+
+def c_papel(plusvalia, imp_dif, patrimonio, periodo):
+    t = "Activos de papel bajo control"
+    if not _ok(patrimonio) or patrimonio <= 0:
+        return _sd(t, "sin patrimonio positivo", critico=True)
+    if plusvalia is None and imp_dif is None:
+        return _crit(t, "ok", "no informa plusval\u00eda ni activos por impuestos diferidos (%s)" % periodo, 0.0, critico=True)
+    papel = (plusvalia or 0.0) + (imp_dif or 0.0)
+    pct = papel / patrimonio * 100
+    return _crit(t, _nivel(pct, PAPEL_OK, PAPEL_MID, False),
+                 "plusval\u00eda + impuestos diferidos = %s%% del patrimonio (%s)" % (_num(pct, 0), periodo), pct,
+                 "Casanegra descarta cuando los activos que no se pueden cobrar se comen el patrimonio." if pct > PAPEL_OK else None,
+                 critico=True)
+
+
+def c_capital_trabajo(ct0, ct1, v0, v1, periodo):
+    t = "Cuentas por cobrar e inventario acompa\u00f1an a las ventas"
+    if not all(_ok(x) for x in (ct0, ct1, v0, v1)) or ct0 <= 0 or v0 <= 0:
+        return _sd(t, "sin cuentas por cobrar, inventario o ventas comparables")
+    g_ct = (ct1 / ct0 - 1) * 100
+    g_v = (v1 / v0 - 1) * 100
+    exceso = g_ct - g_v
+    return _crit(t, _nivel(exceso, CT_OK, CT_MID, False),
+                 "cobrar + inventario %s%% contra ventas %s%% (%s)" % (_fsign(g_ct), _fsign(g_v), periodo), exceso,
+                 "Si lo que falta cobrar crece mucho m\u00e1s que lo que se vende, parte de la utilidad puede no llegar a caja." if exceso > CT_OK else None)
+
+
+def _fsign(v):
+    return ("+" if v >= 0 else "") + _num(v, 0)
+
+
+def c_retorno_compras(roe_pct, pb, nota=None):
+    t = "Retorno que compras (ROE \u00f7 bolsa/libro)"
+    if not _ok(roe_pct) or not _ok(pb) or pb <= 0:
+        return _sd(t, "sin ROE o sin bolsa/libro")
+    rc = roe_pct / pb
+    return _crit(t, _nivel(rc, RC_OK, RC_MID),
+                 "ROE %s%% a %sx libro = %s%% sobre lo que pagas" % (_num(roe_pct), _num(pb, 2), _num(rc)), rc, nota)
+
+
+def c_retorno_esperado(dy_pct, g_pct, detalle_g):
+    t = "Retorno esperado sin vender (dividendo + crecimiento)"
+    if not _ok(dy_pct) or not _ok(g_pct):
+        return _sd(t, "sin dividend yield o sin crecimiento estimable")
+    r = dy_pct + g_pct
+    return _crit(t, _nivel(r, RE_OK, RE_MID),
+                 "DY %s%% + crecimiento %s%% = %s%% al a\u00f1o (vara %s%%)" % (
+                     _num(dy_pct, 2), _num(g_pct), _num(r), _num(R_EXIGIDO, 0)),
+                 r, detalle_g)
+
+
+def g_sostenible(roe_pct, payout):
+    if not _ok(roe_pct) or not _ok(payout):
+        return None, None
+    p = max(0.0, min(1.0, payout))
+    g = roe_pct * (1 - p)
+    return max(0.0, min(G_TOPE, g)), g
+
+
+def tipo_negocio(sector):
+    s = (sector or "").upper()
+    for k, (cat, txt) in TIPO_SECTOR.items():
+        if k in s:
+            return {"categoria": cat, "texto": txt, "inferido": True}
+    return None
+
+
+# ---------------------------------------------------------------- Chile
+def lente_chile(a, cmf_extra=None):
+    flujos = sorted([r for r in (a.get("flujos_5y") or []) if r.get("ano")], key=lambda r: r["ano"])
+    anos = [r["ano"] for r in flujos]
+    util = [r.get("utilidad") for r in flujos]
+    fcf = [r.get("fcf") for r in flujos]
+    sector = (a.get("sector") or "").upper()
+    es_afp = "AFP" in sector
+    es_fin = es_afp or "BANCO" in sector or "SEGURO" in sector
+    crit = {}
+
+    crit["caja"], serie = c_grafico_amigo(anos, util, fcf, es_afp, "INMOBILIARIO" in sector,
+                                         [r.get("flujo_op") for r in flujos])
+    es_holding = a.get("ticker") in HOLDINGS or "HOLDING" in sector
+    nota_hold = ("Es un holding: su caja llega como dividendos de las filiales y el flujo que usa Value Signal "
+                 "(l\u00ednea \u201coperaciones\u201d de la CMF) los deja fuera. No se usa para descartar.")
+
+    # dividendos (CLP por accion, del calculo de DY) x acciones -> miles de CLP
+    n = a.get("n_acciones")
+    det = ((a.get("dy") or {}).get("anos_detalle") or {})
+    por_ano = {r["ano"]: r for r in flujos}
+    anos_div = sorted(int(y) for y in det if int(y) in por_ano and _ok(por_ano[int(y)].get("fcf")))
+    if n and anos_div:
+        div_tot = sum(float(det[str(y)]) for y in anos_div) * n / 1000.0
+        fcf_tot = sum(por_ano[y]["fcf"] for y in anos_div)
+        crit["dividendo"] = c_dividendo(div_tot, fcf_tot, "%s a %s, aprox." % (anos_div[0], anos_div[-1]))
+    else:
+        crit["dividendo"] = c_dividendo(None, None, "")
+    if es_holding:
+        for k in ("caja", "dividendo"):
+            c = crit[k]
+            c["critico"] = False
+            if c["estado"] == "falla":
+                c["estado"] = "mid"
+            c["nota"] = nota_hold
+
+    op_tot = sum(r["flujo_op"] for r in flujos if _ok(r.get("flujo_op")) and _ok(r.get("flujo_inv")))
+    inv_tot = sum(-r["flujo_inv"] for r in flujos if _ok(r.get("flujo_op")) and _ok(r.get("flujo_inv")))
+    crit["capex"] = c_capex(inv_tot, op_tot, proxy=True) if not es_fin else _sd(
+        "Negocio liviano: poco CAPEX", "en financieras el flujo de inversi\u00f3n mezcla las inversiones del giro")
+
+    ce = cmf_extra or {}
+    crit["papel"] = c_papel(ce.get("plusvalia"), ce.get("imp_diferidos"), ce.get("patrimonio"),
+                            ce.get("periodo") or "") if ce else _sd(
+        "Activos de papel bajo control", "sin el balance detallado de la CMF" + (" (AFP: no est\u00e1 en el archivo CMF)" if es_afp else ""),
+        critico=True)
+    if es_fin:
+        crit["capital_trabajo"] = _sd("Cuentas por cobrar e inventario acompa\u00f1an a las ventas",
+                                      "no aplica a financieras")
+    else:
+        crit["capital_trabajo"] = c_capital_trabajo(ce.get("ct_ant"), ce.get("ct"), ce.get("ventas_ant"),
+                                                    ce.get("ventas"), ce.get("periodo_ct") or "")
+
+    # rentabilidad y precio
+    roes = [r["utilidad"] / r["patrimonio"] * 100 for r in flujos
+            if _ok(r.get("utilidad")) and _ok(r.get("patrimonio")) and r["patrimonio"] > 0]
+    roe_prom = _media(roes)
+    precio = a.get("precio_actual_clp")
+    pat = next((r["patrimonio"] for r in reversed(flujos) if _ok(r.get("patrimonio")) and r["patrimonio"] > 0), None)
+    cap = precio * n if (precio and n) else None
+    pb = cap / (pat * 1000.0) if (cap and pat) else None
+    nota_rc = "En un holding el libro mezcla filiales a costo: Casanegra mira el valor de lo que hay debajo." if "HOLDING" in sector else None
+    crit["retorno_compras"] = c_retorno_compras(roe_prom, pb, nota_rc)
+
+    bpas = [b.get("bpa") for b in (a.get("bpa_5y") or [])]
+    bpa_prom = _media(bpas)
+    dps = (a.get("dy") or {}).get("promedio_anual")
+    payout = (dps / bpa_prom) if (_ok(dps) and _ok(bpa_prom) and bpa_prom > 0) else None
+    g, g_bruto = g_sostenible(roe_prom, payout)
+    det_g = None
+    if g is not None:
+        det_g = "Crecimiento = ROE promedio %s%% x (1 - payout %s%%) = %s%%%s." % (
+            _num(roe_prom), _num(payout * 100, 0), _num(g_bruto),
+            (", con tope %s%%" % _num(G_TOPE, 0)) if g_bruto > G_TOPE else "")
+        if es_afp:
+            det_g += " Casanegra ve a las AFP con crecimiento vegetativo (cercano a 0%): con g = 0 el retorno ser\u00eda el puro dividendo."
+    crit["retorno_esperado"] = c_retorno_esperado((a.get("dy") or {}).get("dy_pct"), g, det_g)
+
+    per_norm = (precio / bpa_prom) if (precio and _ok(bpa_prom) and bpa_prom > 0) else None
+    out = {
+        "veredicto": veredicto(crit),
+        "criterios": crit,
+        "datos": {
+            "roe_prom_pct": _r(roe_prom), "pb": _r(pb, 2), "payout_pct": _r(payout * 100 if payout is not None else None),
+            "g_pct": _r(g), "per_1_ano": a.get("per"), "per_bpa_ano": a.get("per_bpa_ano"),
+            "per_normalizado": _r(per_norm), "bpa_prom": _r(bpa_prom, 2), "capitalizacion_clp": cap,
+            "intereses_pagados_pct_fcf": ce.get("intereses_pct_fcf"),
+        },
+        "grafico_amigo": [{"ano": s["ano"], "u": _r(s["utilidad_acum"] / 1e6, 2), "f": _r(s["fcf_acum"] / 1e6, 2)}
+                          for s in (serie or [])],
+        "grafico_unidad": "miles de millones de CLP, acumulado",
+        "tipo": tipo_negocio(a.get("sector")),
+        "fuente": "CMF (flujos %s) y precio de cierre%s" % (
+            ("%s-%s" % (anos[0], anos[-1])) if anos else "s/d",
+            ("; balance CMF %s" % ce["periodo"]) if ce.get("periodo") else ""),
+    }
+    return out
+
+
+def _r(v, d=1):
+    return round(float(v), d) if _ok(v) else None
+
+
+# ---------------------------------------------------------------- CMF (balance detallado)
+def cmf_detalle(tickers):
+    """Plusvalia, impuestos diferidos, capital de trabajo, ventas e intereses
+    pagados desde la descarga abierta de la CMF (misma fuente que cmf_nube)."""
+    import cmf_nube as cn
+    out, utilidades_9m = {}, {}
+    try:
+        periodo = cn.ultimo_trimestre()
+    except Exception as e:
+        print("CMF: sin trimestre (%s)" % type(e).__name__)
+        return out, None
+    aa, mm = int(periodo[:4]), periodo[4:]
+    ant = "%d%s" % (aa - 1, mm)
+    dic = "%d12" % (aa if mm == "12" else aa - 1)
+    print("CMF detalle: periodo %s, comparado con %s; anual %s" % (periodo, ant, dic))
+
+    def cuentas_x(c):
+        v = cn._v
+        ESF, ER, EF = cn.ESF, cn.ER, cn.EF
+        cxc = v(c, ESF, "Deudores comerciales y otras cuentas por cobrar corrientes")
+        inv = v(c, ESF, "Inventarios corrientes", "Inventarios")
+        return {
+            "plusvalia": v(c, ESF, "Plusval\u00eda"),
+            "imp_diferidos": v(c, ESF, "Activos por impuestos diferidos"),
+            "patrimonio": v(c, ESF, "Patrimonio total"),
+            "ct": (cxc or 0.0) + (inv or 0.0) if (cxc is not None or inv is not None) else None,
+            "ventas": v(c, ER, "Ingresos de actividades ordinarias"),
+            "utilidad": v(c, ER, "Ganancia (p\u00e9rdida), atribuible a los propietarios de la controladora", "Ganancia (p\u00e9rdida)"),
+            "intereses": _intereses(c, EF),
+            "flujo_op": v(c, EF, "Flujos de efectivo netos procedentes de (utilizados en) operaciones",
+                          "Flujos de efectivo netos procedentes de (utilizados en) actividades de operaci\u00f3n"),
+            "flujo_inv": v(c, EF, "Flujos de efectivo netos procedentes de (utilizados en) actividades de inversi\u00f3n"),
+        }
+
+    filas_p = cn.filas_periodo(periodo)
+    filas_a = cn.filas_periodo(ant)
+    filas_d = filas_p if dic == periodo else cn.filas_periodo(dic)
+    for t in tickers:
+        rut = cn.RUTS.get(t)
+        if not rut:
+            continue
+        try:
+            c1, m1 = cn.empresa(filas_p, rut)
+            c0, _ = cn.empresa(filas_a, rut)
+            cd, _ = cn.empresa(filas_d, rut) if filas_d is not filas_p else (c1, m1)
+            if not m1:
+                continue
+            k1, k0, kd = cuentas_x(c1), cuentas_x(c0), cuentas_x(cd)
+            r = {
+                "periodo": "%s/%s" % (mm, aa), "moneda": m1["moneda"],
+                "plusvalia": k1["plusvalia"], "imp_diferidos": k1["imp_diferidos"], "patrimonio": k1["patrimonio"],
+                "ct": k1["ct"], "ct_ant": k0["ct"], "ventas": k1["ventas"], "ventas_ant": k0["ventas"],
+                "periodo_ct": "%s/%s contra %s/%s" % (mm, aa, mm, aa - 1),
+            }
+            if _ok(kd["intereses"]) and _ok(kd["flujo_op"]) and _ok(kd["flujo_inv"]):
+                fcf = kd["flujo_op"] + kd["flujo_inv"]
+                if fcf > 0:
+                    r["intereses_pct_fcf"] = round(abs(kd["intereses"]) / fcf * 100, 1)
+            out[t] = r
+            utilidades_9m[t] = {"u1": k1["utilidad"], "u0": k0["utilidad"], "moneda": m1["moneda"]}
+        except Exception as e:
+            print("  %s: detalle CMF fallo (%s: %s)" % (t, type(e).__name__, e))
+    return out, {"periodo": "%s/%s" % (mm, aa), "comparado": "%s/%d" % (mm, aa - 1), "empresas": utilidades_9m}
+
+
+def _intereses(c, reportes):
+    """Suma 'Intereses pagados' en cualquier seccion del estado de flujo."""
+    import cmf_nube as cn
+    tot, hay = 0.0, False
+    for (rep, cuenta), v in c.items():
+        if rep in reportes and cuenta.startswith(cn._norm("Intereses pagados")):
+            tot += abs(v)
+            hay = True
+    return tot if hay else None
+
+
+# ---------------------------------------------------------------- USA
+def estados_usa(tickers):
+    import yfinance as yf
+    out = {}
+    for tk in tickers:
+        for intento in range(3):
+            try:
+                t = yf.Ticker(tk)
+                out[tk] = {
+                    "inc": _serie_df(t.income_stmt), "cf": _serie_df(t.cashflow), "bs": _serie_df(t.balance_sheet),
+                }
+                break
+            except Exception as e:
+                print("  %s intento %d: %s" % (tk, intento + 1, type(e).__name__))
+                time.sleep(10 * (intento + 1))
+    return out
+
+
+def _serie_df(df):
+    res = {}
+    if df is None or getattr(df, "empty", True):
+        return res
+    for fila in df.index:
+        d = {}
+        for col, v in df.loc[fila].items():
+            try:
+                fv = float(v)
+            except (TypeError, ValueError):
+                continue
+            if fv != fv:
+                continue
+            d[int(col.year if hasattr(col, "year") else str(col)[:4])] = fv
+        if d:
+            res[str(fila)] = dict(sorted(d.items()))
+    return res
+
+
+def _f(d, *claves):
+    for k in claves:
+        if k in d:
+            return d[k]
+    return {}
+
+
+def lente_usa(a, est):
+    crit = {}
+    inc, cf, bs = (est or {}).get("inc", {}), (est or {}).get("cf", {}), (est or {}).get("bs", {})
+    ni = _f(inc, "Net Income", "Net Income Common Stockholders")
+    ocf = _f(cf, "Operating Cash Flow")
+    capex = _f(cf, "Capital Expenditure")
+    fcf = _f(cf, "Free Cash Flow") or {y: ocf[y] + capex.get(y, 0.0) for y in ocf}
+    divs = _f(cf, "Cash Dividends Paid", "Common Stock Dividend Paid")
+    anos = sorted(set(ni) & set(fcf))
+    crit["caja"], serie = c_grafico_amigo(anos, [ni[y] for y in anos], [fcf[y] for y in anos],
+                                         ocf=[ocf.get(y) for y in anos] if all(y in ocf for y in anos) else None)
+
+    anos_d = [y for y in anos if abs(divs.get(y, 0.0)) > 0]
+    if anos_d:
+        crit["dividendo"] = c_dividendo(sum(abs(divs[y]) for y in anos_d), sum(fcf[y] for y in anos_d),
+                                        "%s a %s" % (anos_d[0], anos_d[-1]))
+    else:
+        crit["dividendo"] = _sd("Dividendo pagado con caja libre, no con deuda", "no paga dividendos", critico=True)
+
+    ya = sorted(set(ocf) & set(capex))
+    crit["capex"] = c_capex(sum(-capex[y] for y in ya), sum(ocf[y] for y in ya)) if ya else _sd(
+        "Negocio liviano: poco CAPEX", "sin CAPEX en los estados")
+
+    gw = _f(bs, "Goodwill")
+    dta = _f(bs, "Non Current Deferred Taxes Assets", "Deferred Tax Assets")
+    eq = _f(bs, "Stockholders Equity", "Common Stock Equity")
+    if eq:
+        y = max(eq)
+        crit["papel"] = c_papel(gw.get(y), dta.get(y), eq[y], "12/%s" % y) if (gw or dta) else _crit(
+            "Activos de papel bajo control", "ok", "sin plusval\u00eda ni impuestos diferidos relevantes informados (%s)" % y, 0.0,
+            critico=True)
+    else:
+        crit["papel"] = _sd("Activos de papel bajo control", "sin patrimonio en el balance", critico=True)
+
+    rec = _f(bs, "Accounts Receivable", "Receivables")
+    invt = _f(bs, "Inventory")
+    ven = _f(inc, "Total Revenue", "Operating Revenue")
+    ys = sorted(set(ven) & (set(rec) | set(invt)))
+    if len(ys) >= 2:
+        y0, y1 = ys[-2], ys[-1]
+        crit["capital_trabajo"] = c_capital_trabajo(rec.get(y0, 0) + invt.get(y0, 0), rec.get(y1, 0) + invt.get(y1, 0),
+                                                    ven[y0], ven[y1], "%s contra %s" % (y1, y0))
+    else:
+        crit["capital_trabajo"] = _sd("Cuentas por cobrar e inventario acompa\u00f1an a las ventas", "sin dos a\u00f1os comparables")
+
+    fund = a.get("fund") or {}
+    roe = fund.get("roe_pct")
+    nota = None
+    if fund.get("roe_distorsionado") or (_ok(roe) and roe > 60):
+        nota = "ROE inflado por recompras (patrimonio chico): el libro no refleja el negocio, como dice la Lente Buffett."
+    crit["retorno_compras"] = c_retorno_compras(roe, a.get("pb"), nota)
+
+    payout = (a.get("payout_pct") or 0.0) / 100.0
+    g, g_bruto = g_sostenible(roe, payout)
+    det_g = None
+    if g is not None:
+        det_g = "Crecimiento = ROE %s%% x (1 - payout %s%%) = %s%%, con tope %s%%: Casanegra recuerda que si NVIDIA duplicara utilidades cada a\u00f1o valdr\u00eda m\u00e1s que el resto del mundo." % (
+            _num(roe), _num(payout * 100, 0), _num(g_bruto), _num(G_TOPE, 0))
+    crit["retorno_esperado"] = c_retorno_esperado((a.get("dy") or {}).get("dy_pct") or 0.0, g, det_g)
+
+    sh = _f(bs, "Ordinary Shares Number", "Share Issued")
+    dil = None
+    if len(sh) >= 2:
+        y0, y1 = min(sh), max(sh)
+        dil = {"desde": y0, "hasta": y1, "variacion_pct": round((sh[y1] / sh[y0] - 1) * 100, 1)}
+    precio = a.get("precio_actual_usd")
+    ni_prom = _media(list(ni.values()))
+    n_acc = sh[max(sh)] if sh else None
+    per_norm = precio / (ni_prom / n_acc) if (precio and ni_prom and n_acc and ni_prom > 0) else None
+    capex_ult = None
+    if len(ya) >= 2:
+        capex_ult = {"ano": ya[-1], "capex": -capex[ya[-1]], "capex_ant": -capex[ya[-2]],
+                     "var_pct": _r((capex[ya[-1]] / capex[ya[-2]] - 1) * 100) if capex[ya[-2]] else None,
+                     "sobre_ocf_pct": _r(-capex[ya[-1]] / ocf[ya[-1]] * 100) if ocf.get(ya[-1]) else None}
+    return {
+        "veredicto": veredicto(crit),
+        "criterios": crit,
+        "datos": {"roe_pct": roe, "pb": a.get("pb"), "payout_pct": a.get("payout_pct"), "g_pct": _r(g),
+                  "per_1_ano": a.get("per"), "per_normalizado": _r(per_norm), "dilucion": dil, "capex_ultimo": capex_ult},
+        "grafico_amigo": [{"ano": s["ano"], "u": _r(s["utilidad_acum"] / 1e9, 2), "f": _r(s["fcf_acum"] / 1e9, 2)}
+                          for s in (serie or [])],
+        "grafico_unidad": "miles de millones de USD, acumulado",
+        "tipo": None,
+        "fuente": "10-K anuales v\u00eda Yahoo Finance (%s)" % ("%s-%s" % (anos[0], anos[-1]) if anos else "s/d"),
+    }
+
+
+# ---------------------------------------------------------------- mercado
+def yahoo_mercado():
+    import yfinance as yf
+    out = {}
+    candidatos = (("ipsa", ("^IPSA", "^SPIPSA", "SPIPSA.SN", "^IPSA.SN"), "IPSA"),
+                  ("ipsa", ("ECH",), "iShares MSCI Chile (ECH, en USD)"),
+                  ("cobre", ("HG=F",), "Cobre (USD/lb)"),
+                  ("dolar", ("CLP=X", "USDCLP=X"), "D\u00f3lar en pesos"))
+    for clave, tks, nombre in candidatos:
+        if clave in out:
+            continue
+        try:
+            h = None
+            for tk in tks:
+                try:
+                    h = yf.Ticker(tk).history(period="2y")["Close"].dropna()
+                except Exception:
+                    h = None
+                if h is not None and len(h) > 200:
+                    break
+                h = None
+            if h is None:
+                continue
+            ult = float(h.iloc[-1])
+            fecha = h.index[-1]
+            hace = h[h.index <= fecha - __import__("pandas").Timedelta(days=365)]
+            ini = h[h.index.year == fecha.year]
+            out[clave] = {
+                "nombre": nombre, "valor": round(ult, 2), "fecha": str(fecha.date()),
+                "var_12m_pct": _r((ult / float(hace.iloc[-1]) - 1) * 100) if not hace.empty else None,
+                "var_ano_pct": _r((ult / float(ini.iloc[0]) - 1) * 100) if not ini.empty else None,
+            }
+        except Exception as e:
+            print("  Yahoo %s: %s" % (clave, type(e).__name__))
+    return out
+
+
+def termometro_chile(acciones, utilidades_9m, tc):
+    """Las empresas de la lista de Jared: utilidades contra precio."""
+    res = {"empresas": len(acciones)}
+    # precio 12 meses, ponderado por capitalizacion
+    pesos = var = 0.0
+    for a in acciones:
+        s = a.get("serie_precio") or []
+        n, p = a.get("n_acciones"), a.get("precio_actual_clp")
+        if len(s) >= 13 and n and p and s[-13].get("p"):
+            cap = n * p
+            var += cap * (p / s[-13]["p"] - 1)
+            pesos += cap
+    if pesos:
+        res["precio_12m_pct"] = _r(var / pesos * 100)
+    # utilidades: ultimo cierre anual contra el anterior (CMF, miles CLP normalizado)
+    u1 = u0 = 0.0
+    n_ok = 0
+    ano = None
+    crec = []
+    for a in acciones:
+        f = {r["ano"]: r for r in (a.get("flujos_5y") or []) if r.get("ano")}
+        if not f:
+            continue
+        y = max(f)
+        if _ok(f[y].get("utilidad")) and (y - 1) in f and _ok(f[y - 1].get("utilidad")):
+            u1 += f[y]["utilidad"]
+            u0 += f[y - 1]["utilidad"]
+            n_ok += 1
+            ano = y
+            if f[y - 1]["utilidad"] > 0:
+                crec.append(f[y]["utilidad"] / f[y - 1]["utilidad"] - 1)
+    if u0 > 0:
+        crec.sort()
+        med = crec[len(crec) // 2] if len(crec) % 2 else (crec[len(crec) // 2 - 1] + crec[len(crec) // 2]) / 2 if crec else None
+        res["utilidad_anual"] = {"ano": ano, "var_pct": _r((u1 / u0 - 1) * 100), "empresas": n_ok,
+                                 "mediana_pct": _r(med * 100) if med is not None else None,
+                                 "crecieron": sum(1 for x in crec if x > 0), "de": len(crec)}
+    # utilidades a la fecha del ultimo trimestre (CMF), en CLP con un mismo dolar
+    if utilidades_9m and utilidades_9m.get("empresas"):
+        x1 = x0 = 0.0
+        k = 0
+        cr = []
+        for t, u in utilidades_9m["empresas"].items():
+            if _ok(u.get("u1")) and _ok(u.get("u0")):
+                f = tc if u.get("moneda") == "USD" else 1.0
+                x1 += u["u1"] * f
+                x0 += u["u0"] * f
+                k += 1
+                if u["u0"] > 0:
+                    cr.append(u["u1"] / u["u0"] - 1)
+        if x0 > 0 and k:
+            cr.sort()
+            med = (cr[len(cr) // 2] if len(cr) % 2 else (cr[len(cr) // 2 - 1] + cr[len(cr) // 2]) / 2) if cr else None
+            res["utilidad_trimestre"] = {"periodo": utilidades_9m["periodo"], "comparado": utilidades_9m["comparado"],
+                                         "var_pct": _r((x1 / x0 - 1) * 100), "empresas": k,
+                                         "mediana_pct": _r(med * 100) if med is not None else None,
+                                         "crecieron": sum(1 for x in cr if x > 0), "de": len(cr)}
+    # agregados de valorizacion
+    cap = pat = ut = ut_prom = 0.0
+    for a in acciones:
+        f = sorted([r for r in (a.get("flujos_5y") or []) if r.get("ano")], key=lambda r: r["ano"])
+        n, p = a.get("n_acciones"), a.get("precio_actual_clp")
+        if not f or not n or not p or not _ok(f[-1].get("patrimonio")) or not _ok(f[-1].get("utilidad")):
+            continue
+        us = [r["utilidad"] for r in f if _ok(r.get("utilidad"))]
+        cap += n * p
+        pat += f[-1]["patrimonio"] * 1000.0
+        ut += f[-1]["utilidad"] * 1000.0
+        ut_prom += sum(us) / len(us) * 1000.0
+    if pat > 0:
+        res["bolsa_libro"] = _r(cap / pat, 2)
+        res["roe_pct"] = _r(ut / pat * 100)
+    if ut_prom > 0:
+        res["per_normalizado"] = _r(cap / ut_prom)
+    # lectura
+    base = res.get("utilidad_trimestre") or res.get("utilidad_anual") or {}
+    u = base.get("mediana_pct") if base.get("mediana_pct") is not None else base.get("var_pct")
+    pr = res.get("precio_12m_pct")
+    if _ok(u) and _ok(pr):
+        brecha = u - pr
+        res["brecha_pp"] = _r(brecha)
+        res["brecha_base"] = "mediana de las utilidades contra precio ponderado de 12 meses"
+        if brecha >= 10:
+            res["lectura"] = "Las empresas ganan m\u00e1s y el precio no las sigui\u00f3: como dice Casanegra, hicieron la pega y el mercado se tom\u00f3 una pausa."
+        elif brecha <= -10:
+            res["lectura"] = "El precio subi\u00f3 m\u00e1s que las utilidades: el mercado se adelant\u00f3 a los resultados."
+        else:
+            res["lectura"] = "Precio y utilidades se mueven parecido."
+    return res
+
+
+def megacaps(est_usa):
+    """CAPEX agregado de las acciones USA de la lista (la duda de Casanegra con la IA)."""
+    c1 = c0 = o1 = 0.0
+    k = 0
+    ano = None
+    for tk, est in (est_usa or {}).items():
+        cf = est.get("cf", {})
+        capex, ocf = _f(cf, "Capital Expenditure"), _f(cf, "Operating Cash Flow")
+        ys = sorted(set(capex) & set(ocf))
+        if len(ys) < 2:
+            continue
+        c1 += -capex[ys[-1]]
+        c0 += -capex[ys[-2]]
+        o1 += ocf[ys[-1]]
+        k += 1
+        ano = ys[-1]
+    if not k or c0 <= 0 or o1 <= 0:
+        return None
+    return {"empresas": k, "ano": ano, "capex_musd": round(c1 / 1e6), "capex_var_pct": _r((c1 / c0 - 1) * 100),
+            "capex_sobre_flujo_op_pct": _r(c1 / o1 * 100)}
+
+
+# ---------------------------------------------------------------- principal
+def _leer(nombre, defecto=None):
+    p = REPO / nombre
+    if not p.exists():
+        return defecto
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except Exception:
+        return defecto
+
+
+def main():
+    sin_red = "--sin-red" in sys.argv
+    chile = (_leer("acciones_chilenas.json") or {}).get("acciones") or []
+    usa = (_leer("acciones_usa_data.json") or {}).get("acciones") or []
+    anterior = _leer("casanegra.json") or {}
+
+    cmf, u9m = {}, None
+    est_usa, merc = {}, {}
+    if not sin_red:
+        try:
+            cmf, u9m = cmf_detalle([a["ticker"] for a in chile])
+        except Exception as e:
+            print("CMF detalle fallo: %s %s" % (type(e).__name__, e))
+        try:
+            est_usa = estados_usa([a["ticker"] for a in usa])
+        except Exception as e:
+            print("Yahoo USA fallo: %s" % type(e).__name__)
+        try:
+            merc = yahoo_mercado()
+        except Exception as e:
+            print("Yahoo mercado fallo: %s" % type(e).__name__)
+    # sin dato nuevo, conserva lo anterior (no borra lo que ya se habia medido)
+    ant_cl = {k: v for k, v in ((anterior.get("chile") or {}).items())}
+    ant_us = {k: v for k, v in ((anterior.get("usa") or {}).items())}
+
+    import buffett
+    res_cl = {}
+    for a in chile:
+        t = a["ticker"]
+        extra = cmf.get(t) or (ant_cl.get(t) or {}).get("_cmf")
+        try:
+            l = lente_chile(a, extra)
+            l["_cmf"] = extra
+            if not a.get("buffett"):
+                # la publicacion del PC no trae el bloque Buffett: se recalcula aqui
+                l["buffett_respaldo"] = buffett.lente_chile(a)
+            res_cl[t] = l
+        except Exception as e:
+            print("  %s: lente fallo (%s: %s)" % (t, type(e).__name__, e))
+            if t in ant_cl:
+                res_cl[t] = ant_cl[t]
+
+    res_us = {}
+    for a in usa:
+        t = a["ticker"]
+        if t in est_usa:
+            try:
+                res_us[t] = lente_usa(a, est_usa[t])
+                continue
+            except Exception as e:
+                print("  %s: lente USA fallo (%s: %s)" % (t, type(e).__name__, e))
+        if t in ant_us:
+            res_us[t] = ant_us[t]
+
+    tc = (merc.get("dolar") or {}).get("valor") or ((anterior.get("mercado") or {}).get("dolar") or {}).get("valor") or 945.0
+    term = termometro_chile(chile, u9m, tc)
+    ant_m = anterior.get("mercado") or {}
+    if not term.get("utilidad_trimestre") and (ant_m.get("termometro") or {}).get("utilidad_trimestre"):
+        term["utilidad_trimestre"] = ant_m["termometro"]["utilidad_trimestre"]
+    mega = megacaps(est_usa) or ant_m.get("megacaps_usa")
+    mercado = {
+        "termometro": term,
+        "ipsa": merc.get("ipsa") or ant_m.get("ipsa"),
+        "cobre": merc.get("cobre") or ant_m.get("cobre"),
+        "dolar": merc.get("dolar") or ant_m.get("dolar"),
+        "megacaps_usa": mega,
+    }
+
+    salida = {
+        "actualizado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "version": 1,
+        "parametros": {"r_exigido_pct": R_EXIGIDO, "g_tope_pct": G_TOPE,
+                       "umbrales": {"caja": [CAJA_OK, CAJA_MID], "dividendo": [DIV_OK, DIV_MID],
+                                    "capex_pct": [CAPEX_OK, CAPEX_MID], "papel_pct": [PAPEL_OK, PAPEL_MID],
+                                    "capital_trabajo_pp": [CT_OK, CT_MID], "retorno_compras_pct": [RC_OK, RC_MID],
+                                    "retorno_esperado_pct": [RE_OK, RE_MID]}},
+        "chile": res_cl,
+        "usa": res_us,
+        "mercado": mercado,
+        "lectura_casanegra": LECTURA,
+        "fuentes": FUENTES,
+    }
+    tmp = SALIDA.with_suffix(".tmp")
+    tmp.write_text(json.dumps(salida, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
+    os.replace(tmp, SALIDA)
+    print("casanegra.json: %d Chile, %d USA" % (len(res_cl), len(res_us)))
+    for t, l in res_cl.items():
+        print("  %-11s %-15s %s" % (t, l["veredicto"], " ".join("%s=%s" % (k, c["estado"]) for k, c in l["criterios"].items())))
+    for t, l in res_us.items():
+        print("  %-11s %-15s %s" % (t, l["veredicto"], " ".join("%s=%s" % (k, c["estado"]) for k, c in l["criterios"].items())))
+    print(json.dumps(mercado, ensure_ascii=False)[:1500])
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write("## Lente Casanegra\n\n| Acci\u00f3n | Veredicto |\n|---|---|\n")
+            for t, l in list(res_cl.items()) + list(res_us.items()):
+                f.write("| %s | %s |\n" % (t, l["veredicto"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
