@@ -3662,7 +3662,7 @@ function casaFilas(mercado){
   const orden = {"Pasa el filtro":0,"Con reparos":1,"Descartada":2,"Sin datos":3};
   const filas = lista.map(a=>({a, l:casaDe(mercado,a.ticker)})).filter(x=>x.l)
     .sort((x,y)=>(orden[x.l.veredicto]??4)-(orden[y.l.veredicto]??4) || ((y.l.criterios.retorno_esperado||{}).valor||0)-((x.l.criterios.retorno_esperado||{}).valor||0));
-  if(!filas.length) return `<div class="hint">Sin datos de la lente para esta lista.</div>`;
+  if(!filas.length) return `<div class="hint">${(!lista.length && VS.status[mercado]!=="error") ? "Cargando la lista\u2026" : "Sin datos de la lente para esta lista."}</div>`;
   const ic = c => c ? `<span title="${esc(c.titulo+': '+c.detalle)}">${CASA_IC[c.estado]||"\u00b7"}</span>` : "\u00b7";
   return `<div style="overflow-x:auto"><table class="lv-t casa-t">
     <thead><tr><th>Acci\u00f3n</th><th>Veredicto</th><th title="Caja vs utilidad">Caja</th><th title="Dividendo con caja libre">Div.</th><th title="Activos de papel">Papel</th><th title="CAPEX">CAPEX</th><th title="Capital de trabajo">C. trab.</th><th>Retorno que compras</th><th>Retorno esperado</th><th>PER 5a</th></tr></thead>
