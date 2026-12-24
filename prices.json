@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-23T23:37:57.861587+00:00",
-  "updated_at_local": "2026-12-23T20:37:57.861604",
+  "updated_at_utc": "2026-12-24T03:25:10.352976+00:00",
+  "updated_at_local": "2026-12-24T03:25:10.352983",
   "tickers_solicitados": [
     "CFISPETF",
     "CFINASDAQ",
@@ -16,21 +16,21 @@
       "moneda": "CLP",
       "variacion_pct": null,
       "monto_transado": null,
-      "fecha_dato": "2026-12-23T20:34:44.664424",
-      "fuente": "bcs_api",
+      "fecha_dato": "2026-12-23T16:00:00",
+      "fuente": "yahoo_sn",
       "error": null,
       "stale": false
     },
     "CFINASDAQ": {
       "ticker": "CFINASDAQ",
-      "precio_cierre": 2244,
-      "precio_actual": 2244,
+      "precio_cierre": 2244.0,
+      "precio_actual": 2244.0,
       "razon_social": "FI ETF SINGULAR NASDAQ 100",
       "moneda": "CLP",
       "variacion_pct": null,
       "monto_transado": null,
-      "fecha_dato": "2026-12-23T20:36:21.401808",
-      "fuente": "bcs_api",
+      "fecha_dato": "2026-12-23T16:00:00",
+      "fuente": "yahoo_sn",
       "error": null,
       "stale": false
     },
@@ -42,8 +42,8 @@
       "moneda": "CLP",
       "variacion_pct": null,
       "monto_transado": null,
-      "fecha_dato": "2026-12-23T20:37:57.861303",
-      "fuente": "bcs_api",
+      "fecha_dato": "2026-12-23T16:00:00",
+      "fuente": "yahoo_sn",
       "error": null,
       "stale": false
     }
