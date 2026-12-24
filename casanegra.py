@@ -616,6 +616,190 @@ def ajustar_flujos(a, ajuste):
         cal["fcf_anos"] = n
     return a2, cambio
 
+
+# ---------------------------------------------------------------- lectura de hoy
+def _n(v, d=1):
+    """Numero con coma decimal."""
+    if v is None:
+        return "s/d"
+    t = ("%." + str(d) + "f") % v
+    return t.replace(".", ",")
+
+
+def _s(v, d=0):
+    return ("+" if v is not None and v >= 0 else "") + _n(v, d)
+
+
+def lectura_hoy(res_cl, res_us, mercado):
+    """Conclusiones de hoy aplicando los patrones de Casanegra a los datos de esta
+    corrida. Es la lectura de Value Signal con su metodo, no frases de el."""
+    t = mercado.get("termometro") or {}
+    puntos = []
+
+    def punto(tema, tono, conclusion, datos, metodo):
+        puntos.append({"tema": tema, "tono": tono, "conclusion": conclusion, "datos": datos, "metodo": metodo})
+
+    def val(l, k):
+        return ((l.get("criterios") or {}).get(k) or {}).get("valor")
+
+    # 1. las empresas hacen la pega?
+    ut = t.get("utilidad_trimestre") or t.get("utilidad_anual") or {}
+    p12 = t.get("precio_12m_pct")
+    m = ut.get("mediana_pct")
+    if m is not None and p12 is not None:
+        br = m - p12
+        per = ut.get("periodo") or ut.get("ano")
+        cmp_ = ut.get("comparado") or ((ut.get("ano") or 0) - 1)
+        datos = ("Utilidades %s contra %s: mediana %s%%, %s de %s empresas crecieron. Precio en 12 meses: %s%%." % (
+            per, cmp_, _s(m), ut.get("crecieron"), ut.get("de"), _s(p12)))
+        if br >= 5:
+            punto("Empresas contra precio", "pos",
+                  "Las empresas ganan m\u00e1s r\u00e1pido de lo que sube su precio: el mercado todav\u00eda no paga el avance.",
+                  datos, "La utilidad, no el precio, debe explicar la subida.")
+        elif br <= -5:
+            punto("Empresas contra precio", "neg",
+                  "El precio sube m\u00e1s r\u00e1pido que las utilidades: parte de la subida es expectativa, no resultados.",
+                  datos, "La utilidad, no el precio, debe explicar la subida.")
+        else:
+            punto("Empresas contra precio", "neu",
+                  "Precio y utilidades avanzan juntos: el mercado paga lo que las empresas ganan, sin descuento ni euforia.",
+                  datos, "La utilidad, no el precio, debe explicar la subida.")
+
+    # 2. valorizacion: retorno que compras
+    roe, pb, pn = t.get("roe_pct"), t.get("bolsa_libro"), t.get("per_normalizado")
+    tasa = (mercado.get("tasa_usa") or {}).get("valor")
+    if roe and pb:
+        rc = roe / pb
+        ey = 100.0 / pn if pn else None
+        extra = (" Eso es %s puntos sobre el bono del Tesoro a 10 a\u00f1os (%s%%)." % (_n(rc - tasa), _n(tasa, 2))) if tasa else ""
+        datos = "Bolsa/libro %sx, ROE %s%%, PER con utilidad promedio de 5 a\u00f1os %s (rinde %s%% sobre el precio).%s" % (
+            _n(pb, 2), _n(roe), _n(pn), _n(ey), extra)
+        if rc >= 10:
+            punto("Valorizaci\u00f3n Chile", "pos",
+                  "Comprar tu lista chilena hoy rinde cerca de %s%% al a\u00f1o sobre lo que pagas: precio razonable tirando a barato." % _n(rc),
+                  datos, "ROE dividido por bolsa/libro es el retorno que realmente compras; el PER se mide con 5 a\u00f1os, nunca con uno.")
+        elif rc >= 7:
+            punto("Valorizaci\u00f3n Chile", "neu",
+                  "Comprar tu lista chilena hoy rinde cerca de %s%% al a\u00f1o sobre lo que pagas: precio justo, sin gran margen." % _n(rc),
+                  datos, "ROE dividido por bolsa/libro es el retorno que realmente compras; el PER se mide con 5 a\u00f1os, nunca con uno.")
+        else:
+            punto("Valorizaci\u00f3n Chile", "neg",
+                  "Comprar tu lista chilena hoy rinde solo %s%% al a\u00f1o sobre lo que pagas: el precio ya se adelant\u00f3." % _n(rc),
+                  datos, "ROE dividido por bolsa/libro es el retorno que realmente compras; el PER se mide con 5 a\u00f1os, nunca con uno.")
+
+    # 3. retorno esperado accion por accion y mejores candidatas
+    re_cl = {k: val(l, "retorno_esperado") for k, l in res_cl.items() if val(l, "retorno_esperado") is not None}
+    if re_cl:
+        n10 = sum(1 for v in re_cl.values() if v >= R_EXIGIDO)
+        med = sorted(re_cl.values())[len(re_cl) // 2]
+        top = sorted([(k, re_cl[k]) for k, l in res_cl.items() if l.get("veredicto") == "Pasa el filtro" and k in re_cl],
+                     key=lambda x: -x[1])[:3]
+        datos = "Mediana %s%%." % _n(med) + (
+            " Las que pasan el filtro y m\u00e1s ofrecen: %s." % ", ".join("%s (%s%%)" % (k, _n(v)) for k, v in top) if top else "")
+        punto("D\u00f3nde est\u00e1 el valor", "pos" if n10 * 2 >= len(re_cl) else "neu",
+              "%s de %s acciones de tu lista chilena ofrecen %s%% o m\u00e1s al a\u00f1o entre dividendo y crecimiento." % (
+                  n10, len(re_cl), _n(R_EXIGIDO, 0)),
+              datos, "Retorno esperado = dividendo de hoy + crecimiento que la empresa financia con lo que retiene.")
+
+    # 4. calidad de las utilidades
+    desc = sorted(k for k, l in res_cl.items() if l.get("veredicto") == "Descartada")
+    cajas = sorted(v for v in (val(l, "caja") for l in res_cl.values()) if v is not None)
+    datos = ("Caja libre tras intereses contra utilidad de 5 a\u00f1os: mediana %sx." % _n(cajas[len(cajas) // 2], 2)) if cajas else ""
+    MOTIVO = {"caja": "la caja no acompa\u00f1a a la utilidad", "dividendo": "paga m\u00e1s dividendos que su caja libre",
+              "papel": "demasiados activos de papel"}
+    if desc:
+        det = []
+        for k in desc:
+            cr = res_cl[k].get("criterios") or {}
+            mot = [MOTIVO[x] for x in ("caja", "dividendo", "papel") if (cr.get(x) or {}).get("estado") == "falla" and (cr.get(x) or {}).get("critico")]
+            det.append("%s (%s)" % (k, " y ".join(mot) if mot else "falla cr\u00edtica"))
+        punto("Calidad de las utilidades", "neg",
+              "%s de tu lista chilena no pasa%s la prueba de caja: su utilidad contable vale menos de lo que parece." % (
+                  "Una empresa" if len(desc) == 1 else "%d empresas" % len(desc), "" if len(desc) == 1 else "n"),
+              "; ".join(det) + ". " + datos,
+              "Gr\u00e1fico amigo: la caja debe acompa\u00f1ar a la utilidad, y el dividendo salir de esa caja y no de deuda.")
+    elif cajas:
+        punto("Calidad de las utilidades", "pos", "Todas tus acciones chilenas convierten su utilidad en caja.",
+              datos, "Gr\u00e1fico amigo: la caja debe acompa\u00f1ar a la utilidad.")
+
+    # 5. tasas: acciones contra bono
+    re_us = [val(l, "retorno_esperado") for l in res_us.values() if val(l, "retorno_esperado") is not None]
+    if tasa:
+        med_cl = sorted(re_cl.values())[len(re_cl) // 2] if re_cl else None
+        med_us = sorted(re_us)[len(re_us) // 2] if re_us else None
+        ch = (mercado.get("tasa_usa") or {}).get("var_12m_pp")
+        datos = "Bono del Tesoro a 10 a\u00f1os: %s%% (%s puntos en 12 meses). Retorno esperado mediano: Chile %s%%, EE. UU. %s%%." % (
+            _n(tasa, 2), _s(ch, 2) if ch is not None else "s/d", _n(med_cl), _n(med_us))
+        if med_us is not None and med_us - tasa < 3:
+            concl = ("Tus acciones de EE. UU. ofrecen apenas %s puntos m\u00e1s que un bono sin riesgo: no compensan el riesgo de la acci\u00f3n. "
+                     "Tu lista chilena ofrece %s puntos m\u00e1s." % (_n(med_us - tasa), _n((med_cl or 0) - tasa)))
+            tono = "neg"
+        else:
+            concl = "Las acciones pagan una prima razonable sobre el bono: Chile %s puntos y EE. UU. %s puntos." % (
+                _n((med_cl or 0) - tasa), _n((med_us or 0) - tasa))
+            tono = "neu"
+        punto("Tasas", tono, concl, datos, "Comparar el retorno esperado de la acci\u00f3n con lo que paga una alternativa sin riesgo.")
+
+    # 6. IA y CAPEX
+    mg = mercado.get("megacaps_usa") or {}
+    if mg.get("capex_var_pct") is not None:
+        med_us = sorted(re_us)[len(re_us) // 2] if re_us else None
+        tono = "neg" if mg["capex_var_pct"] > 20 else "neu"
+        punto("Inteligencia artificial", tono,
+              "Las %s grandes de EE. UU. que sigues gastan %s%% de su flujo operacional en inversi\u00f3n, %s%% %s que el a\u00f1o anterior: esa caja no vuelve al accionista." % (
+                  mg.get("empresas"), _n(mg.get("capex_sobre_flujo_op_pct"), 0), _n(abs(mg["capex_var_pct"]), 0),
+                  "m\u00e1s" if mg["capex_var_pct"] >= 0 else "menos"),
+              "Retorno esperado mediano al precio de hoy: %s%%, %s el %s%% exigido." % (
+                  _n(med_us), "bajo" if (med_us or 0) < R_EXIGIDO else "sobre", _n(R_EXIGIDO, 0)),
+              "Cuando todos invierten a la vez para no quedarse atr\u00e1s, el retorno de ese capital tiende a bajar.")
+
+    # 7. dolar
+    d, ech = mercado.get("dolar") or {}, mercado.get("ipsa") or {}
+    if d.get("var_12m_pct") is not None:
+        dv = d["var_12m_pct"]
+        datos = "D\u00f3lar %s pesos (%s%% en 12 meses). %s: %s%%. Tu lista en pesos: %s%%." % (
+            _n(d.get("valor"), 0), _s(dv), ech.get("nombre", "Chile en d\u00f3lares"), _s(ech.get("var_12m_pct")), _s(p12))
+        if dv >= 5:
+            punto("Peso y d\u00f3lar", "neu",
+                  "El peso se debilit\u00f3 %s%% en un a\u00f1o: lo que ganaste en tus inversiones en d\u00f3lares vino en parte del tipo de cambio, no de las empresas." % _n(dv, 0),
+                  datos, "Separar lo que gana la empresa de lo que mueve la moneda.")
+        elif dv <= -5:
+            punto("Peso y d\u00f3lar", "neu",
+                  "El peso se fortaleci\u00f3 %s%% en un a\u00f1o: tus inversiones en d\u00f3lares valen menos en pesos aunque las empresas no hayan cambiado." % _n(-dv, 0),
+                  datos, "Separar lo que gana la empresa de lo que mueve la moneda.")
+        else:
+            punto("Peso y d\u00f3lar", "neu", "El tipo de cambio est\u00e1 estable: no explica la rentabilidad de este a\u00f1o.",
+                  datos, "Separar lo que gana la empresa de lo que mueve la moneda.")
+
+    # 8. cobre
+    c = mercado.get("cobre") or {}
+    if c.get("var_12m_pct") is not None:
+        cv = c["var_12m_pct"]
+        datos = "Cobre %s USD/lb (%s%% en 12 meses)." % (_n(c.get("valor"), 2), _s(cv))
+        met = "No pagar por un precio de materia prima que la empresa no controla: los c\u00edclicos se compran en el fondo, no en el auge."
+        if cv >= 15:
+            punto("Cobre", "neu", "El cobre subi\u00f3 fuerte: ayuda a la econom\u00eda chilena, pero no conviene proyectar ese precio en las utilidades.", datos, met)
+        elif cv <= -15:
+            punto("Cobre", "neg", "El cobre cay\u00f3 fuerte: presiona a la econom\u00eda chilena y a las empresas ligadas a miner\u00eda.", datos, met)
+        else:
+            punto("Cobre", "neu", "El cobre est\u00e1 plano en el a\u00f1o: no empuja ni frena a las empresas chilenas.", datos, met)
+
+    # titular
+    partes = []
+    if roe and pb:
+        rc = roe / pb
+        partes.append("En Chile, tu lista se compra a cerca de %s%% de retorno anual%s" % (
+            _n(rc), " con utilidades que acompa\u00f1an al precio" if (m is not None and p12 is not None and abs(m - p12) < 5) else ""))
+    if re_us:
+        mu = sorted(re_us)[len(re_us) // 2]
+        partes.append("en EE. UU. tus acciones ofrecen %s%% esperado, %s" % (
+            _n(mu), "caras para el m\u00e9todo" if mu < R_EXIGIDO else "en precio razonable"))
+    titular = (("; ".join(partes)) + ".") if partes else ""
+    if titular:
+        titular = titular[0].upper() + titular[1:]
+    return {"titular": titular, "puntos": puntos,
+            "nota": "Lectura de Value Signal con el m\u00e9todo de Tom\u00e1s Casanegra aplicado a los datos de esta corrida. No son palabras suyas."}
+
 # ---------------------------------------------------------------- USA
 def estados_usa(tickers):
     import yfinance as yf
@@ -752,9 +936,11 @@ def yahoo_mercado():
     import yfinance as yf
     out = {}
     candidatos = (("ipsa", ("^IPSA", "^SPIPSA", "SPIPSA.SN", "^IPSA.SN"), "IPSA"),
-                  ("ipsa", ("ECH",), "iShares MSCI Chile (ECH, en USD)"),
+                  ("ipsa", ("ECH",), "ETF de Chile en d\u00f3lares (ECH)"),
                   ("cobre", ("HG=F",), "Cobre (USD/lb)"),
-                  ("dolar", ("CLP=X", "USDCLP=X"), "D\u00f3lar en pesos"))
+                  ("dolar", ("CLP=X", "USDCLP=X"), "D\u00f3lar en pesos"),
+                  ("tasa_usa", ("^TNX",), "Bono del Tesoro de EE. UU. a 10 a\u00f1os (%)"),
+                  ("sp500", ("^GSPC",), "S&P 500"))
     for clave, tks, nombre in candidatos:
         if clave in out:
             continue
@@ -774,6 +960,12 @@ def yahoo_mercado():
             fecha = h.index[-1]
             hace = h[h.index <= fecha - __import__("pandas").Timedelta(days=365)]
             ini = h[h.index.year == fecha.year]
+            if clave == "tasa_usa":
+                out[clave] = {
+                    "nombre": nombre, "valor": round(ult, 2), "fecha": str(fecha.date()),
+                    "var_12m_pp": _r(ult - float(hace.iloc[-1]), 2) if not hace.empty else None,
+                }
+                continue
             out[clave] = {
                 "nombre": nombre, "valor": round(ult, 2), "fecha": str(fecha.date()),
                 "var_12m_pct": _r((ult / float(hace.iloc[-1]) - 1) * 100) if not hace.empty else None,
@@ -1016,6 +1208,8 @@ def main():
         "cobre": merc.get("cobre") or ant_m.get("cobre"),
         "dolar": merc.get("dolar") or ant_m.get("dolar"),
         "megacaps_usa": mega,
+        "tasa_usa": merc.get("tasa_usa") or ant_m.get("tasa_usa"),
+        "sp500": merc.get("sp500") or ant_m.get("sp500"),
     }
 
     salida = {
@@ -1029,8 +1223,7 @@ def main():
         "chile": res_cl,
         "usa": res_us,
         "mercado": mercado,
-        "lectura_casanegra": LECTURA,
-        "fuentes": FUENTES,
+        "lectura_hoy": lectura_hoy(res_cl, res_us, mercado),
     }
     tmp = SALIDA.with_suffix(".tmp")
     tmp.write_text(json.dumps(salida, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")

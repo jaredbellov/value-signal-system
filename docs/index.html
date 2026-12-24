@@ -3678,14 +3678,16 @@ function casaMercado(){
     const x = m[key]; if(!x) continue;
     ext += box(esc(x.nombre||lab), (key==="ipsa" && x.valor>1000)?Math.round(x.valor).toLocaleString("es-CL"):fmt.num(x.valor,2), `12 meses ${fmt.signpct(x.var_12m_pct,0)} \u00b7 en el a\u00f1o ${fmt.signpct(x.var_ano_pct,0)} \u00b7 ${esc(x.fecha||"")}`);
   }
+  const tu = m.tasa_usa;
+  if(tu) ext += box(esc(tu.nombre||"Tasa EE. UU. 10 a\u00f1os"), fmt.num(tu.valor,2)+"%", `${tu.var_12m_pp!=null?`${tu.var_12m_pp>=0?"+":""}${fmt.num(tu.var_12m_pp,2)} puntos en 12 meses \u00b7 `:""}${esc(tu.fecha||"")}`);
   const mg = m.megacaps_usa;
   if(mg) ext += box(`CAPEX acciones USA ${mg.ano}`, fmt.signpct(mg.capex_var_pct,0), `${mg.empresas} empresas \u00b7 ${fmt.pct(mg.capex_sobre_flujo_op_pct,0)} del flujo operacional`);
   return `<div class="panel" style="margin-bottom:16px">
-    <h3>\ud83c\udde8\ud83c\uddf1 Tu lista chilena: \u00bfhacen la pega las empresas?</h3>
+    <h3>\ud83d\udcca Datos de respaldo: tu lista chilena</h3>
     <div class="align" style="margin-top:8px"><div class="mx">${k||'<div class="hint">Sin datos.</div>'}</div>
     ${t.lectura?`<div class="desc">${esc(t.lectura)}${t.brecha_pp!=null?` <span class="dim">(utilidades ${t.brecha_pp>=0?"+":""}${fmt.num(t.brecha_pp,0)} puntos contra el precio; ${esc(t.brecha_base||"")})</span>`:""}</div>`:""}</div>
     ${ext?`<h4 style="margin:14px 0 6px">Mercado</h4><div class="align"><div class="mx">${ext}</div>
-      <div class="desc">Casanegra recuerda que la bolsa se adelanta y despu\u00e9s corrige; y que en la IA el que pone el CAPEX suele pasarlo mal. Mira si las utilidades acompa\u00f1an.</div></div>`:""}
+</div>`:""}
     <div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">Son las ${t.empresas||"\u2014"} acciones de tu lista chilena, no el IPSA completo. Utilidades de la CMF; precios de cierre. Mercado: Yahoo Finance.</div>
   </div>`;
 }
@@ -3707,22 +3709,35 @@ function casaFilas(mercado){
         <td>${(C.retorno_esperado||{}).valor!=null?fmt.pct(C.retorno_esperado.valor):"\u2014"}</td>
         <td>${fmt.num(d.per_normalizado,1)}</td></tr>`;}).join("")}</tbody></table></div>`;
 }
+function casaLectura(){
+  const L=(VS.casa||{}).lectura_hoy; if(!L||!(L.puntos||[]).length) return "";
+  const IC={pos:"\ud83d\udfe2",neg:"\ud83d\udd34",neu:"\u26aa"};
+  const COL={pos:"var(--z-opp)",neg:"var(--z-caro)",neu:"var(--tx)"};
+  return `<div class="panel" style="margin-bottom:16px">
+    <h3>\ud83e\udded Lectura de hoy</h3>
+    ${L.titular?`<div style="font-size:17px;line-height:1.5;margin:8px 0 14px;font-weight:600">${esc(L.titular)}</div>`:""}
+    ${L.puntos.map(x=>`<div style="padding:10px 0;border-top:1px solid var(--line,rgba(255,255,255,.08))">
+      <div style="font-size:11.5px;letter-spacing:.06em;text-transform:uppercase" class="dim">${IC[x.tono]||""} ${esc(x.tema)}</div>
+      <div style="margin-top:4px;line-height:1.5;color:${COL[x.tono]||'var(--tx)'};font-weight:600">${esc(x.conclusion)}</div>
+      ${x.datos?`<div style="margin-top:3px;line-height:1.5;font-size:13px">${esc(x.datos)}</div>`:""}
+      ${x.metodo?`<div class="dim" style="margin-top:3px;font-size:12px;line-height:1.45">Qu\u00e9 mira el m\u00e9todo: ${esc(x.metodo)}</div>`:""}
+    </div>`).join("")}
+    <div class="hint" style="margin-top:8px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">${esc(L.nota||"")} Se recalcula cada d\u00eda con la CMF y Yahoo Finance.</div>
+  </div>`;
+}
 function renderCasanegra(){
   const head = viewHead("\ud83e\udded","Lente Casanegra", VS.casa&&VS.casa.actualizado?`<div class="hint">calculado ${fmt.ago(VS.casa.actualizado)}</div>`:"",
-    "Lo que Tom\u00e1s Casanegra mira antes de invertir, aplicado a tus listas, y su lectura del mercado");
+    "El m\u00e9todo de Tom\u00e1s Casanegra aplicado a los datos de hoy: conclusiones del mercado y de cada acci\u00f3n que sigues");
   if(!VS.casa){
     if(VS.casaEstado==="idle"){ setTimeout(fetchCasanegra,0); }
     if(VS.casaEstado==="error") return head+`<div class="err-box"><span class="msg">\u26a0\ufe0f No se pudo leer casanegra.json.</span> <button class="rf-btn" onclick="fetchCasanegra()">Reintentar</button></div>`;
     return head+skeletonCards(2);
   }
-  const fu = VS.casa.fuentes||{};
-  const lect = (VS.casa.lectura_casanegra||[]).map(x=>`<div style="margin:9px 0;line-height:1.5"><b>${esc(x.tema)}.</b> ${esc(x.dice)} <span class="dim" style="font-size:12px">\u2014 ${esc(fu[x.fuente]||x.fuente)}</span></div>`).join("");
   const ley = `<div class="hint" style="margin:6px 0 10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">\u2705 cumple \u00b7 \ud83d\udfe1 a medias \u00b7 \ud83d\udea9 bandera \u00b7 \u00b7 sin dato. Toca una fila para ver el detalle y el gr\u00e1fico amigo. Pasa el puntero sobre un icono para leer el criterio.</div>`;
-  return head + casaMercado()
+  return head + casaLectura()
     + `<div class="section-title">Acciones chilenas<span class="rule"></span></div>${ley}${casaFilas("chile")}`
     + `<div class="section-title" style="margin-top:22px">Acciones USA<span class="rule"></span></div>${casaFilas("usa")}`
-    + `<div class="panel" style="margin-top:22px"><h3>\ud83d\udde3\ufe0f Lo que dijo Casanegra a fin de 2026</h3>
-        <div class="hint" style="text-transform:none;letter-spacing:0;font-weight:400;margin-bottom:4px">Son sus dichos en entrevistas, citados como los dijo; no son datos medidos por Value Signal.</div>${lect}</div>`;
+    + `<div style="margin-top:22px">${casaMercado()}</div>`;
 }
 
 /* =================== RADAR DE OPORTUNIDADES =================== */
@@ -4086,7 +4101,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-24.casanegra3";
+const VS_BUILD = "v2026-12-24.casanegra4";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);
