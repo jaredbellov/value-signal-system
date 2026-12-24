@@ -1,0 +1,64 @@
+name: Lente Casanegra
+
+# Calcula casanegra.json: lo que Tomas Casanegra dice que mira antes de invertir
+# (grafico amigo, dividendo con caja, CAPEX, activos de papel, capital de
+# trabajo, retorno que compras y retorno esperado) para las acciones de Chile y
+# EE. UU., mas el termometro del mercado chileno. Lee los JSON del repo, la
+# descarga abierta de la CMF y Yahoo. No toca los otros archivos.
+
+on:
+  workflow_run:
+    workflows:
+      - "Acciones chilenas en la nube (precio, dividendos y CMF)"
+      - "Estados CMF en la nube"
+      - "Calculos en la nube (scores)"
+    types: [completed]
+  schedule:
+    # todos los dias 12:50 UTC, por si no corrio tras los otros flujos
+    - cron: '50 12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: value-signal-casanegra
+  cancel-in-progress: false
+
+jobs:
+  casanegra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas numpy requests "yfinance>=0.2.61" curl_cffi
+
+      - name: Lente Casanegra
+        run: timeout 2400 python casanegra.py
+
+      - name: Publicar
+        run: |
+          python -c "import json; json.load(open('casanegra.json', encoding='utf-8'))"
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add casanegra.json
+          git diff --staged --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -m "data: lente Casanegra [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "No se pudo publicar tras 3 intentos"; exit 1
