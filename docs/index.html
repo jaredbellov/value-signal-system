@@ -3644,14 +3644,14 @@ function casaMercado(){
   let ext = "";
   for(const [key,lab] of [["ipsa","IPSA"],["cobre","Cobre"],["dolar","D\u00f3lar"]]){
     const x = m[key]; if(!x) continue;
-    ext += box(lab, key==="ipsa"?Math.round(x.valor).toLocaleString("es-CL"):fmt.num(x.valor,2), `12 meses ${fmt.signpct(x.var_12m_pct,0)} \u00b7 en el a\u00f1o ${fmt.signpct(x.var_ano_pct,0)} \u00b7 ${esc(x.fecha||"")}`);
+    ext += box(esc(x.nombre||lab), (key==="ipsa" && x.valor>1000)?Math.round(x.valor).toLocaleString("es-CL"):fmt.num(x.valor,2), `12 meses ${fmt.signpct(x.var_12m_pct,0)} \u00b7 en el a\u00f1o ${fmt.signpct(x.var_ano_pct,0)} \u00b7 ${esc(x.fecha||"")}`);
   }
   const mg = m.megacaps_usa;
   if(mg) ext += box(`CAPEX acciones USA ${mg.ano}`, fmt.signpct(mg.capex_var_pct,0), `${mg.empresas} empresas \u00b7 ${fmt.pct(mg.capex_sobre_flujo_op_pct,0)} del flujo operacional`);
   return `<div class="panel" style="margin-bottom:16px">
     <h3>\ud83c\udde8\ud83c\uddf1 Tu lista chilena: \u00bfhacen la pega las empresas?</h3>
     <div class="align" style="margin-top:8px"><div class="mx">${k||'<div class="hint">Sin datos.</div>'}</div>
-    ${t.lectura?`<div class="desc">${esc(t.lectura)}${t.brecha_pp!=null?` <span class="dim">(utilidades ${fmt.signpct(t.brecha_pp,0)} pp sobre el precio; ${esc(t.brecha_base||"")})</span>`:""}</div>`:""}</div>
+    ${t.lectura?`<div class="desc">${esc(t.lectura)}${t.brecha_pp!=null?` <span class="dim">(utilidades ${t.brecha_pp>=0?"+":""}${fmt.num(t.brecha_pp,0)} puntos contra el precio; ${esc(t.brecha_base||"")})</span>`:""}</div>`:""}</div>
     ${ext?`<h4 style="margin:14px 0 6px">Mercado</h4><div class="align"><div class="mx">${ext}</div>
       <div class="desc">Casanegra recuerda que la bolsa se adelanta y despu\u00e9s corrige; y que en la IA el que pone el CAPEX suele pasarlo mal. Mira si las utilidades acompa\u00f1an.</div></div>`:""}
     <div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">Son las ${t.empresas||"\u2014"} acciones de tu lista chilena, no el IPSA completo. Utilidades de la CMF; precios de cierre. Mercado: Yahoo Finance.</div>
