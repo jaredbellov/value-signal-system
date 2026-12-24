@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T23:29:04+00:00",
+ "actualizado": "2026-12-24T23:47:47+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -137,6 +137,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 129863090.0,
+     "flujo_op": 76671834.0,
+     "flujo_inv": 49935023.0,
+     "fcf_antes": 126606857.0,
+     "fcf": 126606857.0,
+     "patrimonio": 299805815.0,
+     "roe": 43.3,
+     "bpa": 129.86,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 108846940.0,
+     "flujo_op": 120474264.0,
+     "flujo_inv": -571080.0,
+     "fcf_antes": 119903184.0,
+     "fcf": 119903184.0,
+     "patrimonio": 288697418.0,
+     "roe": 37.7,
+     "bpa": 108.85,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 131600369.0,
+     "flujo_op": 156005212.0,
+     "flujo_inv": -39530675.0,
+     "fcf_antes": 116474537.0,
+     "fcf": 116474537.0,
+     "patrimonio": 312324043.0,
+     "roe": 42.1,
+     "bpa": 131.6,
+     "dps": 15.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 140145938.0,
+     "flujo_op": 140846940.0,
+     "flujo_inv": -34686885.0,
+     "fcf_antes": 106160055.0,
+     "fcf": 106160055.0,
+     "patrimonio": 337439248.0,
+     "roe": 41.5,
+     "bpa": 140.15,
+     "dps": 120.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 168950637.0,
+     "flujo_op": 139572173.0,
+     "flujo_inv": -24930424.0,
+     "fcf_antes": 114641749.0,
+     "fcf": 114641749.0,
+     "patrimonio": 400766647.0,
+     "roe": 42.2,
+     "bpa": 168.95,
+     "dps": 110.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 245000000.0,
+    "fcf_tot_div": 337276341.0,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 633570423.0,
+    "inv_tot": 49784041.0,
+    "roe_prom": 41.37,
+    "pb": 3.244,
+    "capitalizacion": 1300000000000,
+    "patrimonio": 400766647.0,
+    "precio": 1300,
+    "n_acciones": 1000000000,
+    "dy": 6.28,
+    "dps_prom": 81.67,
+    "bpa_prom": 135.88,
+    "payout": 0.601,
+    "g_bruto": 16.5,
+    "g": 6.0
+   },
    "tipo": {
     "categoria": "Buen negocio para el método",
     "texto": "Ingresos recurrentes y poco capital; crecimiento vegetativo. La reforma de pensiones libera encaje desde 2027. Su utilidad supera al FCF por la rentabilidad del encaje, que no pasa por caja.",
@@ -296,6 +392,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 16050131.0,
+     "flujo_op": 22757916.0,
+     "flujo_inv": -136151.0,
+     "fcf_antes": 22621765.0,
+     "fcf": 22621765.0,
+     "patrimonio": 55651539.0,
+     "roe": 28.8,
+     "bpa": 72.77,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 16572997.0,
+     "flujo_op": 17125916.0,
+     "flujo_inv": 3104362.0,
+     "fcf_antes": 20230278.0,
+     "fcf": 20230278.0,
+     "patrimonio": 50923575.0,
+     "roe": 32.5,
+     "bpa": 75.14,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 17734528.0,
+     "flujo_op": 18904328.0,
+     "flujo_inv": -398275.0,
+     "fcf_antes": 18506053.0,
+     "fcf": 18506053.0,
+     "patrimonio": 54606807.0,
+     "roe": 32.5,
+     "bpa": 80.4,
+     "dps": 60.11,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 18505355.0,
+     "flujo_op": 9843662.0,
+     "flujo_inv": 4435330.0,
+     "fcf_antes": 14278992.0,
+     "fcf": 14278992.0,
+     "patrimonio": 54867590.0,
+     "roe": 33.7,
+     "bpa": 83.9,
+     "dps": 80.4,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 19956447.0,
+     "flujo_op": 11792146.0,
+     "flujo_inv": 3184552.0,
+     "fcf_antes": 14976698.0,
+     "fcf": 14976698.0,
+     "patrimonio": 59035428.0,
+     "roe": 33.8,
+     "bpa": 90.48,
+     "dps": 67.12,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 45796794.41565,
+    "fcf_tot_div": 47761743.0,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 80423968.0,
+    "inv_tot": -10189818.0,
+    "roe_prom": 32.28,
+    "pb": 3.624,
+    "capitalizacion": 213952177350,
+    "patrimonio": 59035428.0,
+    "precio": 970,
+    "n_acciones": 220569255,
+    "dy": 7.14,
+    "dps_prom": 69.21,
+    "bpa_prom": 80.54,
+    "payout": 0.8593,
+    "g_bruto": 4.54,
+    "g": 4.54
+   },
    "tipo": {
     "categoria": "Recurrente",
     "texto": "Ingresos de concesión: mira el plazo y la renovación.",
@@ -313,6 +505,10 @@
     "ventas": 41927520000.0,
     "ventas_ant": 43053097000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 69638076000.0,
+    "activos": 141551455000.0,
+    "act_corr": 59967234000.0,
+    "pas_corr": 29104568000.0,
     "util_per": 12703575000.0,
     "util_per_ant": 14497118000.0,
     "util_anual": 19956447000.0,
@@ -551,6 +747,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 104966173.0,
+     "flujo_op": 150573625.0,
+     "flujo_inv": -2671465.0,
+     "fcf_antes": 147902160.0,
+     "fcf": 147902160.0,
+     "patrimonio": 145472505.0,
+     "roe": 72.2,
+     "bpa": 171.34,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 186909221.0,
+     "flujo_op": 245763497.0,
+     "flujo_inv": -74087239.0,
+     "fcf_antes": 171676258.0,
+     "fcf": 171676258.0,
+     "patrimonio": 174637854.0,
+     "roe": 107.0,
+     "bpa": 305.1,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 147655728.0,
+     "flujo_op": 199989839.0,
+     "flujo_inv": 59381509.0,
+     "fcf_antes": 259371348.0,
+     "fcf": 259371348.0,
+     "patrimonio": 159864881.0,
+     "roe": 92.4,
+     "bpa": 241.02,
+     "dps": 101.26,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 161809029.0,
+     "flujo_op": 225077457.0,
+     "flujo_inv": -4808663.0,
+     "fcf_antes": 220268794.0,
+     "fcf": 220268794.0,
+     "patrimonio": 165514938.0,
+     "roe": 97.8,
+     "bpa": 264.12,
+     "dps": 251.36,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 126359675.80279541,
+     "flujo_op": 216584960.62756348,
+     "flujo_inv": -34295813.55303955,
+     "fcf_antes": 182289147.07452393,
+     "fcf": 182289146.58,
+     "patrimonio": 138349576.45532227,
+     "roe": 91.3,
+     "bpa": 206.26,
+     "dps": 234.9,
+     "moneda_origen": "USD",
+     "tc": 899.94
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 359929816.60032,
+    "fcf_tot_div": 661929288.58,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 1037989378.6275635,
+    "inv_tot": 56481671.55303955,
+    "roe_prom": 92.13,
+    "pb": 11.867,
+    "capitalizacion": 1641836717880,
+    "patrimonio": 138349576.45532227,
+    "precio": 2680,
+    "n_acciones": 612625641,
+    "dy": 7.31,
+    "dps_prom": 195.84,
+    "bpa_prom": 237.57,
+    "payout": 0.8244,
+    "g_bruto": 16.18,
+    "g": 6.0
+   },
    "tipo": {
     "categoria": "Regulado e intensivo en capital",
     "texto": "Ingresos estables, pero revisa cuánto CAPEX necesita para seguir andando.",
@@ -568,6 +860,10 @@
     "ventas": 119965000.0,
     "ventas_ant": 155523000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 88047000.0,
+    "activos": 224880000.0,
+    "act_corr": 71058000.0,
+    "pas_corr": 56503000.0,
     "util_per": 73935000.0,
     "util_per_ant": 100252000.0,
     "util_anual": 140409000.0,
@@ -806,6 +1102,101 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 2653823.0,
+     "flujo_op": -174813.0,
+     "flujo_inv": -1020.0,
+     "fcf_antes": -175833.0,
+     "fcf": 2607809.0,
+     "patrimonio": 19065783.0,
+     "roe": 13.9,
+     "bpa": 79.47,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 4353748.0,
+     "flujo_op": -285448.0,
+     "flujo_inv": -598.0,
+     "fcf_antes": -286046.0,
+     "fcf": 3350997.0,
+     "patrimonio": 21617023.0,
+     "roe": 20.1,
+     "bpa": 130.38,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 4512117.0,
+     "flujo_op": -243374.0,
+     "flujo_inv": -896.0,
+     "fcf_antes": -244270.0,
+     "fcf": 5387514.0,
+     "patrimonio": 35975956.0,
+     "roe": 12.5,
+     "bpa": 135.12,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 4407331.0,
+     "flujo_op": -128323.0,
+     "flujo_inv": -949.0,
+     "fcf_antes": -129272.0,
+     "fcf": 4379724.0,
+     "patrimonio": 35901328.0,
+     "roe": 12.3,
+     "bpa": 131.99,
+     "dps": 86.6,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 3115792.0,
+     "flujo_op": -108976.0,
+     "flujo_inv": -949.0,
+     "fcf_antes": -109925.0,
+     "fcf": -109925.0,
+     "patrimonio": 39711679.0,
+     "roe": 7.8,
+     "bpa": 93.31,
+     "dps": 72.11,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 5299672.72909,
+    "fcf_tot_div": 4269799.0,
+    "anos_div": [
+     2024,
+     2025
+    ],
+    "op_tot": -940934.0,
+    "inv_tot": 4412.0,
+    "roe_prom": 13.34,
+    "pb": 1.177,
+    "capitalizacion": 46749050600,
+    "patrimonio": 39711679.0,
+    "precio": 1400,
+    "n_acciones": 33392179,
+    "dy": 5.67,
+    "dps_prom": 79.35,
+    "bpa_prom": 114.05,
+    "payout": 0.6957,
+    "g_bruto": 4.06,
+    "g": 4.06
+   },
    "tipo": {
     "categoria": "Regulado e intensivo en capital",
     "texto": "Ingresos estables, pero revisa cuánto CAPEX necesita para seguir andando.",
@@ -823,6 +1214,10 @@
     "ventas": 2271006000.0,
     "ventas_ant": 3223093000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 9437334000.0,
+    "activos": 48136164000.0,
+    "act_corr": 48896000.0,
+    "pas_corr": 28385000.0,
     "util_per": 2185383000.0,
     "util_per_ant": 3146920000.0,
     "util_anual": 3115792000.0,
@@ -1045,6 +1440,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 464321247.0,
+     "flujo_op": 369266599.0,
+     "flujo_inv": 524109319.5,
+     "fcf_antes": 893375918.5,
+     "fcf": 828256604.5,
+     "patrimonio": 2419474239.0,
+     "roe": 19.2,
+     "bpa": 26.48,
+     "dps": null,
+     "moneda_origen": "USD",
+     "tc": 851.5
+    },
+    {
+     "ano": 2022,
+     "utilidad": 253349464.0,
+     "flujo_op": 573120248.0,
+     "flujo_inv": -169671184.0,
+     "fcf_antes": 403449064.0,
+     "fcf": 332075784.0,
+     "patrimonio": 2527662712.0,
+     "roe": 10.0,
+     "bpa": 14.45,
+     "dps": null,
+     "moneda_origen": "USD",
+     "tc": 856.0
+    },
+    {
+     "ano": 2023,
+     "utilidad": 348096114.723999,
+     "flujo_op": 572531940.3603516,
+     "flujo_inv": -208849353.21826172,
+     "fcf_antes": 363682587.14208984,
+     "fcf": 286681746.24,
+     "patrimonio": 2739976055.290283,
+     "roe": 12.7,
+     "bpa": 19.85,
+     "dps": 11.32,
+     "moneda_origen": "USD",
+     "tc": 884.64
+    },
+    {
+     "ano": 2024,
+     "utilidad": 250778154.78649902,
+     "flujo_op": 539976106.5787354,
+     "flujo_inv": -56399431.56384277,
+     "fcf_antes": 483576675.0148926,
+     "fcf": 396877098.90000004,
+     "patrimonio": 3208913787.73291,
+     "roe": 7.8,
+     "bpa": 14.3,
+     "dps": 6.97,
+     "moneda_origen": "USD",
+     "tc": 993.35
+    },
+    {
+     "ano": 2025,
+     "utilidad": 168475068.03704834,
+     "flujo_op": 472610691.802124,
+     "flujo_inv": -758349742.0372925,
+     "fcf_antes": -285739050.23516846,
+     "fcf": -372483366.12,
+     "patrimonio": 2921734412.64624,
+     "roe": 5.8,
+     "bpa": 9.61,
+     "dps": 5.54,
+     "moneda_origen": "USD",
+     "tc": 899.94
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 417886876.7676,
+    "fcf_tot_div": 311075479.02000004,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 2527505585.741211,
+    "inv_tot": 669160391.319397,
+    "roe_prom": 11.1,
+    "pb": 0.9,
+    "capitalizacion": 2629548349614.0,
+    "patrimonio": 2921734412.64624,
+    "precio": 149.95,
+    "n_acciones": 17536167720,
+    "dy": 5.3,
+    "dps_prom": 7.94,
+    "bpa_prom": 16.94,
+    "payout": 0.4688,
+    "g_bruto": 5.9,
+    "g": 5.9
+   },
    "tipo": {
     "categoria": "Regulado e intensivo en capital",
     "texto": "Ingresos estables, pero revisa cuánto CAPEX necesita para seguir andando.",
@@ -1062,6 +1553,10 @@
     "ventas": 1326127000.0,
     "ventas_ant": 1203003000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 3739977000.0,
+    "activos": 7124328000.0,
+    "act_corr": 1272323000.0,
+    "pas_corr": 330884000.0,
     "util_per": 133600000.0,
     "util_per_ant": 156030000.0,
     "util_anual": 187207000.0,
@@ -1300,6 +1795,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 115941250.0,
+     "flujo_op": 337654409.0,
+     "flujo_inv": -122462105.0,
+     "fcf_antes": 215192304.0,
+     "fcf": 158573924.0,
+     "patrimonio": 1510607918.0,
+     "roe": 7.7,
+     "bpa": 14.14,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 597565024.0,
+     "flujo_op": 479741130.0,
+     "flujo_inv": -291631941.0,
+     "fcf_antes": 188109189.0,
+     "fcf": 109635079.0,
+     "patrimonio": 2084223699.0,
+     "roe": 28.7,
+     "bpa": 72.86,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 505750461.0,
+     "flujo_op": 691887583.0,
+     "flujo_inv": -156185944.0,
+     "fcf_antes": 535701639.0,
+     "fcf": 470918264.0,
+     "patrimonio": 2355548659.0,
+     "roe": 21.5,
+     "bpa": 61.66,
+     "dps": 21.86,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 490981975.0,
+     "flujo_op": 1334904007.0,
+     "flujo_inv": -328375128.0,
+     "fcf_antes": 1006528879.0,
+     "fcf": 941316152.0,
+     "patrimonio": 2737300055.0,
+     "roe": 17.9,
+     "bpa": 59.86,
+     "dps": 37.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 487778280.6032715,
+     "flujo_op": 998275546.5681763,
+     "flujo_inv": -226731784.15509033,
+     "fcf_antes": 771543762.4130859,
+     "fcf": 730554193.1400001,
+     "patrimonio": 2506406701.8795166,
+     "roe": 19.5,
+     "bpa": 59.47,
+     "dps": 41.9,
+     "moneda_origen": "USD",
+     "tc": 899.94
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 826408791.4807999,
+    "fcf_tot_div": 2142788609.14,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 3842462675.5681763,
+    "inv_tot": 1125386902.1550903,
+    "roe_prom": 19.04,
+    "pb": 2.111,
+    "capitalizacion": 5290131704100,
+    "patrimonio": 2506406701.8795166,
+    "precio": 645,
+    "n_acciones": 8201754580,
+    "dy": 5.21,
+    "dps_prom": 33.59,
+    "bpa_prom": 53.6,
+    "payout": 0.6267,
+    "g_bruto": 7.11,
+    "g": 6.0
+   },
    "tipo": {
     "categoria": "Regulado e intensivo en capital",
     "texto": "Ingresos estables, pero revisa cuánto CAPEX necesita para seguir andando.",
@@ -1317,6 +1908,10 @@
     "ventas": 2133760000.0,
     "ventas_ant": 2309091000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 1645981000.0,
+    "activos": 4590320000.0,
+    "act_corr": 1540712000.0,
+    "pas_corr": 1254384000.0,
     "util_per": 377505000.0,
     "util_per_ant": 384708000.0,
     "util_anual": 542012000.0,
@@ -1556,6 +2151,101 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 45999013.0,
+     "flujo_op": 97170259.0,
+     "flujo_inv": -33270240.0,
+     "fcf_antes": 63900019.0,
+     "fcf": 53258296.0,
+     "patrimonio": 168814277.0,
+     "roe": 27.2,
+     "bpa": 405.01,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 39217276.0,
+     "flujo_op": 101097812.0,
+     "flujo_inv": -41158930.0,
+     "fcf_antes": 59938882.0,
+     "fcf": 45433292.0,
+     "patrimonio": 178372824.0,
+     "roe": 22.0,
+     "bpa": 345.3,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 37996159.0,
+     "flujo_op": 151972802.0,
+     "flujo_inv": -43298293.0,
+     "fcf_antes": 108674509.0,
+     "fcf": 93369863.0,
+     "patrimonio": 197583411.0,
+     "roe": 19.2,
+     "bpa": 334.55,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 62000110.0,
+     "flujo_op": 140793591.0,
+     "flujo_inv": -54043667.0,
+     "fcf_antes": 86749924.0,
+     "fcf": 69615389.0,
+     "patrimonio": 223869826.0,
+     "roe": 27.7,
+     "bpa": 545.9,
+     "dps": 164.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 78929423.0,
+     "flujo_op": 183159792.0,
+     "flujo_inv": -55381095.0,
+     "fcf_antes": 127778697.0,
+     "fcf": 109730653.0,
+     "patrimonio": 254699206.0,
+     "roe": 31.0,
+     "bpa": 694.96,
+     "dps": 437.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 68258283.515,
+    "fcf_tot_div": 179346042.0,
+    "anos_div": [
+     2024,
+     2025
+    ],
+    "op_tot": 674194256.0,
+    "inv_tot": 227152225.0,
+    "roe_prom": 25.43,
+    "pb": 4.727,
+    "capitalizacion": 1203889859000,
+    "patrimonio": 254699206.0,
+    "precio": 10600,
+    "n_acciones": 113574515,
+    "dy": 2.83,
+    "dps_prom": 300.5,
+    "bpa_prom": 465.14,
+    "payout": 0.646,
+    "g_bruto": 9.0,
+    "g": 6.0
+   },
    "tipo": {
     "categoria": "Recurrente",
     "texto": "Industria consolidada; mira qué hace frente a la transición energética y sus compras en Perú y Colombia.",
@@ -1573,6 +2263,10 @@
     "ventas": 764363097000.0,
     "ventas_ant": 723329011000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 600720209000.0,
+    "activos": 902946654000.0,
+    "act_corr": 268818949000.0,
+    "pas_corr": 156765406000.0,
     "util_per": 70737157000.0,
     "util_per_ant": 63704355000.0,
     "util_anual": 78929423000.0,
@@ -1812,6 +2506,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 47822492.0,
+     "flujo_op": 161032064.0,
+     "flujo_inv": -37693237.0,
+     "fcf_antes": 123338827.0,
+     "fcf": 104192445.0,
+     "patrimonio": 1184130858.0,
+     "roe": 4.0,
+     "bpa": 22.76,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": -26224535.0,
+     "flujo_op": 231741611.0,
+     "flujo_inv": -41660116.0,
+     "fcf_antes": 190081495.0,
+     "fcf": 164860494.0,
+     "patrimonio": 1292047633.0,
+     "roe": -2.0,
+     "bpa": -12.48,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 94451300.0,
+     "flujo_op": 297742005.0,
+     "flujo_inv": -49077741.0,
+     "fcf_antes": 248664264.0,
+     "fcf": 213459431.0,
+     "patrimonio": 1349037550.0,
+     "roe": 7.0,
+     "bpa": 44.95,
+     "dps": 15.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 219810595.0,
+     "flujo_op": 360032979.0,
+     "flujo_inv": -46935627.0,
+     "fcf_antes": 313097352.0,
+     "fcf": 282468841.0,
+     "patrimonio": 1631399760.0,
+     "roe": 13.5,
+     "bpa": 104.61,
+     "dps": 62.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 146974035.0,
+     "flujo_op": 326209400.0,
+     "flujo_inv": -53977471.0,
+     "fcf_antes": 272231929.0,
+     "fcf": 232209922.0,
+     "patrimonio": 1516922406.0,
+     "roe": 9.7,
+     "bpa": 69.95,
+     "dps": 44.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 254239227.803,
+    "fcf_tot_div": 728138194.0,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 1376758059.0,
+    "inv_tot": 229344192.0,
+    "roe_prom": 6.43,
+    "pb": 1.022,
+    "capitalizacion": 1550649174534,
+    "patrimonio": 1516922406.0,
+    "precio": 738,
+    "n_acciones": 2101150643,
+    "dy": 5.46,
+    "dps_prom": 40.33,
+    "bpa_prom": 45.96,
+    "payout": 0.8775,
+    "g_bruto": 0.79,
+    "g": 0.79
+   },
    "tipo": {
     "categoria": "Recurrente",
     "texto": "Industria consolidada; mira qué hace frente a la transición energética y sus compras en Perú y Colombia.",
@@ -1829,6 +2619,10 @@
     "ventas": 693272812000.0,
     "ventas_ant": 668532386000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 1220552683000.0,
+    "activos": 2954147511000.0,
+    "act_corr": 510105516000.0,
+    "pas_corr": 231507147000.0,
     "util_per": 133672869000.0,
     "util_per_ant": 125121200000.0,
     "util_anual": 146974035000.0,
@@ -2068,6 +2862,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 12820184.0,
+     "flujo_op": 12220728.0,
+     "flujo_inv": -1466283.0,
+     "fcf_antes": 10754445.0,
+     "fcf": 10628423.0,
+     "patrimonio": 56698830.5,
+     "roe": 22.6,
+     "bpa": 47.11,
+     "dps": null,
+     "moneda_origen": "USD",
+     "tc": 851.5
+    },
+    {
+     "ano": 2022,
+     "utilidad": 12086720.0,
+     "flujo_op": 581224.0,
+     "flujo_inv": 2707528.0,
+     "fcf_antes": 3288752.0,
+     "fcf": 3150080.0,
+     "patrimonio": 56895752.0,
+     "roe": 21.2,
+     "bpa": 44.42,
+     "dps": null,
+     "moneda_origen": "USD",
+     "tc": 856.0
+    },
+    {
+     "ano": 2023,
+     "utilidad": 8624355.502807617,
+     "flujo_op": 20547533.620239258,
+     "flujo_inv": -118541.76196289061,
+     "fcf_antes": 20428991.858276367,
+     "fcf": 20286564.48,
+     "patrimonio": 58915255.69555664,
+     "roe": 14.6,
+     "bpa": 31.69,
+     "dps": 41.28,
+     "moneda_origen": "USD",
+     "tc": 884.64
+    },
+    {
+     "ano": 2024,
+     "utilidad": 8740486.435180664,
+     "flujo_op": 10647718.388305664,
+     "flujo_inv": 331778.8918457031,
+     "fcf_antes": 10979497.280151367,
+     "fcf": 10845395.3,
+     "patrimonio": 66665703.56152344,
+     "roe": 13.1,
+     "bpa": 32.12,
+     "dps": 10.0,
+     "moneda_origen": "USD",
+     "tc": 993.35
+    },
+    {
+     "ano": 2025,
+     "utilidad": 6908839.398742676,
+     "flujo_op": -2868108.7877807617,
+     "flujo_inv": 393273.78106689453,
+     "fcf_antes": -2474835.006713867,
+     "fcf": -2572028.52,
+     "patrimonio": 60080894.50299072,
+     "roe": 11.5,
+     "bpa": 25.39,
+     "dps": 30.4,
+     "moneda_origen": "USD",
+     "tc": 899.94
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 22226491.32088,
+    "fcf_tot_div": 28559931.26,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 41129095.22076416,
+    "inv_tot": -1847755.910949707,
+    "roe_prom": 16.62,
+    "pb": 1.767,
+    "capitalizacion": 106152721159.1,
+    "patrimonio": 60080894.50299072,
+    "precio": 390.1,
+    "n_acciones": 272116691,
+    "dy": 6.98,
+    "dps_prom": 27.22,
+    "bpa_prom": 36.15,
+    "payout": 0.7531,
+    "g_bruto": 4.1,
+    "g": 4.1
+   },
    "tipo": {
     "categoria": "Cíclico",
     "texto": "El método evita las cíclicas de commodities: el momento del ciclo es difícil y en los años malos llegan los aumentos de capital.",
@@ -2085,6 +2975,10 @@
     "ventas": 104792000.0,
     "ventas_ant": 97414000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 69313000.0,
+    "activos": 136321000.0,
+    "act_corr": 125514000.0,
+    "pas_corr": 63821000.0,
     "util_per": 5825000.0,
     "util_per_ant": 4417000.0,
     "util_anual": 7677000.0,
@@ -2323,6 +3217,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 1893145641.0,
+     "flujo_op": 242390419.0,
+     "flujo_inv": -3001495114.0,
+     "fcf_antes": -2759104695.0,
+     "fcf": 1140464049.0,
+     "patrimonio": 10634253807.0,
+     "roe": 17.8,
+     "bpa": 1138.56,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 3535321747.0,
+     "flujo_op": 101515179.0,
+     "flujo_inv": 147646699.0,
+     "fcf_antes": 249161878.0,
+     "fcf": 651507458.0,
+     "patrimonio": 14001414019.0,
+     "roe": 25.2,
+     "bpa": 2126.18,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 841966856.0,
+     "flujo_op": 146447366.0,
+     "flujo_inv": 2999019037.0,
+     "fcf_antes": 3145466403.0,
+     "fcf": 3604043111.0,
+     "patrimonio": 15183697642.0,
+     "roe": 5.5,
+     "bpa": 506.37,
+     "dps": 637.85,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 664231208.0,
+     "flujo_op": 284754780.0,
+     "flujo_inv": 2508082105.0,
+     "fcf_antes": 2792836885.0,
+     "fcf": 544069934.0,
+     "patrimonio": 16881204675.0,
+     "roe": 3.9,
+     "bpa": 399.48,
+     "dps": 272.19,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 680367762.0,
+     "flujo_op": 155179025.0,
+     "flujo_inv": -38403544.0,
+     "fcf_antes": 116775481.0,
+     "fcf": 2426388835.0,
+     "patrimonio": 16192470869.0,
+     "roe": 4.2,
+     "bpa": 409.18,
+     "dps": 300.7,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 2013169549.6288202,
+    "fcf_tot_div": 6574501880.0,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 930286769.0,
+    "inv_tot": -2614849183.0,
+    "roe_prom": 11.35,
+    "pb": 0.482,
+    "capitalizacion": 7804827253582.699,
+    "patrimonio": 16192470869.0,
+    "precio": 4693.9,
+    "n_acciones": 1662759593,
+    "dy": 8.6,
+    "dps_prom": 403.58,
+    "bpa_prom": 915.95,
+    "payout": 0.4406,
+    "g_bruto": 6.35,
+    "g": 6.0
+   },
    "tipo": {
     "categoria": "Descuento holding",
     "texto": "El método no lo compra como arbitraje: los aumentos de capital en las filiales suelen comerse el descuento.",
@@ -2340,6 +3330,10 @@
     "ventas": 4815743112000.0,
     "ventas_ant": 4101563201000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 53585825745000.0,
+    "activos": 70234381310000.0,
+    "act_corr": 3202157857000.0,
+    "pas_corr": 1031934449000.0,
     "util_per": 580145766000.0,
     "util_per_ant": 552563931000.0,
     "util_anual": 680367762000.0,
@@ -2579,6 +3573,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 81055676.0,
+     "flujo_op": 210246190.0,
+     "flujo_inv": -25065797.0,
+     "fcf_antes": 185180393.0,
+     "fcf": 176466081.0,
+     "patrimonio": 2667908619.0,
+     "roe": 3.0,
+     "bpa": 47.52,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 181875546.0,
+     "flujo_op": 258925588.0,
+     "flujo_inv": -33725882.0,
+     "fcf_antes": 225199706.0,
+     "fcf": 215515203.0,
+     "patrimonio": 2684575606.0,
+     "roe": 6.8,
+     "bpa": 106.62,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 187329711.0,
+     "flujo_op": 291711443.0,
+     "flujo_inv": -67560226.0,
+     "fcf_antes": 224151217.0,
+     "fcf": 213630957.0,
+     "patrimonio": 2750746733.0,
+     "roe": 6.8,
+     "bpa": 109.82,
+     "dps": 95.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 266953083.0,
+     "flujo_op": 317812995.0,
+     "flujo_inv": 1667936.0,
+     "fcf_antes": 319480931.0,
+     "fcf": 308517652.0,
+     "patrimonio": 2834499257.0,
+     "roe": 9.4,
+     "bpa": 156.49,
+     "dps": 119.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 303966192.0,
+     "flujo_op": 348982156.0,
+     "flujo_inv": -165820903.0,
+     "fcf_antes": 183161253.0,
+     "fcf": 171696319.0,
+     "patrimonio": 2994676008.0,
+     "roe": 10.2,
+     "bpa": 178.19,
+     "dps": 91.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 520278478.79,
+    "fcf_tot_div": 693844928.0,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 1427678372.0,
+    "inv_tot": 290504872.0,
+    "roe_prom": 7.24,
+    "pb": 1.253,
+    "capitalizacion": 3752657788492.2,
+    "patrimonio": 2994676008.0,
+    "precio": 2199.9,
+    "n_acciones": 1705831078,
+    "dy": 4.62,
+    "dps_prom": 101.67,
+    "bpa_prom": 119.73,
+    "payout": 0.8492,
+    "g_bruto": 1.09,
+    "g": 1.09
+   },
    "tipo": {
     "categoria": "Activos reales, múltiplos exigentes",
     "texto": "Para malls el margen EBITDA engaña: lo que pesa son la inversión y los intereses. Mira la exposición a Perú y Colombia.",
@@ -2596,6 +3686,10 @@
     "ventas": 299949716000.0,
     "ventas_ant": 273587500000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 1725792624000.0,
+    "activos": 5012207524000.0,
+    "act_corr": 115475326000.0,
+    "pas_corr": 134759240000.0,
     "util_per": 300600221000.0,
     "util_per_ant": 224099627000.0,
     "util_anual": 303966192000.0,
@@ -2835,6 +3929,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 630841438.5,
+     "flujo_op": 3081311129.0,
+     "flujo_inv": -1647053895.5,
+     "fcf_antes": 1434257233.5,
+     "fcf": 1145602991.0,
+     "patrimonio": 12798124189.5,
+     "roe": 4.9,
+     "bpa": 6.13,
+     "dps": null,
+     "moneda_origen": "USD",
+     "tc": 851.5
+    },
+    {
+     "ano": 2022,
+     "utilidad": -37788120.0,
+     "flujo_op": 3903757184.0,
+     "flujo_inv": -2733871400.0,
+     "fcf_antes": 1169885784.0,
+     "fcf": 520905104.0,
+     "patrimonio": 13222733008.0,
+     "roe": -0.3,
+     "bpa": -0.37,
+     "dps": 0.7,
+     "moneda_origen": "USD",
+     "tc": 856.0
+    },
+    {
+     "ano": 2023,
+     "utilidad": 764566940.8201904,
+     "flujo_op": 3064956526.4315186,
+     "flujo_inv": -1146941971.4718018,
+     "fcf_antes": 1918014554.9597168,
+     "fcf": 1159512686.8799999,
+     "patrimonio": 15057276338.128052,
+     "roe": 5.1,
+     "bpa": 7.42,
+     "dps": null,
+     "moneda_origen": "USD",
+     "tc": 884.64
+    },
+    {
+     "ano": 2024,
+     "utilidad": 2571915202.338745,
+     "flujo_op": 3340675701.8945312,
+     "flujo_inv": 2340811337.168701,
+     "fcf_antes": 5681487039.063232,
+     "fcf": 4948168394.900001,
+     "patrimonio": 16297924836.637695,
+     "roe": 15.8,
+     "bpa": 24.97,
+     "dps": 2.2,
+     "moneda_origen": "USD",
+     "tc": 993.35
+    },
+    {
+     "ano": 2025,
+     "utilidad": 864005398.1439209,
+     "flujo_op": 3567118285.9370728,
+     "flujo_inv": -1999557792.6845093,
+     "fcf_antes": 1567560493.2525635,
+     "fcf": 1057110021.3000001,
+     "patrimonio": 16717928042.513306,
+     "roe": 5.2,
+     "bpa": 8.39,
+     "dps": 6.99,
+     "moneda_origen": "USD",
+     "tc": 899.94
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 1018558183.1556101,
+    "fcf_tot_div": 6526183520.200001,
+    "anos_div": [
+     2022,
+     2024,
+     2025
+    ],
+    "op_tot": 16957818827.263123,
+    "inv_tot": 5186613722.48761,
+    "roe_prom": 6.13,
+    "pb": 0.502,
+    "capitalizacion": 8394608443782.99,
+    "patrimonio": 16717928042.513306,
+    "precio": 81.51,
+    "n_acciones": 102988693949,
+    "dy": 4.04,
+    "dps_prom": 3.29,
+    "bpa_prom": 9.31,
+    "payout": 0.3535,
+    "g_bruto": 3.97,
+    "g": 3.97
+   },
    "tipo": {
     "categoria": "Regulado e intensivo en capital",
     "texto": "Ingresos estables, pero revisa cuánto CAPEX necesita para seguir andando.",
@@ -2852,6 +4042,10 @@
     "ventas": 11343714000.0,
     "ventas_ant": 9298394000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 18012179000.0,
+    "activos": 38482194000.0,
+    "act_corr": 7151784000.0,
+    "pas_corr": 8482429000.0,
     "util_per": 902077000.0,
     "util_per_ant": 641421000.0,
     "util_anual": 960070000.0,
@@ -3091,6 +4285,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 100644529.0,
+     "flujo_op": 285678955.0,
+     "flujo_inv": -157685839.0,
+     "fcf_antes": 127993116.0,
+     "fcf": 101420688.0,
+     "patrimonio": 842547713.0,
+     "roe": 11.9,
+     "bpa": 17.32,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 85248734.0,
+     "flujo_op": 300479257.0,
+     "flujo_inv": -165900708.0,
+     "fcf_antes": 134578549.0,
+     "fcf": 97966593.0,
+     "patrimonio": 838891099.0,
+     "roe": 10.2,
+     "bpa": 14.67,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 133390421.0,
+     "flujo_op": 327383361.0,
+     "flujo_inv": -150000484.0,
+     "fcf_antes": 177382877.0,
+     "fcf": 129381058.0,
+     "patrimonio": 886139298.0,
+     "roe": 15.1,
+     "bpa": 22.95,
+     "dps": 14.75,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 124339646.0,
+     "flujo_op": 361971650.0,
+     "flujo_inv": -176341951.0,
+     "fcf_antes": 185629699.0,
+     "fcf": 139625688.0,
+     "patrimonio": 1292115468.0,
+     "roe": 9.6,
+     "bpa": 21.4,
+     "dps": 14.47,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 139808491.0,
+     "flujo_op": 377758775.0,
+     "flujo_inv": -193854591.0,
+     "fcf_antes": 183904184.0,
+     "fcf": 137699328.0,
+     "patrimonio": 1322983692.0,
+     "roe": 10.6,
+     "bpa": 24.06,
+     "dps": 21.09,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 292355589.05046004,
+    "fcf_tot_div": 406706074.0,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 1653271998.0,
+    "inv_tot": 843783573.0,
+    "roe_prom": 11.47,
+    "pb": 1.375,
+    "capitalizacion": 1818868999658,
+    "patrimonio": 1322983692.0,
+    "precio": 313,
+    "n_acciones": 5811083066,
+    "dy": 5.36,
+    "dps_prom": 16.77,
+    "bpa_prom": 20.08,
+    "payout": 0.8352,
+    "g_bruto": 1.89,
+    "g": 1.89
+   },
    "tipo": {
     "categoria": "Regulado e intensivo en capital",
     "texto": "Ingresos estables, pero revisa cuánto CAPEX necesita para seguir andando.",
@@ -3108,6 +4398,10 @@
     "ventas": 554144603000.0,
     "ventas_ant": 520857684000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 1838994176000.0,
+    "activos": 3203730573000.0,
+    "act_corr": 315779523000.0,
+    "pas_corr": 263864536000.0,
     "util_per": 105257768000.0,
     "util_per_ant": 97304965000.0,
     "util_anual": 139808491000.0,
@@ -3347,6 +4641,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 23438353.0,
+     "flujo_op": 162342927.0,
+     "flujo_inv": -77807160.0,
+     "fcf_antes": 84535767.0,
+     "fcf": 35233278.0,
+     "patrimonio": 1290262965.0,
+     "roe": 1.8,
+     "bpa": 25.53,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 101031635.0,
+     "flujo_op": 226877027.0,
+     "flujo_inv": -78846170.0,
+     "fcf_antes": 148030857.0,
+     "fcf": 104281411.0,
+     "patrimonio": 1356065078.0,
+     "roe": 7.5,
+     "bpa": 110.03,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 112345334.0,
+     "flujo_op": 249774551.0,
+     "flujo_inv": -170355186.0,
+     "fcf_antes": 79419365.0,
+     "fcf": 28922147.0,
+     "patrimonio": 1630960433.0,
+     "roe": 6.9,
+     "bpa": 122.35,
+     "dps": 16.37,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 120571308.0,
+     "flujo_op": 295889596.0,
+     "flujo_inv": -190997618.0,
+     "fcf_antes": 104891978.0,
+     "fcf": 34847096.0,
+     "patrimonio": 1788047265.0,
+     "roe": 6.7,
+     "bpa": 131.31,
+     "dps": 14.04,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 149972703.0,
+     "flujo_op": 326487199.0,
+     "flujo_inv": -407703045.0,
+     "fcf_antes": -81215846.0,
+     "fcf": -146944721.0,
+     "patrimonio": 1956882709.0,
+     "roe": 7.7,
+     "bpa": 163.33,
+     "dps": 36.17,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 61135298.59202,
+    "fcf_tot_div": -83175478.0,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 1261371300.0,
+    "inv_tot": 925709179.0,
+    "roe_prom": 6.11,
+    "pb": 1.678,
+    "capitalizacion": 3283474230027.1,
+    "patrimonio": 1956882709.0,
+    "precio": 3575.9,
+    "n_acciones": 918223169,
+    "dy": 0.62,
+    "dps_prom": 22.19,
+    "bpa_prom": 110.51,
+    "payout": 0.2008,
+    "g_bruto": 4.89,
+    "g": 4.89
+   },
    "tipo": {
     "categoria": "Activos reales, múltiplos exigentes",
     "texto": "Para malls el margen EBITDA engaña: lo que pesa son la inversión y los intereses. Mira la exposición a Perú y Colombia.",
@@ -3364,6 +4754,10 @@
     "ventas": 316624588000.0,
     "ventas_ant": 266311438000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 2531010368000.0,
+    "activos": 5012056692000.0,
+    "act_corr": 510329970000.0,
+    "pas_corr": 404424365000.0,
     "util_per": 84161996000.0,
     "util_per_ant": 71717390000.0,
     "util_anual": 149972703000.0,
@@ -3602,6 +4996,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 46555697.0,
+     "flujo_op": 207243503.0,
+     "flujo_inv": -70108822.0,
+     "fcf_antes": 137134681.0,
+     "fcf": 103107459.0,
+     "patrimonio": 1948190937.0,
+     "roe": 2.4,
+     "bpa": 21.26,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 66445322.0,
+     "flujo_op": 282535215.0,
+     "flujo_inv": -97988473.0,
+     "fcf_antes": 184546742.0,
+     "fcf": 139362454.0,
+     "patrimonio": 1955611789.0,
+     "roe": 3.4,
+     "bpa": 30.34,
+     "dps": 22.93,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 349758853.0,
+     "flujo_op": 319268782.0,
+     "flujo_inv": -95741401.0,
+     "fcf_antes": 223527381.0,
+     "fcf": 167959349.0,
+     "patrimonio": 2632687518.0,
+     "roe": 13.3,
+     "bpa": 159.71,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 335933777.0,
+     "flujo_op": 349449697.0,
+     "flujo_inv": -450303495.0,
+     "fcf_antes": -100853798.0,
+     "fcf": -155285624.0,
+     "patrimonio": 3191049822.0,
+     "roe": 10.5,
+     "bpa": 153.39,
+     "dps": 62.31,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 1431011596.0,
+     "flujo_op": 519720353.0,
+     "flujo_inv": -90950344.0,
+     "fcf_antes": 428770009.0,
+     "fcf": 360596177.0,
+     "patrimonio": 4524553133.0,
+     "roe": 31.6,
+     "bpa": 653.43,
+     "dps": 49.53,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 295146300.0,
+    "fcf_tot_div": 344673007.0,
+    "anos_div": [
+     2022,
+     2024,
+     2025
+    ],
+    "op_tot": 1678217550.0,
+    "inv_tot": 805092535.0,
+    "roe_prom": 12.25,
+    "pb": 1.594,
+    "capitalizacion": 7211013000000.0,
+    "patrimonio": 4524553133.0,
+    "precio": 3292.7,
+    "n_acciones": 2190000000,
+    "dy": 1.36,
+    "dps_prom": 44.92,
+    "bpa_prom": 203.63,
+    "payout": 0.2206,
+    "g_bruto": 9.54,
+    "g": 6.0
+   },
    "tipo": {
     "categoria": "Activos reales, múltiplos exigentes",
     "texto": "Para malls el margen EBITDA engaña: lo que pesa son la inversión y los intereses. Mira la exposición a Perú y Colombia.",
@@ -3619,6 +5109,10 @@
     "ventas": 514286823000.0,
     "ventas_ant": 480206141000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 3274373173000.0,
+    "activos": 8263516540000.0,
+    "act_corr": 376892147000.0,
+    "pas_corr": 387812514000.0,
     "util_per": 420258691000.0,
     "util_per_ant": 573438521000.0,
     "util_anual": 1431011596000.0,
@@ -3858,6 +5352,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 199162731.0,
+     "flujo_op": 389280946.0,
+     "flujo_inv": -178992533.0,
+     "fcf_antes": 210288413.0,
+     "fcf": 181303803.0,
+     "patrimonio": 1425515303.0,
+     "roe": 14.0,
+     "bpa": 539.0,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 118168351.0,
+     "flujo_op": 125239642.0,
+     "flujo_inv": -236456796.0,
+     "fcf_antes": -111217154.0,
+     "fcf": -158319387.0,
+     "patrimonio": 1435969053.0,
+     "roe": 8.2,
+     "bpa": 319.8,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 105652728.0,
+     "flujo_op": 325409654.0,
+     "flujo_inv": -137231817.0,
+     "fcf_antes": 188177837.0,
+     "fcf": 117725162.0,
+     "patrimonio": 1337382581.0,
+     "roe": 7.9,
+     "bpa": 285.93,
+     "dps": 86.5,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 160944138.0,
+     "flujo_op": 337861100.0,
+     "flujo_inv": -118294251.0,
+     "fcf_antes": 219566849.0,
+     "fcf": 150755708.0,
+     "patrimonio": 1672515310.0,
+     "roe": 9.6,
+     "bpa": 435.57,
+     "dps": 202.56,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 117152207.0,
+     "flujo_op": 335314666.0,
+     "flujo_inv": -164300459.0,
+     "fcf_antes": 171014207.0,
+     "fcf": 116028420.0,
+     "patrimonio": 1616460503.0,
+     "roe": 7.2,
+     "bpa": 317.05,
+     "dps": 97.17,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 142713094.25256,
+    "fcf_tot_div": 384509290.0,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 1513106008.0,
+    "inv_tot": 835275856.0,
+    "roe_prom": 9.39,
+    "pb": 1.089,
+    "capitalizacion": 1760237781633.6,
+    "patrimonio": 1616460503.0,
+    "precio": 4763.8,
+    "n_acciones": 369502872,
+    "dy": 2.7,
+    "dps_prom": 128.74,
+    "bpa_prom": 379.47,
+    "payout": 0.3393,
+    "g_bruto": 6.21,
+    "g": 6.0
+   },
    "tipo": {
     "categoria": "Consumo masivo",
     "texto": "Negocio estable; revisa CAPEX y capital de trabajo.",
@@ -3875,6 +5465,10 @@
     "ventas": 2187704835000.0,
     "ventas_ant": 2056212344000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 2032399594000.0,
+    "activos": 3656421107000.0,
+    "act_corr": 1329932407000.0,
+    "pas_corr": 766498433000.0,
     "util_per": 49414683000.0,
     "util_per_ant": 62056079000.0,
     "util_anual": 117152207000.0,
@@ -4114,6 +5708,102 @@
     }
    ],
    "grafico_unidad": "miles de millones de CLP, acumulado",
+   "tabla": [
+    {
+     "ano": 2021,
+     "utilidad": 20701520.0,
+     "flujo_op": 25865724.0,
+     "flujo_inv": -11679815.0,
+     "fcf_antes": 14185909.0,
+     "fcf": 13687517.0,
+     "patrimonio": 84832923.0,
+     "roe": 24.4,
+     "bpa": 831.83,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2022,
+     "utilidad": 29060301.0,
+     "flujo_op": 30982137.0,
+     "flujo_inv": -14192621.0,
+     "fcf_antes": 16789516.0,
+     "fcf": 16156598.0,
+     "patrimonio": 98830666.0,
+     "roe": 29.4,
+     "bpa": 1167.7,
+     "dps": null,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2023,
+     "utilidad": 23896013.0,
+     "flujo_op": 45539315.0,
+     "flujo_inv": -13966175.0,
+     "fcf_antes": 31573140.0,
+     "fcf": 30629399.0,
+     "patrimonio": 107595904.0,
+     "roe": 22.2,
+     "bpa": 960.19,
+     "dps": 402.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2024,
+     "utilidad": 26317615.0,
+     "flujo_op": 39653694.0,
+     "flujo_inv": -14030640.0,
+     "fcf_antes": 25623054.0,
+     "fcf": 24376772.0,
+     "patrimonio": 116786276.0,
+     "roe": 22.5,
+     "bpa": 1057.5,
+     "dps": 422.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    },
+    {
+     "ano": 2025,
+     "utilidad": 26088023.0,
+     "flujo_op": 45594838.0,
+     "flujo_inv": -14306947.0,
+     "fcf_antes": 31287891.0,
+     "fcf": 29923342.0,
+     "patrimonio": 122293652.0,
+     "roe": 21.3,
+     "bpa": 1048.27,
+     "dps": 745.0,
+     "moneda_origen": "CLP",
+     "tc": null
+    }
+   ],
+   "tabla_unidad": "miles de CLP (empresas que reportan en dólares, convertidas al dólar de diciembre de cada año)",
+   "calc": {
+    "div_tot": 39047240.145,
+    "fcf_tot_div": 84929513.0,
+    "anos_div": [
+     2023,
+     2024,
+     2025
+    ],
+    "op_tot": 187635708.0,
+    "inv_tot": 68176198.0,
+    "roe_prom": 23.98,
+    "pb": 3.287,
+    "capitalizacion": 401920285750,
+    "patrimonio": 122293652.0,
+    "precio": 16150,
+    "n_acciones": 24886705,
+    "dy": 3.24,
+    "dps_prom": 523.0,
+    "bpa_prom": 1013.1,
+    "payout": 0.5162,
+    "g_bruto": 11.6,
+    "g": 6.0
+   },
    "tipo": {
     "categoria": "Industrial",
     "texto": "Revisa si la utilidad depende del ciclo y si el capital de trabajo acompaña a las ventas.",
@@ -4131,6 +5821,10 @@
     "ventas": 182840649000.0,
     "ventas_ant": 183369894000.0,
     "periodo_ct": "09/2026 contra 09/2025",
+    "pasivos": 124937256000.0,
+    "activos": 240718436000.0,
+    "act_corr": 80082472000.0,
+    "pas_corr": 46835942000.0,
     "util_per": 18978860000.0,
     "util_per_ant": 18822902000.0,
     "util_anual": 26088023000.0,
@@ -4324,7 +6018,7 @@
      "estado": "falla",
      "detalle": "DY 0,00% + crecimiento 3,8% = 3,8% al año (vara 10%)",
      "valor": 3.84,
-     "nota": "Crecimiento = ROE 3,8% x (1 - payout 0%) = 3,8%, con tope 6%: Casanegra recuerda que si NVIDIA duplicara utilidades cada año valdría más que el resto del mundo.",
+     "nota": "Crecimiento = ROE 3,8% x (1 - payout 0%) = 3,8%, con tope 6%: el método no proyecta crecimientos altos para siempre.",
      "critico": false
     }
    },
@@ -4371,6 +6065,76 @@
     }
    ],
    "grafico_unidad": "miles de millones de USD, acumulado",
+   "tabla": [
+    {
+     "ano": 2022,
+     "utilidad": 12583000000.0,
+     "flujo_op": 14724000000.0,
+     "capex": -7172000000.0,
+     "fcf": 7552000000.0,
+     "dividendos": null,
+     "acciones": 3164000000.0,
+     "patrimonio": 44704000000.0,
+     "ventas": 81462000000.0
+    },
+    {
+     "ano": 2023,
+     "utilidad": 14999000000.0,
+     "flujo_op": 13256000000.0,
+     "capex": -8899000000.0,
+     "fcf": 4357000000.0,
+     "dividendos": null,
+     "acciones": 3185000000.0,
+     "patrimonio": 62634000000.0,
+     "ventas": 96773000000.0
+    },
+    {
+     "ano": 2024,
+     "utilidad": 7130000000.0,
+     "flujo_op": 14923000000.0,
+     "capex": -11342000000.0,
+     "fcf": 3581000000.0,
+     "dividendos": null,
+     "acciones": 3216000000.0,
+     "patrimonio": 72913000000.0,
+     "ventas": 97690000000.0
+    },
+    {
+     "ano": 2025,
+     "utilidad": 3794000000.0,
+     "flujo_op": 14747000000.0,
+     "capex": -8527000000.0,
+     "fcf": 6220000000.0,
+     "dividendos": null,
+     "acciones": 3751000000.0,
+     "patrimonio": 82137000000.0,
+     "ventas": 94827000000.0
+    }
+   ],
+   "tabla_unidad": "USD",
+   "calc": {
+    "plusvalia": 257000000.0,
+    "imp_diferidos": 6925000000.0,
+    "patrimonio": 82137000000.0,
+    "ano_balance": 2025,
+    "cxc_inv": {
+     "2024": 16435000000.0,
+     "2025": 16968000000.0
+    },
+    "ventas": {
+     "2024": 97690000000.0,
+     "2025": 94827000000.0
+    },
+    "roe": 3.84,
+    "pb": 17.42,
+    "payout": 0.0,
+    "g_bruto": 3.84,
+    "g": 3.84,
+    "dy": 0.0,
+    "precio": 393.52,
+    "ni_prom": 9626500000.0,
+    "n_acciones": 3751000000.0
+   },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)"
   },
@@ -4430,7 +6194,7 @@
      "estado": "falla",
      "detalle": "DY 0,02% + crecimiento 6,0% = 6,0% al año (vara 10%)",
      "valor": 6.02,
-     "nota": "Crecimiento = ROE 117,4% x (1 - payout 6%) = 110,8%, con tope 6%: Casanegra recuerda que si NVIDIA duplicara utilidades cada año valdría más que el resto del mundo.",
+     "nota": "Crecimiento = ROE 117,4% x (1 - payout 6%) = 110,8%, con tope 6%: el método no proyecta crecimientos altos para siempre.",
      "critico": false
     }
    },
@@ -4477,6 +6241,76 @@
     }
    ],
    "grafico_unidad": "miles de millones de USD, acumulado",
+   "tabla": [
+    {
+     "ano": 2023,
+     "utilidad": 4368000000.0,
+     "flujo_op": 5641000000.0,
+     "capex": -1833000000.0,
+     "fcf": 3808000000.0,
+     "dividendos": -398000000.0,
+     "acciones": 24661365720.0,
+     "patrimonio": 22101000000.0,
+     "ventas": 26974000000.0
+    },
+    {
+     "ano": 2024,
+     "utilidad": 29760000000.0,
+     "flujo_op": 28090000000.0,
+     "capex": -1069000000.0,
+     "fcf": 27021000000.0,
+     "dividendos": -395000000.0,
+     "acciones": 24640000000.0,
+     "patrimonio": 42978000000.0,
+     "ventas": 60922000000.0
+    },
+    {
+     "ano": 2025,
+     "utilidad": 72880000000.0,
+     "flujo_op": 64089000000.0,
+     "capex": -3236000000.0,
+     "fcf": 60853000000.0,
+     "dividendos": -834000000.0,
+     "acciones": 24477000000.0,
+     "patrimonio": 79327000000.0,
+     "ventas": 130497000000.0
+    },
+    {
+     "ano": 2026,
+     "utilidad": 120067000000.0,
+     "flujo_op": 102718000000.0,
+     "capex": -6042000000.0,
+     "fcf": 96676000000.0,
+     "dividendos": -974000000.0,
+     "acciones": 24304000000.0,
+     "patrimonio": 157293000000.0,
+     "ventas": 215938000000.0
+    }
+   ],
+   "tabla_unidad": "USD",
+   "calc": {
+    "plusvalia": 20832000000.0,
+    "imp_diferidos": 13258000000.0,
+    "patrimonio": 157293000000.0,
+    "ano_balance": 2026,
+    "cxc_inv": {
+     "2025": 33145000000.0,
+     "2026": 59869000000.0
+    },
+    "ventas": {
+     "2025": 130497000000.0,
+     "2026": 215938000000.0
+    },
+    "roe": 117.36,
+    "pb": 12.8,
+    "payout": 0.0559,
+    "g_bruto": 110.8,
+    "g": 6.0,
+    "dy": 0.02,
+    "precio": 141.83,
+    "ni_prom": 56768750000.0,
+    "n_acciones": 24304000000.0
+   },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
   },
@@ -4536,7 +6370,7 @@
      "estado": "falla",
      "detalle": "DY 0,00% + crecimiento 6,0% = 6,0% al año (vara 10%)",
      "valor": 6.0,
-     "nota": "Crecimiento = ROE 27,4% x (1 - payout 0%) = 27,4%, con tope 6%: Casanegra recuerda que si NVIDIA duplicara utilidades cada año valdría más que el resto del mundo.",
+     "nota": "Crecimiento = ROE 27,4% x (1 - payout 0%) = 27,4%, con tope 6%: el método no proyecta crecimientos altos para siempre.",
      "critico": false
     }
    },
@@ -4583,6 +6417,76 @@
     }
    ],
    "grafico_unidad": "miles de millones de USD, acumulado",
+   "tabla": [
+    {
+     "ano": 2022,
+     "utilidad": -2722000000.0,
+     "flujo_op": 46752000000.0,
+     "capex": -63645000000.0,
+     "fcf": -16893000000.0,
+     "dividendos": null,
+     "acciones": 10242000000.0,
+     "patrimonio": 146043000000.0,
+     "ventas": 513983000000.0
+    },
+    {
+     "ano": 2023,
+     "utilidad": 30425000000.0,
+     "flujo_op": 84946000000.0,
+     "capex": -52729000000.0,
+     "fcf": 32217000000.0,
+     "dividendos": null,
+     "acciones": 10383000000.0,
+     "patrimonio": 201875000000.0,
+     "ventas": 574785000000.0
+    },
+    {
+     "ano": 2024,
+     "utilidad": 59248000000.0,
+     "flujo_op": 115877000000.0,
+     "capex": -82999000000.0,
+     "fcf": 32878000000.0,
+     "dividendos": null,
+     "acciones": 10593000000.0,
+     "patrimonio": 285970000000.0,
+     "ventas": 637959000000.0
+    },
+    {
+     "ano": 2025,
+     "utilidad": 77670000000.0,
+     "flujo_op": 139514000000.0,
+     "capex": -131819000000.0,
+     "fcf": 7695000000.0,
+     "dividendos": null,
+     "acciones": 10731000000.0,
+     "patrimonio": 411065000000.0,
+     "ventas": 716924000000.0
+    }
+   ],
+   "tabla_unidad": "USD",
+   "calc": {
+    "plusvalia": 23273000000.0,
+    "imp_diferidos": null,
+    "patrimonio": 411065000000.0,
+    "ano_balance": 2025,
+    "cxc_inv": {
+     "2024": 89665000000.0,
+     "2025": 106054000000.0
+    },
+    "ventas": {
+     "2024": 637959000000.0,
+     "2025": 716924000000.0
+    },
+    "roe": 27.42,
+    "pb": 4.83,
+    "payout": 0.0,
+    "g_bruto": 27.42,
+    "g": 6.0,
+    "dy": 0.0,
+    "precio": 274.21,
+    "ni_prom": 41155250000.0,
+    "n_acciones": 10731000000.0
+   },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)"
   },
@@ -4642,7 +6546,7 @@
      "estado": "falla",
      "detalle": "DY 0,66% + crecimiento 6,0% = 6,7% al año (vara 10%)",
      "valor": 6.66,
-     "nota": "Crecimiento = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%: Casanegra recuerda que si NVIDIA duplicara utilidades cada año valdría más que el resto del mundo.",
+     "nota": "Crecimiento = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%: el método no proyecta crecimientos altos para siempre.",
      "critico": false
     }
    },
@@ -4689,6 +6593,76 @@
     }
    ],
    "grafico_unidad": "miles de millones de USD, acumulado",
+   "tabla": [
+    {
+     "ano": 2023,
+     "utilidad": 72361000000.0,
+     "flujo_op": 87582000000.0,
+     "capex": -28107000000.0,
+     "fcf": 59475000000.0,
+     "dividendos": -19800000000.0,
+     "acciones": 7432000000.0,
+     "patrimonio": 206223000000.0,
+     "ventas": 211915000000.0
+    },
+    {
+     "ano": 2024,
+     "utilidad": 88136000000.0,
+     "flujo_op": 118548000000.0,
+     "capex": -44477000000.0,
+     "fcf": 74071000000.0,
+     "dividendos": -21771000000.0,
+     "acciones": 7434138859.0,
+     "patrimonio": 268477000000.0,
+     "ventas": 245122000000.0
+    },
+    {
+     "ano": 2025,
+     "utilidad": 101832000000.0,
+     "flujo_op": 136162000000.0,
+     "capex": -64551000000.0,
+     "fcf": 71611000000.0,
+     "dividendos": -24082000000.0,
+     "acciones": 7434158655.0,
+     "patrimonio": 343479000000.0,
+     "ventas": 281724000000.0
+    },
+    {
+     "ano": 2026,
+     "utilidad": 133749000000.0,
+     "flujo_op": 182935000000.0,
+     "capex": -115948000000.0,
+     "fcf": 66987000000.0,
+     "dividendos": -26445000000.0,
+     "acciones": 7428434704.0,
+     "patrimonio": 442387000000.0,
+     "ventas": 331839000000.0
+    }
+   ],
+   "tabla_unidad": "USD",
+   "calc": {
+    "plusvalia": 119651000000.0,
+    "imp_diferidos": null,
+    "patrimonio": 442387000000.0,
+    "ano_balance": 2026,
+    "cxc_inv": {
+     "2025": 70843000000.0,
+     "2026": 82273000000.0
+    },
+    "ventas": {
+     "2025": 281724000000.0,
+     "2026": 331839000000.0
+    },
+    "roe": 34.22,
+    "pb": 7.37,
+    "payout": 0.19,
+    "g_bruto": 27.72,
+    "g": 6.0,
+    "dy": 0.66,
+    "precio": 466.63,
+    "ni_prom": 99019500000.0,
+    "n_acciones": 7428434704.0
+   },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
   },
@@ -4748,7 +6722,7 @@
      "estado": "falla",
      "detalle": "DY 0,24% + crecimiento 6,0% = 6,2% al año (vara 10%)",
      "valor": 6.24,
-     "nota": "Crecimiento = ROE 44,3% x (1 - payout 4%) = 42,3%, con tope 6%: Casanegra recuerda que si NVIDIA duplicara utilidades cada año valdría más que el resto del mundo.",
+     "nota": "Crecimiento = ROE 44,3% x (1 - payout 4%) = 42,3%, con tope 6%: el método no proyecta crecimientos altos para siempre.",
      "critico": false
     }
    },
@@ -4795,6 +6769,76 @@
     }
    ],
    "grafico_unidad": "miles de millones de USD, acumulado",
+   "tabla": [
+    {
+     "ano": 2022,
+     "utilidad": 59972000000.0,
+     "flujo_op": 91495000000.0,
+     "capex": -31485000000.0,
+     "fcf": 60010000000.0,
+     "dividendos": 0.0,
+     "acciones": 12849000000.0,
+     "patrimonio": 256144000000.0,
+     "ventas": 282836000000.0
+    },
+    {
+     "ano": 2023,
+     "utilidad": 73795000000.0,
+     "flujo_op": 101746000000.0,
+     "capex": -32251000000.0,
+     "fcf": 69495000000.0,
+     "dividendos": 0.0,
+     "acciones": 12460000000.0,
+     "patrimonio": 283379000000.0,
+     "ventas": 307394000000.0
+    },
+    {
+     "ano": 2024,
+     "utilidad": 100118000000.0,
+     "flujo_op": 125299000000.0,
+     "capex": -52535000000.0,
+     "fcf": 72764000000.0,
+     "dividendos": -7363000000.0,
+     "acciones": 12211000000.0,
+     "patrimonio": 325084000000.0,
+     "ventas": 350018000000.0
+    },
+    {
+     "ano": 2025,
+     "utilidad": 132170000000.0,
+     "flujo_op": 164713000000.0,
+     "capex": -91447000000.0,
+     "fcf": 73266000000.0,
+     "dividendos": -10049000000.0,
+     "acciones": 12088000000.0,
+     "patrimonio": 415265000000.0,
+     "ventas": 402836000000.0
+    }
+   ],
+   "tabla_unidad": "USD",
+   "calc": {
+    "plusvalia": 33380000000.0,
+    "imp_diferidos": 9113000000.0,
+    "patrimonio": 415265000000.0,
+    "ano_balance": 2025,
+    "cxc_inv": {
+     "2024": 52340000000.0,
+     "2025": 62886000000.0
+    },
+    "ventas": {
+     "2024": 350018000000.0,
+     "2025": 402836000000.0
+    },
+    "roe": 44.29,
+    "pb": 5.46,
+    "payout": 0.0449,
+    "g_bruto": 42.3,
+    "g": 6.0,
+    "dy": 0.24,
+    "precio": 292.91,
+    "ni_prom": 91513750000.0,
+    "n_acciones": 12088000000.0
+   },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)"
   },
@@ -4854,7 +6898,7 @@
      "estado": "falla",
      "detalle": "DY 0,28% + crecimiento 6,0% = 6,3% al año (vara 10%)",
      "valor": 6.28,
-     "nota": "Crecimiento = ROE 32,3% x (1 - payout 7%) = 30,0%, con tope 6%: Casanegra recuerda que si NVIDIA duplicara utilidades cada año valdría más que el resto del mundo.",
+     "nota": "Crecimiento = ROE 32,3% x (1 - payout 7%) = 30,0%, con tope 6%: el método no proyecta crecimientos altos para siempre.",
      "critico": false
     }
    },
@@ -4901,6 +6945,76 @@
     }
    ],
    "grafico_unidad": "miles de millones de USD, acumulado",
+   "tabla": [
+    {
+     "ano": 2022,
+     "utilidad": 23200000000.0,
+     "flujo_op": 50475000000.0,
+     "capex": -31186000000.0,
+     "fcf": 19289000000.0,
+     "dividendos": 0.0,
+     "acciones": 2614000000.0,
+     "patrimonio": 125713000000.0,
+     "ventas": 116609000000.0
+    },
+    {
+     "ano": 2023,
+     "utilidad": 39098000000.0,
+     "flujo_op": 71113000000.0,
+     "capex": -27045000000.0,
+     "fcf": 44068000000.0,
+     "dividendos": 0.0,
+     "acciones": 2561000000.0,
+     "patrimonio": 153168000000.0,
+     "ventas": 134902000000.0
+    },
+    {
+     "ano": 2024,
+     "utilidad": 62360000000.0,
+     "flujo_op": 91328000000.0,
+     "capex": -37256000000.0,
+     "fcf": 54072000000.0,
+     "dividendos": -5072000000.0,
+     "acciones": 2534487662.0,
+     "patrimonio": 182637000000.0,
+     "ventas": 164501000000.0
+    },
+    {
+     "ano": 2025,
+     "utilidad": 60458000000.0,
+     "flujo_op": 115800000000.0,
+     "capex": -69691000000.0,
+     "fcf": 46109000000.0,
+     "dividendos": -5324000000.0,
+     "acciones": 2529638328.0,
+     "patrimonio": 217243000000.0,
+     "ventas": 200966000000.0
+    }
+   ],
+   "tabla_unidad": "USD",
+   "calc": {
+    "plusvalia": 24534000000.0,
+    "imp_diferidos": null,
+    "patrimonio": 217243000000.0,
+    "ano_balance": 2025,
+    "cxc_inv": {
+     "2024": 16994000000.0,
+     "2025": 19769000000.0
+    },
+    "ventas": {
+     "2024": 164501000000.0,
+     "2025": 200966000000.0
+    },
+    "roe": 32.26,
+    "pb": 6.91,
+    "payout": 0.0716,
+    "g_bruto": 29.95,
+    "g": 6.0,
+    "dy": 0.28,
+    "precio": 736.89,
+    "ni_prom": 46279000000.0,
+    "n_acciones": 2529638328.0
+   },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)"
   },
@@ -4960,7 +7074,7 @@
      "estado": "falla",
      "detalle": "DY 0,29% + crecimiento 6,0% = 6,3% al año (vara 10%)",
      "valor": 6.29,
-     "nota": "Crecimiento = ROE 142,3% x (1 - payout 12%) = 125,5%, con tope 6%: Casanegra recuerda que si NVIDIA duplicara utilidades cada año valdría más que el resto del mundo.",
+     "nota": "Crecimiento = ROE 142,3% x (1 - payout 12%) = 125,5%, con tope 6%: el método no proyecta crecimientos altos para siempre.",
      "critico": false
     }
    },
@@ -5007,6 +7121,76 @@
     }
    ],
    "grafico_unidad": "miles de millones de USD, acumulado",
+   "tabla": [
+    {
+     "ano": 2023,
+     "utilidad": 96995000000.0,
+     "flujo_op": 110543000000.0,
+     "capex": -10959000000.0,
+     "fcf": 99584000000.0,
+     "dividendos": -15025000000.0,
+     "acciones": 15550061000.0,
+     "patrimonio": 62146000000.0,
+     "ventas": 383285000000.0
+    },
+    {
+     "ano": 2024,
+     "utilidad": 93736000000.0,
+     "flujo_op": 118254000000.0,
+     "capex": -9447000000.0,
+     "fcf": 108807000000.0,
+     "dividendos": -15234000000.0,
+     "acciones": 15116786000.0,
+     "patrimonio": 56950000000.0,
+     "ventas": 391035000000.0
+    },
+    {
+     "ano": 2025,
+     "utilidad": 112010000000.0,
+     "flujo_op": 111482000000.0,
+     "capex": -12715000000.0,
+     "fcf": 98767000000.0,
+     "dividendos": -15421000000.0,
+     "acciones": 14773260000.0,
+     "patrimonio": 73733000000.0,
+     "ventas": 416161000000.0
+    },
+    {
+     "ano": 2026,
+     "utilidad": 132175000000.0,
+     "flujo_op": 145097000000.0,
+     "capex": -9041000000.0,
+     "fcf": 136056000000.0,
+     "dividendos": -15721000000.0,
+     "acciones": 14532259000.0,
+     "patrimonio": 112093000000.0,
+     "ventas": 478834000000.0
+    }
+   ],
+   "tabla_unidad": "USD",
+   "calc": {
+    "plusvalia": null,
+    "imp_diferidos": 20379000000.0,
+    "patrimonio": 112093000000.0,
+    "ano_balance": 2026,
+    "cxc_inv": {
+     "2025": 45495000000.0,
+     "2026": 58358000000.0
+    },
+    "ventas": {
+     "2025": 416161000000.0,
+     "2026": 478834000000.0
+    },
+    "roe": 142.26,
+    "pb": 44.82,
+    "payout": 0.11800000000000001,
+    "g_bruto": 125.47,
+    "g": 6.0,
+    "dy": 0.29,
+    "precio": 345.67,
+    "ni_prom": 108729000000.0,
+    "n_acciones": 14532259000.0
+   },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
   }
@@ -5158,7 +7342,9 @@
      "Sus ingresos son comisiones sobre sueldos, pero su utilidad incluye la rentabilidad del encaje, que sube y baja con las bolsas (inferido).",
      "Bolsas en 12 meses: S&P 500 +7%, tu lista chilena +5%; eso mueve la rentabilidad del encaje."
     ],
-    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero."
+    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero.",
+    "etiqueta": "Pasa el filtro · 12,3% esperado",
+    "retorno": 12.28
    },
    "ZOFRI": {
     "tono": "neu",
@@ -5174,7 +7360,9 @@
     "conexiones": [
      "Vive del comercio de importación de la zona franca: un dólar alto encarece lo que se importa (inferido)."
     ],
-    "vigilar": "Cuentas por cobrar e inventario acompañan a las ventas: cobrar + inventario +48% contra ventas -3% (09/2026 contra 09/2025)."
+    "vigilar": "Cuentas por cobrar e inventario acompañan a las ventas: cobrar + inventario +48% contra ventas -3% (09/2026 contra 09/2025).",
+    "etiqueta": "Con reparos · 11,7% esperado",
+    "retorno": 11.6801
    },
    "PEHUENCHE": {
     "tono": "pos",
@@ -5190,7 +7378,9 @@
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas.",
+    "etiqueta": "Pasa el filtro · 13,3% esperado",
+    "retorno": 13.31
    },
    "TRICAHUE": {
     "tono": "neu",
@@ -5205,7 +7395,9 @@
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido)."
     ],
-    "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,81x los dividendos pagados (2024 a 2025, aprox.)."
+    "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,81x los dividendos pagados (2024 a 2025, aprox.).",
+    "etiqueta": "Con reparos · 9,7% esperado",
+    "retorno": 9.7305
    },
    "COLBUN": {
     "tono": "neg",
@@ -5221,7 +7413,9 @@
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.)."
+    "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.).",
+    "etiqueta": "Descartada · 11,2% esperado",
+    "retorno": 11.1966
    },
    "ENELGXCH": {
     "tono": "pos",
@@ -5238,7 +7432,9 @@
      "Los intereses pagados equivalen a 5% de su caja libre antes de intereses: la deuda no le pesa mucho.",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 19,0% a 2,11x libro = 9,0% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 19,0% a 2,11x libro = 9,0% sobre lo que pagas.",
+    "etiqueta": "Pasa el filtro · 11,2% esperado",
+    "retorno": 11.21
    },
    "LIPIGAS": {
     "tono": "neu",
@@ -5255,7 +7451,9 @@
      "Vende un combustible que se compra en dólares: un dólar alto sube sus costos si no logra traspasarlo al precio (inferido).",
      "Los intereses pagados equivalen a 14% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 25,4% a 4,73x libro = 5,4% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 25,4% a 4,73x libro = 5,4% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 8,8% esperado",
+    "retorno": 8.83
    },
    "NTGCLGAS": {
     "tono": "neu",
@@ -5271,7 +7469,9 @@
      "Vende un combustible que se compra en dólares: un dólar alto sube sus costos si no logra traspasarlo al precio (inferido).",
      "Los intereses pagados equivalen a 15% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 6,4% a 1,02x libro = 6,3% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 6,4% a 1,02x libro = 6,3% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 6,2% esperado",
+    "retorno": 6.248
    },
    "SOQUICOM": {
     "tono": "pos",
@@ -5287,7 +7487,9 @@
      "Su utilidad sigue el precio de los fertilizantes y del ciclo agrícola, que la empresa no controla (inferido).",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 16,6% a 1,77x libro = 9,4% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 16,6% a 1,77x libro = 9,4% sobre lo que pagas.",
+    "etiqueta": "Pasa el filtro · 11,1% esperado",
+    "retorno": 11.0844
    },
    "QUINENCO": {
     "tono": "pos",
@@ -5304,7 +7506,9 @@
      "Consolida filiales grandes, entre ellas un banco: su flujo de caja total mezcla movimientos de esas filiales, así que la prueba de caja es menos precisa que en una empresa simple (inferido).",
      "Se transa a 0,48x su libro: el mercado le cobra descuento; el método no compra holdings solo por ese descuento."
     ],
-    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero."
+    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero.",
+    "etiqueta": "Pasa el filtro · 14,6% esperado",
+    "retorno": 14.6
    },
    "CENCOMALLS": {
     "tono": "neu",
@@ -5320,7 +7524,9 @@
      "Los malls dependen del consumo y de la deuda: con tasas altas, la revalorización de sus propiedades no se transforma en caja (inferido).",
      "Los intereses pagados equivalen a 6% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 7,2% a 1,25x libro = 5,8% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 7,2% a 1,25x libro = 5,8% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 5,7% esperado",
+    "retorno": 5.7117
    },
    "ENELAM": {
     "tono": "neu",
@@ -5337,7 +7543,9 @@
      "Los intereses pagados equivalen a 33% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro.",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 4,04% + crecimiento 4,0% = 8,0% al año (vara 10%)."
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 4,04% + crecimiento 4,0% = 8,0% al año (vara 10%).",
+    "etiqueta": "Pasa el filtro · 8,0% esperado",
+    "retorno": 8.0059
    },
    "AGUAS-A": {
     "tono": "neu",
@@ -5354,7 +7562,9 @@
      "Su tarifa es regulada y su inversión es permanente y con deuda: las tasas pesan más que el ciclo económico (inferido).",
      "Los intereses pagados equivalen a 25% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 5,36% + crecimiento 1,9% = 7,3% al año (vara 10%)."
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 5,36% + crecimiento 1,9% = 7,3% al año (vara 10%).",
+    "etiqueta": "Con reparos · 7,3% esperado",
+    "retorno": 7.2508
    },
    "PARAUCO": {
     "tono": "neg",
@@ -5370,7 +7580,9 @@
     "conexiones": [
      "Los malls dependen del consumo y de la deuda: con tasas altas, la revalorización de sus propiedades no se transforma en caja (inferido)."
     ],
-    "vigilar": "Negocio liviano: poco CAPEX: la inversión neta se lleva el 73% del flujo operacional."
+    "vigilar": "Negocio liviano: poco CAPEX: la inversión neta se lleva el 73% del flujo operacional.",
+    "etiqueta": "Descartada · 5,5% esperado",
+    "retorno": 5.5051
    },
    "MALLPLAZA": {
     "tono": "neg",
@@ -5387,7 +7599,9 @@
      "Los malls dependen del consumo y de la deuda: con tasas altas, la revalorización de sus propiedades no se transforma en caja (inferido).",
      "Los intereses pagados equivalen a 16% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Gráfico amigo: la caja acompaña a la utilidad: FCF acumulado 0,28x la utilidad acumulada de 5 años (2021 a 2025)."
+    "vigilar": "Gráfico amigo: la caja acompaña a la utilidad: FCF acumulado 0,28x la utilidad acumulada de 5 años (2021 a 2025).",
+    "etiqueta": "Descartada · 7,4% esperado",
+    "retorno": 7.36
    },
    "CCU": {
     "tono": "neu",
@@ -5404,7 +7618,9 @@
      "Consumo masivo estable, con insumos que se pagan en dólares como envases y azúcar (inferido).",
      "Los intereses pagados equivalen a 32% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro."
     ],
-    "vigilar": "Gráfico amigo: la caja acompaña a la utilidad: FCF acumulado 0,58x la utilidad acumulada de 5 años (2021 a 2025)."
+    "vigilar": "Gráfico amigo: la caja acompaña a la utilidad: FCF acumulado 0,58x la utilidad acumulada de 5 años (2021 a 2025).",
+    "etiqueta": "Con reparos · 8,7% esperado",
+    "retorno": 8.7
    },
    "OXIQUIM": {
     "tono": "neu",
@@ -5421,7 +7637,9 @@
      "Vende insumos industriales y mineros: su volumen sigue a la industria y a la minería (inferido).",
      "Los intereses pagados equivalen a 4% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Cuentas por cobrar e inventario acompañan a las ventas: cobrar + inventario +19% contra ventas -0% (09/2026 contra 09/2025)."
+    "vigilar": "Cuentas por cobrar e inventario acompañan a las ventas: cobrar + inventario +19% contra ventas -0% (09/2026 contra 09/2025).",
+    "etiqueta": "Con reparos · 9,2% esperado",
+    "retorno": 9.24
    }
   },
   "usa": {
@@ -5440,7 +7658,9 @@
      "Acciones en circulación 2022-2025: 18,6% más; diluye al accionista.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 3,8% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 3,8% a 17,42x libro = 0,2% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 3,8% a 17,42x libro = 0,2% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 3,8% esperado",
+    "retorno": 3.84
    },
    "NVDA": {
     "tono": "neu",
@@ -5458,7 +7678,9 @@
      "Acciones en circulación 2023-2026: 1,4% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,0% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,02% + crecimiento 6,0% = 6,0% al año (vara 10%)."
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,02% + crecimiento 6,0% = 6,0% al año (vara 10%).",
+    "etiqueta": "Con reparos · 6,0% esperado",
+    "retorno": 6.02
    },
    "AMZN": {
     "tono": "neu",
@@ -5475,7 +7697,9 @@
      "Acciones en circulación 2022-2025: 4,8% más; diluye al accionista.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,0% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Negocio liviano: poco CAPEX: el CAPEX se lleva el 86% del flujo operacional."
+    "vigilar": "Negocio liviano: poco CAPEX: el CAPEX se lleva el 86% del flujo operacional.",
+    "etiqueta": "Con reparos · 6,0% esperado",
+    "retorno": 6.0
    },
    "MSFT": {
     "tono": "neu",
@@ -5493,7 +7717,9 @@
      "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 6,7% esperado",
+    "retorno": 6.66
    },
    "GOOGL": {
     "tono": "neu",
@@ -5511,7 +7737,9 @@
      "Acciones en circulación 2022-2025: 5,9% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,2% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,24% + crecimiento 6,0% = 6,2% al año (vara 10%)."
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,24% + crecimiento 6,0% = 6,2% al año (vara 10%).",
+    "etiqueta": "Con reparos · 6,2% esperado",
+    "retorno": 6.24
    },
    "META": {
     "tono": "neu",
@@ -5529,7 +7757,9 @@
      "Acciones en circulación 2022-2025: 3,2% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,3% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 32,3% a 6,91x libro = 4,7% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 32,3% a 6,91x libro = 4,7% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 6,3% esperado",
+    "retorno": 6.28
    },
    "AAPL": {
     "tono": "neu",
@@ -5547,7 +7777,9 @@
      "Acciones en circulación 2023-2026: 6,5% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,3% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 142,3% a 44,82x libro = 3,2% sobre lo que pagas."
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 142,3% a 44,82x libro = 3,2% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 6,3% esperado",
+    "retorno": 6.29
    }
   },
   "etf": {
@@ -5563,6 +7795,9 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es 4,0 puntos.",
      "La señal de compra de Value Signal hoy: Atractivo (puntaje 50)."
     ],
+    "retorno": 9.1,
+    "etiqueta": "Retorno esperado 9,1%",
+    "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "JEPQ": {
@@ -5578,6 +7813,9 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es 7,7 puntos.",
      "La señal de compra de Value Signal hoy: Atractivo (puntaje 62)."
     ],
+    "retorno": 12.7,
+    "etiqueta": "Renta de opciones, 12,7% sin crecimiento",
+    "opciones": true,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "DGRO": {
@@ -5592,6 +7830,9 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es 3,0 puntos.",
      "La señal de compra de Value Signal hoy: Atractivo (puntaje 51)."
     ],
+    "retorno": 8.0,
+    "etiqueta": "Retorno esperado 8,0%",
+    "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "VNQ": {
@@ -5607,6 +7848,9 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es -1,5 puntos.",
      "La señal de compra de Value Signal hoy: Neutral (puntaje 31)."
     ],
+    "retorno": 3.5,
+    "etiqueta": "Retorno esperado 3,5%",
+    "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "VNQI": {
@@ -5622,6 +7866,9 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es -1,3 puntos.",
      "La señal de compra de Value Signal hoy: Neutral (puntaje 30)."
     ],
+    "retorno": 3.8,
+    "etiqueta": "Retorno esperado 3,8%",
+    "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "CFISPETF": {
@@ -5637,6 +7884,8 @@
      "Está 3% bajo su máximo.",
      "La señal de compra de Value Signal hoy: Caro (puntaje 14)."
     ],
+    "retorno": 2.6,
+    "etiqueta": "Utilidades rinden 2,6% (PER Shiller 38)",
     "vigilar": "El PER de Shiller: si baja hacia 20, el índice vuelve a precio razonable."
    },
    "CFINASDAQ": {
@@ -5650,6 +7899,8 @@
      "Está 8% bajo su máximo.",
      "La señal de compra de Value Signal hoy: Neutral (puntaje 29)."
     ],
+    "retorno": null,
+    "etiqueta": "Depende de las tecnológicas",
     "vigilar": "El PER de Shiller: si baja hacia 20, el índice vuelve a precio razonable."
    },
    "MTUM": {
@@ -5663,11 +7914,14 @@
      "Está 21% bajo su máximo.",
      "La señal de compra de Value Signal hoy: Neutral (puntaje 32)."
     ],
+    "retorno": null,
+    "etiqueta": "Sin lectura de valor",
     "vigilar": "El PER de Shiller: si baja hacia 20, el índice vuelve a precio razonable."
    }
   },
   "oro": {
    "tono": "neu",
+   "etiqueta": "Seguro, no inversión de valor",
    "conclusion": "Para el método el oro es un seguro, no una inversión: con tasa real de 2,9%, tenerlo cuesta caro en oportunidad, así que el método lo deja como una porción chica de la cartera.",
    "fundamentos": [
     "El oro no genera utilidades ni dividendos: no tiene retorno esperado que calcular, así que el método lo trata como seguro, no como inversión.",
@@ -5683,6 +7937,7 @@
   },
   "bitcoin": {
    "tono": "neu",
+   "etiqueta": "Especulación, sin flujos que valorar",
    "conclusion": "Para el método bitcoin no es inversión de ahorro: su precio puede estar bajo, pero sin flujos no hay forma de saber si está barato. Para el método, a lo más una parte chica de la cartera.",
    "fundamentos": [
     "Bitcoin no tiene utilidades, dividendos ni flujo de caja: no hay retorno esperado que calcular, así que para el método no es ahorro sino especulación.",
@@ -5696,5 +7951,50 @@
    ],
    "vigilar": "Que su peso en tu cartera no crezca por encima de lo que aceptarías perder."
   }
- }
+ },
+ "oportunidades_valor": [
+  {
+   "mercado": "chile",
+   "ticker": "PEHUENCHE",
+   "nombre": "Empresa Electrica Pehuenche",
+   "retorno": 13.3,
+   "razones": [
+    "Lente Casanegra: pasa el filtro, 13,3% esperado al año",
+    "Lente Buffett: Negocio Buffett, precio razonable",
+    "Retorno que compras: ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas"
+   ]
+  },
+  {
+   "mercado": "chile",
+   "ticker": "HABITAT",
+   "nombre": "AFP Habitat",
+   "retorno": 12.3,
+   "razones": [
+    "Lente Casanegra: pasa el filtro, 12,3% esperado al año",
+    "Lente Buffett: Negocio Buffett, precio razonable",
+    "Retorno que compras: ROE 41,4% a 3,24x libro = 12,8% sobre lo que pagas"
+   ]
+  },
+  {
+   "mercado": "chile",
+   "ticker": "ENELGXCH",
+   "nombre": "Enel Generacion Chile",
+   "retorno": 11.2,
+   "razones": [
+    "Lente Casanegra: pasa el filtro, 11,2% esperado al año",
+    "Lente Buffett: Buena, precio razonable",
+    "Retorno que compras: ROE 19,0% a 2,11x libro = 9,0% sobre lo que pagas"
+   ]
+  },
+  {
+   "mercado": "etf",
+   "ticker": "SCHD",
+   "nombre": null,
+   "retorno": 9.1,
+   "razones": [
+    "Retorno esperado 9,1%, 4,1 puntos sobre el bono de EE. UU. (5,03%)",
+    "SCHD rinde 9,1% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método."
+   ]
+  }
+ ]
 }

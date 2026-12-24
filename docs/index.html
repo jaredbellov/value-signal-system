@@ -902,6 +902,8 @@ a[href]:not(nav.tabs a):not(.rf-btn):hover{color:var(--teal-2)}
 .casa-t td:first-child{font-family:var(--f-sans)}
 .casa-t tbody tr:hover{background:rgba(255,255,255,.03)}
 @media (max-width:640px){.casa-t{font-size:12px}.casa-t td,.casa-t th{padding:6px 5px}}
+.calc-t td,.calc-t th{white-space:nowrap;font-size:12px;padding:4px 8px}
+.calc-d summary{list-style:revert}
 </style>
 </head>
 <body>
@@ -1980,8 +1982,8 @@ function renderHome(){
 
   // ====== BLOQUE 2: resto en grillas anchas dentro de acordeones ======
   const restTotal = rest.length + clRest.length + usRest.length;
-  html += `<div class="acc" id="accRest" style="margin-top:22px">
-    <div class="acc-head" onclick="document.getElementById('accRest').classList.toggle('open')">
+  html += `<div class="acc ${(VS.accOpen||{}).accRest?'open':''}" id="accRest" style="margin-top:22px">
+    <div class="acc-head" onclick="accToggle('accRest',event)">
       Resto del universo — sin señal de compra activa
       <span class="section-title" style="margin:0"><span class="count">${restTotal}</span></span>
       <span class="chev">›</span>
@@ -2064,6 +2066,15 @@ function clRow(a){
   </div>`;
 }
 
+/* Acordeon que recuerda si esta abierto: los refrescos de datos y de precios en vivo
+   vuelven a dibujar la pagina y antes lo cerraban apenas se abria. */
+function accToggle(id, ev){
+  if(ev) ev.stopPropagation();
+  VS.accOpen = VS.accOpen||{};
+  VS.accOpen[id] = !VS.accOpen[id];
+  const el = document.getElementById(id);
+  if(el) el.classList.toggle("open", VS.accOpen[id]);
+}
 function sectionTitle(txt, count, hint){
   return `<div class="section-title">${esc(txt)}${count!=null?`<span class="count">${count}</span>`:""}
     ${hint?`<span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400">${esc(hint)}</span>`:""}
@@ -2491,6 +2502,187 @@ function clPP(a){
 
 /* ---------- salud financiera: acción chilena (datos CMF) ---------- */
 /* ---------- Deteccion de utilidades infladas por partidas no operacionales ---------- */
+/* ============ "Como se calcula": valores, formulas y fuentes de cada indicador ============ */
+const CALC_CSS_ID = "calc-css";
+function calcPesos(milesClp){ return milesClp==null||isNaN(milesClp) ? "\u2014" : "$"+Math.round(milesClp*1000).toLocaleString("es-CL"); }
+function calcUsd(v){ return v==null||isNaN(v) ? "\u2014" : "US$"+Math.round(v).toLocaleString("es-CL"); }
+function calcN(v,d){ if(v==null||isNaN(v)) return "\u2014"; d=d??1; return Number(Number(v).toFixed(d)).toLocaleString("es-CL",{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function calcTabla(cols, rows){
+  return `<div style="overflow-x:auto;margin:6px 0 10px"><table class="lv-t calc-t"><thead><tr>${cols.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td>${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function calcItem(titulo, formula, cuenta, fuente){
+  return `<div style="margin:9px 0;line-height:1.5"><b>${titulo}</b><br>
+    <span class="dim">F\u00f3rmula:</span> ${formula}<br>
+    ${cuenta?`<span class="dim">Con los datos:</span> ${cuenta}<br>`:""}
+    ${fuente?`<span class="dim" style="font-size:12px">Fuente: ${fuente}</span>`:""}</div>`;
+}
+function calcWrap(inner){
+  return `<details class="calc-d" style="margin-top:10px"><summary style="cursor:pointer;font-weight:600">\ud83e\uddee C\u00f3mo se calcula: valores, f\u00f3rmulas y fuentes</summary><div style="margin-top:8px">${inner}</div></details>`;
+}
+function calcSum(arr){ return arr.reduce((s,x)=>s+(x||0),0); }
+function calcDatosChile(a){
+  const l = casaDe("chile", a.ticker) || {};
+  return {l, T:(l.tabla||[]), K:(l.calc||{}), X:(l._cmf||{})};
+}
+const CALC_FUENTE_CMF = "estados financieros anuales (cierres de diciembre) de la descarga abierta de la CMF; empresas que reportan en d\u00f3lares, convertidas al d\u00f3lar de diciembre de cada a\u00f1o";
+
+/* Puerta de calidad (la calcula el programa del PC con el flujo antes de intereses) */
+function calcCalidad(a){
+  try{
+    const q=a.calidad||{}, {T,X}=calcDatosChile(a);
+    const B=(a.bpa_5y||[]).filter(r=>r&&r.bpa!=null);
+    let h="";
+    if(B.length>=2){
+      const b0=B[0], b1=B[B.length-1], n=b1.ano-b0.ano;
+      const cagr = b0.bpa>0&&b1.bpa>0 ? (Math.pow(b1.bpa/b0.bpa,1/n)-1)*100 : null;
+      h += calcTabla([["A\u00f1o",r=>r.ano],["BPA (utilidad por acci\u00f3n)",r=>"$"+calcN(r.bpa,2)]], B);
+      h += calcItem("BPA creciente",
+        "CAGR = (BPA final \u00f7 BPA inicial)<sup>1/a\u00f1os</sup> \u2212 1; m\u00ednimo "+calcN((q.umbrales||{}).bpa_cagr_min_pct,1)+"% al a\u00f1o",
+        `(${calcN(b1.bpa,2)} \u00f7 ${calcN(b0.bpa,2)})<sup>1/${n}</sup> \u2212 1 = <b>${calcN(cagr,1)}%</b> anual (${b0.ano} a ${b1.ano}); subi\u00f3 en ${q.bpa_subidas??"\u2014"} de ${q.bpa_variaciones??"\u2014"} a\u00f1os`,
+        "utilidad atribuible a la controladora \u00f7 acciones emitidas, CMF");
+    }
+    if(X.pasivos!=null && X.patrimonio){
+      h += calcItem("Deuda sana: endeudamiento",
+        "pasivo total \u00f7 patrimonio total; m\u00e1ximo "+calcN(q.endeudamiento_max_x,2)+"x",
+        `${calcPesos(X.pasivos/1000)} \u00f7 ${calcPesos(X.patrimonio/1000)} = <b>${calcN(X.pasivos/X.patrimonio,2)}x</b> (balance ${esc(X.periodo||"")})`,
+        "estado de situaci\u00f3n financiera, CMF");
+    }
+    if(X.act_corr!=null && X.pas_corr){
+      h += calcItem("Deuda sana: raz\u00f3n corriente",
+        "activo corriente \u00f7 pasivo corriente; m\u00ednimo "+calcN((q.umbrales||{}).corriente_min,1),
+        `${calcPesos(X.act_corr/1000)} \u00f7 ${calcPesos(X.pas_corr/1000)} = <b>${calcN(X.act_corr/X.pas_corr,2)}</b> (balance ${esc(X.periodo||"")})`,
+        "estado de situaci\u00f3n financiera, CMF");
+    }
+    const Tf=T.filter(r=>r.utilidad!=null&&r.fcf_antes!=null);
+    if(Tf.length){
+      h += calcTabla([["A\u00f1o",r=>r.ano],["Utilidad",r=>calcPesos(r.utilidad)],["Flujo operaci\u00f3n",r=>calcPesos(r.flujo_op)],["Flujo inversi\u00f3n",r=>calcPesos(r.flujo_inv)],["FCF antes de intereses",r=>calcPesos(r.fcf_antes)]], Tf);
+      const su=calcSum(Tf.map(r=>r.utilidad)), sf=calcSum(Tf.map(r=>r.fcf_antes));
+      h += calcItem("El flujo de caja acompa\u00f1a la utilidad",
+        "\u03a3 flujo de caja libre \u00f7 \u03a3 utilidad de "+Tf.length+" a\u00f1os; FCF = flujo de la operaci\u00f3n + flujo de inversi\u00f3n; m\u00ednimo "+calcN((q.umbrales||{}).fcf_cobertura_min,2)+"x",
+        `${calcPesos(sf)} \u00f7 ${calcPesos(su)} = <b>${calcN(sf/su,2)}x</b>`, CALC_FUENTE_CMF);
+    }
+    h += `<div class="hint" style="text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">La puerta de calidad la publica el programa de tu PC con el flujo antes de intereses; la Lente Buffett y la Lente Casanegra usan el flujo tras intereses, por eso la cifra de caja puede diferir.</div>`;
+    return h ? calcWrap(h) : "";
+  }catch(e){ console.warn("calcCalidad",e); return ""; }
+}
+
+/* Lente Buffett (Chile: calculada en GitHub con el flujo tras intereses) */
+function calcBuffett(a, precio, money, mercado){
+  try{
+    const b=bufDe(a)||{}, m=b.margen||{};
+    let h="", T=[], fcfK="fcf", unidad, fmtV;
+    if(mercado==="chile"){ const d=calcDatosChile(a); T=d.T; fmtV=calcPesos; unidad="pesos"; }
+    else { const l=casaDe("usa",a.ticker)||{}; T=l.tabla||[]; fmtV=calcUsd; unidad="d\u00f3lares"; }
+    const Tf=T.filter(r=>r.utilidad!=null&&r[fcfK]!=null);
+    if(Tf.length){
+      const cols=[["A\u00f1o",r=>r.ano],["Utilidad",r=>fmtV(r.utilidad)],["FCF"+(mercado==="chile"?" tras intereses":""),r=>fmtV(r[fcfK])]];
+      if(mercado==="chile") cols.push(["Patrimonio",r=>fmtV(r.patrimonio)],["ROE",r=>r.roe!=null?calcN(r.roe,1)+"%":"\u2014"]);
+      h += calcTabla(cols, Tf);
+      if(mercado==="chile"){
+        const roes=Tf.map(r=>r.roe).filter(x=>x!=null);
+        if(roes.length) h += calcItem("ROE promedio y estabilidad",
+          "ROE de cada a\u00f1o = utilidad \u00f7 patrimonio; promedio m\u00ednimo 15%; el peor a\u00f1o debe ser al menos la mitad del promedio",
+          `promedio ${calcN(calcSum(roes)/roes.length,1)}%; peor a\u00f1o ${calcN(Math.min(...roes),1)}%`, CALC_FUENTE_CMF);
+      }
+      const su=calcSum(Tf.map(r=>r.utilidad)), sf=calcSum(Tf.map(r=>r[fcfK]));
+      h += calcItem("La caja acompa\u00f1a a la utilidad", "\u03a3 FCF \u00f7 \u03a3 utilidad; m\u00ednimo 0,7x",
+        `${fmtV(sf)} \u00f7 ${fmtV(su)} = <b>${calcN(sf/su,2)}x</b>`, mercado==="chile"?CALC_FUENTE_CMF:"10-K anuales v\u00eda Yahoo Finance");
+      if(m.oe_por_accion!=null){
+        const fp=sf/Tf.length, up=su/Tf.length, oe=Math.min(fp,up);
+        const n = mercado==="chile" ? a.n_acciones : ((casaDe("usa",a.ticker)||{}).calc||{}).n_acciones;
+        h += calcItem("Owner earnings por acci\u00f3n",
+          "el menor entre el FCF promedio y la utilidad promedio, dividido por las acciones",
+          `menor entre ${fmtV(fp)} y ${fmtV(up)} = ${fmtV(oe)}${n?` \u00f7 ${Math.round(n).toLocaleString("es-CL")} acciones`:""} = <b>${money(m.oe_por_accion)}</b>`+(mercado!=="chile"?` <span class="dim">(la Lente Buffett de EE. UU. usa sus propios a\u00f1os de Yahoo; puede diferir algo)</span>`:""),
+          mercado==="chile"?CALC_FUENTE_CMF:"10-K anuales v\u00eda Yahoo Finance");
+      }
+    }
+    if(m.valor_conservador){
+      const r=(m.r_pct||10)/100, g=(m.g_base_pct||0)/100;
+      h += calcItem("Valor conservador", "owner earnings \u00f7 r, con r = "+calcN(m.r_pct,0)+"% y sin crecimiento",
+        `${money(m.oe_por_accion)} \u00f7 ${calcN(r,2)} = <b>${money(m.valor_conservador)}</b>`, "");
+      h += calcItem("Valor base", "owner earnings \u00d7 (1 + g) \u00f7 (r \u2212 g), con g = crecimiento del BPA entre 0% y 5%",
+        `${money(m.oe_por_accion)} \u00d7 ${calcN(1+g,3)} \u00f7 (${calcN(r,2)} \u2212 ${calcN(g,3)}) = <b>${money(m.valor_base)}</b>`, "");
+      h += calcItem("Precio con margen de seguridad", "80% del valor conservador",
+        `0,8 \u00d7 ${money(m.valor_conservador)} = <b>${money(m.precio_con_margen)}</b>; precio actual ${money(precio)}`, "precio de cierre del d\u00eda");
+    }
+    if(mercado==="chile"){
+      const X=calcDatosChile(a).X;
+      if(X.pasivos!=null && X.patrimonio) h += calcItem("Poca deuda", "pasivo total \u00f7 patrimonio; m\u00e1ximo 1,5x (3x en holdings y financieras)",
+        `${calcPesos(X.pasivos/1000)} \u00f7 ${calcPesos(X.patrimonio/1000)} = <b>${calcN(X.pasivos/X.patrimonio,2)}x</b>`, "estado de situaci\u00f3n financiera, CMF");
+    }
+    return h ? calcWrap(h) : "";
+  }catch(e){ console.warn("calcBuffett",e); return ""; }
+}
+
+/* Lente Casanegra */
+function calcCasa(mercado, a, l){
+  try{
+    const T=l.tabla||[], K=l.calc||{}, X=l._cmf||{}, C=l.criterios||{}, d=l.datos||{};
+    const chile = mercado==="chile", fmtV = chile?calcPesos:calcUsd;
+    let h="";
+    if(T.length){
+      const cols = chile
+        ? [["A\u00f1o",r=>r.ano],["Utilidad",r=>fmtV(r.utilidad)],["Flujo operaci\u00f3n",r=>fmtV(r.flujo_op)],["Flujo inversi\u00f3n",r=>fmtV(r.flujo_inv)],["FCF antes de intereses",r=>fmtV(r.fcf_antes)],["Ajuste",r=>r.fcf!=null&&r.fcf_antes!=null?fmtV(r.fcf-r.fcf_antes):"\u2014"],["FCF tras intereses",r=>fmtV(r.fcf)],["Dividendo por acci\u00f3n",r=>r.dps!=null?"$"+calcN(r.dps,2):"\u2014"]]
+        : [["A\u00f1o",r=>r.ano],["Utilidad",r=>fmtV(r.utilidad)],["Flujo operaci\u00f3n",r=>fmtV(r.flujo_op)],["CAPEX",r=>fmtV(r.capex)],["FCF",r=>fmtV(r.fcf)],["Dividendos pagados",r=>fmtV(r.dividendos)],["Acciones",r=>r.acciones!=null?Math.round(r.acciones).toLocaleString("es-CL"):"\u2014"]];
+      h += calcTabla(cols, T);
+      if(chile) h += `<div class="hint" style="text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">\u201cAjuste\u201d resta los intereses pagados${["QUINENCO","TRICAHUE"].includes(a.ticker)?"; en este holding, adem\u00e1s, usa el flujo total de operaci\u00f3n, que incluye los dividendos de sus filiales":""}. Montos en pesos.</div>`;
+      const Tf=T.filter(r=>r.utilidad!=null&&r.fcf!=null), su=calcSum(Tf.map(r=>r.utilidad)), sf=calcSum(Tf.map(r=>r.fcf));
+      if(Tf.length) h += calcItem("Gr\u00e1fico amigo (caja contra utilidad)", "\u03a3 FCF \u00f7 \u03a3 utilidad del per\u00edodo; bien desde 0,7x",
+        `${fmtV(sf)} \u00f7 ${fmtV(su)} = <b>${calcN(sf/su,2)}x</b>`, chile?CALC_FUENTE_CMF:"10-K anuales v\u00eda Yahoo Finance");
+    }
+    if(chile && K.div_tot!=null) h += calcItem("Dividendo pagado con caja", "\u03a3 FCF \u00f7 \u03a3 dividendos de los a\u00f1os con pago; dividendos = dividendo por acci\u00f3n \u00d7 acciones",
+      `${calcPesos(K.fcf_tot_div)} \u00f7 ${calcPesos(K.div_tot)} = <b>${calcN(K.fcf_tot_div/K.div_tot,2)}x</b> (${(K.anos_div||[]).join(", ")}; ${Math.round(K.n_acciones||0).toLocaleString("es-CL")} acciones)`,
+      "dividendos pagados por a\u00f1o (Bolsa de Santiago) y FCF de la CMF");
+    else if(!chile && C.dividendo){
+      const Td=T.filter(r=>r.fcf!=null&&r.dividendos), sd=calcSum(Td.map(r=>Math.abs(r.dividendos))), sf=calcSum(Td.map(r=>r.fcf));
+      h += calcItem("Dividendo pagado con caja", "\u03a3 FCF \u00f7 \u03a3 dividendos pagados",
+        sd ? `${calcUsd(sf)} \u00f7 ${calcUsd(sd)} = <b>${calcN(sf/sd,2)}x</b> (${Td.map(r=>r.ano).join(", ")})` : esc(C.dividendo.detalle||""), "10-K v\u00eda Yahoo Finance");
+    }
+    if(chile && K.op_tot) h += calcItem("Negocio liviano: CAPEX", "inversi\u00f3n neta (\u2212 flujo de inversi\u00f3n, m\u00ednimo 0) \u00f7 flujo de la operaci\u00f3n, sumas de 5 a\u00f1os (aproximaci\u00f3n del CAPEX)",
+      K.inv_tot>=0 ? `${calcPesos(K.inv_tot)} \u00f7 ${calcPesos(K.op_tot)} = <b>${calcN(K.inv_tot/K.op_tot*100,0)}%</b>` : `el flujo de inversi\u00f3n de los 5 a\u00f1os sum\u00f3 un ingreso de ${calcPesos(-K.inv_tot)} (ventas de activos o cobros mayores que lo invertido), as\u00ed que la inversi\u00f3n neta cuenta como 0 \u00f7 ${calcPesos(K.op_tot)} = <b>0%</b>`, CALC_FUENTE_CMF);
+    else if(!chile && C.capex){
+      const Tc=T.filter(r=>r.capex!=null&&r.flujo_op!=null), sc=calcSum(Tc.map(r=>-r.capex)), so=calcSum(Tc.map(r=>r.flujo_op));
+      h += calcItem("Negocio liviano: CAPEX", "\u03a3 CAPEX \u00f7 \u03a3 flujo de la operaci\u00f3n",
+        so ? `${calcUsd(sc)} \u00f7 ${calcUsd(so)} = <b>${calcN(sc/so*100,0)}%</b> (${Tc.map(r=>r.ano).join(", ")})` : esc(C.capex.detalle||""), "10-K v\u00eda Yahoo Finance");
+    }
+    const pl = chile ? {p:X.plusvalia, i:X.imp_diferidos, pat:X.patrimonio, per:X.periodo, f:v=>calcPesos(v/1000)} : {p:K.plusvalia, i:K.imp_diferidos, pat:K.patrimonio, per:K.ano_balance, f:calcUsd};
+    if(pl.pat) h += calcItem("Activos de papel", "(plusval\u00eda + activos por impuestos diferidos) \u00f7 patrimonio; bien hasta 30%",
+      `(${pl.f(pl.p||0)} + ${pl.f(pl.i||0)}) \u00f7 ${pl.f(pl.pat)} = <b>${calcN(((pl.p||0)+(pl.i||0))/pl.pat*100,0)}%</b> (balance ${esc(String(pl.per||""))})`,
+      chile?"estado de situaci\u00f3n financiera, CMF":"balance del 10-K v\u00eda Yahoo Finance");
+    if(chile && X.ct!=null && X.ct_ant && X.ventas_ant) h += calcItem("Capital de trabajo", "crecimiento de (cuentas por cobrar + inventario) \u2212 crecimiento de las ventas; bandera sobre 25 puntos",
+      `por cobrar + inventario ${calcPesos(X.ct_ant/1000)} \u2192 ${calcPesos(X.ct/1000)} (${fmt.signpct((X.ct/X.ct_ant-1)*100,0)}); ventas ${calcPesos(X.ventas_ant/1000)} \u2192 ${calcPesos(X.ventas/1000)} (${fmt.signpct((X.ventas/X.ventas_ant-1)*100,0)}) \u00b7 ${esc(X.periodo_ct||"")}`,
+      "estados de 9 meses, CMF");
+    else if(!chile && C.capital_trabajo){
+      const ci=K.cxc_inv||{}, ve=K.ventas||{}, ys=Object.keys(ci).filter(y=>ve[y]!=null).sort();
+      const y0=ys[ys.length-2], y1=ys[ys.length-1];
+      h += calcItem("Capital de trabajo", "crecimiento de (cuentas por cobrar + inventario) \u2212 crecimiento de las ventas; bandera sobre 25 puntos",
+        y0&&y1 ? `por cobrar + inventario ${calcUsd(ci[y0])} \u2192 ${calcUsd(ci[y1])} (${fmt.signpct((ci[y1]/ci[y0]-1)*100,0)}); ventas ${calcUsd(ve[y0])} \u2192 ${calcUsd(ve[y1])} (${fmt.signpct((ve[y1]/ve[y0]-1)*100,0)}) \u00b7 ${y1} contra ${y0}` : esc(C.capital_trabajo.detalle||""), "10-K v\u00eda Yahoo Finance");
+    }
+    if(chile && K.roe_prom!=null && K.pb) h += calcItem("Retorno que compras", "ROE promedio de 5 a\u00f1os \u00f7 (bolsa/libro); bolsa/libro = precio \u00d7 acciones \u00f7 patrimonio",
+      `bolsa/libro = $${calcN(K.precio,1)} \u00d7 ${Math.round(K.n_acciones).toLocaleString("es-CL")} \u00f7 ${calcPesos(K.patrimonio)} = ${calcN(K.pb,2)}x; ${calcN(K.roe_prom,1)}% \u00f7 ${calcN(K.pb,2)} = <b>${calcN(K.roe_prom/K.pb,1)}%</b>`,
+      "precio de cierre y patrimonio de la CMF");
+    else if(!chile && K.roe!=null && K.pb) h += calcItem("Retorno que compras", "ROE de los \u00faltimos 12 meses \u00f7 (bolsa/libro)",
+      `${calcN(K.roe,1)}% \u00f7 ${calcN(K.pb,2)} = <b>${calcN(K.roe/K.pb,1)}%</b>`, "10-K y precio v\u00eda Yahoo Finance");
+    if(K.g!=null || K.g_bruto!=null){
+      const roeG = chile?K.roe_prom:K.roe, pay = K.payout, dy = K.dy;
+      h += calcItem("Retorno esperado (dividendo + crecimiento)",
+        "R = dividend yield + g; g = ROE \u00d7 (1 \u2212 payout), entre 0% y 6%"+(chile?"; payout = dividendo promedio \u00f7 BPA promedio":""),
+        `${chile&&K.dps_prom!=null&&K.bpa_prom?`payout = $${calcN(K.dps_prom,2)} \u00f7 $${calcN(K.bpa_prom,2)} = ${calcN(pay*100,0)}%; `:""}g = ${calcN(roeG,1)}% \u00d7 (1 \u2212 ${calcN((pay||0)*100,0)}%) = ${calcN(K.g_bruto,1)}% \u2192 ${calcN(K.g,1)}%; R = ${calcN(dy,2)}% + ${calcN(K.g,1)}% = <b>${calcN((dy||0)+(K.g||0),1)}%</b>`,
+        chile?"dividendos de la Bolsa de Santiago (promedio de 3 a\u00f1os con pago) y BPA de la CMF":"Yahoo Finance");
+    }
+    if(chile && d.per_actual!=null && X.util_anual!=null){
+      const u12 = (X.periodo||"").startsWith("12") ? X.util_anual : (X.util_per + X.util_anual - X.util_per_ant);
+      h += calcItem("PER actual", "precio de hoy \u00f7 utilidad por acci\u00f3n de los \u00faltimos 12 meses; utilidad 12 meses = acumulado del a\u00f1o + a\u00f1o anterior completo \u2212 acumulado del a\u00f1o anterior",
+        `${calcPesos(X.util_per/1000)} + ${calcPesos(X.util_anual/1000)} \u2212 ${calcPesos(X.util_per_ant/1000)} = ${calcPesos(u12/1000)}${X.moneda==="USD"?" (en d\u00f3lares, convertida al d\u00f3lar de hoy)":""}; BPA ${"$"+calcN(d.bpa_12m,2)}; $${calcN(K.precio,1)} \u00f7 $${calcN(d.bpa_12m,2)} = <b>${calcN(d.per_actual,1)}</b>`,
+        "estados de "+esc(X.periodo||"")+" y de diciembre, CMF");
+    }
+    if(d.per_normalizado!=null && K.bpa_prom) h += calcItem("PER con utilidad promedio de 5 a\u00f1os", "precio \u00f7 BPA promedio de 5 a\u00f1os",
+      `$${calcN(K.precio,1)} \u00f7 $${calcN(K.bpa_prom,2)} = <b>${calcN(d.per_normalizado,1)}</b>`, "BPA de la CMF");
+    return h ? calcWrap(h) : "";
+  }catch(e){ console.warn("calcCasa",e); return ""; }
+}
+
 function calidadBlock(a){
   const q=a.calidad; if(!q) return "";
   const C=q.criterios; if(!C) return "";
@@ -2515,7 +2707,7 @@ function calidadBlock(a){
     +`<div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">`
     +`Primero la empresa, despu\u00e9s el precio: una acci\u00f3n solo puede marcar <b>Sobre benchmark</b> si pasa los tres criterios. `
     +`Si falla alguno queda <b>Con reparos</b> \u2014 sigue visible y con el precio a la vista, pero fuera de las oportunidades de compra. `
-    +`Ventana de ${q.ventana_anos||0} a\u00f1os. Fuente: estados financieros CMF.</div></div>`;
+    +`Ventana de ${q.ventana_anos||0} a\u00f1os. Fuente: estados financieros CMF.</div>`+calcCalidad(a)+`</div>`;
 }
 
 
@@ -2849,6 +3041,7 @@ function buffettBlock(a,precio,money){
       <div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">
         Criterios de las cartas de Buffett: retorno alto y estable sobre el capital (foso), caja que acompa\u00f1a a la utilidad y poca deuda (1977, 1987, 2007); owner earnings (1986); valor con margen de seguridad (1992, 2012).
         <b>Con margen</b>: precio en 80% o menos del valor conservador. <b>Razonable</b>: bajo el valor base. ${esc(b.metodo||"")} Fuente: ${esc(b.fuente||"")}. Es una referencia, no una orden de compra.</div>
+      ${calcBuffett(a, precio, money, a.precio_actual_clp!=null?"chile":"usa")}
     </div>`;
   }catch(e){ console.warn("buffettBlock",e); return ""; }
 }
@@ -3684,12 +3877,22 @@ function casaBlock(mercado, a){
       return "";
     }
     const C = l.criterios||{}, d = l.datos||{};
+    const A = metodoDe(mercado, a.ticker) || {};
+    // lectura del analisis diario que agrega algo a cada criterio (sin repetir el detalle)
+    const interp = k => {
+      const pref={caja:"Caja: ",dividendo:"Dividendo: ",retorno_esperado:"Retorno esperado: ",retorno_compras:"Precio: "}[k];
+      const c=C[k]; if(!pref||!c) return "";
+      const f=(A.fundamentos||[]).find(x=>x.startsWith(pref)); if(!f) return "";
+      const det=(c.detalle||"").replace(/\.$/,""); const i=f.indexOf(det);
+      return i>=0 ? f.slice(i+det.length).replace(/^\.\s*/,"").trim() : "";
+    };
     let filas = "";
     for(const k of CASA_ORDEN){
       const c = C[k]; if(!c) continue;
+      const ex = interp(k);
       filas += `<div style="display:flex;gap:9px;align-items:flex-start;margin:7px 0;line-height:1.45">
         <span style="flex:0 0 1.2em">${CASA_IC[c.estado]||"\u00b7"}</span>
-        <span style="flex:1 1 auto;min-width:0"><b>${esc(c.titulo||k)}</b>${c.critico?` <span class="dim" style="font-size:11px">(descarta)</span>`:""}<br><span class="muted">${esc(c.detalle||"")}</span>${c.nota?`<br><span class="dim" style="font-size:12px">${esc(c.nota)}</span>`:""}</span></div>`;
+        <span style="flex:1 1 auto;min-width:0"><b>${esc(c.titulo||k)}</b>${c.critico?` <span class="dim" style="font-size:11px">(descarta)</span>`:""}<br><span class="muted">${esc(c.detalle||"")}</span>${ex?`<br><span style="font-size:13px">${esc(ex)}</span>`:""}${c.nota?`<br><span class="dim" style="font-size:12px">${esc(c.nota)}</span>`:""}</span></div>`;
     }
     const kv=(k,v)=>`<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
     let num = "";
@@ -3708,15 +3911,26 @@ function casaBlock(mercado, a){
     const tipo = l.tipo ? `<div class="hint" style="margin-top:8px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5"><b>Tipo de negocio: ${esc(l.tipo.categoria)}.</b> ${esc(l.tipo.texto)} <span class="dim">(lectura del sector, no un dato de la empresa)</span></div>` : "";
     const col = CASA_COLOR[l.veredicto]||"var(--tx)";
     const p = (VS.casa||{}).parametros||{};
-    return casaAnalisis(mercado, a.ticker) + `<div class="panel" style="margin:10px 0 16px;border-left:3px solid ${col}">
-      <h3>\ud83e\udded Lente Casanegra \u2014 <span style="color:${col}">${esc(l.veredicto)}</span></h3>
+    const perF = (A.fundamentos||[]).find(x=>x.startsWith("PER actual"));
+    const otrosF = (A.fundamentos||[]).filter(x=>!/^(Caja|Dividendo|Precio|Retorno esperado|PER actual): /.test(x) && !x.startsWith("PER actual") && !CASA_ORDEN.some(k=>C[k]&&x.startsWith(C[k].titulo||"\u0000")));
+    const li = arr => (arr||[]).map(t=>`<li style="margin:5px 0;line-height:1.5">${esc(t)}</li>`).join("");
+    const lectura = A.conclusion ? `<div style="font-size:16px;font-weight:600;line-height:1.5;margin:6px 0 12px;color:${({pos:"var(--z-opp)",neg:"var(--z-caro)"})[A.tono]||"var(--tx)"}">${esc(A.conclusion)}</div>` : "";
+    const conecta = (A.conexiones||[]).length||perF||otrosF.length||A.vigilar ? `<div class="ev-grid" style="margin-top:12px">
+        <div class="ev-col"><h4>C\u00f3mo se conecta con el mercado</h4><ul style="margin:0;padding-left:18px">${li(A.conexiones)}${li(otrosF)}</ul></div>
+        <div class="ev-col"><h4>Lectura del precio</h4><ul style="margin:0;padding-left:18px">${li(perF?[perF]:[])}</ul>${A.vigilar?`<div style="margin-top:8px;line-height:1.5"><b>Qu\u00e9 vigilar:</b> ${esc(A.vigilar)}</div>`:""}</div>
+      </div>` : "";
+    return `<div class="panel" style="margin:10px 0 16px;border-left:3px solid ${col}">
+      <h3>\ud83e\udded Lente Casanegra \u2014 <span style="color:${col}">${esc(l.veredicto)}</span> <span class="dim" style="font-size:12px;font-weight:400;text-transform:none">${VS.casa&&VS.casa.actualizado?"\u00b7 datos de "+fmt.ago(VS.casa.actualizado):""}</span></h3>
+      ${lectura}
       <div class="ev-grid">
         <div class="ev-col"><h4>Lo que mira antes de invertir</h4>${filas}</div>
         <div class="ev-col"><h4>N\u00fameros clave</h4>${num||'<div class="hint">Sin datos suficientes.</div>'}${casaGrafico(l)}</div>
-      </div>${tipo}
+      </div>${conecta}${tipo}
       <div class="hint" style="margin-top:10px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.5">
+        Lectura de Value Signal con el m\u00e9todo de Tom\u00e1s Casanegra aplicado a los datos de hoy; no son palabras suyas. Lo marcado \u201cinferido\u201d es una relaci\u00f3n del negocio, no un dato medido.
         Criterios del m\u00e9todo de Casanegra: la caja debe acompa\u00f1ar a la utilidad, el dividendo debe salir del flujo libre y no de deuda, negocios livianos en capital, balance sin activos de papel, y retorno esperado = dividend yield + crecimiento (R = D/P + G), con crecimiento = ROE \u00d7 (1 \u2212 payout) y tope ${fmt.num(p.g_tope_pct,0)}%. Vara de retorno ${fmt.num(p.r_exigido_pct,0)}% nominal.
         <b>Descartada</b>: falla un criterio marcado \u201cdescarta\u201d. <b>Pasa el filtro</b>: sin banderas y a lo m\u00e1s un criterio a medias. Fuente: ${esc(l.fuente||"")}. Si la lente la descarta, Oportunidades muestra un aviso, pero la regla \u201cSobre benchmark\u201d sigue igual.</div>
+      ${calcCasa(mercado, a, l)}
     </div>`;
   }catch(e){ console.warn("casaBlock", e); return ""; }
 }
@@ -4158,7 +4372,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-24.casanegra6";
+const VS_BUILD = "v2026-12-24.casanegra9";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);

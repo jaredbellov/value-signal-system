@@ -310,6 +310,7 @@ def lente_chile(a, cmf_extra=None, ajustado=False):
     det = ((a.get("dy") or {}).get("anos_detalle") or {})
     por_ano = {r["ano"]: r for r in flujos}
     anos_div = sorted(int(y) for y in det if int(y) in por_ano and _ok(por_ano[int(y)].get("fcf")))
+    div_tot = fcf_tot = None
     if n and anos_div:
         div_tot = sum(float(det[str(y)]) for y in anos_div) * n / 1000.0
         fcf_tot = sum(por_ano[y]["fcf"] for y in anos_div)
@@ -385,6 +386,18 @@ def lente_chile(a, cmf_extra=None, ajustado=False):
         "grafico_amigo": [{"ano": s["ano"], "u": _r(s["utilidad_acum"] / 1e6, 2), "f": _r(s["fcf_acum"] / 1e6, 2)}
                           for s in (serie or [])],
         "grafico_unidad": "miles de millones de CLP, acumulado",
+        # valores con que se calculan los indicadores (para "Como se calcula")
+        "tabla": [{"ano": r["ano"], "utilidad": r.get("utilidad"), "flujo_op": r.get("flujo_op"), "flujo_inv": r.get("flujo_inv"),
+                   "fcf_antes": r.get("fcf_antes_intereses", r.get("fcf")), "fcf": r.get("fcf"), "patrimonio": r.get("patrimonio"),
+                   "roe": _r(r["utilidad"] / r["patrimonio"] * 100) if (_ok(r.get("utilidad")) and _ok(r.get("patrimonio")) and r["patrimonio"] > 0) else None,
+                   "bpa": next((b.get("bpa") for b in (a.get("bpa_5y") or []) if b.get("ano") == r["ano"]), None),
+                   "dps": (float(det[str(r["ano"])]) if str(r["ano"]) in det else None),
+                   "moneda_origen": r.get("moneda_origen"), "tc": r.get("tc")} for r in flujos],
+        "tabla_unidad": "miles de CLP (empresas que reportan en d\u00f3lares, convertidas al d\u00f3lar de diciembre de cada a\u00f1o)",
+        "calc": {"div_tot": div_tot, "fcf_tot_div": fcf_tot, "anos_div": anos_div, "op_tot": op_tot, "inv_tot": inv_tot,
+                 "roe_prom": _r(roe_prom, 2), "pb": _r(pb, 3), "capitalizacion": cap, "patrimonio": pat, "precio": precio,
+                 "n_acciones": n, "dy": (a.get("dy") or {}).get("dy_pct"), "dps_prom": dps, "bpa_prom": _r(bpa_prom, 2),
+                 "payout": _r(payout, 4) if payout is not None else None, "g_bruto": _r(g_bruto, 2), "g": _r(g, 2)},
         "tipo": tipo_negocio(a.get("sector")),
         "fuente": "CMF (flujos %s) y precio de cierre%s" % (
             ("%s-%s" % (anos[0], anos[-1])) if anos else "s/d",
@@ -426,6 +439,8 @@ def cmf_detalle(tickers):
             "ventas": v(c, ER, "Ingresos de actividades ordinarias"),
             "utilidad": v(c, ER, "Ganancia (p\u00e9rdida), atribuible a los propietarios de la controladora", "Ganancia (p\u00e9rdida)"),
             "intereses": _intereses(c, EF),
+            "pasivos": v(c, ESF, "Total de pasivos"), "activos": v(c, ESF, "Total de activos"),
+            "act_corr": v(c, ESF, "Activos corrientes totales"), "pas_corr": v(c, ESF, "Pasivos corrientes totales"),
             "flujo_op": v(c, EF, "Flujos de efectivo netos procedentes de (utilizados en) operaciones",
                           "Flujos de efectivo netos procedentes de (utilizados en) actividades de operaci\u00f3n"),
             "flujo_inv": v(c, EF, "Flujos de efectivo netos procedentes de (utilizados en) actividades de inversi\u00f3n"),
@@ -450,6 +465,7 @@ def cmf_detalle(tickers):
                 "plusvalia": k1["plusvalia"], "imp_diferidos": k1["imp_diferidos"], "patrimonio": k1["patrimonio"],
                 "ct": k1["ct"], "ct_ant": k0["ct"], "ventas": k1["ventas"], "ventas_ant": k0["ventas"],
                 "periodo_ct": "%s/%s contra %s/%s" % (mm, aa, mm, aa - 1),
+                "pasivos": k1["pasivos"], "activos": k1["activos"], "act_corr": k1["act_corr"], "pas_corr": k1["pas_corr"],
                 # utilidad 12 meses = acumulado del periodo + ano anterior completo - acumulado del ano anterior
                 "util_per": k1["utilidad"], "util_per_ant": k0["utilidad"], "util_anual": kd["utilidad"],
                 "periodo_anual": dic,
@@ -1270,7 +1286,7 @@ def lente_usa(a, est):
     g, g_bruto = g_sostenible(roe, payout)
     det_g = None
     if g is not None:
-        det_g = "Crecimiento = ROE %s%% x (1 - payout %s%%) = %s%%, con tope %s%%: Casanegra recuerda que si NVIDIA duplicara utilidades cada a\u00f1o valdr\u00eda m\u00e1s que el resto del mundo." % (
+        det_g = "Crecimiento = ROE %s%% x (1 - payout %s%%) = %s%%, con tope %s%%: el m\u00e9todo no proyecta crecimientos altos para siempre." % (
             _num(roe), _num(payout * 100, 0), _num(g_bruto), _num(G_TOPE, 0))
     crit["retorno_esperado"] = c_retorno_esperado((a.get("dy") or {}).get("dy_pct") or 0.0, g, det_g)
 
@@ -1296,6 +1312,15 @@ def lente_usa(a, est):
         "grafico_amigo": [{"ano": s["ano"], "u": _r(s["utilidad_acum"] / 1e9, 2), "f": _r(s["fcf_acum"] / 1e9, 2)}
                           for s in (serie or [])],
         "grafico_unidad": "miles de millones de USD, acumulado",
+        "tabla": [{"ano": y, "utilidad": ni.get(y), "flujo_op": ocf.get(y), "capex": capex.get(y), "fcf": fcf.get(y),
+                   "dividendos": divs.get(y), "acciones": sh.get(y), "patrimonio": eq.get(y), "ventas": ven.get(y)} for y in anos],
+        "tabla_unidad": "USD",
+        "calc": {"plusvalia": gw.get(max(eq)) if eq else None, "imp_diferidos": dta.get(max(eq)) if eq else None,
+                 "patrimonio": eq.get(max(eq)) if eq else None, "ano_balance": max(eq) if eq else None,
+                 "cxc_inv": {str(y): rec.get(y, 0) + invt.get(y, 0) for y in ys[-2:]} if len(ys) >= 2 else None,
+                 "ventas": {str(y): ven.get(y) for y in ys[-2:]} if len(ys) >= 2 else None,
+                 "roe": roe, "pb": a.get("pb"), "payout": payout, "g_bruto": _r(g_bruto, 2), "g": _r(g, 2),
+                 "dy": (a.get("dy") or {}).get("dy_pct"), "precio": precio, "ni_prom": ni_prom, "n_acciones": n_acc},
         "tipo": None,
         "fuente": "10-K anuales v\u00eda Yahoo Finance (%s)" % ("%s-%s" % (anos[0], anos[-1]) if anos else "s/d"),
     }
