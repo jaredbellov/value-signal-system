@@ -929,7 +929,9 @@ def analisis_chile(a, l, mercado):
         con.append("Consolida filiales grandes, entre ellas un banco: su flujo de caja total mezcla movimientos de esas filiales, as\u00ed que la prueba de caja es menos precisa que en una empresa simple (inferido).")
     if sk == "HOLDING" and (d.get("pb") or 9) < 1:
         con.append("Se transa a %sx su libro: el mercado le cobra descuento; el m\u00e9todo no compra holdings solo por ese descuento." % _n(d.get("pb"), 2))
-    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "vigilar": _vigilar(l)}
+    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "vigilar": _vigilar(l),
+            "etiqueta": "%s \u00b7 %s%% esperado" % (l.get("veredicto"), _n(_cr(l, "retorno_esperado").get("valor"))),
+            "retorno": _cr(l, "retorno_esperado").get("valor")}
 
 
 def analisis_usa(a, l, mercado):
@@ -953,7 +955,9 @@ def analisis_usa(a, l, mercado):
         con.append("Con el bono del Tesoro en %s%%, una acci\u00f3n que rinde %s%% esperado entrega poco premio por su riesgo." % (
             _n(tasa, 2), _n(_cr(l, "retorno_esperado").get("valor"))) if (_cr(l, "retorno_esperado").get("valor") or 0) - tasa < 3 else
             "Con el bono del Tesoro en %s%%, el retorno esperado deja un premio razonable por el riesgo." % _n(tasa, 2))
-    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "vigilar": _vigilar(l)}
+    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "vigilar": _vigilar(l),
+            "etiqueta": "%s \u00b7 %s%% esperado" % (l.get("veredicto"), _n(_cr(l, "retorno_esperado").get("valor"))),
+            "retorno": _cr(l, "retorno_esperado").get("valor")}
 
 
 def analisis_etf(e, mercado):
@@ -998,7 +1002,10 @@ def analisis_etf(e, mercado):
         tono, concl = "pos", "%s rinde %s%% esperado entre dividendo y crecimiento: cumple la vara del m\u00e9todo para un inversionista pasivo." % (t, _n(r))
     else:
         tono, concl = "neu", "%s rinde %s%% esperado: razonable para ahorro pasivo, bajo el 10%% que exige el m\u00e9todo." % (t, _n(r))
-    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con,
+    etiq = ("Renta de opciones, %s%% sin crecimiento" % _n(r) if opciones else
+            ("Retorno esperado %s%%" % _n(r)) if r is not None else "Sin datos")
+    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "retorno": _r(r), "etiqueta": etiq,
+            "opciones": opciones,
             "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."}
 
 
@@ -1040,7 +1047,9 @@ def analisis_growth(e, mercado, med_us=None):
         tono, concl = "neu", "%s est\u00e1 en precio exigente: PER de Shiller %s; el retorno depende de que las utilidades sigan creciendo." % (t, _n(cape, 0))
     else:
         tono, concl = "pos", "%s est\u00e1 en precio razonable: PER de Shiller %s, sus utilidades rinden %s%% sobre el precio." % (t, _n(cape, 0), _n(ey))
-    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con,
+    etiq = ("Utilidades rinden %s%% (PER Shiller %s)" % (_n(ey), _n(cape, 0))) if ey is not None else (
+        "Sin lectura de valor" if "MOMENTUM" in idx.upper() else "Depende de las tecnol\u00f3gicas")
+    return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "retorno": _r(ey), "etiqueta": etiq,
             "vigilar": "El PER de Shiller: si baja hacia 20, el \u00edndice vuelve a precio razonable."}
 
 
@@ -1059,7 +1068,7 @@ def analisis_oro(g, mercado):
     if dxy is not None:
         con.append("\u00cdndice del d\u00f3lar %s: un d\u00f3lar fuerte suele presionar al oro (inferido)." % _n(dxy, 1))
     con.append("La se\u00f1al de compra de Value Signal hoy: %s (puntaje %s)." % ((g.get("zona") or "").capitalize(), _n(g.get("score_final"), 0)))
-    return {"tono": "neu",
+    return {"tono": "neu", "etiqueta": "Seguro, no inversi\u00f3n de valor",
             "conclusion": "Para el m\u00e9todo el oro es un seguro, no una inversi\u00f3n: %s" % (
                 "con tasa real de %s%%, tenerlo cuesta caro en oportunidad, as\u00ed que el m\u00e9todo lo deja como una porci\u00f3n chica de la cartera." % _n(ry, 1) if (ry or 0) >= 2 else
                 "con tasa real baja, tenerlo cuesta poco y una porci\u00f3n chica protege la cartera."),
@@ -1082,7 +1091,7 @@ def analisis_btc(b, mercado):
     if tasa:
         con.append("Con el bono del Tesoro en %s%%, el dinero sin riesgo rinde bien: eso le quita atractivo a los activos que no pagan nada (inferido)." % _n(tasa, 2))
     con.append("La se\u00f1al de compra de Value Signal hoy: %s (puntaje %s). Ese puntaje mide ciclo y sentimiento, no valor." % ((b.get("zona") or "").capitalize(), _n(b.get("score_final"), 0)))
-    return {"tono": "neu",
+    return {"tono": "neu", "etiqueta": "Especulaci\u00f3n, sin flujos que valorar",
             "conclusion": "Para el m\u00e9todo bitcoin no es inversi\u00f3n de ahorro: su precio puede estar bajo, pero sin flujos no hay forma de saber si est\u00e1 barato. Para el m\u00e9todo, a lo m\u00e1s una parte chica de la cartera.",
             "fundamentos": fund, "conexiones": con,
             "vigilar": "Que su peso en tu cartera no crezca por encima de lo que aceptar\u00edas perder."}
@@ -1124,6 +1133,41 @@ def analisis_todos(chile, usa, res_cl, res_us, mercado):
         out["bitcoin"] = analisis_btc(b, mercado) if b else None
     except Exception as ex:
         print("  analisis oro/btc fallo (%s)" % type(ex).__name__)
+    return out
+
+
+def oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado):
+    """Nivel 1 de Oportunidades (decision de Jared, 24-dic-2026): pasa la Lente
+    Casanegra con retorno esperado >= 10% (ETFs: >= bono 10 anos + 3 puntos),
+    la Lente Buffett no dice "No califica" y tiene margen de seguridad.
+    Ordenadas por retorno esperado."""
+    tasa = (mercado.get("tasa_usa") or {}).get("valor")
+    out = []
+    for lista, res, mer in ((chile, res_cl, "chile"), (usa, res_us, "usa")):
+        for a in lista:
+            t = a["ticker"]
+            l = res.get(t)
+            if not l or l.get("veredicto") != "Pasa el filtro":
+                continue
+            r = _cr(l, "retorno_esperado").get("valor")
+            b = (l.get("buffett_respaldo") if mer == "chile" else None) or a.get("buffett") or {}
+            nota = (b.get("calidad") or {}).get("nota")
+            senal = (b.get("margen") or {}).get("senal")
+            if r is None or r < R_EXIGIDO or not nota or nota == "No califica" or not senal or senal in ("Sin margen", "Sin owner earnings"):
+                continue
+            out.append({"mercado": mer, "ticker": t, "nombre": a.get("nombre"), "retorno": _r(r),
+                        "razones": ["Lente Casanegra: pasa el filtro, %s%% esperado al a\u00f1o" % _n(r),
+                                    "Lente Buffett: %s, precio %s" % (nota, senal.lower()),
+                                    "Retorno que compras: %s" % (_cr(l, "retorno_compras").get("detalle") or "s/d")]})
+    if tasa:
+        for t, x in (analisis.get("etf") or {}).items():
+            r = x.get("retorno")
+            if r is None or x.get("opciones") or x.get("tono") == "neg" or r < tasa + 3:
+                continue
+            out.append({"mercado": "etf", "ticker": t, "nombre": None, "retorno": r,
+                        "razones": ["Retorno esperado %s%%, %s puntos sobre el bono de EE. UU. (%s%%)" % (_n(r), _n(r - tasa), _n(tasa, 2)),
+                                    x.get("conclusion", "")]})
+    out.sort(key=lambda x: -(x["retorno"] or 0))
     return out
 
 # ---------------------------------------------------------------- USA
@@ -1538,6 +1582,7 @@ def main():
         "sp500": merc.get("sp500") or ant_m.get("sp500"),
     }
 
+    analisis = analisis_todos(chile, usa, res_cl, res_us, mercado)
     salida = {
         "actualizado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "version": 1,
@@ -1550,7 +1595,8 @@ def main():
         "usa": res_us,
         "mercado": mercado,
         "lectura_hoy": lectura_hoy(res_cl, res_us, mercado),
-        "analisis": analisis_todos(chile, usa, res_cl, res_us, mercado),
+        "analisis": analisis,
+        "oportunidades_valor": oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado),
     }
     tmp = SALIDA.with_suffix(".tmp")
     tmp.write_text(json.dumps(salida, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")

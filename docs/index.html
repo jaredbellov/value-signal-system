@@ -1753,6 +1753,31 @@ function sentimientoOf(newsKey){
 }
 
 /* the default asset card — variante C (gauge) + franja contrarian de A */
+/* Etiqueta del metodo (Lente Casanegra, analisis diario) para las tarjetas de Oportunidades */
+function metodoDe(tipo, key){
+  const A=(VS.casa||{}).analisis||{};
+  if(tipo==="oro"||tipo==="bitcoin") return A[tipo]||null;
+  return (A[tipo]||{})[key]||null;
+}
+function metodoTag(tipo, key){
+  const x=metodoDe(tipo,key); if(!x||!x.etiqueta) return "";
+  const col={pos:"var(--z-opp)",neg:"var(--z-caro)",neu:"var(--tx-2,var(--tx))"}[x.tono]||"var(--tx)";
+  return `<div style="font-size:12px;margin-top:6px;line-height:1.4" title="${esc(x.conclusion||"")}">\ud83e\udded <span class="dim">M\u00e9todo:</span> <span style="color:${col}">${esc(x.etiqueta)}</span></div>`;
+}
+function valCard(x){
+  const pz=selPozoSet();
+  const k=(x.mercado==="etf"?"etfs":x.mercado)+":"+x.ticker;
+  if(pz.has(k)) return "";
+  const ruta = x.mercado==="etf" ? `go('etfs','${jsq(x.ticker)}')` : `go('${x.mercado}','${jsq(x.ticker)}')`;
+  const flagH = x.mercado==="chile"?flag('cl'):x.mercado==="usa"?flag('us'):"\ud83d\udcca";
+  return `<div class="mcard opp" onclick="${ruta}">
+    <div class="mcard-top">
+      <div><div class="mc-tk">${flagH} ${esc(x.ticker)}</div><div class="mc-sub">${esc(x.nombre||(x.mercado==="etf"?"ETF":""))}</div></div>
+      <div class="mc-val"><div class="v" style="color:var(--z-opp)">${fmt.num(x.retorno,1)}%</div><div class="l">retorno esperado</div></div>
+    </div>
+    ${(x.razones||[]).filter(Boolean).map(r=>`<div style="font-size:12px;line-height:1.45;margin-top:4px">\u2022 ${esc(r)}</div>`).join("")}
+  </div>`;
+}
 function assetCard(a, opts){
   opts = opts||{};
   const opp = isBuyZone(a.zona);
@@ -1774,6 +1799,7 @@ function assetCard(a, opts){
       <span class="num">${a.price}</span>
       <span class="mult" onclick="openEduStatic('mult',event)" title="¿Cómo se calcula el aporte?">aporte <b>x${a.mult}</b></span>
     </div>
+    ${metodoTag(a.route==="oro"?"oro":a.route==="bitcoin"?"bitcoin":"etf", a.ticker)}
     ${opts.contra!==false ? contrarianStrip(a.zona, sent) : ""}
   </div>`;
 }
@@ -1890,6 +1916,10 @@ function renderHome(){
   // agregadas desde el Radar que hoy cumplen (las del Radar mismo y las del Pozo no entran)
   const agOpp = Object.keys(SEL_PESTANAS).flatMap(p=>agregadasDe(p)).filter(x=>x.nivel==="Candidata");
   const total = opps.length + sobre.length + usBar.length + agOpp.length;
+  // Nivel 1 (decision de Jared, 24-dic-2026): oportunidades de valor segun el metodo
+  if(!VS.casa && VS.casaEstado==="idle") setTimeout(fetchCasanegra,0);
+  const valHtml = ((VS.casa||{}).oportunidades_valor||[]).map(valCard).filter(Boolean);
+  const nVal = valHtml.length;
   const loading = VS.status.gld==="loading" && !scored.length;
   const errs = ["gld","btc","etfs","chile","usa","sp_nq"].filter(k=>VS.status[k]==="error");
 
@@ -1897,13 +1927,14 @@ function renderHome(){
   if(errs.length) html += `<div style="margin-bottom:16px">${errs.map(k=>errBox(k,VS.FILES[k])).join("")}</div>`;
 
   // ---- HERO full-width (sin sparkline; degradado + número grande) ----
-  html += `<div class="hero ${total===0?'zero':''}">
+  html += `<div class="hero ${nVal===0?'zero':''}">
     <div class="hero-inner">
-      <div class="hero-num"><div class="big">${total}</div><div class="hl">señal${total!==1?'es':''}<br>activa${total!==1?'s':''}</div></div>
+      <div class="hero-num"><div class="big">${nVal}</div><div class="hl">de<br>valor</div></div>
       <div class="btxt">
-        <h2>${total>0?`${total} oportunidad${total>1?'es':''} de compra hoy`:"sin oportunidades activas hoy"}</h2>
-        <p>Activos con score en zona de compra, acciones chilenas sobre su benchmark sectorial y acciones USA baratas por múltiplos. Es timing de aportes (DCA), no trading: nunca hay señal de vender.</p>
+        <h2>${nVal>0?`${nVal} oportunidad${nVal>1?'es':''} de valor hoy`:"sin oportunidades de valor hoy"} \u00b7 ${total} se\u00f1al${total!==1?'es':''} de aporte</h2>
+        <p>Arriba, lo que el m\u00e9todo aprueba hoy: pasa la Lente Casanegra con 10% o m\u00e1s de retorno esperado (ETFs: 3 puntos sobre el bono de EE. UU.) y tiene margen de seguridad en la Lente Buffett. Abajo, las se\u00f1ales de aporte por precio (DCA), cada una con lo que dice el m\u00e9todo. Nunca hay se\u00f1al de vender.</p>
         <div class="bbreak">
+          ${nVal?`<span class="chip" onclick="document.getElementById('opp-valor')?.scrollIntoView({behavior:'smooth'})">${nVal} de valor \u00b7 m\u00e9todo</span>`:""}
           ${opps.length?`<span class="chip" onclick="document.getElementById('opp-score')?.scrollIntoView({behavior:'smooth'})">${opps.length} con score · ATRACTIVO / OPORTUNIDAD</span>`:""}
           ${sobre.length?`<span class="chip cl" onclick="document.getElementById('opp-cl')?.scrollIntoView({behavior:'smooth'})">${sobre.length} chilenas · sobre benchmark</span>`:""}
           ${usBar.length?`<span class="chip us" onclick="document.getElementById('opp-us')?.scrollIntoView({behavior:'smooth'})">${usBar.length} USA · baratas</span>`:""}
@@ -1915,8 +1946,12 @@ function renderHome(){
 
   if(loading){ return html + skeletonCards(3); }
 
-  // ====== BLOQUE 1: TODAS las oportunidades activas en una grilla ancha ======
-  html += `<div id="opp-active">` + sectionTitle("Oportunidades activas", total, "todo lo que está en zona de compra hoy") + `</div>`;
+  // ====== NIVEL 1: oportunidades de valor (metodo) ======
+  html += `<div id="opp-valor">` + sectionTitle("Oportunidades de valor", nVal, "pasan la Lente Casanegra y tienen margen en la Lente Buffett, de mayor a menor retorno esperado") + `</div>`;
+  html += nVal ? `<div class="mini-grid" style="margin-bottom:18px">${valHtml.join("")}</div>`
+    : `<div class="empty" style="margin-bottom:18px">${VS.casa?"Ning\u00fan activo cumple hoy el m\u00e9todo completo.":"Cargando la lectura del m\u00e9todo\u2026"}</div>`;
+  // ====== NIVEL 2: senales de aporte por precio (DCA) ======
+  html += `<div id="opp-active">` + sectionTitle("Se\u00f1ales de aporte (precio)", total, "en zona de compra hoy; cada tarjeta dice lo que opina el m\u00e9todo") + `</div>`;
 
   if(total===0){
     html += `<div class="empty">Nada en zona de compra ahora mismo. Se acumula el aporte base para cuando aparezcan señales.</div>`;
@@ -1979,6 +2014,7 @@ function oppCardCL(a){
       · <span class="pp ${ppCls}">${fmt.pp(pp)} vs máx</span></div>
     <div class="mc-bar">${benchBar(a.dy?.dy_pct||0, a.benchmark_min_pct, a.benchmark_max_pct, ev.status)}</div>
     ${casaAviso('chile',a)}
+    ${metodoTag('chile',a.ticker)}
     ${news||""}
   </div>`;
 }
@@ -1999,6 +2035,7 @@ function oppCardUS(a){
       · <span class="pp ${barata?'pos':'neg'}" style="color:${col}">${esc(v.status||"—")}</span></div>
     <div class="mc-bar">${perBar(a.per, v.per_rango_min, v.per_rango_max, v.status)}</div>
     ${casaAviso('usa',a)}
+    ${metodoTag('usa',a.ticker)}
     ${news||""}
   </div>`;
 }
@@ -4121,7 +4158,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-24.casanegra5";
+const VS_BUILD = "v2026-12-24.casanegra6";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);
