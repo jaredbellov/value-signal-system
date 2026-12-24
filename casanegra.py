@@ -851,7 +851,7 @@ def _conclusion_accion(t, l):
         return "neg", "%s queda fuera para el m\u00e9todo: no pasa la prueba de %s." % (t, " ni ".join(crit_m) or motivo or "caja")
     if v == "Pasa el filtro":
         if r is not None and r >= R_EXIGIDO:
-            return "pos", "%s pasa el m\u00e9todo y al precio de hoy rinde %s%% esperado al a\u00f1o: calidad a precio razonable." % (t, _n(r))
+            return "pos", "%s pasa las pruebas de caja del m\u00e9todo y al precio de hoy rinde %s%% esperado al a\u00f1o: buena relaci\u00f3n entre lo que genera y lo que cuesta." % (t, _n(r))
         return "neu", "%s es buena empresa para el m\u00e9todo, pero al precio de hoy rinde %s%% esperado: conviene esperar mejor precio." % (t, _n(r))
     if v == "Con reparos":
         return "neu", "%s tiene reparos (%s) y rinde %s%% esperado al precio de hoy." % (t, motivo or "datos parciales", _n(r))
@@ -925,6 +925,8 @@ def analisis_chile(a, l, mercado):
     if sk == "AFP":
         sp, ch = mercado.get("sp500") or {}, (mercado.get("termometro") or {}).get("precio_12m_pct")
         con.append("Bolsas en 12 meses: S&P 500 %s%%, tu lista chilena %s%%; eso mueve la rentabilidad del encaje." % (_s(sp.get("var_12m_pct")), _s(ch)))
+    if sk == "HOLDING" and a["ticker"] == "QUINENCO":
+        con.append("Consolida filiales grandes, entre ellas un banco: su flujo de caja total mezcla movimientos de esas filiales, as\u00ed que la prueba de caja es menos precisa que en una empresa simple (inferido).")
     if sk == "HOLDING" and (d.get("pb") or 9) < 1:
         con.append("Se transa a %sx su libro: el mercado le cobra descuento; el m\u00e9todo no compra holdings solo por ese descuento." % _n(d.get("pb"), 2))
     return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "vigilar": _vigilar(l)}
