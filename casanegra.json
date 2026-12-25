@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T01:28:19+00:00",
+ "actualizado": "2026-12-25T02:48:29+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -6560,7 +6560,7 @@
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
-     "variacion_pct": -0.1
+     "variacion_pct": -0.0
     },
     "capex_ultimo": {
      "ano": 2026,
@@ -6634,7 +6634,7 @@
      "capex": -115948000000.0,
      "fcf": 66987000000.0,
      "dividendos": -26445000000.0,
-     "acciones": 7427000000.0,
+     "acciones": 7428434704.0,
      "patrimonio": 442387000000.0,
      "ventas": 331839000000.0
     }
@@ -6661,7 +6661,7 @@
     "dy": 0.66,
     "precio": 466.63,
     "ni_prom": 99019500000.0,
-    "n_acciones": 7427000000.0
+    "n_acciones": 7428434704.0
    },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
@@ -7225,10 +7225,10 @@
   },
   "ipsa": {
    "nombre": "ETF de Chile en dólares (ECH)",
-   "valor": 34.49,
-   "fecha": "2026-12-23",
-   "var_12m_pct": -11.4,
-   "var_ano_pct": -12.6
+   "valor": 34.51,
+   "fecha": "2026-12-24",
+   "var_12m_pct": -11.6,
+   "var_ano_pct": -12.5
   },
   "cobre": {
    "nombre": "Cobre (USD/lb)",
@@ -7314,7 +7314,7 @@
     "tema": "Peso y dólar",
     "tono": "neu",
     "conclusion": "El peso se debilitó 12% en un año: lo que ganaste en tus inversiones en dólares vino en parte del tipo de cambio, no de las empresas.",
-    "datos": "Dólar 1013 pesos (+12% en 12 meses). ETF de Chile en dólares (ECH): -11%. Tu lista en pesos: +5%.",
+    "datos": "Dólar 1013 pesos (+12% en 12 meses). ETF de Chile en dólares (ECH): -12%. Tu lista en pesos: +5%.",
     "metodo": "Separar lo que gana la empresa de lo que mueve la moneda."
    },
    {
@@ -7714,7 +7714,7 @@
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 48% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
-     "Acciones en circulación 2023-2026: 0,1% menos; sin cambio relevante.",
+     "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas.",
@@ -7785,18 +7785,18 @@
   "etf": {
    "SCHD": {
     "tono": "neu",
-    "conclusion": "SCHD rinde 9,1% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método.",
+    "conclusion": "SCHD rinde 9,0% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método.",
     "fundamentos": [
-     "Retorno esperado: dividendo 3,06% + crecimiento del dividendo 6,0% (3 años, con tope 6%) = 9,1% al año, contra 10% que exige el método.",
-     "Dividendo de hoy 3,06% contra su promedio de 3 años 3,61%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Retorno esperado: dividendo 3,04% + crecimiento del dividendo 6,0% (3 años, con tope 6%) = 9,0% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,04% contra su promedio de 3 años 3,60%: rinde menos que lo normal, o sea, está más caro que su historia.",
      "Costo anual 0,06%: bajo, adecuado para un inversionista pasivo."
     ],
     "conexiones": [
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es 4,0 puntos.",
-     "La señal de compra de Value Signal hoy: Atractivo (puntaje 50)."
+     "La señal de compra de Value Signal hoy: Neutral (puntaje 50)."
     ],
-    "retorno": 9.1,
-    "etiqueta": "Retorno esperado 9,1%",
+    "retorno": 9.0,
+    "etiqueta": "Retorno esperado 9,0%",
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
@@ -7804,14 +7804,14 @@
     "tono": "neu",
     "conclusion": "JEPQ paga 12,7% al año, pero es renta de opciones que no crece con las empresas: sirve para flujo, no para que el capital crezca.",
     "fundamentos": [
-     "Retorno esperado: el dividendo de 12,70%, sin sumar crecimiento, porque gran parte de lo que paga es prima por vender opciones y no utilidad que crece.",
-     "Dividendo de hoy 12,70% contra su promedio de 3 años 10,98%: rinde más que lo normal, o sea, está más barato que su historia.",
+     "Retorno esperado: el dividendo de 12,66%, sin sumar crecimiento, porque gran parte de lo que paga es prima por vender opciones y no utilidad que crece.",
+     "Dividendo de hoy 12,66% contra su promedio de 3 años 10,97%: rinde más que lo normal, o sea, está más barato que su historia.",
      "Costo anual 0,35%: alto para un fondo pasivo; resta directo al retorno."
     ],
     "conexiones": [
      "Gran parte de su dividendo viene de vender opciones sobre el Nasdaq: es renta que cambia con la volatilidad, no utilidades de empresas que crecen (inferido).",
-     "Contra el bono del Tesoro a 10 años (5,03%) el premio es 7,7 puntos.",
-     "La señal de compra de Value Signal hoy: Atractivo (puntaje 62)."
+     "Contra el bono del Tesoro a 10 años (5,03%) el premio es 7,6 puntos.",
+     "La señal de compra de Value Signal hoy: Atractivo (puntaje 61)."
     ],
     "retorno": 12.7,
     "etiqueta": "Renta de opciones, 12,7% sin crecimiento",
@@ -7822,13 +7822,13 @@
     "tono": "neu",
     "conclusion": "DGRO rinde 8,0% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método.",
     "fundamentos": [
-     "Retorno esperado: dividendo 2,00% + crecimiento del dividendo 6,2% (3 años, con tope 6%) = 8,0% al año, contra 10% que exige el método.",
-     "Dividendo de hoy 2,00% contra su promedio de 3 años 2,23%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Retorno esperado: dividendo 1,98% + crecimiento del dividendo 6,2% (3 años, con tope 6%) = 8,0% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 1,98% contra su promedio de 3 años 2,23%: rinde menos que lo normal, o sea, está más caro que su historia.",
      "Costo anual 0,08%: bajo, adecuado para un inversionista pasivo."
     ],
     "conexiones": [
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es 3,0 puntos.",
-     "La señal de compra de Value Signal hoy: Atractivo (puntaje 51)."
+     "La señal de compra de Value Signal hoy: Atractivo (puntaje 50)."
     ],
     "retorno": 8.0,
     "etiqueta": "Retorno esperado 8,0%",
@@ -7839,14 +7839,14 @@
     "tono": "neg",
     "conclusion": "VNQ rinde 3,5% esperado, menos que un bono sin riesgo (5,03%): hoy no compensa ser renta variable.",
     "fundamentos": [
-     "Retorno esperado: dividendo 3,51% + crecimiento del dividendo -0,9% (3 años) = 3,5% al año, contra 10% que exige el método.",
-     "Dividendo de hoy 3,51% contra su promedio de 3 años 3,78%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Retorno esperado: dividendo 3,47% + crecimiento del dividendo -0,9% (3 años) = 3,5% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,47% contra su promedio de 3 años 3,78%: rinde menos que lo normal, o sea, está más caro que su historia.",
      "Costo anual 0,13%: bajo, adecuado para un inversionista pasivo."
     ],
     "conexiones": [
      "Es un fondo de bienes raíces: con tasas altas su deuda cuesta más y sus propiedades valen menos, por eso el dividendo no crece (inferido).",
-     "Contra el bono del Tesoro a 10 años (5,03%) el premio es -1,5 puntos.",
-     "La señal de compra de Value Signal hoy: Neutral (puntaje 31)."
+     "Contra el bono del Tesoro a 10 años (5,03%) el premio es -1,6 puntos.",
+     "La señal de compra de Value Signal hoy: Neutral (puntaje 30)."
     ],
     "retorno": 3.5,
     "etiqueta": "Retorno esperado 3,5%",
@@ -7855,10 +7855,10 @@
    },
    "VNQI": {
     "tono": "neg",
-    "conclusion": "VNQI rinde 3,8% esperado, menos que un bono sin riesgo (5,03%): hoy no compensa ser renta variable.",
+    "conclusion": "VNQI rinde 3,7% esperado, menos que un bono sin riesgo (5,03%): hoy no compensa ser renta variable.",
     "fundamentos": [
-     "Retorno esperado: dividendo 3,75% + crecimiento del dividendo -0,4% (3 años) = 3,8% al año, contra 10% que exige el método.",
-     "Dividendo de hoy 3,75% contra su promedio de 3 años 4,38%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Retorno esperado: dividendo 3,72% + crecimiento del dividendo -0,4% (3 años) = 3,7% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,72% contra su promedio de 3 años 4,38%: rinde menos que lo normal, o sea, está más caro que su historia.",
      "Costo anual 0,12%: bajo, adecuado para un inversionista pasivo."
     ],
     "conexiones": [
@@ -7866,8 +7866,8 @@
      "Contra el bono del Tesoro a 10 años (5,03%) el premio es -1,3 puntos.",
      "La señal de compra de Value Signal hoy: Neutral (puntaje 30)."
     ],
-    "retorno": 3.8,
-    "etiqueta": "Retorno esperado 3,8%",
+    "retorno": 3.7,
+    "etiqueta": "Retorno esperado 3,7%",
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
@@ -7928,7 +7928,7 @@
     "Ha sobrevivido milenios como reserva de valor: es el activo con más historia, y por eso se le tiene confianza como refugio."
    ],
    "conexiones": [
-    "Tasa real de EE. UU. 2,86%: es lo que dejas de ganar cada año por tener oro en vez de un bono protegido de inflación.",
+    "Tasa real de EE. UU. 2,87%: es lo que dejas de ganar cada año por tener oro en vez de un bono protegido de inflación.",
     "Está 33% bajo su máximo de 52 semanas: el seguro está más barato que hace un año.",
     "Índice del dólar 106,1: un dólar fuerte suele presionar al oro (inferido).",
     "La señal de compra de Value Signal hoy: Atractivo (puntaje 56)."
@@ -7945,7 +7945,7 @@
    ],
    "conexiones": [
     "Está 60% bajo su máximo histórico.",
-    "Índice de miedo y codicia: 13 (Extreme Fear).",
+    "Índice de miedo y codicia: 15 (Extreme Fear).",
     "Con el bono del Tesoro en 5,03%, el dinero sin riesgo rinde bien: eso le quita atractivo a los activos que no pagan nada (inferido).",
     "La señal de compra de Value Signal hoy: Oportunidad (puntaje 85). Ese puntaje mide ciclo y sentimiento, no valor."
    ],
@@ -7990,10 +7990,10 @@
    "mercado": "etf",
    "ticker": "SCHD",
    "nombre": null,
-   "retorno": 9.1,
+   "retorno": 9.0,
    "razones": [
-    "Retorno esperado 9,1%, 4,1 puntos sobre el bono de EE. UU. (5,03%)",
-    "SCHD rinde 9,1% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método."
+    "Retorno esperado 9,0%, 4,0 puntos sobre el bono de EE. UU. (5,03%)",
+    "SCHD rinde 9,0% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método."
    ]
   }
  ]
