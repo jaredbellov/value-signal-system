@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T23:47:47+00:00",
+ "actualizado": "2026-12-25T01:28:19+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -105,7 +105,7 @@
     "per_bpa_ano": 2025,
     "per_normalizado": 9.6,
     "bpa_prom": 135.88,
-    "capitalizacion_clp": 1300000000000,
+    "capitalizacion_clp": 1300000000000.0,
     "intereses_pagados_pct_fcf": null,
     "flujo": "antes de intereses (sin ajuste disponible)"
    },
@@ -222,9 +222,9 @@
     "inv_tot": 49784041.0,
     "roe_prom": 41.37,
     "pb": 3.244,
-    "capitalizacion": 1300000000000,
+    "capitalizacion": 1300000000000.0,
     "patrimonio": 400766647.0,
-    "precio": 1300,
+    "precio": 1300.0,
     "n_acciones": 1000000000,
     "dy": 6.28,
     "dps_prom": 81.67,
@@ -357,7 +357,7 @@
     "per_bpa_ano": 2025,
     "per_normalizado": 12.0,
     "bpa_prom": 80.54,
-    "capitalizacion_clp": 213952177350,
+    "capitalizacion_clp": 213952177350.0,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
     "bpa_12m": 82.35,
@@ -477,9 +477,9 @@
     "inv_tot": -10189818.0,
     "roe_prom": 32.28,
     "pb": 3.624,
-    "capitalizacion": 213952177350,
+    "capitalizacion": 213952177350.0,
     "patrimonio": 59035428.0,
-    "precio": 970,
+    "precio": 970.0,
     "n_acciones": 220569255,
     "dy": 7.14,
     "dps_prom": 69.21,
@@ -715,7 +715,7 @@
     "capitalizacion_clp": 1641836717880,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 188.64,
+    "bpa_12m": 188.74,
     "per_actual": 14.2,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -1409,7 +1409,7 @@
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
     "bpa_12m": 9.52,
-    "per_actual": 15.8,
+    "per_actual": 15.7,
     "per_actual_base": "12 meses a 09/2026"
    },
    "grafico_amigo": [
@@ -1760,10 +1760,10 @@
     "per_bpa_ano": 2025,
     "per_normalizado": 12.0,
     "bpa_prom": 53.6,
-    "capitalizacion_clp": 5290131704100,
+    "capitalizacion_clp": 5290131704100.0,
     "intereses_pagados_pct_fcf": 5.3,
     "flujo": "tras intereses",
-    "bpa_12m": 66.05,
+    "bpa_12m": 66.08,
     "per_actual": 9.8,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -1880,9 +1880,9 @@
     "inv_tot": 1125386902.1550903,
     "roe_prom": 19.04,
     "pb": 2.111,
-    "capitalizacion": 5290131704100,
+    "capitalizacion": 5290131704100.0,
     "patrimonio": 2506406701.8795166,
-    "precio": 645,
+    "precio": 645.0,
     "n_acciones": 8201754580,
     "dy": 5.21,
     "dps_prom": 33.59,
@@ -2116,7 +2116,7 @@
     "per_bpa_ano": 2025,
     "per_normalizado": 22.8,
     "bpa_prom": 465.14,
-    "capitalizacion_clp": 1203889859000,
+    "capitalizacion_clp": 1203889859000.0,
     "intereses_pagados_pct_fcf": 14.1,
     "flujo": "tras intereses",
     "bpa_12m": 756.88,
@@ -2235,9 +2235,9 @@
     "inv_tot": 227152225.0,
     "roe_prom": 25.43,
     "pb": 4.727,
-    "capitalizacion": 1203889859000,
+    "capitalizacion": 1203889859000.0,
     "patrimonio": 254699206.0,
-    "precio": 10600,
+    "precio": 10600.0,
     "n_acciones": 113574515,
     "dy": 2.83,
     "dps_prom": 300.5,
@@ -2471,7 +2471,7 @@
     "per_bpa_ano": 2025,
     "per_normalizado": 16.1,
     "bpa_prom": 45.96,
-    "capitalizacion_clp": 1550649174534,
+    "capitalizacion_clp": 1550649174534.0,
     "intereses_pagados_pct_fcf": 14.7,
     "flujo": "tras intereses",
     "bpa_12m": 74.02,
@@ -2591,9 +2591,9 @@
     "inv_tot": 229344192.0,
     "roe_prom": 6.43,
     "pb": 1.022,
-    "capitalizacion": 1550649174534,
+    "capitalizacion": 1550649174534.0,
     "patrimonio": 1516922406.0,
-    "precio": 738,
+    "precio": 738.0,
     "n_acciones": 2101150643,
     "dy": 5.46,
     "dps_prom": 40.33,
@@ -2830,7 +2830,7 @@
     "capitalizacion_clp": 106152721159.1,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 33.82,
+    "bpa_12m": 33.83,
     "per_actual": 11.5,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -4250,7 +4250,7 @@
     "per_bpa_ano": 2025,
     "per_normalizado": 15.6,
     "bpa_prom": 20.08,
-    "capitalizacion_clp": 1818868999658,
+    "capitalizacion_clp": 1818868999658.0,
     "intereses_pagados_pct_fcf": 25.1,
     "flujo": "tras intereses",
     "bpa_12m": 25.43,
@@ -4370,9 +4370,9 @@
     "inv_tot": 843783573.0,
     "roe_prom": 11.47,
     "pb": 1.375,
-    "capitalizacion": 1818868999658,
+    "capitalizacion": 1818868999658.0,
     "patrimonio": 1322983692.0,
-    "precio": 313,
+    "precio": 313.0,
     "n_acciones": 5811083066,
     "dy": 5.36,
     "dps_prom": 16.77,
@@ -6560,7 +6560,7 @@
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
-     "variacion_pct": -0.0
+     "variacion_pct": -0.1
     },
     "capex_ultimo": {
      "ano": 2026,
@@ -6634,7 +6634,7 @@
      "capex": -115948000000.0,
      "fcf": 66987000000.0,
      "dividendos": -26445000000.0,
-     "acciones": 7428434704.0,
+     "acciones": 7427000000.0,
      "patrimonio": 442387000000.0,
      "ventas": 331839000000.0
     }
@@ -6661,7 +6661,7 @@
     "dy": 0.66,
     "precio": 466.63,
     "ni_prom": 99019500000.0,
-    "n_acciones": 7428434704.0
+    "n_acciones": 7427000000.0
    },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
@@ -7225,10 +7225,10 @@
   },
   "ipsa": {
    "nombre": "ETF de Chile en dólares (ECH)",
-   "valor": 34.51,
-   "fecha": "2026-12-24",
-   "var_12m_pct": -11.6,
-   "var_ano_pct": -12.5
+   "valor": 34.49,
+   "fecha": "2026-12-23",
+   "var_12m_pct": -11.4,
+   "var_ano_pct": -12.6
   },
   "cobre": {
    "nombre": "Cobre (USD/lb)",
@@ -7239,9 +7239,9 @@
   },
   "dolar": {
    "nombre": "Dólar en pesos",
-   "valor": 1012.93,
+   "valor": 1013.43,
    "fecha": "2026-12-24",
-   "var_12m_pct": 11.6,
+   "var_12m_pct": 11.7,
    "var_ano_pct": 12.6
   },
   "megacaps_usa": {
@@ -7314,7 +7314,7 @@
     "tema": "Peso y dólar",
     "tono": "neu",
     "conclusion": "El peso se debilitó 12% en un año: lo que ganaste en tus inversiones en dólares vino en parte del tipo de cambio, no de las empresas.",
-    "datos": "Dólar 1013 pesos (+12% en 12 meses). ETF de Chile en dólares (ECH): -12%. Tu lista en pesos: +5%.",
+    "datos": "Dólar 1013 pesos (+12% en 12 meses). ETF de Chile en dólares (ECH): -11%. Tu lista en pesos: +5%.",
     "metodo": "Separar lo que gana la empresa de lo que mueve la moneda."
    },
    {
@@ -7406,7 +7406,7 @@
      "Caja: FCF acumulado 0,99x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.). Paga más de lo que genera: lo financia con deuda o caja acumulada.",
      "Precio: ROE 11,1% a 0,90x libro = 12,3% sobre lo que pagas.",
-     "PER actual 15,8 contra 8,9 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "PER actual 15,7 contra 8,9 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
      "Retorno esperado: DY 5,30% + crecimiento 5,9% = 11,2% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 6,2 puntos de premio."
     ],
     "conexiones": [
@@ -7714,7 +7714,7 @@
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 48% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
-     "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
+     "Acciones en circulación 2023-2026: 0,1% menos; sin cambio relevante.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas.",
@@ -7944,7 +7944,7 @@
     "Su precio depende solo de lo que el próximo comprador esté dispuesto a pagar."
    ],
    "conexiones": [
-    "Está 61% bajo su máximo histórico.",
+    "Está 60% bajo su máximo histórico.",
     "Índice de miedo y codicia: 13 (Extreme Fear).",
     "Con el bono del Tesoro en 5,03%, el dinero sin riesgo rinde bien: eso le quita atractivo a los activos que no pagan nada (inferido).",
     "La señal de compra de Value Signal hoy: Oportunidad (puntaje 85). Ese puntaje mide ciclo y sentimiento, no valor."
