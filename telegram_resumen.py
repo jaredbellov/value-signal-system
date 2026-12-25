@@ -440,16 +440,22 @@ def cruzar(acciones, ref):
         evs = por_tk.get(a["ticker"]) or por_tk.get(a["ticker"].replace("-", "")) or []
         if evs:
             def clave(e):
+                # primero los pagos que vienen; entre ellos, los anunciados antes que los estimados
                 f = str(_g(e, "fecha_limite", "fecha_ex", "ex_date", "fecha_pago", "pago", "fecha") or "")
-                return (f < hoy, f)
+                est = str(e.get("estado") or "").lower()
+                pasado = f < hoy or est == "pagado"
+                return (pasado, est == "estimado", f if not pasado else "~" + "".join(chr(255 - ord(c)) for c in f))
             e = sorted(evs, key=clave)[0]
             a["calendario"] = {
                 "fecha_limite": _g(e, "fecha_limite", "fecha_ex", "ex_date"),
+                "fecha_ex": _g(e, "fecha_ex", "ex_date"),
                 "fecha_pago": _g(e, "fecha_pago", "pago", "pay_date"),
                 "monto": _g(e, "monto", "monto_clp", "monto_usd", "dividendo", "amount"),
                 "moneda": _g(e, "moneda", "currency"),
                 "tipo": _g(e, "tipo", "type"),
-                "dy_pct": _g(e, "dy_precio_hoy_pct", "dy_hoy_pct", "dy_pct", "dy"),
+                "dy_pct": _g(e, "dy_pago_pct", "dy_precio_hoy_pct", "dy_hoy_pct", "dy_pct", "dy"),
+                "dy_anual_pct": _g(e, "dy_anual_pct"),
+                "id": e.get("id"),
                 "precio": _g(e, "precio", "precio_hoy", "precio_actual"),
                 "estado": _g(e, "estado", "status"),
             }
