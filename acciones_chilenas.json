@@ -1,5 +1,5 @@
 {
-  "fecha_actualizacion": "2026-12-24T20:43:54.158687",
+  "fecha_actualizacion": "2026-12-25T01:27:06.224659",
   "duracion_segundos": 648.22415,
   "n_acciones": 17,
   "acciones": [
@@ -11,7 +11,7 @@
       "benchmark_min_pct": 6.0,
       "benchmark_max_pct": 7.0,
       "descripcion": "Administradora de Fondos de Pensiones. Top 1 por AUM en Chile. ROE consistentemente alto (~45%), G=20% (tecnicamente Crecimiento pero paga dividendos altos).",
-      "precio_actual_clp": 1300,
+      "precio_actual_clp": 1300.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
@@ -25,9 +25,9 @@
         "promedio_anual": 81.67,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.18307330989468973,
-      "cagr_5y": 0.3946137348663341,
-      "cagr_10y": 0.1138135312133779,
+      "cagr_3y": 0.18307330621557516,
+      "cagr_5y": 0.2419159746520836,
+      "cagr_10y": 0.051069965195840616,
       "evaluacion": {
         "status": "En rango",
         "emoji": "🟡",
@@ -130,35 +130,35 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
-          "p": 260.83
+          "p": 465.77
         },
         {
           "f": "2022-01",
-          "p": 278.61
+          "p": 497.52
         },
         {
           "f": "2022-02",
-          "p": 276.19
+          "p": 493.2
         },
         {
           "f": "2022-03",
-          "p": 268.8
+          "p": 480.0
         },
         {
           "f": "2022-04",
-          "p": 274.69
+          "p": 490.51
         },
         {
           "f": "2022-05",
-          "p": 279.95
+          "p": 499.91
         },
         {
           "f": "2022-06",
-          "p": 350
+          "p": 350.0
         },
         {
           "f": "2022-07",
@@ -186,7 +186,7 @@
         },
         {
           "f": "2023-01",
-          "p": 480
+          "p": 480.0
         },
         {
           "f": "2023-02",
@@ -194,7 +194,7 @@
         },
         {
           "f": "2023-03",
-          "p": 530
+          "p": 530.0
         },
         {
           "f": "2023-04",
@@ -266,7 +266,7 @@
         },
         {
           "f": "2024-09",
-          "p": 850
+          "p": 850.0
         },
         {
           "f": "2024-10",
@@ -278,7 +278,7 @@
         },
         {
           "f": "2024-12",
-          "p": 855
+          "p": 855.0
         },
         {
           "f": "2025-01",
@@ -290,7 +290,7 @@
         },
         {
           "f": "2025-03",
-          "p": 1100
+          "p": 1100.0
         },
         {
           "f": "2025-04",
@@ -334,7 +334,7 @@
         },
         {
           "f": "2026-02",
-          "p": 1410.3
+          "p": 1400.5
         },
         {
           "f": "2026-03",
@@ -354,15 +354,15 @@
         },
         {
           "f": "2026-07",
-          "p": 1349.4
+          "p": 1267.0
         },
         {
           "f": "2026-08",
-          "p": 1388.3
+          "p": 1267.0
         },
         {
           "f": "2026-09",
-          "p": 1400.4
+          "p": 1391.0
         },
         {
           "f": "2026-10",
@@ -374,7 +374,7 @@
         },
         {
           "f": "2026-12",
-          "p": 1300
+          "p": 1300.0
         }
       ],
       "flujos_5y": [
@@ -515,7 +515,56 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:34:50.943000"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [],
+      "buffett": {
+        "calidad": {
+          "nota": "Negocio Buffett",
+          "puntos": 4,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "ok",
+              "detalle": "ROE promedio 41,4% en 5 años (mínimo 15%)",
+              "valor": 41.4
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 37,7% contra promedio 41,4% (mínimo: la mitad del promedio)",
+              "valor": 37.7
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 0,86x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 0.86
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,96x (máximo 3,0x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 116.7573,
+          "oe_yield_pct": 8.98,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 1167.57,
+          "valor_base": 2451.9,
+          "precio_con_margen": 934.06,
+          "margen_pct": -11.3,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "ZOFRI",
@@ -525,7 +574,7 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operadora de la zona franca de Iquique. Negocio estable y predecible. ROE 35%, payout 74%, G=9%.",
-      "precio_actual_clp": 970,
+      "precio_actual_clp": 970.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
@@ -539,9 +588,9 @@
         "promedio_anual": 69.21,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.16087736593919422,
-      "cagr_5y": 0.2059620734597427,
-      "cagr_10y": null,
+      "cagr_3y": 0.16087734765509065,
+      "cagr_5y": 0.20596207423397295,
+      "cagr_10y": 0.05837824534975633,
       "evaluacion": {
         "status": "Cerca",
         "emoji": "🟠",
@@ -644,7 +693,7 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
@@ -664,7 +713,7 @@
         },
         {
           "f": "2022-04",
-          "p": 356
+          "p": 356.0
         },
         {
           "f": "2022-05",
@@ -696,7 +745,7 @@
         },
         {
           "f": "2022-12",
-          "p": 414
+          "p": 414.0
         },
         {
           "f": "2023-01",
@@ -704,7 +753,7 @@
         },
         {
           "f": "2023-02",
-          "p": 515
+          "p": 515.0
         },
         {
           "f": "2023-03",
@@ -716,7 +765,7 @@
         },
         {
           "f": "2023-05",
-          "p": 600
+          "p": 600.0
         },
         {
           "f": "2023-06",
@@ -784,7 +833,7 @@
         },
         {
           "f": "2024-10",
-          "p": 834
+          "p": 834.0
         },
         {
           "f": "2024-11",
@@ -848,7 +897,7 @@
         },
         {
           "f": "2026-02",
-          "p": 1068.7
+          "p": 1074.0
         },
         {
           "f": "2026-03",
@@ -856,7 +905,7 @@
         },
         {
           "f": "2026-04",
-          "p": 1014
+          "p": 1014.0
         },
         {
           "f": "2026-05",
@@ -868,15 +917,15 @@
         },
         {
           "f": "2026-07",
-          "p": 1020
+          "p": 1004.8
         },
         {
           "f": "2026-08",
-          "p": 1012.2
+          "p": 1004.8
         },
         {
           "f": "2026-09",
-          "p": 984.7
+          "p": 978.29
         },
         {
           "f": "2026-10",
@@ -888,7 +937,7 @@
         },
         {
           "f": "2026-12",
-          "p": 970
+          "p": 970.0
         }
       ],
       "flujos_5y": [
@@ -1029,7 +1078,61 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:35:23.353208"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [
+        {
+          "fecha": "2026-11-23",
+          "monto_clp": 36.19
+        }
+      ],
+      "buffett": {
+        "calidad": {
+          "nota": "Negocio Buffett",
+          "puntos": 4,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "ok",
+              "detalle": "ROE promedio 32,3% en 5 años (mínimo 15%)",
+              "valor": 32.3
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 28,8% contra promedio 32,3% (mínimo: la mitad del promedio)",
+              "valor": 28.8
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 1,02x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 1.02
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,97x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 80.5366,
+          "oe_yield_pct": 8.3,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 805.37,
+          "valor_base": 1691.27,
+          "precio_con_margen": 644.29,
+          "margen_pct": -20.4,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "PEHUENCHE",
@@ -1543,7 +1646,54 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:35:58.205677"
+      "_fecha_dato": "2026-12-24T20:35:58.205677",
+      "yahoo_divs_nuevos": [],
+      "buffett": {
+        "calidad": {
+          "nota": "Negocio Buffett",
+          "puntos": 4,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "ok",
+              "detalle": "ROE promedio 92,1% en 5 años (mínimo 15%)",
+              "valor": 92.1
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 72,2% contra promedio 92,1% (mínimo: la mitad del promedio)",
+              "valor": 72.2
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 1,35x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 1.35
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,64x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 237.5675,
+          "oe_yield_pct": 8.86,
+          "r_pct": 10.0,
+          "g_base_pct": 4.7,
+          "valor_conservador": 2375.68,
+          "valor_base": 4693.08,
+          "precio_con_margen": 1900.54,
+          "margen_pct": -12.8,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "TRICAHUE",
@@ -2054,7 +2204,59 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:36:30.565668"
+      "_fecha_dato": "2026-12-24T20:36:30.565668",
+      "yahoo_divs_nuevos": [
+        {
+          "fecha": "2026-10-26",
+          "monto_clp": 32.3
+        }
+      ],
+      "buffett": {
+        "calidad": {
+          "nota": "No califica",
+          "puntos": 2,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 13,3% en 5 años (mínimo 15%)",
+              "valor": 13.3
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 7,8% contra promedio 13,3% (mínimo: la mitad del promedio)",
+              "valor": 7.8
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "falla",
+              "detalle": "flujo de caja libre -0,05x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": -0.05
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,24x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": -5.6621,
+          "oe_yield_pct": -0.4,
+          "r_pct": 10.0,
+          "g_base_pct": 4.1,
+          "valor_conservador": null,
+          "valor_base": null,
+          "precio_con_margen": null,
+          "margen_pct": null,
+          "senal": "Sin owner earnings"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "COLBUN",
@@ -2078,9 +2280,9 @@
         "promedio_anual": 7.94,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.024714254229554866,
-      "cagr_5y": 0.17980036486754947,
-      "cagr_10y": 0.01886372515580015,
+      "cagr_3y": 0.02471424578197734,
+      "cagr_5y": 0.1798003655538425,
+      "cagr_10y": 0.018863723582157155,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
@@ -2183,7 +2385,7 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
@@ -2223,7 +2425,7 @@
         },
         {
           "f": "2022-09",
-          "p": 85
+          "p": 85.0
         },
         {
           "f": "2022-10",
@@ -2231,7 +2433,7 @@
         },
         {
           "f": "2022-11",
-          "p": 79
+          "p": 79.0
         },
         {
           "f": "2022-12",
@@ -2243,11 +2445,11 @@
         },
         {
           "f": "2023-02",
-          "p": 95
+          "p": 95.0
         },
         {
           "f": "2023-03",
-          "p": 105
+          "p": 105.0
         },
         {
           "f": "2023-04",
@@ -2259,7 +2461,7 @@
         },
         {
           "f": "2023-06",
-          "p": 127
+          "p": 127.0
         },
         {
           "f": "2023-07",
@@ -2271,7 +2473,7 @@
         },
         {
           "f": "2023-09",
-          "p": 121
+          "p": 121.0
         },
         {
           "f": "2023-10",
@@ -2279,7 +2481,7 @@
         },
         {
           "f": "2023-11",
-          "p": 138
+          "p": 138.0
         },
         {
           "f": "2023-12",
@@ -2303,7 +2505,7 @@
         },
         {
           "f": "2024-05",
-          "p": 120
+          "p": 120.0
         },
         {
           "f": "2024-06",
@@ -2315,7 +2517,7 @@
         },
         {
           "f": "2024-08",
-          "p": 122
+          "p": 122.0
         },
         {
           "f": "2024-09",
@@ -2323,7 +2525,7 @@
         },
         {
           "f": "2024-10",
-          "p": 119
+          "p": 119.0
         },
         {
           "f": "2024-11",
@@ -2331,11 +2533,11 @@
         },
         {
           "f": "2024-12",
-          "p": 123
+          "p": 122.9
         },
         {
           "f": "2025-01",
-          "p": 132
+          "p": 132.0
         },
         {
           "f": "2025-02",
@@ -2351,7 +2553,7 @@
         },
         {
           "f": "2025-05",
-          "p": 148
+          "p": 148.0
         },
         {
           "f": "2025-06",
@@ -2367,7 +2569,7 @@
         },
         {
           "f": "2025-09",
-          "p": 152.01
+          "p": 154.99
         },
         {
           "f": "2025-10",
@@ -2375,7 +2577,7 @@
         },
         {
           "f": "2025-11",
-          "p": 145
+          "p": 145.0
         },
         {
           "f": "2025-12",
@@ -2391,11 +2593,11 @@
         },
         {
           "f": "2026-03",
-          "p": 130
+          "p": 130.0
         },
         {
           "f": "2026-04",
-          "p": 134
+          "p": 134.0
         },
         {
           "f": "2026-05",
@@ -2403,23 +2605,23 @@
         },
         {
           "f": "2026-06",
-          "p": 133
+          "p": 133.0
         },
         {
           "f": "2026-07",
-          "p": 138.99
+          "p": 135.29
         },
         {
           "f": "2026-08",
-          "p": 147.5
+          "p": 135.29
         },
         {
           "f": "2026-09",
-          "p": 147.5
+          "p": 148.0
         },
         {
           "f": "2026-10",
-          "p": 151
+          "p": 151.0
         },
         {
           "f": "2026-11",
@@ -2570,7 +2772,61 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:37:03.336948"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [
+        {
+          "fecha": "2026-12-03",
+          "monto_clp": 8.0317
+        }
+      ],
+      "buffett": {
+        "calidad": {
+          "nota": "Buena",
+          "puntos": 3,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 11,1% en 5 años (mínimo 15%)",
+              "valor": 11.1
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 5,8% contra promedio 11,1% (mínimo: la mitad del promedio)",
+              "valor": 5.8
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 1,25x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 1.25
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 1,11x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 16.9367,
+          "oe_yield_pct": 11.29,
+          "r_pct": 10.0,
+          "g_base_pct": 0.0,
+          "valor_conservador": 169.37,
+          "valor_base": 169.37,
+          "precio_con_margen": 135.49,
+          "margen_pct": 11.5,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "ENELGXCH",
@@ -2580,7 +2836,7 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Filial chilena de Enel. Principal generadora hidroelectrica del pais. ROE 19%, payout 62%, G=7%.",
-      "precio_actual_clp": 645,
+      "precio_actual_clp": 645.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
@@ -2594,9 +2850,9 @@
         "promedio_anual": 33.59,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.26954660951583276,
-      "cagr_5y": 0.34249425387281685,
-      "cagr_10y": 0.044829905003000325,
+      "cagr_3y": 0.2695466078770412,
+      "cagr_5y": 0.3424942472250436,
+      "cagr_10y": 0.044829902550314715,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
@@ -2699,7 +2955,7 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
@@ -2747,7 +3003,7 @@
         },
         {
           "f": "2022-11",
-          "p": 178
+          "p": 178.0
         },
         {
           "f": "2022-12",
@@ -2759,15 +3015,15 @@
         },
         {
           "f": "2023-02",
-          "p": 191
+          "p": 191.0
         },
         {
           "f": "2023-03",
-          "p": 211
+          "p": 211.0
         },
         {
           "f": "2023-04",
-          "p": 221
+          "p": 221.0
         },
         {
           "f": "2023-05",
@@ -2783,11 +3039,11 @@
         },
         {
           "f": "2023-08",
-          "p": 264
+          "p": 264.0
         },
         {
           "f": "2023-09",
-          "p": 275
+          "p": 275.0
         },
         {
           "f": "2023-10",
@@ -2835,7 +3091,7 @@
         },
         {
           "f": "2024-09",
-          "p": 335
+          "p": 335.0
         },
         {
           "f": "2024-10",
@@ -2875,7 +3131,7 @@
         },
         {
           "f": "2025-07",
-          "p": 444
+          "p": 444.0
         },
         {
           "f": "2025-08",
@@ -2895,7 +3151,7 @@
         },
         {
           "f": "2025-12",
-          "p": 508
+          "p": 508.0
         },
         {
           "f": "2026-01",
@@ -2923,15 +3179,15 @@
         },
         {
           "f": "2026-07",
-          "p": 576.81
+          "p": 552.38
         },
         {
           "f": "2026-08",
-          "p": 590
+          "p": 552.38
         },
         {
           "f": "2026-09",
-          "p": 600.03
+          "p": 592.0
         },
         {
           "f": "2026-10",
@@ -2943,7 +3199,7 @@
         },
         {
           "f": "2026-12",
-          "p": 645
+          "p": 645.0
         }
       ],
       "flujos_5y": [
@@ -3086,7 +3342,56 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:37:36.081792"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [],
+      "buffett": {
+        "calidad": {
+          "nota": "Buena",
+          "puntos": 3,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "ok",
+              "detalle": "ROE promedio 19,0% en 5 años (mínimo 15%)",
+              "valor": 19.0
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "falla",
+              "detalle": "peor año 7,7% contra promedio 19,0% (mínimo: la mitad del promedio)",
+              "valor": 7.7
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 1,24x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 1.24
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,56x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 53.5987,
+          "oe_yield_pct": 8.31,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 535.99,
+          "valor_base": 1125.57,
+          "precio_con_margen": 428.79,
+          "margen_pct": -20.3,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "LIPIGAS",
@@ -3109,9 +3414,9 @@
         "promedio_anual": 300.5,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.5059274355044887,
-      "cagr_5y": 0.36955849197158575,
-      "cagr_10y": 0.0813276497615798,
+      "cagr_3y": 0.5059274276075438,
+      "cagr_5y": 0.3695585041308611,
+      "cagr_10y": 0.08132765193891145,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
@@ -3218,7 +3523,7 @@
       "serie_precio": [
         {
           "f": "2021-12",
-          "p": 2200
+          "p": 2200.0
         },
         {
           "f": "2022-01",
@@ -3238,7 +3543,7 @@
         },
         {
           "f": "2022-05",
-          "p": 1921
+          "p": 1921.0
         },
         {
           "f": "2022-06",
@@ -3258,19 +3563,19 @@
         },
         {
           "f": "2022-10",
-          "p": 2051
+          "p": 2051.0
         },
         {
           "f": "2022-11",
-          "p": 2254
+          "p": 2254.0
         },
         {
           "f": "2022-12",
-          "p": 2400
+          "p": 2400.0
         },
         {
           "f": "2023-01",
-          "p": 3143
+          "p": 3143.0
         },
         {
           "f": "2023-02",
@@ -3278,11 +3583,11 @@
         },
         {
           "f": "2023-03",
-          "p": 2990
+          "p": 2990.0
         },
         {
           "f": "2023-04",
-          "p": 2819
+          "p": 2819.0
         },
         {
           "f": "2023-05",
@@ -3326,7 +3631,7 @@
         },
         {
           "f": "2024-03",
-          "p": 3630
+          "p": 3630.0
         },
         {
           "f": "2024-04",
@@ -3354,7 +3659,7 @@
         },
         {
           "f": "2024-10",
-          "p": 3680
+          "p": 3680.0
         },
         {
           "f": "2024-11",
@@ -3378,7 +3683,7 @@
         },
         {
           "f": "2025-04",
-          "p": 4459
+          "p": 4459.0
         },
         {
           "f": "2025-05",
@@ -3418,7 +3723,7 @@
         },
         {
           "f": "2026-02",
-          "p": 8386.7
+          "p": 8399.0
         },
         {
           "f": "2026-03",
@@ -3430,35 +3735,35 @@
         },
         {
           "f": "2026-05",
-          "p": 8398
+          "p": 8398.0
         },
         {
           "f": "2026-06",
-          "p": 8377
+          "p": 8377.0
         },
         {
           "f": "2026-07",
-          "p": 8523.4
+          "p": 8555.1
         },
         {
           "f": "2026-08",
-          "p": 8900.3
+          "p": 8555.1
         },
         {
           "f": "2026-09",
-          "p": 9450
+          "p": 8850.0
         },
         {
           "f": "2026-10",
-          "p": 9900
+          "p": 9900.0
         },
         {
           "f": "2026-11",
-          "p": 10000
+          "p": 10000.0
         },
         {
           "f": "2026-12",
-          "p": 10600
+          "p": 10600.0
         }
       ],
       "flujos_5y": [
@@ -3601,7 +3906,61 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:38:26.113835"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [
+        {
+          "fecha": "2026-12-16",
+          "monto_clp": 170.0
+        }
+      ],
+      "buffett": {
+        "calidad": {
+          "nota": "Buena",
+          "puntos": 3,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "ok",
+              "detalle": "ROE promedio 25,4% en 5 años (mínimo 15%)",
+              "valor": 25.4
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 19,2% contra promedio 25,4% (mínimo: la mitad del promedio)",
+              "valor": 19.2
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 1,69x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 1.69
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "falla",
+              "detalle": "endeudamiento 1,99x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 465.143,
+          "oe_yield_pct": 4.39,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 4651.43,
+          "valor_base": 9768.0,
+          "precio_con_margen": 3721.14,
+          "margen_pct": -127.9,
+          "senal": "Sin margen"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "NTGCLGAS",
@@ -3611,7 +3970,7 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Distribucion de gas natural por redes en Chile. Negocio regulado, payout alto. ROE 13%, payout 68%, G=4%.",
-      "precio_actual_clp": 738,
+      "precio_actual_clp": 738.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
@@ -3625,9 +3984,9 @@
         "promedio_anual": 40.33,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.502446986393229,
-      "cagr_5y": 0.25513640841122776,
-      "cagr_10y": null,
+      "cagr_3y": 0.5024469723457281,
+      "cagr_5y": 0.2551364103513116,
+      "cagr_10y": -0.0002705995411123041,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
@@ -3730,7 +4089,7 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
@@ -3810,15 +4169,15 @@
         },
         {
           "f": "2023-07",
-          "p": 176.93
+          "p": 160.9
         },
         {
           "f": "2023-08",
-          "p": 184.76
+          "p": 160.9
         },
         {
           "f": "2023-09",
-          "p": 168.97
+          "p": 160.9
         },
         {
           "f": "2023-10",
@@ -3910,7 +4269,7 @@
         },
         {
           "f": "2025-08",
-          "p": 451
+          "p": 451.0
         },
         {
           "f": "2025-09",
@@ -3934,7 +4293,7 @@
         },
         {
           "f": "2026-02",
-          "p": 642.03
+          "p": 650.0
         },
         {
           "f": "2026-03",
@@ -3954,15 +4313,15 @@
         },
         {
           "f": "2026-07",
-          "p": 654.99
+          "p": 637.31
         },
         {
           "f": "2026-08",
-          "p": 655.12
+          "p": 637.31
         },
         {
           "f": "2026-09",
-          "p": 688.99
+          "p": 690.0
         },
         {
           "f": "2026-10",
@@ -3974,7 +4333,7 @@
         },
         {
           "f": "2026-12",
-          "p": 738
+          "p": 738.0
         }
       ],
       "flujos_5y": [
@@ -4115,7 +4474,61 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:38:59.218313"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [
+        {
+          "fecha": "2026-12-11",
+          "monto_clp": 82.0
+        }
+      ],
+      "buffett": {
+        "calidad": {
+          "nota": "No califica",
+          "puntos": 2,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 6,4% en 5 años (mínimo 15%)",
+              "valor": 6.4
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "falla",
+              "detalle": "peor año -2,0% contra promedio 6,4% (mínimo: la mitad del promedio)",
+              "valor": -2.0
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 2,38x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 2.38
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,70x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 45.959,
+          "oe_yield_pct": 6.23,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 459.59,
+          "valor_base": 965.14,
+          "precio_con_margen": 367.67,
+          "margen_pct": -60.6,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "SOQUICOM",
@@ -4631,7 +5044,54 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:39:31.713183"
+      "_fecha_dato": "2026-12-24T20:39:31.713183",
+      "yahoo_divs_nuevos": [],
+      "buffett": {
+        "calidad": {
+          "nota": "Negocio Buffett",
+          "puntos": 4,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "ok",
+              "detalle": "ROE promedio 16,6% en 5 años (mínimo 15%)",
+              "valor": 16.6
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 11,5% contra promedio 16,6% (mínimo: la mitad del promedio)",
+              "valor": 11.5
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 0,87x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 0.87
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 1,03x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 31.5871,
+          "oe_yield_pct": 8.1,
+          "r_pct": 10.0,
+          "g_base_pct": 0.0,
+          "valor_conservador": 315.87,
+          "valor_base": 315.87,
+          "precio_con_margen": 252.7,
+          "margen_pct": -23.5,
+          "senal": "Sin margen"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "QUINENCO",
@@ -4655,9 +5115,9 @@
         "promedio_anual": 403.58,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.18321889511341372,
-      "cagr_5y": 0.23107680572430356,
-      "cagr_10y": null,
+      "cagr_3y": 0.18321887331513165,
+      "cagr_5y": 0.23107680060181068,
+      "cagr_10y": 0.11538635323075441,
       "evaluacion": {
         "status": "En rango",
         "emoji": "🟡",
@@ -4760,23 +5220,23 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
-          "p": 1650
+          "p": 1650.0
         },
         {
           "f": "2022-01",
-          "p": 2080
+          "p": 2080.0
         },
         {
           "f": "2022-02",
-          "p": 2050
+          "p": 2050.0
         },
         {
           "f": "2022-03",
-          "p": 2390
+          "p": 2390.0
         },
         {
           "f": "2022-04",
@@ -4784,15 +5244,15 @@
         },
         {
           "f": "2022-05",
-          "p": 3000
+          "p": 3000.0
         },
         {
           "f": "2022-06",
-          "p": 2250
+          "p": 2250.0
         },
         {
           "f": "2022-07",
-          "p": 2450
+          "p": 2450.0
         },
         {
           "f": "2022-08",
@@ -4804,43 +5264,43 @@
         },
         {
           "f": "2022-10",
-          "p": 2509
+          "p": 2509.0
         },
         {
           "f": "2022-11",
-          "p": 2695
+          "p": 2695.0
         },
         {
           "f": "2022-12",
-          "p": 2870
+          "p": 2870.0
         },
         {
           "f": "2023-01",
-          "p": 2770
+          "p": 2770.0
         },
         {
           "f": "2023-02",
-          "p": 2934
+          "p": 2934.0
         },
         {
           "f": "2023-03",
-          "p": 3075
+          "p": 3075.0
         },
         {
           "f": "2023-04",
-          "p": 3315
+          "p": 3315.0
         },
         {
           "f": "2023-05",
-          "p": 2900
+          "p": 2900.0
         },
         {
           "f": "2023-06",
-          "p": 2690
+          "p": 2690.0
         },
         {
           "f": "2023-07",
-          "p": 2920
+          "p": 2920.0
         },
         {
           "f": "2023-08",
@@ -4848,7 +5308,7 @@
         },
         {
           "f": "2023-09",
-          "p": 2630
+          "p": 2630.0
         },
         {
           "f": "2023-10",
@@ -4860,11 +5320,11 @@
         },
         {
           "f": "2023-12",
-          "p": 2865
+          "p": 2865.0
         },
         {
           "f": "2024-01",
-          "p": 3160
+          "p": 3160.0
         },
         {
           "f": "2024-02",
@@ -4872,7 +5332,7 @@
         },
         {
           "f": "2024-03",
-          "p": 3450
+          "p": 3450.0
         },
         {
           "f": "2024-04",
@@ -4880,59 +5340,59 @@
         },
         {
           "f": "2024-05",
-          "p": 3300
+          "p": 3300.0
         },
         {
           "f": "2024-06",
-          "p": 3085
+          "p": 3085.0
         },
         {
           "f": "2024-07",
-          "p": 3282
+          "p": 3282.0
         },
         {
           "f": "2024-08",
-          "p": 3200
+          "p": 3200.0
         },
         {
           "f": "2024-09",
-          "p": 3129
+          "p": 3129.0
         },
         {
           "f": "2024-10",
-          "p": 3115
+          "p": 3115.0
         },
         {
           "f": "2024-11",
-          "p": 3149
+          "p": 3149.0
         },
         {
           "f": "2024-12",
-          "p": 3277
+          "p": 3277.0
         },
         {
           "f": "2025-01",
-          "p": 3510
+          "p": 3510.0
         },
         {
           "f": "2025-02",
-          "p": 3550
+          "p": 3550.0
         },
         {
           "f": "2025-03",
-          "p": 3699
+          "p": 3699.0
         },
         {
           "f": "2025-04",
-          "p": 3979
+          "p": 3979.0
         },
         {
           "f": "2025-05",
-          "p": 3614
+          "p": 3614.0
         },
         {
           "f": "2025-06",
-          "p": 3650
+          "p": 3650.0
         },
         {
           "f": "2025-07",
@@ -4944,63 +5404,63 @@
         },
         {
           "f": "2025-09",
-          "p": 4250
+          "p": 4250.0
         },
         {
           "f": "2025-10",
-          "p": 4310
+          "p": 4310.0
         },
         {
           "f": "2025-11",
-          "p": 4610
+          "p": 4610.0
         },
         {
           "f": "2025-12",
-          "p": 4380
+          "p": 4380.0
         },
         {
           "f": "2026-01",
-          "p": 4525
+          "p": 4525.0
         },
         {
           "f": "2026-02",
-          "p": 4400
+          "p": 4390.0
         },
         {
           "f": "2026-03",
-          "p": 4315
+          "p": 4315.0
         },
         {
           "f": "2026-04",
-          "p": 4400
+          "p": 4400.0
         },
         {
           "f": "2026-05",
-          "p": 3900
+          "p": 3900.0
         },
         {
           "f": "2026-06",
-          "p": 3925
+          "p": 3925.0
         },
         {
           "f": "2026-07",
-          "p": 4460
+          "p": 4279.0
         },
         {
           "f": "2026-08",
-          "p": 4500
+          "p": 4279.0
         },
         {
           "f": "2026-09",
-          "p": 4797.9
+          "p": 4620.0
         },
         {
           "f": "2026-10",
-          "p": 4509
+          "p": 4509.0
         },
         {
           "f": "2026-11",
-          "p": 4611
+          "p": 4611.0
         },
         {
           "f": "2026-12",
@@ -5149,7 +5609,61 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:40:04.372493"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [
+        {
+          "fecha": "2026-12-18",
+          "monto_clp": 60.0
+        }
+      ],
+      "buffett": {
+        "calidad": {
+          "nota": "No califica",
+          "puntos": 0,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 11,3% en 5 años (mínimo 15%)",
+              "valor": 11.3
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "falla",
+              "detalle": "peor año 3,9% contra promedio 11,3% (mínimo: la mitad del promedio)",
+              "valor": 3.9
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "falla",
+              "detalle": "flujo de caja libre 0,47x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 0.47
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "falla",
+              "detalle": "endeudamiento 3,22x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 426.4159,
+          "oe_yield_pct": 9.08,
+          "r_pct": 10.0,
+          "g_base_pct": 0.0,
+          "valor_conservador": 4264.16,
+          "valor_base": 4264.16,
+          "precio_con_margen": 3411.33,
+          "margen_pct": -10.1,
+          "senal": "Sin margen"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "CENCOMALLS",
@@ -5173,8 +5687,8 @@
         "promedio_anual": 101.67,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.1433645260820846,
-      "cagr_5y": 0.17494998662798933,
+      "cagr_3y": 0.1433644965196288,
+      "cagr_5y": 0.17494997561253567,
       "cagr_10y": null,
       "evaluacion": {
         "status": "Bajo benchmark",
@@ -5278,19 +5792,19 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
-          "p": 1011
+          "p": 1011.0
         },
         {
           "f": "2022-01",
-          "p": 945
+          "p": 945.0
         },
         {
           "f": "2022-02",
-          "p": 858
+          "p": 858.0
         },
         {
           "f": "2022-03",
@@ -5302,7 +5816,7 @@
         },
         {
           "f": "2022-05",
-          "p": 877
+          "p": 877.0
         },
         {
           "f": "2022-06",
@@ -5314,11 +5828,11 @@
         },
         {
           "f": "2022-08",
-          "p": 1270
+          "p": 1270.0
         },
         {
           "f": "2022-09",
-          "p": 1010
+          "p": 1010.0
         },
         {
           "f": "2022-10",
@@ -5326,7 +5840,7 @@
         },
         {
           "f": "2022-11",
-          "p": 1139
+          "p": 1139.0
         },
         {
           "f": "2022-12",
@@ -5338,11 +5852,11 @@
         },
         {
           "f": "2023-02",
-          "p": 1180
+          "p": 1180.0
         },
         {
           "f": "2023-03",
-          "p": 1280
+          "p": 1280.0
         },
         {
           "f": "2023-04",
@@ -5350,27 +5864,27 @@
         },
         {
           "f": "2023-05",
-          "p": 1265
+          "p": 1265.0
         },
         {
           "f": "2023-06",
-          "p": 1444
+          "p": 1444.0
         },
         {
           "f": "2023-07",
-          "p": 1530
+          "p": 1530.0
         },
         {
           "f": "2023-08",
-          "p": 1430
+          "p": 1430.0
         },
         {
           "f": "2023-09",
-          "p": 1350
+          "p": 1350.0
         },
         {
           "f": "2023-10",
-          "p": 1299
+          "p": 1299.0
         },
         {
           "f": "2023-11",
@@ -5378,23 +5892,23 @@
         },
         {
           "f": "2023-12",
-          "p": 1410
+          "p": 1410.0
         },
         {
           "f": "2024-01",
-          "p": 1551
+          "p": 1551.0
         },
         {
           "f": "2024-02",
-          "p": 1580
+          "p": 1580.0
         },
         {
           "f": "2024-03",
-          "p": 1500
+          "p": 1500.0
         },
         {
           "f": "2024-04",
-          "p": 1488
+          "p": 1488.0
         },
         {
           "f": "2024-05",
@@ -5402,11 +5916,11 @@
         },
         {
           "f": "2024-06",
-          "p": 1425
+          "p": 1425.0
         },
         {
           "f": "2024-07",
-          "p": 1471
+          "p": 1471.0
         },
         {
           "f": "2024-08",
@@ -5418,7 +5932,7 @@
         },
         {
           "f": "2024-10",
-          "p": 1587
+          "p": 1587.0
         },
         {
           "f": "2024-11",
@@ -5426,27 +5940,27 @@
         },
         {
           "f": "2024-12",
-          "p": 1556
+          "p": 1556.0
         },
         {
           "f": "2025-01",
-          "p": 1640
+          "p": 1640.0
         },
         {
           "f": "2025-02",
-          "p": 1785
+          "p": 1785.0
         },
         {
           "f": "2025-03",
-          "p": 1866
+          "p": 1866.0
         },
         {
           "f": "2025-04",
-          "p": 2000
+          "p": 2000.0
         },
         {
           "f": "2025-05",
-          "p": 1935
+          "p": 1935.0
         },
         {
           "f": "2025-06",
@@ -5454,7 +5968,7 @@
         },
         {
           "f": "2025-07",
-          "p": 1900
+          "p": 1900.0
         },
         {
           "f": "2025-08",
@@ -5466,15 +5980,15 @@
         },
         {
           "f": "2025-10",
-          "p": 2235
+          "p": 2235.0
         },
         {
           "f": "2025-11",
-          "p": 2410
+          "p": 2410.0
         },
         {
           "f": "2025-12",
-          "p": 2330
+          "p": 2330.0
         },
         {
           "f": "2026-01",
@@ -5490,35 +6004,35 @@
         },
         {
           "f": "2026-04",
-          "p": 2728
+          "p": 2728.0
         },
         {
           "f": "2026-05",
-          "p": 2428
+          "p": 2428.0
         },
         {
           "f": "2026-06",
-          "p": 2362
+          "p": 2362.0
         },
         {
           "f": "2026-07",
-          "p": 2335
+          "p": 2210.0
         },
         {
           "f": "2026-08",
-          "p": 2440
+          "p": 2210.0
         },
         {
           "f": "2026-09",
-          "p": 2175
+          "p": 2240.0
         },
         {
           "f": "2026-10",
-          "p": 2165
+          "p": 2190.0
         },
         {
           "f": "2026-11",
-          "p": 2140
+          "p": 2140.0
         },
         {
           "f": "2026-12",
@@ -5665,7 +6179,61 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:40:37.470609"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [
+        {
+          "fecha": "2026-11-13",
+          "monto_clp": 40.0
+        }
+      ],
+      "buffett": {
+        "calidad": {
+          "nota": "No califica",
+          "puntos": 2,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 7,2% en 5 años (mínimo 15%)",
+              "valor": 7.2
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "falla",
+              "detalle": "peor año 3,0% contra promedio 7,2% (mínimo: la mitad del promedio)",
+              "valor": 3.0
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 1,11x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 1.11
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,53x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 119.7282,
+          "oe_yield_pct": 5.44,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 1197.28,
+          "valor_base": 2514.29,
+          "precio_con_margen": 957.83,
+          "margen_pct": -83.7,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "ENELAM",
@@ -5689,9 +6257,9 @@
         "promedio_anual": 3.29,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": -0.05796126814531599,
-      "cagr_5y": -0.03219484282140461,
-      "cagr_10y": -0.02509832242060772,
+      "cagr_3y": -0.057961259915602525,
+      "cagr_5y": -0.03219483774851828,
+      "cagr_10y": -0.023550959816994732,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
@@ -5786,11 +6354,11 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
-          "p": 93
+          "p": 93.0
         },
         {
           "f": "2022-01",
@@ -5802,7 +6370,7 @@
         },
         {
           "f": "2022-03",
-          "p": 95
+          "p": 95.0
         },
         {
           "f": "2022-04",
@@ -5826,7 +6394,7 @@
         },
         {
           "f": "2022-09",
-          "p": 102
+          "p": 102.0
         },
         {
           "f": "2022-10",
@@ -5834,7 +6402,7 @@
         },
         {
           "f": "2022-11",
-          "p": 118
+          "p": 118.0
         },
         {
           "f": "2022-12",
@@ -5854,7 +6422,7 @@
         },
         {
           "f": "2023-04",
-          "p": 110
+          "p": 110.0
         },
         {
           "f": "2023-05",
@@ -5874,11 +6442,11 @@
         },
         {
           "f": "2023-09",
-          "p": 102
+          "p": 102.0
         },
         {
           "f": "2023-10",
-          "p": 92
+          "p": 92.0
         },
         {
           "f": "2023-11",
@@ -5902,7 +6470,7 @@
         },
         {
           "f": "2024-04",
-          "p": 90
+          "p": 90.0
         },
         {
           "f": "2024-05",
@@ -5962,7 +6530,7 @@
         },
         {
           "f": "2025-07",
-          "p": 97
+          "p": 97.0
         },
         {
           "f": "2025-08",
@@ -5970,11 +6538,11 @@
         },
         {
           "f": "2025-09",
-          "p": 97
+          "p": 97.0
         },
         {
           "f": "2025-10",
-          "p": 89
+          "p": 89.0
         },
         {
           "f": "2025-11",
@@ -5998,11 +6566,11 @@
         },
         {
           "f": "2026-04",
-          "p": 84
+          "p": 84.0
         },
         {
           "f": "2026-05",
-          "p": 78
+          "p": 78.0
         },
         {
           "f": "2026-06",
@@ -6010,15 +6578,15 @@
         },
         {
           "f": "2026-07",
-          "p": 87.99
+          "p": 84.04
         },
         {
           "f": "2026-08",
-          "p": 84.5
+          "p": 84.04
         },
         {
           "f": "2026-09",
-          "p": 82.2
+          "p": 90.0
         },
         {
           "f": "2026-10",
@@ -6173,7 +6741,56 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:41:10.854724"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [],
+      "buffett": {
+        "calidad": {
+          "nota": "No califica",
+          "puntos": 2,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 6,1% en 5 años (mínimo 15%)",
+              "valor": 6.1
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "falla",
+              "detalle": "peor año -0,3% contra promedio 6,1% (mínimo: la mitad del promedio)",
+              "valor": -0.3
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 2,46x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 2.46
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,88x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 9.3089,
+          "oe_yield_pct": 11.42,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 93.09,
+          "valor_base": 195.49,
+          "precio_con_margen": 74.47,
+          "margen_pct": 12.4,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "AGUAS-A",
@@ -6183,7 +6800,7 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Mayor sanitaria de Chile. Negocio regulado y muy estable, dividendos altos y predecibles. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 313,
+      "precio_actual_clp": 313.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
@@ -6199,7 +6816,7 @@
       },
       "cagr_3y": 0.02576713377161055,
       "cagr_5y": 0.14506316069513647,
-      "cagr_10y": -0.013895416780303704,
+      "cagr_10y": -0.013895419455209224,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
@@ -6302,15 +6919,15 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
-          "p": 155
+          "p": 155.0
         },
         {
           "f": "2022-01",
-          "p": 192
+          "p": 192.0
         },
         {
           "f": "2022-02",
@@ -6322,7 +6939,7 @@
         },
         {
           "f": "2022-04",
-          "p": 150
+          "p": 150.0
         },
         {
           "f": "2022-05",
@@ -6346,11 +6963,11 @@
         },
         {
           "f": "2022-10",
-          "p": 199
+          "p": 199.0
         },
         {
           "f": "2022-11",
-          "p": 206
+          "p": 206.0
         },
         {
           "f": "2022-12",
@@ -6362,7 +6979,7 @@
         },
         {
           "f": "2023-02",
-          "p": 198
+          "p": 198.0
         },
         {
           "f": "2023-03",
@@ -6370,19 +6987,19 @@
         },
         {
           "f": "2023-04",
-          "p": 244
+          "p": 244.0
         },
         {
           "f": "2023-05",
-          "p": 264
+          "p": 264.0
         },
         {
           "f": "2023-06",
-          "p": 278
+          "p": 278.0
         },
         {
           "f": "2023-07",
-          "p": 294
+          "p": 294.0
         },
         {
           "f": "2023-08",
@@ -6394,7 +7011,7 @@
         },
         {
           "f": "2023-10",
-          "p": 261
+          "p": 261.0
         },
         {
           "f": "2023-11",
@@ -6406,27 +7023,27 @@
         },
         {
           "f": "2024-01",
-          "p": 282
+          "p": 282.0
         },
         {
           "f": "2024-02",
-          "p": 284
+          "p": 284.0
         },
         {
           "f": "2024-03",
-          "p": 286
+          "p": 286.0
         },
         {
           "f": "2024-04",
-          "p": 274
+          "p": 274.0
         },
         {
           "f": "2024-05",
-          "p": 272
+          "p": 272.0
         },
         {
           "f": "2024-06",
-          "p": 257
+          "p": 257.0
         },
         {
           "f": "2024-07",
@@ -6434,11 +7051,11 @@
         },
         {
           "f": "2024-08",
-          "p": 277
+          "p": 277.0
         },
         {
           "f": "2024-09",
-          "p": 278
+          "p": 278.0
         },
         {
           "f": "2024-10",
@@ -6458,7 +7075,7 @@
         },
         {
           "f": "2025-02",
-          "p": 316
+          "p": 316.0
         },
         {
           "f": "2025-03",
@@ -6470,11 +7087,11 @@
         },
         {
           "f": "2025-05",
-          "p": 349
+          "p": 349.0
         },
         {
           "f": "2025-06",
-          "p": 340
+          "p": 340.0
         },
         {
           "f": "2025-07",
@@ -6482,15 +7099,15 @@
         },
         {
           "f": "2025-08",
-          "p": 342
+          "p": 342.0
         },
         {
           "f": "2025-09",
-          "p": 365
+          "p": 365.0
         },
         {
           "f": "2025-10",
-          "p": 359
+          "p": 359.0
         },
         {
           "f": "2025-11",
@@ -6498,19 +7115,19 @@
         },
         {
           "f": "2025-12",
-          "p": 369
+          "p": 369.0
         },
         {
           "f": "2026-01",
-          "p": 385
+          "p": 385.0
         },
         {
           "f": "2026-02",
-          "p": 369
+          "p": 369.0
         },
         {
           "f": "2026-03",
-          "p": 354
+          "p": 354.0
         },
         {
           "f": "2026-04",
@@ -6518,7 +7135,7 @@
         },
         {
           "f": "2026-05",
-          "p": 335
+          "p": 335.0
         },
         {
           "f": "2026-06",
@@ -6526,27 +7143,27 @@
         },
         {
           "f": "2026-07",
-          "p": 339.5
+          "p": 332.4
         },
         {
           "f": "2026-08",
-          "p": 320
+          "p": 332.4
         },
         {
           "f": "2026-09",
-          "p": 321.5
+          "p": 335.0
         },
         {
           "f": "2026-10",
-          "p": 322
+          "p": 325.82
         },
         {
           "f": "2026-11",
-          "p": 336
+          "p": 336.0
         },
         {
           "f": "2026-12",
-          "p": 313
+          "p": 313.0
         }
       ],
       "flujos_5y": [
@@ -6687,7 +7304,61 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:41:43.258310"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [
+        {
+          "fecha": "2026-12-07",
+          "monto_clp": 7.3542
+        }
+      ],
+      "buffett": {
+        "calidad": {
+          "nota": "Buena",
+          "puntos": 3,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 11,5% en 5 años (mínimo 15%)",
+              "valor": 11.5
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 9,6% contra promedio 11,5% (mínimo: la mitad del promedio)",
+              "valor": 9.6
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 1,39x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 1.39
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 1,35x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 20.08,
+          "oe_yield_pct": 6.42,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 200.8,
+          "valor_base": 421.68,
+          "precio_con_margen": 160.64,
+          "margen_pct": -55.9,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "PARAUCO",
@@ -6711,9 +7382,9 @@
         "promedio_anual": 22.19,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.3621020350723456,
-      "cagr_5y": 0.3260923694517337,
-      "cagr_10y": 0.09373516564188411,
+      "cagr_3y": 0.3621020226728773,
+      "cagr_5y": 0.32609236220873417,
+      "cagr_10y": 0.09373516631357282,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
@@ -6808,7 +7479,7 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
@@ -6816,7 +7487,7 @@
         },
         {
           "f": "2022-01",
-          "p": 925
+          "p": 925.0
         },
         {
           "f": "2022-02",
@@ -6824,7 +7495,7 @@
         },
         {
           "f": "2022-03",
-          "p": 824
+          "p": 824.0
         },
         {
           "f": "2022-04",
@@ -6840,7 +7511,7 @@
         },
         {
           "f": "2022-07",
-          "p": 761
+          "p": 761.0
         },
         {
           "f": "2022-08",
@@ -6848,7 +7519,7 @@
         },
         {
           "f": "2022-09",
-          "p": 840
+          "p": 840.0
         },
         {
           "f": "2022-10",
@@ -6856,7 +7527,7 @@
         },
         {
           "f": "2022-11",
-          "p": 943
+          "p": 943.0
         },
         {
           "f": "2022-12",
@@ -6864,35 +7535,35 @@
         },
         {
           "f": "2023-01",
-          "p": 1025
+          "p": 1025.0
         },
         {
           "f": "2023-02",
-          "p": 1015
+          "p": 1015.0
         },
         {
           "f": "2023-03",
-          "p": 1130
+          "p": 1130.0
         },
         {
           "f": "2023-04",
-          "p": 1144
+          "p": 1144.0
         },
         {
           "f": "2023-05",
-          "p": 1140
+          "p": 1140.0
         },
         {
           "f": "2023-06",
-          "p": 1289
+          "p": 1289.0
         },
         {
           "f": "2023-07",
-          "p": 1345
+          "p": 1345.0
         },
         {
           "f": "2023-08",
-          "p": 1265
+          "p": 1265.0
         },
         {
           "f": "2023-09",
@@ -6900,7 +7571,7 @@
         },
         {
           "f": "2023-10",
-          "p": 1223
+          "p": 1223.0
         },
         {
           "f": "2023-11",
@@ -6908,15 +7579,15 @@
         },
         {
           "f": "2023-12",
-          "p": 1420
+          "p": 1420.0
         },
         {
           "f": "2024-01",
-          "p": 1486
+          "p": 1486.0
         },
         {
           "f": "2024-02",
-          "p": 1541
+          "p": 1541.0
         },
         {
           "f": "2024-03",
@@ -6924,7 +7595,7 @@
         },
         {
           "f": "2024-04",
-          "p": 1445
+          "p": 1445.0
         },
         {
           "f": "2024-05",
@@ -6932,11 +7603,11 @@
         },
         {
           "f": "2024-06",
-          "p": 1421
+          "p": 1421.0
         },
         {
           "f": "2024-07",
-          "p": 1500
+          "p": 1500.0
         },
         {
           "f": "2024-08",
@@ -6944,7 +7615,7 @@
         },
         {
           "f": "2024-09",
-          "p": 1584
+          "p": 1584.0
         },
         {
           "f": "2024-10",
@@ -6952,7 +7623,7 @@
         },
         {
           "f": "2024-11",
-          "p": 1572
+          "p": 1572.0
         },
         {
           "f": "2024-12",
@@ -6968,63 +7639,63 @@
         },
         {
           "f": "2025-03",
-          "p": 1890
+          "p": 1890.0
         },
         {
           "f": "2025-04",
-          "p": 2180
+          "p": 2180.0
         },
         {
           "f": "2025-05",
-          "p": 1960
+          "p": 1960.0
         },
         {
           "f": "2025-06",
-          "p": 1965
+          "p": 1965.0
         },
         {
           "f": "2025-07",
-          "p": 1984
+          "p": 1984.0
         },
         {
           "f": "2025-08",
-          "p": 2230
+          "p": 2230.0
         },
         {
           "f": "2025-09",
-          "p": 2434
+          "p": 2434.0
         },
         {
           "f": "2025-10",
-          "p": 2630
+          "p": 2630.0
         },
         {
           "f": "2025-11",
-          "p": 3000
+          "p": 3000.0
         },
         {
           "f": "2025-12",
-          "p": 2990
+          "p": 2990.0
         },
         {
           "f": "2026-01",
-          "p": 3715
+          "p": 3715.0
         },
         {
           "f": "2026-02",
-          "p": 4145
+          "p": 4145.0
         },
         {
           "f": "2026-03",
-          "p": 3780
+          "p": 3780.0
         },
         {
           "f": "2026-04",
-          "p": 4020
+          "p": 4020.0
         },
         {
           "f": "2026-05",
-          "p": 3900
+          "p": 3900.0
         },
         {
           "f": "2026-06",
@@ -7032,23 +7703,23 @@
         },
         {
           "f": "2026-07",
-          "p": 3943
+          "p": 4039.9
         },
         {
           "f": "2026-08",
-          "p": 3900
+          "p": 4039.9
         },
         {
           "f": "2026-09",
-          "p": 3505
+          "p": 3900.0
         },
         {
           "f": "2026-10",
-          "p": 3537
+          "p": 3537.0
         },
         {
           "f": "2026-11",
-          "p": 3805
+          "p": 3805.0
         },
         {
           "f": "2026-12",
@@ -7195,7 +7866,56 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:42:16.179873"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [],
+      "buffett": {
+        "calidad": {
+          "nota": "No califica",
+          "puntos": 1,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 6,1% en 5 años (mínimo 15%)",
+              "valor": 6.1
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "falla",
+              "detalle": "peor año 1,8% contra promedio 6,1% (mínimo: la mitad del promedio)",
+              "valor": 1.8
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "falla",
+              "detalle": "flujo de caja libre 0,66x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 0.66
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 1,02x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 73.1112,
+          "oe_yield_pct": 2.04,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 731.11,
+          "valor_base": 1535.34,
+          "precio_con_margen": 584.89,
+          "margen_pct": -389.1,
+          "senal": "Sin margen"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "MALLPLAZA",
@@ -7219,8 +7939,8 @@
         "promedio_anual": 44.92,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.37933817239103296,
-      "cagr_5y": 0.3005342039501979,
+      "cagr_3y": 0.37933818346572545,
+      "cagr_5y": 0.30053420009302,
       "cagr_10y": null,
       "evaluacion": {
         "status": "Bajo benchmark",
@@ -7316,7 +8036,7 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
@@ -7328,11 +8048,11 @@
         },
         {
           "f": "2022-02",
-          "p": 860
+          "p": 860.0
         },
         {
           "f": "2022-03",
-          "p": 815
+          "p": 815.0
         },
         {
           "f": "2022-04",
@@ -7344,7 +8064,7 @@
         },
         {
           "f": "2022-06",
-          "p": 711
+          "p": 711.0
         },
         {
           "f": "2022-07",
@@ -7356,7 +8076,7 @@
         },
         {
           "f": "2022-09",
-          "p": 781
+          "p": 781.0
         },
         {
           "f": "2022-10",
@@ -7364,11 +8084,11 @@
         },
         {
           "f": "2022-11",
-          "p": 1000
+          "p": 1000.0
         },
         {
           "f": "2022-12",
-          "p": 1058
+          "p": 1058.0
         },
         {
           "f": "2023-01",
@@ -7376,7 +8096,7 @@
         },
         {
           "f": "2023-02",
-          "p": 1030
+          "p": 1030.0
         },
         {
           "f": "2023-03",
@@ -7388,7 +8108,7 @@
         },
         {
           "f": "2023-05",
-          "p": 1025
+          "p": 1025.0
         },
         {
           "f": "2023-06",
@@ -7396,11 +8116,11 @@
         },
         {
           "f": "2023-07",
-          "p": 1350
+          "p": 1350.0
         },
         {
           "f": "2023-08",
-          "p": 1313
+          "p": 1313.0
         },
         {
           "f": "2023-09",
@@ -7412,7 +8132,7 @@
         },
         {
           "f": "2023-11",
-          "p": 1209
+          "p": 1209.0
         },
         {
           "f": "2023-12",
@@ -7424,7 +8144,7 @@
         },
         {
           "f": "2024-02",
-          "p": 1430
+          "p": 1430.0
         },
         {
           "f": "2024-03",
@@ -7432,11 +8152,11 @@
         },
         {
           "f": "2024-04",
-          "p": 1396
+          "p": 1396.0
         },
         {
           "f": "2024-05",
-          "p": 1519
+          "p": 1519.0
         },
         {
           "f": "2024-06",
@@ -7444,7 +8164,7 @@
         },
         {
           "f": "2024-07",
-          "p": 1460
+          "p": 1460.0
         },
         {
           "f": "2024-08",
@@ -7452,15 +8172,15 @@
         },
         {
           "f": "2024-09",
-          "p": 1542
+          "p": 1542.0
         },
         {
           "f": "2024-10",
-          "p": 1570
+          "p": 1570.0
         },
         {
           "f": "2024-11",
-          "p": 1645
+          "p": 1645.0
         },
         {
           "f": "2024-12",
@@ -7472,7 +8192,7 @@
         },
         {
           "f": "2025-02",
-          "p": 1900
+          "p": 1900.0
         },
         {
           "f": "2025-03",
@@ -7480,11 +8200,11 @@
         },
         {
           "f": "2025-04",
-          "p": 2225
+          "p": 2225.0
         },
         {
           "f": "2025-05",
-          "p": 2060
+          "p": 2036.3
         },
         {
           "f": "2025-06",
@@ -7500,15 +8220,15 @@
         },
         {
           "f": "2025-09",
-          "p": 2600
+          "p": 2600.0
         },
         {
           "f": "2025-10",
-          "p": 2655
+          "p": 2655.0
         },
         {
           "f": "2025-11",
-          "p": 3200
+          "p": 3200.0
         },
         {
           "f": "2025-12",
@@ -7516,15 +8236,15 @@
         },
         {
           "f": "2026-01",
-          "p": 3800
+          "p": 3800.0
         },
         {
           "f": "2026-02",
-          "p": 4080
+          "p": 4118.0
         },
         {
           "f": "2026-03",
-          "p": 3942
+          "p": 3942.0
         },
         {
           "f": "2026-04",
@@ -7532,31 +8252,31 @@
         },
         {
           "f": "2026-05",
-          "p": 3880
+          "p": 3880.0
         },
         {
           "f": "2026-06",
-          "p": 3800
+          "p": 3800.0
         },
         {
           "f": "2026-07",
-          "p": 3769.9
+          "p": 3950.0
         },
         {
           "f": "2026-08",
-          "p": 3931
+          "p": 3950.0
         },
         {
           "f": "2026-09",
-          "p": 3555
+          "p": 3900.0
         },
         {
           "f": "2026-10",
-          "p": 3360
+          "p": 3360.0
         },
         {
           "f": "2026-11",
-          "p": 3510
+          "p": 3510.0
         },
         {
           "f": "2026-12",
@@ -7704,7 +8424,56 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:42:48.730648"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [],
+      "buffett": {
+        "calidad": {
+          "nota": "No califica",
+          "puntos": 1,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 12,2% en 5 años (mínimo 15%)",
+              "valor": 12.2
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "falla",
+              "detalle": "peor año 2,4% contra promedio 12,2% (mínimo: la mitad del promedio)",
+              "valor": 2.4
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "falla",
+              "detalle": "flujo de caja libre 0,39x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 0.39
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 0,66x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 79.7374,
+          "oe_yield_pct": 2.42,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 797.37,
+          "valor_base": 1674.49,
+          "precio_con_margen": 637.9,
+          "margen_pct": -312.9,
+          "senal": "Sin margen"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "CCU",
@@ -7728,9 +8497,9 @@
         "promedio_anual": 128.74,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": -0.0578606581156792,
-      "cagr_5y": -0.06863570871724001,
-      "cagr_10y": -0.036341773965197,
+      "cagr_3y": -0.05786067099136616,
+      "cagr_5y": -0.06863571903034704,
+      "cagr_10y": -0.036341777916129026,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
@@ -7833,15 +8602,15 @@
         }
       ],
       "error": null,
-      "precio_fuente": "bcs_api",
+      "precio_fuente": "yahoo_sn",
       "serie_precio": [
         {
           "f": "2021-12",
-          "p": 6930
+          "p": 6930.0
         },
         {
           "f": "2022-01",
-          "p": 6645
+          "p": 6645.0
         },
         {
           "f": "2022-02",
@@ -7849,23 +8618,23 @@
         },
         {
           "f": "2022-03",
-          "p": 5889
+          "p": 5889.0
         },
         {
           "f": "2022-04",
-          "p": 5700
+          "p": 5700.0
         },
         {
           "f": "2022-05",
-          "p": 5880
+          "p": 5880.0
         },
         {
           "f": "2022-06",
-          "p": 5800
+          "p": 5800.0
         },
         {
           "f": "2022-07",
-          "p": 5200
+          "p": 5200.0
         },
         {
           "f": "2022-08",
@@ -7873,11 +8642,11 @@
         },
         {
           "f": "2022-09",
-          "p": 5261
+          "p": 5261.0
         },
         {
           "f": "2022-10",
-          "p": 5175
+          "p": 5175.0
         },
         {
           "f": "2022-11",
@@ -7885,11 +8654,11 @@
         },
         {
           "f": "2022-12",
-          "p": 5665
+          "p": 5665.0
         },
         {
           "f": "2023-01",
-          "p": 6115
+          "p": 6115.0
         },
         {
           "f": "2023-02",
@@ -7897,27 +8666,27 @@
         },
         {
           "f": "2023-03",
-          "p": 6120
+          "p": 6120.0
         },
         {
           "f": "2023-04",
-          "p": 6590
+          "p": 6590.0
         },
         {
           "f": "2023-05",
-          "p": 5950
+          "p": 5950.0
         },
         {
           "f": "2023-06",
-          "p": 6465
+          "p": 6465.0
         },
         {
           "f": "2023-07",
-          "p": 6956
+          "p": 6956.0
         },
         {
           "f": "2023-08",
-          "p": 6301
+          "p": 6301.0
         },
         {
           "f": "2023-09",
@@ -7925,15 +8694,15 @@
         },
         {
           "f": "2023-10",
-          "p": 5088
+          "p": 5088.0
         },
         {
           "f": "2023-11",
-          "p": 5340
+          "p": 5340.0
         },
         {
           "f": "2023-12",
-          "p": 5610
+          "p": 5610.0
         },
         {
           "f": "2024-01",
@@ -7941,43 +8710,43 @@
         },
         {
           "f": "2024-02",
-          "p": 5601
+          "p": 5601.0
         },
         {
           "f": "2024-03",
-          "p": 5817
+          "p": 5817.0
         },
         {
           "f": "2024-04",
-          "p": 5890
+          "p": 5890.0
         },
         {
           "f": "2024-05",
-          "p": 5712
+          "p": 5712.0
         },
         {
           "f": "2024-06",
-          "p": 5385
+          "p": 5385.0
         },
         {
           "f": "2024-07",
-          "p": 5201
+          "p": 5201.0
         },
         {
           "f": "2024-08",
-          "p": 5070
+          "p": 5070.0
         },
         {
           "f": "2024-09",
-          "p": 5300
+          "p": 5300.0
         },
         {
           "f": "2024-10",
-          "p": 5321
+          "p": 5321.0
         },
         {
           "f": "2024-11",
-          "p": 5680
+          "p": 5680.0
         },
         {
           "f": "2024-12",
@@ -7985,23 +8754,23 @@
         },
         {
           "f": "2025-01",
-          "p": 5975
+          "p": 5975.0
         },
         {
           "f": "2025-02",
-          "p": 6660
+          "p": 6660.0
         },
         {
           "f": "2025-03",
-          "p": 7200
+          "p": 7200.0
         },
         {
           "f": "2025-04",
-          "p": 7270
+          "p": 7270.0
         },
         {
           "f": "2025-05",
-          "p": 6300
+          "p": 6300.0
         },
         {
           "f": "2025-06",
@@ -8013,19 +8782,19 @@
         },
         {
           "f": "2025-08",
-          "p": 5983
+          "p": 5983.0
         },
         {
           "f": "2025-09",
-          "p": 5908
+          "p": 5908.0
         },
         {
           "f": "2025-10",
-          "p": 6000
+          "p": 6000.0
         },
         {
           "f": "2025-11",
-          "p": 6241
+          "p": 6241.0
         },
         {
           "f": "2025-12",
@@ -8037,43 +8806,43 @@
         },
         {
           "f": "2026-02",
-          "p": 5889
+          "p": 5889.0
         },
         {
           "f": "2026-03",
-          "p": 5278
+          "p": 5278.0
         },
         {
           "f": "2026-04",
-          "p": 5100
+          "p": 5100.0
         },
         {
           "f": "2026-05",
-          "p": 5350
+          "p": 5350.0
         },
         {
           "f": "2026-06",
-          "p": 5100
+          "p": 5100.0
         },
         {
           "f": "2026-07",
-          "p": 5385
+          "p": 5218.0
         },
         {
           "f": "2026-08",
-          "p": 5431
+          "p": 5218.0
         },
         {
           "f": "2026-09",
-          "p": 5090
+          "p": 5330.0
         },
         {
           "f": "2026-10",
-          "p": 5140
+          "p": 5188.0
         },
         {
           "f": "2026-11",
-          "p": 5099
+          "p": 5099.0
         },
         {
           "f": "2026-12",
@@ -8220,7 +8989,61 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:43:21.063538"
+      "_fecha_dato": "2026-12-25T01:27:06.224659",
+      "precio_fecha": "2026-12-24",
+      "stale": false,
+      "yahoo_divs_nuevos": [
+        {
+          "fecha": "2026-11-20",
+          "monto_clp": 66.87
+        }
+      ],
+      "buffett": {
+        "calidad": {
+          "nota": "Buena",
+          "puntos": 3,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "falla",
+              "detalle": "ROE promedio 9,4% en 5 años (mínimo 15%)",
+              "valor": 9.4
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 7,2% contra promedio 9,4% (mínimo: la mitad del promedio)",
+              "valor": 7.2
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 0,97x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 0.97
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 1,25x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 366.8876,
+          "oe_yield_pct": 7.7,
+          "r_pct": 10.0,
+          "g_base_pct": 0.0,
+          "valor_conservador": 3668.88,
+          "valor_base": 3668.88,
+          "precio_con_margen": 2935.1,
+          "margen_pct": -29.8,
+          "senal": "Sin margen"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     },
     {
       "ticker": "OXIQUIM",
@@ -8730,10 +9553,58 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-24T20:43:53.946322"
+      "_fecha_dato": "2026-12-24T20:43:53.946322",
+      "yahoo_divs_nuevos": [],
+      "buffett": {
+        "calidad": {
+          "nota": "Negocio Buffett",
+          "puntos": 4,
+          "de": 4,
+          "criterios": {
+            "retorno": {
+              "titulo": "ROE promedio alto",
+              "estado": "ok",
+              "detalle": "ROE promedio 24,0% en 5 años (mínimo 15%)",
+              "valor": 24.0
+            },
+            "estabilidad": {
+              "titulo": "Retorno estable (señal de foso)",
+              "estado": "ok",
+              "detalle": "peor año 21,3% contra promedio 24,0% (mínimo: la mitad del promedio)",
+              "valor": 21.3
+            },
+            "caja": {
+              "titulo": "La caja acompaña a la utilidad",
+              "estado": "ok",
+              "detalle": "flujo de caja libre 0,95x la utilidad de 5 años (mínimo 0,7x)",
+              "valor": 0.95
+            },
+            "deuda": {
+              "titulo": "Poca deuda",
+              "estado": "ok",
+              "detalle": "endeudamiento 1,08x (máximo 1,5x)",
+              "valor": null
+            }
+          }
+        },
+        "margen": {
+          "oe_por_accion": 960.0267,
+          "oe_yield_pct": 5.94,
+          "r_pct": 10.0,
+          "g_base_pct": 5.0,
+          "valor_conservador": 9600.27,
+          "valor_base": 20160.56,
+          "precio_con_margen": 7680.21,
+          "margen_pct": -68.2,
+          "senal": "Razonable"
+        },
+        "fuente": "CMF (flujos de 5 años) y precio de cierre",
+        "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
+      }
     }
   ],
   "parcial": false,
   "frescas": 17,
-  "total": 17
+  "total": 17,
+  "actualizado_en": "nube"
 }
