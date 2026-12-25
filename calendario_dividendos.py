@@ -114,6 +114,13 @@ def habil_cl(d):
     return d.weekday() != 6 and d.isoformat() not in FERIADOS     # lunes a sabado
 
 
+def ultimo_dia_bolsa(d):
+    """Ultimo dia de rueda (lunes a viernes, sin feriados) igual o anterior a d."""
+    while d.weekday() >= 5 or d.isoformat() in FERIADOS:
+        d -= timedelta(days=1)
+    return d
+
+
 def fecha_limite_cl(pago):
     """Medianoche del quinto dia habil anterior al pago."""
     d, n = pago, 0
@@ -516,7 +523,8 @@ def completar_dy(e, precio, precio_fecha, usdclp, dy_anual, dy_nota):
         # en EE. UU. hay que comprar antes de la fecha ex
         e["comprar_a_mas_tardar"] = iso(_habil_us_antes(a_fecha(e["fecha_ex"])))
     elif lim:
-        e["comprar_a_mas_tardar"] = iso(lim)
+        # la fecha limite puede caer sabado: se compra el ultimo dia de rueda
+        e["comprar_a_mas_tardar"] = iso(ultimo_dia_bolsa(lim))
     tope = a_fecha(e.get("comprar_a_mas_tardar"))
     e["alcanza_si_compras_hoy"] = (tope >= HOY) if tope else None
     return e
@@ -765,6 +773,8 @@ def estimados(tk, mercado, nombre, divs, reales, precio, pfecha, usdclp, dya, no
     vistos = set()
     for f_ex, v in sorted(divs):
         esperado = f_ex + timedelta(days=364)
+        while esperado.weekday() >= 5:
+            esperado += timedelta(days=1)
         if not (HOY < esperado <= HOY + timedelta(days=DIAS_ESTIMADOS)):
             continue
         ventana = 12 if (freq or 0) >= 12 else 25
@@ -773,7 +783,7 @@ def estimados(tk, mercado, nombre, divs, reales, precio, pfecha, usdclp, dya, no
         vistos.add(esperado)
         e = {"ticker": tk, "mercado": mercado, "nombre": nombre, "tipo": "estimado",
              "monto": round(v, 4), "moneda": "CLP" if mercado == "chile" else "USD",
-             "fecha_anuncio": None, "fecha_limite": iso(esperado - timedelta(days=1)) if mercado == "chile" else None,
+             "fecha_anuncio": None, "fecha_limite": iso(ultimo_dia_bolsa(esperado - timedelta(days=1))) if mercado == "chile" else None,
              "fecha_ex": iso(esperado), "fecha_pago": None, "estado": "estimado",
              "fuente": f"Estimado: pagó {round(v, 4):g} con fecha ex {f_ex.strftime('%d-%m-%Y')} (Yahoo Finance)",
              "fuente_url": f"https://finance.yahoo.com/quote/{tk + ('.SN' if mercado == 'chile' else '')}/history?filter=div",

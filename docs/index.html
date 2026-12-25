@@ -4103,10 +4103,12 @@ function calDY(e){
 }
 function calMonto(e){
   if(e.monto==null) return "monto por confirmar";
-  const dec = e.monto<0.1?4:(e.monto<10?2:(e.monto<100?2:0));
-  const s = (e.moneda==="USD"?"US$ ":"$ ") + Number(e.monto).toLocaleString("es-CL",{maximumFractionDigits:dec, minimumFractionDigits:e.moneda==="USD"&&e.monto>=0.1?2:0});
+  const s = e.moneda==="USD"
+    ? "US$" + Number(e.monto).toLocaleString("en-US",{minimumFractionDigits:e.monto<0.1?4:2, maximumFractionDigits:e.monto<0.1?6:4})
+    : "$" + Number(e.monto).toLocaleString("es-CL",{maximumFractionDigits:e.monto<100?4:0});
   const loc = (e.mercado==="chile" && e.moneda==="USD") ? calMontoLocal(e) : null;
-  return s + " por acción" + (loc?` <span class="dim">(≈ ${fmt.clp(loc)} al dólar de hoy)</span>`:"");
+  const locTxt = loc!=null ? "$" + Number(loc).toLocaleString("es-CL",{minimumFractionDigits:loc<100?2:0, maximumFractionDigits:loc<100?2:0}) : "";
+  return s + " por acción" + (loc?` <span class="dim">(≈ ${locTxt} al dólar de hoy)</span>`:"");
 }
 function calBadges(e){
   const b = [];
@@ -4132,7 +4134,7 @@ function calFila(e){
     if(e.fecha_pago) parts.push(`pago <b>${calF(e.fecha_pago, true)}</b>`);
     lineas.push(parts.join(" · "));
   }
-  const precio = dy.p ? `precio ${e.moneda==="USD"&&e.mercado!=="chile"?fmt.usd(dy.p.v):fmt.clp(dy.p.v)}${dy.p.vivo?" <b style='color:var(--z-opp)'>en vivo</b>":(dy.p.f?` del ${calF(dy.p.f)}`:"")}` : "sin precio";
+  const precio = dy.p ? `precio ${e.moneda==="USD"&&e.mercado!=="chile"?"US"+fmt.usd(dy.p.v):fmt.clp(dy.p.v)}${dy.p.vivo?" <b style='color:var(--z-opp)'>en vivo</b>":(dy.p.f?` del ${calF(dy.p.f)}`:"")}` : "sin precio";
   lineas.push(`${calMonto(e)} · ${precio}`);
   const fuente = e.fuente_url ? `<a href="${esc(e.fuente_url)}" target="_blank" rel="noopener">${esc(e.fuente)}</a>` : esc(e.fuente||"");
   const anualLbl = e.mercado==="chile" ? "DY 12 meses" : "DY anual";
@@ -4585,7 +4587,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-25.dividendos1";
+const VS_BUILD = "v2026-12-25.dividendos2";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);
