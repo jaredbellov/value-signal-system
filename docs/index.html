@@ -904,6 +904,39 @@ a[href]:not(nav.tabs a):not(.rf-btn):hover{color:var(--teal-2)}
 @media (max-width:640px){.casa-t{font-size:12px}.casa-t td,.casa-t th{padding:6px 5px}}
 .calc-t td,.calc-t th{white-space:nowrap;font-size:12px;padding:4px 8px}
 .calc-d summary{list-style:revert}
+/* calendario de dividendos */
+.cal-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:4px 0 14px}
+.cal-k{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px}
+.cal-k .l{font-size:11px;color:var(--tx-3);text-transform:uppercase;letter-spacing:.06em}
+.cal-k .v{font-size:22px;font-weight:600;margin-top:5px;font-family:var(--f-mono)}
+.cal-k .s{font-size:12px;color:var(--tx-3);margin-top:2px}
+.cal-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.cal-bar .rf-btn.on{border-color:var(--z-opp-bd);color:var(--z-opp);background:var(--z-opp-bg)}
+.cal-mes{margin:22px 0 8px;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--tx-3);font-weight:600}
+.cal-row{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:8px}
+.cal-row.estimado{border-style:dashed;opacity:.88}
+.cal-row.noalc,.cal-row.pagado{opacity:.72}
+.cal-d{flex:0 0 46px;text-align:center;border:1px solid var(--line-2);border-radius:8px;padding:4px 0}
+.cal-d .n{font-size:19px;font-weight:600;font-family:var(--f-mono);line-height:1.1}
+.cal-d .m{font-size:10.5px;text-transform:uppercase;color:var(--tx-3);letter-spacing:.06em}
+.cal-b{flex:1;min-width:0}
+.cal-b .t{font-weight:600;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cal-b .t a{color:inherit;text-decoration:none}
+.cal-b .s{font-size:12px;color:var(--tx-3);margin-top:1px}
+.cal-b .s2{font-size:12.5px;margin-top:4px;line-height:1.45}
+.cal-b .f{font-size:11px;color:var(--tx-3);margin-top:5px;line-height:1.4;word-break:break-word}
+.cal-b .f a{color:var(--tx-2,#b2b5be)}
+.cal-y{flex:0 0 auto;text-align:right;min-width:78px}
+.cal-y .v{font-size:18px;font-weight:600;font-family:var(--f-mono);color:var(--z-opp)}
+.cal-y .v2{font-size:14px;font-weight:600;font-family:var(--f-mono);margin-top:6px}
+.cal-y .l{font-size:10.5px;color:var(--tx-3)}
+.cal-mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.cal-mini{display:flex;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;cursor:pointer}
+.cal-mini .t{font-weight:600}
+.cal-mini .s{font-size:12px;color:var(--tx-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal-mini .v{font-family:var(--f-mono);font-weight:600;color:var(--z-opp)}
+.cal-mini .l{font-size:10.5px;color:var(--tx-3)}
+@media(max-width:560px){.cal-row{padding:10px 11px;gap:9px}.cal-d{flex-basis:40px}.cal-y{min-width:64px}.cal-y .v{font-size:16px}.cal-b .s2{font-size:12px}}
 </style>
 </head>
 <body>
@@ -1102,6 +1135,7 @@ async function fetchAll(){
   fetchVigilante();            // sin await: no debe retrasar el tablero
   fetchRadar();                // semanal, fuera de VS.FILES
   fetchCasanegra();            // lente Casanegra, fuera de VS.FILES
+  fetchCalendario();           // calendario de dividendos, fuera de VS.FILES
   fetchSeleccion();            // fijar / desfijar, Pozo y agregadas
   const claves = Object.keys(VS.FILES);
   for (let i = 0; i < claves.length; i += VS_LOTE){
@@ -1952,6 +1986,8 @@ function renderHome(){
   html += `<div id="opp-valor">` + sectionTitle("Oportunidades de valor", nVal, "pasan la Lente Casanegra y tienen margen en la Lente Buffett, de mayor a menor retorno esperado") + `</div>`;
   html += nVal ? `<div class="mini-grid" style="margin-bottom:18px">${valHtml.join("")}</div>`
     : `<div class="empty" style="margin-bottom:18px">${VS.casa?"Ning\u00fan activo cumple hoy el m\u00e9todo completo.":"Cargando la lectura del m\u00e9todo\u2026"}</div>`;
+  // ====== proximos dividendos (calendario) ======
+  html += calResumenHome();
   // ====== NIVEL 2: senales de aporte por precio (DCA) ======
   html += `<div id="opp-active">` + sectionTitle("Se\u00f1ales de aporte (precio)", total, "en zona de compra hoy; cada tarjeta dice lo que opina el m\u00e9todo") + `</div>`;
 
@@ -4011,6 +4047,182 @@ function renderCasanegra(){
     + `<div style="margin-top:22px">${casaMercado()}</div>`;
 }
 
+/* =================== CALENDARIO DE DIVIDENDOS =================== */
+/* calendario_dividendos.json lo escribe calendario_dividendos.py (GitHub Actions,
+   lunes a sabado). Chile: anuncios de la CMF (hechos esenciales) + pagos de la
+   Bolsa/Yahoo; EE. UU. y ETFs: Yahoo. Fuera de VS.FILES, como el Radar: no cuenta
+   en la frescura del tablero. El DY se recalcula aqui con el precio mas nuevo que
+   tenga la pagina (en el panel de Claude, el precio en vivo de Zesty).
+   Cada evento trae "id" y "menciones" (vacio) para vincular lo que se diga del
+   pago en el grupo de Telegram. */
+VS.cal = null; VS.calEstado = "idle"; VS.calFiltro = "todos"; VS.calEst = true; VS.calPag = false;
+async function fetchCalendario(){
+  VS.calEstado = "loading";
+  try{ VS.cal = await fetchJsonExtra("calendario_dividendos.json"); VS.calEstado = "ok"; }
+  catch(e){ VS.calEstado = "error"; console.warn("calendario: sin datos", e.message); }
+  if (typeof scheduleRender==="function") scheduleRender();
+}
+function calFiltro(f){ VS.calFiltro = f; render(); }
+function calToggle(k){ VS[k] = !VS[k]; render(); }
+const CAL_MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const CAL_MES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const CAL_DIA = ["dom","lun","mar","mié","jue","vie","sáb"];
+function calD(s){ if(!s) return null; const [y,m,d]=String(s).slice(0,10).split("-").map(Number); return (y&&m&&d)? new Date(y,m-1,d):null; }
+function calF(s, conAno){ const d=calD(s); if(!d) return "—"; const t=`${CAL_DIA[d.getDay()]} ${String(d.getDate()).padStart(2,"0")}-${String(d.getMonth()+1).padStart(2,"0")}`; return conAno? t+"-"+d.getFullYear() : t; }
+function calHoy(){ const n=new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function calClave(e){ return e.comprar_a_mas_tardar || e.fecha_limite || e.fecha_ex || e.fecha_pago || "9999-12-31"; }
+function calRuta(e){ return e.mercado==="chile"?"chile":e.mercado==="usa"?"usa":"etfs"; }
+function calAccion(e){ return e.mercado==="chile" ? ((VS.data.chile&&VS.data.chile.acciones)||[]).find(x=>x.ticker===e.ticker) : null; }
+/* precio: en vivo (panel) > el del tablero si es igual o mas nuevo > el del calendario */
+function calPrecio(e){
+  try{
+    if(typeof LIVE!=="undefined" && LIVE && LIVE.prices){
+      const p = LIVE.prices[e.ticker];
+      if(p && p.ok && p.price) return {v:+p.price, vivo:true, f:null};
+    }
+  }catch(_){}
+  const a = calAccion(e);
+  if(a && a.precio_actual_clp && (!e.precio_fecha || (a.precio_fecha||"") >= e.precio_fecha)) return {v:+a.precio_actual_clp, vivo:false, f:a.precio_fecha||e.precio_fecha};
+  return e.precio ? {v:+e.precio, vivo:false, f:e.precio_fecha} : null;
+}
+function calMontoLocal(e){
+  if(e.monto==null) return null;
+  if(e.mercado==="chile" && e.moneda==="USD") return e.monto_clp_aprox ?? (VS.cal&&VS.cal.usdclp ? e.monto*VS.cal.usdclp : null);
+  return +e.monto;
+}
+function calDY(e){
+  const p = calPrecio(e), m = calMontoLocal(e);
+  const r = {p, pago:e.dy_pago_pct, anual:e.dy_anual_pct, dy3:null};
+  if(p){
+    if(m!=null) r.pago = m/p.v*100;
+    if(e.dy_anual_pct!=null && e.precio) r.anual = e.dy_anual_pct*e.precio/p.v;
+    const a = calAccion(e);
+    if(a && a.dy && a.dy.promedio_anual) r.dy3 = a.dy.promedio_anual/p.v*100;
+  }
+  return r;
+}
+function calMonto(e){
+  if(e.monto==null) return "monto por confirmar";
+  const dec = e.monto<0.1?4:(e.monto<10?2:(e.monto<100?2:0));
+  const s = (e.moneda==="USD"?"US$ ":"$ ") + Number(e.monto).toLocaleString("es-CL",{maximumFractionDigits:dec, minimumFractionDigits:e.moneda==="USD"&&e.monto>=0.1?2:0});
+  const loc = (e.mercado==="chile" && e.moneda==="USD") ? calMontoLocal(e) : null;
+  return s + " por acción" + (loc?` <span class="dim">(≈ ${fmt.clp(loc)} al dólar de hoy)</span>`:"");
+}
+function calBadges(e){
+  const b = [];
+  if(e.tipo && e.tipo!=="estimado" && e.tipo!=="regular") b.push(`<span class="rd-b">${esc(e.tipo)}</span>`);
+  if(e.estado==="anunciado") b.push(e.alcanza_si_compras_hoy===false ? `<span class="rd-b old">Ya sin derecho</span>` : `<span class="rd-b new">Anunciado</span>`);
+  else if(e.estado==="estimado") b.push(`<span class="rd-b obs">Estimado</span>`);
+  else b.push(`<span class="rd-b old">Pagado</span>`);
+  if((e.menciones||[]).length) b.push(`<span class="rd-b" title="Menciones en el grupo de Telegram">💬 ${e.menciones.length}</span>`);
+  return b.join(" ");
+}
+function calFila(e){
+  const d = calD(calClave(e)) || calHoy();
+  const dy = calDY(e);
+  const flg = e.mercado==="chile"?flag("cl"):e.mercado==="usa"?flag("us"):"📊";
+  const lineas = [];
+  if(e.estado==="estimado"){
+    lineas.push(`Fecha probable${e.mercado==="chile"?" (límite)":" (ex)"} ${calF(calClave(e), true)} · aún sin anuncio`);
+  }else{
+    const parts = [];
+    if(e.estado!=="pagado" && e.comprar_a_mas_tardar) parts.push(`Comprar a más tardar <b>${calF(e.comprar_a_mas_tardar)}</b>`);
+    if(e.mercado==="chile" && e.fecha_limite) parts.push(`fecha límite ${calF(e.fecha_limite)}${e.fecha_limite_calculada?" <span class='dim' title='Calculada: quinto día hábil antes del pago'>(calc.)</span>":""}`);
+    if(e.mercado!=="chile" && e.fecha_ex) parts.push(`fecha ex ${calF(e.fecha_ex)}`);
+    if(e.fecha_pago) parts.push(`pago <b>${calF(e.fecha_pago, true)}</b>`);
+    lineas.push(parts.join(" · "));
+  }
+  const precio = dy.p ? `precio ${e.moneda==="USD"&&e.mercado!=="chile"?fmt.usd(dy.p.v):fmt.clp(dy.p.v)}${dy.p.vivo?" <b style='color:var(--z-opp)'>en vivo</b>":(dy.p.f?` del ${calF(dy.p.f)}`:"")}` : "sin precio";
+  lineas.push(`${calMonto(e)} · ${precio}`);
+  const fuente = e.fuente_url ? `<a href="${esc(e.fuente_url)}" target="_blank" rel="noopener">${esc(e.fuente)}</a>` : esc(e.fuente||"");
+  const anualLbl = e.mercado==="chile" ? "DY 12 meses" : "DY anual";
+  return `<div class="cal-row ${esc(e.estado)} ${e.alcanza_si_compras_hoy===false&&e.estado==="anunciado"?"noalc":""}">
+    <div class="cal-d"><div class="n">${String(d.getDate()).padStart(2,"0")}</div><div class="m">${CAL_MES[d.getMonth()]}</div></div>
+    <div class="cal-b">
+      <div class="t"><a href="#" onclick="event.preventDefault();go('${calRuta(e)}','${jsq(e.ticker)}')">${flg}${esc(e.ticker)}</a> ${calBadges(e)}</div>
+      <div class="s">${esc(e.nombre||"")}</div>
+      ${lineas.map(l=>`<div class="s2">${l}</div>`).join("")}
+      ${e.revisar?`<div class="s2" style="color:var(--amber)">⚠️ ${esc(e.revisar)}</div>`:""}
+      <div class="f">Fuente: ${fuente} · dato ${esc(fmt.ago(e.fecha_dato))}</div>
+    </div>
+    <div class="cal-y">
+      <div class="v">${dy.pago!=null?fmt.pct(dy.pago,2):"—"}</div><div class="l">DY del pago</div>
+      <div class="v2">${dy.anual!=null?fmt.pct(dy.anual,2):"—"}</div><div class="l">${anualLbl}${e.dy_anual_nota?` <span title="${esc(e.dy_anual_nota)}">ⓘ</span>`:""}</div>
+      ${dy.dy3!=null?`<div class="v2">${fmt.pct(dy.dy3,2)}</div><div class="l" title="Tu fórmula: promedio de los últimos 3 años completos sobre el precio de hoy">DY 3 años</div>`:""}
+    </div>
+  </div>`;
+}
+function calEventos(){
+  const c = VS.cal; if(!c) return [];
+  const f = VS.calFiltro;
+  return (c.eventos||[]).filter(e=> f==="todos" || e.mercado===f);
+}
+function calProximos(n){
+  const hoy = calHoy();
+  return calEventos.call(null).filter(e=>e.estado==="anunciado" && e.alcanza_si_compras_hoy!==false && (calD(calClave(e))||hoy)>=hoy)
+    .sort((a,b)=>calClave(a).localeCompare(calClave(b))).slice(0,n);
+}
+function calResumenHome(){
+  if(!VS.cal){ if(VS.calEstado==="idle") setTimeout(fetchCalendario,0); return ""; }
+  const viejo = VS.calFiltro; VS.calFiltro = "todos";
+  const prox = calProximos(4); VS.calFiltro = viejo;
+  const items = prox.map(e=>{
+    const dy = calDY(e);
+    return `<div class="cal-mini" onclick="go('dividendos')">
+      <div class="cal-d"><div class="n">${String(calD(calClave(e)).getDate()).padStart(2,"0")}</div><div class="m">${CAL_MES[calD(calClave(e)).getMonth()]}</div></div>
+      <div style="min-width:0;flex:1"><div class="t">${esc(e.ticker)} <span class="dim" style="font-weight:400">${esc(e.tipo&&e.tipo!=="regular"?e.tipo:"")}</span></div>
+      <div class="s">${calMonto(e).replace(/ por acción.*/,"")} · pago ${calF(e.fecha_pago)}</div></div>
+      <div style="text-align:right"><div class="v">${dy.pago!=null?fmt.pct(dy.pago,2):"—"}</div><div class="l">DY pago</div></div>
+    </div>`;}).join("");
+  return sectionTitle("Próximos dividendos", prox.length, "anunciados que aún alcanzas comprando hoy · DY al precio de hoy")
+    + (prox.length ? `<div class="cal-mini-grid">${items}</div>` : `<div class="empty">No hay dividendos anunciados por venir en tus activos.</div>`)
+    + `<div style="margin:8px 0 18px"><a href="#dividendos" class="dim" onclick="event.preventDefault();go('dividendos')">Ver el calendario completo →</a></div>`;
+}
+function renderDividendos(){
+  const c = VS.cal;
+  const head = viewHead("📅","Calendario de dividendos", c&&c.actualizado?`<div class="hint">calculado ${fmt.ago(c.actualizado)}</div>`:"",
+    "Dividendos anunciados, probables y recién pagados de tus activos, con el DY que obtendrías comprando hoy");
+  if(!c){
+    if(VS.calEstado==="idle") setTimeout(fetchCalendario,0);
+    if(VS.calEstado==="error") return head+`<div class="err-box"><span class="msg">⚠️ No se pudo leer calendario_dividendos.json.</span> <button class="rf-btn" onclick="fetchCalendario()">Reintentar</button></div>`;
+    return head+skeletonCards(2);
+  }
+  const evs = calEventos();
+  const hoy = calHoy();
+  const anun = evs.filter(e=>e.estado==="anunciado").sort((a,b)=>calClave(a).localeCompare(calClave(b)));
+  const esti = VS.calEst ? evs.filter(e=>e.estado==="estimado") : [];
+  const futuros = anun.concat(esti).sort((a,b)=>calClave(a).localeCompare(calClave(b)));
+  const pag = evs.filter(e=>e.estado==="pagado").sort((a,b)=>calClave(b).localeCompare(calClave(a)));
+  const alc = anun.filter(e=>e.alcanza_si_compras_hoy!==false);
+  const prox = alc[0];
+  const fb = (k,l)=>`<button class="rf-btn ${VS.calFiltro===k?'on':''}" onclick="calFiltro('${k}')">${l}</button>`;
+  let h = head;
+  h += `<div class="cal-kpis">
+    <div class="cal-k"><div class="l">Anunciados por venir</div><div class="v">${anun.length}</div><div class="s">${alc.length} aún alcanzas comprando hoy</div></div>
+    <div class="cal-k"><div class="l">Próximo con derecho</div><div class="v">${prox?esc(prox.ticker):"—"}</div><div class="s">${prox?`comprar a más tardar ${calF(prox.comprar_a_mas_tardar)}`:"sin anuncios"}</div></div>
+    <div class="cal-k"><div class="l">Probables</div><div class="v">${evs.filter(e=>e.estado==="estimado").length}</div><div class="s">por la fecha del año pasado</div></div>
+  </div>`;
+  h += `<div class="cal-bar">${fb("todos","Todos")}${fb("chile","Chile")}${fb("usa","Acciones USA")}${fb("etf","ETFs")}
+    <label class="dim" style="margin-left:auto;font-size:12.5px;cursor:pointer"><input type="checkbox" ${VS.calEst?"checked":""} onchange="calToggle('calEst')"> Mostrar probables</label></div>`;
+  if(!futuros.length) h += `<div class="empty">Sin dividendos anunciados ni probables para este filtro.</div>`;
+  let mes = null;
+  futuros.forEach(e=>{
+    const d = calD(calClave(e)) || hoy;
+    const k = d.getFullYear()+"-"+d.getMonth();
+    if(k!==mes){ mes = k; h += `<div class="cal-mes">${CAL_MES_L[d.getMonth()]} ${d.getFullYear()}</div>`; }
+    h += calFila(e);
+  });
+  h += `<div class="section-title" style="cursor:pointer" onclick="calToggle('calPag')">Pagados recientemente<span class="count">${pag.length}</span><span class="hint" style="text-transform:none;letter-spacing:0;font-weight:400">${VS.calPag?"ocultar":"mostrar"} · DY de cada pago si hubieras comprado al precio de hoy</span><span class="rule"></span></div>`;
+  if(VS.calPag) h += pag.map(calFila).join("") || `<div class="empty">Sin pagos en los últimos días.</div>`;
+  const fu = c.fuentes||{};
+  h += `<div class="hint" style="margin-top:16px;text-transform:none;letter-spacing:0;font-weight:400;line-height:1.55">
+    Chile: ${esc(fu.chile_anuncios||"CMF")}; pagos y precio: ${esc(fu.chile_pagados_y_precio||"Yahoo")}. EE. UU. y ETFs: ${esc(fu.usa_etf||"Yahoo")}.<br>
+    ${esc(fu.nota_fecha_limite||"")} En EE. UU. hay que comprar antes de la fecha ex.<br>
+    ${esc(fu.nota_estimados||"")} DY del pago = monto / precio de hoy. DY 12 meses = lo pagado en los últimos 12 meses / precio de hoy${(typeof LIVE!=="undefined")?"; en este panel se usa el precio en vivo cuando Zesty lo entrega":""}.
+    Se actualiza de lunes a sábado en GitHub. Verifica con tu corredora antes de comprar.</div>`;
+  return h;
+}
+
 /* =================== RADAR DE OPORTUNIDADES =================== */
 /* radar.json lo escribe radar.py una vez por semana (GitHub Actions). No entra
    en VS.FILES a proposito: es semanal y no debe contar en la frescura diaria
@@ -4247,6 +4459,7 @@ function flag(code){ return FLAGS[code]||""; }
 
 const ROUTES = {
   home:    {label:"Oportunidades", ico:"🎯", render:renderHome},
+  dividendos:{label:"Dividendos",   ico:"📅", render:()=>renderDividendos()},
   etfs:    {label:"ETFs USA",      ico:"📊", render:p=>renderETFs(p)},
   chile:   {label:"Chile",         ico:FLAGS.cl, render:p=>renderChile(p)},
   usa:     {label:"Acciones USA",  ico:FLAGS.us, render:p=>renderUSA(p)},
@@ -4372,7 +4585,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-24.casanegra9";
+const VS_BUILD = "v2026-12-25.dividendos1";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);
