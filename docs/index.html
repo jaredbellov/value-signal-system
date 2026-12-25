@@ -2702,10 +2702,16 @@ function calcCasa(mercado, a, l){
       `${calcN(K.roe,1)}% \u00f7 ${calcN(K.pb,2)} = <b>${calcN(K.roe/K.pb,1)}%</b>`, "10-K y precio v\u00eda Yahoo Finance");
     if(K.g!=null || K.g_bruto!=null){
       const roeG = chile?K.roe_prom:K.roe, pay = K.payout, dy = K.dy;
+      const cb=K.cagr_bpa, gs=(K.g_sost!=null?K.g_sost:K.g);
+      let real="";
+      if(cb&&cb.cagr!=null) real = `crecimiento real del BPA = (${calcN(cb.bpa_hasta,2)} \u00f7 ${calcN(cb.bpa_desde,2)})<sup>1/${cb.hasta-cb.desde}</sup> \u2212 1 = ${cb.cagr<=-100?"termina con p\u00e9rdida":calcN(cb.cagr,1)+"%"} al a\u00f1o (${cb.desde} a ${cb.hasta})${cb.cagr<0?", que cuenta como 0%":""}; `;
+      else if(cb) real = "el BPA parte con p\u00e9rdida, as\u00ed que su crecimiento no es comparable; ";
+      const porque = K.g_usado==="bpa" ? "se usa el real porque es menor: la utilidad por acci\u00f3n no ha crecido al ritmo que permitir\u00eda la reinversi\u00f3n"
+        : (cb&&cb.cagr!=null ? "se usa el sostenible porque el BPA creci\u00f3 igual o m\u00e1s" : "se usa el sostenible porque no hay BPA comparable");
       h += calcItem("Retorno esperado (dividendo + crecimiento)",
-        "R = dividend yield + g; g = ROE \u00d7 (1 \u2212 payout), entre 0% y 6%"+(chile?"; payout = dividendo promedio \u00f7 BPA promedio":""),
-        `${chile&&K.dps_prom!=null&&K.bpa_prom?`payout = $${calcN(K.dps_prom,2)} \u00f7 $${calcN(K.bpa_prom,2)} = ${calcN(pay*100,0)}%; `:""}g = ${calcN(roeG,1)}% \u00d7 (1 \u2212 ${calcN((pay||0)*100,0)}%) = ${calcN(K.g_bruto,1)}% \u2192 ${calcN(K.g,1)}%; R = ${calcN(dy,2)}% + ${calcN(K.g,1)}% = <b>${calcN((dy||0)+(K.g||0),1)}%</b>`,
-        chile?"dividendos de la Bolsa de Santiago (promedio de 3 a\u00f1os con pago) y BPA de la CMF":"Yahoo Finance");
+        "R = dividend yield + g; g = el menor entre el crecimiento sostenible y el crecimiento real del BPA de 5 a\u00f1os (m\u00ednimo 0%). Sostenible = ROE \u00d7 (1 \u2212 payout), entre 0% y 6%"+(chile?"; payout = dividendo promedio \u00f7 BPA promedio":""),
+        `${chile&&K.dps_prom!=null&&K.bpa_prom?`payout = $${calcN(K.dps_prom,2)} \u00f7 $${calcN(K.bpa_prom,2)} = ${calcN(pay*100,0)}%; `:""}sostenible = ${calcN(roeG,1)}% \u00d7 (1 \u2212 ${calcN((pay||0)*100,0)}%) = ${calcN(K.g_bruto,1)}%${K.g_bruto>6?" \u2192 6,0% por el tope":""}; ${real}${porque}: g = ${calcN(K.g,1)}%.<br>R = ${calcN(dy,2)}% + ${calcN(K.g,1)}% = <b>${calcN((dy||0)+(K.g||0),1)}%</b>`,
+        chile?"dividendos de la Bolsa de Santiago (promedio de 3 a\u00f1os con pago) y BPA de la CMF":"Yahoo Finance (ROE, payout, DY) y 10-K (utilidad y acciones por a\u00f1o)");
     }
     if(chile && d.per_actual!=null && X.util_anual!=null){
       const u12 = (X.periodo||"").startsWith("12") ? X.util_anual : (X.util_per + X.util_anual - X.util_per_ant);
@@ -4587,7 +4593,7 @@ function init(){
   // refresh "ago" labels every 30s
   setInterval(updateHeader, 30000);
 }
-const VS_BUILD = "v2026-12-25.dividendos2";
+const VS_BUILD = "v2026-12-25.casanegra10";
 document.addEventListener("DOMContentLoaded", ()=>{
   const e=document.getElementById("vsBuild"); if(e) e.textContent = VS_BUILD;
   console.log("Value Signal", VS_BUILD);
