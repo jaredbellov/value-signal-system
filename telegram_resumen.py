@@ -127,7 +127,7 @@ uno dos tres mismo misma mejor peor menos poco mucho mucha muchos muchas casi si
 igual luego antes despues año años mes meses dia semana alguna alguno algun tal cosa cosas""".split())
 
 PALABRAS_DIV = re.compile(r"dividend|reparto|repart|regalit|deposit|provisori|definitiv|adicional|"
-                          r"eventual|fecha l[ií]mite|ex.?div|record date|pago|pagar|pagara|pagan", re.I)
+                          r"eventual|fecha l[ií]mite|ex.?div|record date|\bpag(o|ó|a|an|ar|ar[aá]|aron|ando|ado)\b", re.I)
 PALABRAS_COMPRA = re.compile(r"\bcompr(e|é|o|a|ando|ar|ado|amos)\b|\bcomprando\b|\bagregu|\bsum[eé]\b|"
                              r"\bcargu[eé]\b|\bacumul", re.I)
 PALABRAS_VENTA = re.compile(r"\bvend(i|í|o|e|iendo|er|ido|emos)\b|\bvendiendo\b|\bsal[ií] de\b|"
@@ -397,6 +397,249 @@ def analizar(mensajes, temas_nombre, ref, det=None):
     }
 
 
+# ---------------------------------------------------------------- verificacion de lo que se dice
+
+RE_OPINION = re.compile(r"\bcreo\b|\bpienso\b|\bme parece\b|\bdeber[ií]a\b|\bva a (subir|bajar|pagar|repartir)\b|"
+                        r"\bsubir[aá]\b|\bbajar[aá]\b|\bojal[aá]\b|\bseguro que\b|\bapuesto\b|\bproyect|\bespero\b|"
+                        r"\bpodr[ií]a\b|\bprobablemente\b|\bquiz[aá]s?\b|\bimagino\b|\bsupongo\b", re.I)
+RE_DY = re.compile(r"(?:\bdy\b|dividend yield|\byield\b|rentabilidad por dividendo|renta(?:bilidad)? de)\D{0,25}?"
+                   r"(\d{1,2}(?:[.,]\d{1,2})?)\s?%|(\d{1,2}(?:[.,]\d{1,2})?)\s?%\s?(?:de\s)?(?:dy|dividend|yield|rentabilidad)", re.I)
+RE_PAGO = re.compile(r"deposit|pag[oóa]|pagar|pagaron|pagó|lleg[oó]|cay[oó] el divid|regalit", re.I)
+RE_ANUNCIO = re.compile(r"anunci|hecho esencial|acord[oó]|aprob[oó]|junta", re.I)
+
+
+def _d(s):
+    try:
+        return datetime.strptime(str(s)[:10], "%Y-%m-%d")
+    except (TypeError, ValueError):
+        return None
+
+
+def _fechas_ev(e):
+    return [x for x in (_d(e.get("fecha_pago")), _d(e.get("fecha_limite")), _d(e.get("fecha_ex"))) if x]
+
+
+def _fmt_monto(v, mon):
+    if v is None:
+        return "?"
+    v = float(v)
+    if mon == "USD":
+        return "US$ " + ("%.6f" % v).rstrip("0").rstrip(".").replace(".", ",")
+    if v < 100:
+        return "$ " + ("%.2f" % v).rstrip("0").rstrip(".").replace(".", ",")
+    return "$ " + "{:,.0f}".format(v).replace(",", ".")
+
+
+def _fmt_f(d):
+    return d.strftime("%d-%m-%Y") if d else "?"
+
+
+def _oficiales(cal):
+    """Eventos con fuente oficial: anunciados por hecho esencial CMF o ya pagados (Yahoo/Bolsa).
+    Los 'estimados' no cuentan: son solo el patron del año anterior."""
+    out = defaultdict(list)
+    for e in _lista_calendario(cal):
+        if not isinstance(e, dict) or str(e.get("estado") or "").lower() == "estimado":
+            continue
+        t = str(e.get("ticker") or "").upper()
+        if t:
+            out[t].append(e)
+    return out
+
+
+def _monto_igual(claim_v, claim_mon, ev, usdclp):
+    """Devuelve (nivel, oficial_en_moneda_del_mensaje) con nivel 'igual', 'cerca' o 'distinto'."""
+    ov, om = ev.get("monto"), (ev.get("moneda") or "CLP")
+    if ov is None:
+        return None, None
+    ov = float(ov)
+    if om != claim_mon:
+        if not usdclp:
+            return None, None
+        ov = ov * usdclp if om == "USD" else ov / usdclp
+        tol_igual = 0.05  # al dolar de hoy no calza exacto
+    else:
+        tol_igual = 0.02
+    if ov <= 0:
+        return None, None
+    dif = abs(claim_v - ov) / ov
+    if dif <= tol_igual or abs(claim_v - ov) < 0.006:
+        return "igual", ov
+    if dif <= 0.10:
+        return "cerca", ov
+    return "distinto", ov
+
+
+_USDCLP = [None]
+
+
+def _desc_ev(e):
+    mon = e.get("moneda") or "CLP"
+    txt = "%s %s" % (str(e.get("tipo") or "dividendo"), _fmt_monto(e.get("monto"), mon))
+    if mon == "USD" and _USDCLP[0] and e.get("monto") is not None:
+        txt += " (≈ %s al dólar de hoy)" % _fmt_monto(float(e["monto"]) * _USDCLP[0], "CLP")
+    partes = [txt]
+    if e.get("fecha_limite"):
+        partes.append("fecha límite %s" % _fmt_f(_d(e["fecha_limite"])))
+    if e.get("fecha_pago"):
+        partes.append("pago %s" % _fmt_f(_d(e["fecha_pago"])))
+    return ", ".join(partes)
+
+
+def verificar(mensajes, ref, nombres_tema):
+    cal = cargar_json(CALENDARIO) or {}
+    usdclp = cal.get("usdclp") if isinstance(cal, dict) else None
+    _USDCLP[0] = usdclp
+    ofi = _oficiales(cal)
+    ch = {a["ticker"]: a for a in (cargar_json(REPO / "acciones_chilenas.json") or {}).get("acciones", [])}
+    todos = defaultdict(list)  # incluye estimados, solo para dar contexto
+    for e in _lista_calendario(cal):
+        if isinstance(e, dict) and e.get("ticker"):
+            todos[str(e["ticker"]).upper()].append(e)
+
+    items, vistos = [], set()
+    for m in mensajes:
+        tks = m.get("tickers") or set()
+        if len(tks) != 1 or not m["texto"]:
+            continue
+        t = next(iter(tks))
+        txt = m["texto"]
+        es_div = bool(PALABRAS_DIV.search(txt))
+        dys = [float((a or b).replace(",", ".")) for a, b in RE_DY.findall(txt)]
+        if not es_div and not dys:
+            continue
+        ms = montos(txt)
+        fs = [_d(f) for f in fechas(txt, m["fecha"])]
+        tipo = tipo_div(txt)
+        opinion = bool(RE_OPINION.search(txt))
+        fmsg = m["fecha"].replace(tzinfo=None)
+        tema = nombres_tema.get(m["tema"]) or ("General" if m["tema"] == 1 else "Tema %s" % m["tema"])
+        base = {"ticker": t, "tema": tema, "texto": limpiar(txt, 160), "fecha_msg": m["fecha"].isoformat(),
+                "afirma": {"montos": ms, "fechas": [_fmt_f(f) for f in fs], "tipo": tipo, "dy_pct": dys[:1] or None},
+                "reacciones": m["reacciones"]}
+        evs = ofi.get(t, [])
+
+        def nuevo(estado, detalle, ev=None):
+            it = dict(base, estado=estado, detalle=detalle)
+            if ev:
+                it["fuente"] = ev.get("fuente")
+                it["fuente_url"] = ev.get("fuente_url")
+                it["evento_id"] = ev.get("id")
+            clave = (t, estado, detalle)
+            if clave not in vistos:
+                vistos.add(clave)
+                items.append(it)
+
+        # 1) DY afirmado
+        if dys:
+            c = ch.get(t) or {}
+            refs = []
+            dy3 = (c.get("dy") or {}).get("dy_pct")
+            if dy3 is not None:
+                refs.append(("DY promedio 3 años al precio de hoy (Value Signal)", float(dy3)))
+            ult = next((e for e in sorted(todos.get(t, []), key=lambda e: e.get("fecha_pago") or "", reverse=True)
+                        if e.get("dy_anual_pct") is not None), None)
+            if ult:
+                refs.append(("DY de los pagos de los últimos 12 meses al precio de hoy (calendario)", float(ult["dy_anual_pct"])))
+            if refs:
+                d = dys[0]
+                mejor = min(refs, key=lambda r: abs(r[1] - d))
+                difpp = abs(mejor[1] - d)
+                txt_ref = "; ".join("%s: %.2f%%" % (n, v) for n, v in refs).replace(".", ",")
+                if difpp <= 0.5:
+                    nuevo("verificado", "Dice DY %s%%. %s." % (("%.1f" % d).replace(".", ","), txt_ref))
+                elif difpp <= 1.5:
+                    nuevo("cerca", "Dice DY %s%%, algo distinto a lo que calcula el sistema. %s. La diferencia suele venir del precio o de los años que se usan." % (("%.1f" % d).replace(".", ","), txt_ref))
+                else:
+                    nuevo("contradice", "Dice DY %s%%. %s." % (("%.1f" % d).replace(".", ","), txt_ref))
+            else:
+                nuevo("sin_verificar", "Dice DY %s%%, pero la acción no está en el sistema para compararlo." % ("%.1f" % dys[0]).replace(".", ","))
+            if not es_div:
+                continue
+
+        # 2) Dividendo con fecha y/o monto
+        if not evs:
+            fut = [e for e in todos.get(t, []) if str(e.get("estado")) == "estimado"]
+            extra = (" El calendario solo tiene una estimación por el pago del año pasado (%s), sin anuncio todavía." % _desc_ev(fut[0])) if fut else ""
+            if ms or fs:
+                nuevo("sin_verificar", "No hay hecho esencial en la CMF ni pago registrado que lo respalde." + extra)
+            elif opinion:
+                nuevo("opinion", "Es una opinión o una proyección, no un dato que se pueda comprobar." + extra)
+            continue
+
+        if fs:
+            cand = [e for e in evs if any(abs((fe - f).days) <= 3 for f in fs if f for fe in _fechas_ev(e))]
+            if cand:
+                e = cand[0]
+                if ms:
+                    nivel, ov = _monto_igual(ms[0]["valor"], ms[0]["moneda"], e, usdclp)
+                    if nivel == "igual":
+                        nuevo("verificado", "Coincide con lo oficial: %s." % _desc_ev(e), e)
+                    elif nivel == "cerca":
+                        nuevo("cerca", "La fecha calza, el monto es parecido pero no igual. Oficial: %s." % _desc_ev(e), e)
+                    elif nivel == "distinto":
+                        nuevo("contradice", "La fecha calza pero el monto no. Oficial: %s." % _desc_ev(e), e)
+                    else:
+                        nuevo("verificado", "La fecha coincide con lo oficial: %s." % _desc_ev(e), e)
+                else:
+                    nota = ""
+                    if tipo and e.get("tipo") and tipo != str(e["tipo"]).lower():
+                        nota = " Ojo: el mensaje dice %s y el documento dice %s." % (tipo, e["tipo"])
+                        nuevo("cerca", "La fecha calza con lo oficial: %s.%s" % (_desc_ev(e), nota), e)
+                    else:
+                        nuevo("verificado", "La fecha coincide con lo oficial: %s." % _desc_ev(e), e)
+                continue
+            if ms:
+                por_monto = [e for e in evs if _monto_igual(ms[0]["valor"], ms[0]["moneda"], e, usdclp)[0] == "igual"]
+                if por_monto:
+                    nuevo("contradice", "El monto calza pero la fecha no. Oficial: %s." % _desc_ev(por_monto[0]), por_monto[0])
+                    continue
+            cerca_f = sorted(evs, key=lambda e: min([abs((fe - f).days) for fe in _fechas_ev(e) for f in fs if f] or [9999]))
+            e = cerca_f[0]
+            if min([abs((fe - f).days) for fe in _fechas_ev(e) for f in fs if f] or [9999]) <= 45:
+                nuevo("contradice", "No calza con el dato oficial más cercano: %s." % _desc_ev(e), e)
+            else:
+                nuevo("sin_verificar", "No hay hecho esencial ni pago registrado para esa fecha.")
+            continue
+
+        ventana = [e for e in evs if any(abs((fe - fmsg).days) <= 120 for fe in _fechas_ev(e))]
+        if ms:
+            ok = [e for e in ventana if _monto_igual(ms[0]["valor"], ms[0]["moneda"], e, usdclp)[0] == "igual"]
+            if ok:
+                nuevo("verificado", "Coincide con lo oficial: %s." % _desc_ev(ok[0]), ok[0])
+                continue
+            casi = [e for e in ventana if _monto_igual(ms[0]["valor"], ms[0]["moneda"], e, usdclp)[0] == "cerca"]
+            if casi:
+                nuevo("cerca", "Parecido a lo oficial: %s." % _desc_ev(casi[0]), casi[0])
+                continue
+            if ventana:
+                e = min(ventana, key=lambda e: min(abs((fe - fmsg).days) for fe in _fechas_ev(e)))
+                nuevo("contradice", "El monto no calza con el dividendo oficial de esas fechas: %s." % _desc_ev(e), e)
+            else:
+                nuevo("sin_verificar", "No hay hecho esencial ni pago registrado cerca de la fecha del mensaje.")
+            continue
+
+        # 3) Solo dice que pagó / anunció
+        if RE_PAGO.search(txt):
+            pago = [e for e in evs if _d(e.get("fecha_pago")) and abs((_d(e["fecha_pago"]) - fmsg).days) <= 4]
+            if pago:
+                nuevo("verificado", "Sí hubo pago en esos días: %s." % _desc_ev(pago[0]), pago[0])
+                continue
+        if RE_ANUNCIO.search(txt):
+            an = [e for e in evs if _d(e.get("fecha_anuncio")) and abs((_d(e["fecha_anuncio"]) - fmsg).days) <= 7]
+            if an:
+                nuevo("verificado", "Sí hubo anuncio en esos días: %s." % _desc_ev(an[0]), an[0])
+                continue
+        if opinion:
+            nuevo("opinion", "Es una opinión o una proyección, no un dato que se pueda comprobar.")
+
+    orden = {"contradice": 0, "cerca": 1, "verificado": 2, "sin_verificar": 3, "opinion": 4}
+    items.sort(key=lambda x: (orden.get(x["estado"], 9), x["ticker"]))
+    resumen = Counter(x["estado"] for x in items)
+    return {"resumen": {k: resumen.get(k, 0) for k in orden}, "items": items[:40],
+            "fuentes": "Hechos esenciales de la CMF y pagos registrados (calendario de dividendos); DY del sistema Value Signal."}
+
+
 # ---------------------------------------------------------------- cruce con dividendos
 
 
@@ -599,6 +842,11 @@ def main():
 
     res = analizar(mensajes, nombres, ref)
     res["acciones"] = cruzar(res["acciones"], ref)
+    try:
+        res["verificacion"] = verificar(mensajes, ref, nombres)
+    except Exception as e:  # la verificacion no debe tumbar el resumen
+        print("Aviso: verificacion fallo (%s)" % type(e).__name__)
+        res["verificacion"] = None
 
     # historial corto (lo anterior se descifra con la misma clave)
     hist = []
@@ -633,6 +881,8 @@ def main():
     print("OK: %d mensajes en %d temas, %d acciones nombradas, %d con dividendos." % (
         res["mensajes"], len(res["temas"]), len(res["acciones"]),
         sum(1 for a in res["acciones"] if a.get("dividendo"))))
+    if res.get("verificacion"):
+        print("Verificacion: %s" % json.dumps(res["verificacion"]["resumen"]))
     return 0
 
 
