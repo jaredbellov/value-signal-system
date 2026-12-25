@@ -1,42 +1,42 @@
 {
-  "updated_at_utc": "2026-12-24T23:45:07.928024+00:00",
-  "precio_btc": 49294.02,
+  "updated_at_utc": "2026-12-25T13:03:02.266822+00:00",
+  "precio_btc": 49890.52,
   "precio_ibit": 28.1,
-  "score_final": 85.3,
+  "score_final": 84.8,
   "zona": "OPORTUNIDAD",
   "multiplicador": 2.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2026-12-24T23:45:07.882858+00:00",
-    "fear_greed": "2026-12-24T23:45:07.882858+00:00",
-    "pi_cycle": "2026-12-24T23:45:07.882858+00:00",
-    "halving_cycle": "2026-12-24T23:45:07.882858+00:00",
-    "momentum": "2026-12-24T23:45:07.882858+00:00",
-    "mvrv": "2026-12-24T23:45:07.882858+00:00"
+    "drawdown": "2026-12-25T13:03:02.213922+00:00",
+    "fear_greed": "2026-12-25T13:03:02.213922+00:00",
+    "pi_cycle": "2026-12-25T13:03:02.213922+00:00",
+    "halving_cycle": "2026-12-25T13:03:02.213922+00:00",
+    "momentum": "2026-12-25T13:03:02.213922+00:00",
+    "mvrv": "2026-12-25T13:03:02.213922+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
     "drawdown": 100,
-    "fear_greed": 87,
+    "fear_greed": 85,
     "pi_cycle": 100,
     "halving_cycle": 85,
-    "momentum": 32.2,
+    "momentum": 31.7,
     "mvrv": 100
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -60.49,
+      "drawdown_pct": -60.01,
       "ath": 124752.53,
-      "precio_actual": 49294.02
+      "precio_actual": 49890.52
     },
     "fear_greed": {
-      "fg_value": 13,
+      "fg_value": 15,
       "classification": "Extreme Fear"
     },
     "pi_cycle": {
-      "ma_111": 70393.22,
-      "ma_350_x2": 142499.2,
-      "ratio": 0.494
+      "ma_111": 70122.59,
+      "ma_350_x2": 142266.46,
+      "ratio": 0.493
     },
     "halving_cycle": {
       "meses_desde_halving": 32.2,
@@ -45,11 +45,11 @@
       "fase": "Acumulacion pre-halving"
     },
     "momentum": {
-      "ret_12_1_pct": -41.19
+      "ret_12_1_pct": -43.19
     },
     "mvrv": {
-      "z_score": -0.161,
-      "fecha": "2026-12-17"
+      "z_score": -0.13,
+      "fecha": "2026-12-18"
     }
   },
   "pesos": {
@@ -61,10 +61,6 @@
     "mvrv": 15
   },
   "historico_btc": [
-    {
-      "fecha": "2021-12-24",
-      "precio": 50822.2
-    },
     {
       "fecha": "2021-12-25",
       "precio": 50429.86
@@ -7367,7 +7363,11 @@
     },
     {
       "fecha": "2026-12-24",
-      "precio": 49294.02
+      "precio": 49187.5
+    },
+    {
+      "fecha": "2026-12-25",
+      "precio": 49890.52
     }
   ]
 }
