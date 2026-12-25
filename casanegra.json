@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T12:42:41+00:00",
+ "actualizado": "2026-12-25T12:44:57+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -6746,7 +6746,7 @@
      "estado": "falla",
      "detalle": "DY 0,66% + crecimiento 6,0% = 6,7% al año (vara 10%)",
      "valor": 6.66,
-     "nota": "Crecimiento sostenible = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%. Se usa el sostenible (sostenible 6,0% (27,7% con tope 6%)), porque el BPA real (BPA real 22,8% al año (2023 a 2026)) creció igual o más.",
+     "nota": "Crecimiento sostenible = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%. Se usa el sostenible (sostenible 6,0% (27,7% con tope 6%)), porque el BPA real (BPA real 22,7% al año (2023 a 2026)) creció igual o más.",
      "critico": false
     }
    },
@@ -6760,7 +6760,7 @@
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
-     "variacion_pct": -0.1
+     "variacion_pct": -0.0
     },
     "capex_ultimo": {
      "ano": 2026,
@@ -6834,7 +6834,7 @@
      "capex": -115948000000.0,
      "fcf": 66987000000.0,
      "dividendos": -26445000000.0,
-     "acciones": 7427000000.0,
+     "acciones": 7428434704.0,
      "patrimonio": 442387000000.0,
      "ventas": 331839000000.0
     }
@@ -6859,19 +6859,19 @@
     "g_bruto": 27.72,
     "g": 6.0,
     "g_sost": 6.0,
-    "g_bpa": 22.75,
+    "g_bpa": 22.74,
     "g_usado": "sostenible",
     "cagr_bpa": {
-     "cagr": 22.751296232763487,
+     "cagr": 22.74339312702487,
      "desde": 2023,
      "hasta": 2026,
      "bpa_desde": 9.736410118406889,
-     "bpa_hasta": 18.00848256361923
+     "bpa_hasta": 18.005004463185223
     },
     "dy": 0.66,
     "precio": 466.63,
     "ni_prom": 99019500000.0,
-    "n_acciones": 7427000000.0
+    "n_acciones": 7428434704.0
    },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
@@ -7954,7 +7954,7 @@
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 48% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
-     "Acciones en circulación 2023-2026: 0,1% menos; sin cambio relevante.",
+     "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas.",
@@ -8037,6 +8037,8 @@
     ],
     "retorno": 9.0,
     "etiqueta": "Retorno esperado 9,0%",
+    "dy_pct": 3.04,
+    "g_pct": 6.0,
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
@@ -8055,6 +8057,8 @@
     ],
     "retorno": 12.7,
     "etiqueta": "Renta de opciones, 12,7% sin crecimiento",
+    "dy_pct": 12.66,
+    "g_pct": 0.0,
     "opciones": true,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
@@ -8072,6 +8076,8 @@
     ],
     "retorno": 8.0,
     "etiqueta": "Retorno esperado 8,0%",
+    "dy_pct": 1.98,
+    "g_pct": 6.0,
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
@@ -8090,6 +8096,8 @@
     ],
     "retorno": 3.5,
     "etiqueta": "Retorno esperado 3,5%",
+    "dy_pct": 3.47,
+    "g_pct": 0.0,
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
@@ -8108,6 +8116,8 @@
     ],
     "retorno": 3.7,
     "etiqueta": "Retorno esperado 3,7%",
+    "dy_pct": 3.72,
+    "g_pct": 0.0,
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
@@ -8198,6 +8208,9 @@
    "ticker": "HABITAT",
    "nombre": "AFP Habitat",
    "retorno": 12.3,
+   "dy_pct": 6.28,
+   "g_pct": 6.0,
+   "g_usado": "sostenible",
    "razones": [
     "Lente Casanegra: pasa el filtro, 12,3% esperado al año",
     "Lente Buffett: Negocio Buffett, precio razonable",
@@ -8209,6 +8222,9 @@
    "ticker": "PEHUENCHE",
    "nombre": "Empresa Electrica Pehuenche",
    "retorno": 12.1,
+   "dy_pct": 7.31,
+   "g_pct": 4.75,
+   "g_usado": "bpa",
    "razones": [
     "Lente Casanegra: pasa el filtro, 12,1% esperado al año",
     "Lente Buffett: Negocio Buffett, precio razonable",
@@ -8220,6 +8236,9 @@
    "ticker": "ENELGXCH",
    "nombre": "Enel Generacion Chile",
    "retorno": 11.2,
+   "dy_pct": 5.21,
+   "g_pct": 6.0,
+   "g_usado": "sostenible",
    "razones": [
     "Lente Casanegra: pasa el filtro, 11,2% esperado al año",
     "Lente Buffett: Buena, precio razonable",
@@ -8231,6 +8250,9 @@
    "ticker": "SCHD",
    "nombre": null,
    "retorno": 9.0,
+   "dy_pct": 3.04,
+   "g_pct": 6.0,
+   "g_usado": "crecimiento del dividendo 3 años",
    "razones": [
     "Retorno esperado 9,0%, 4,0 puntos sobre el bono de EE. UU. (5,03%)",
     "SCHD rinde 9,0% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método."
