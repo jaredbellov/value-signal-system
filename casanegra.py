@@ -280,6 +280,51 @@ def g_sostenible(roe_pct, payout):
     return max(0.0, min(G_TOPE, g)), g
 
 
+def cagr_bpa(serie):
+    """Crecimiento anual compuesto del BPA (%) entre el primer y el ultimo ano con dato.
+    serie: lista de (ano, bpa). Devuelve dict o None si no hay dos anos."""
+    pts = sorted((int(y), float(b)) for y, b in serie if _ok(b))
+    if len(pts) < 2:
+        return None
+    (y0, b0), (y1, b1) = pts[0], pts[-1]
+    n = y1 - y0
+    if n <= 0:
+        return None
+    if b0 > 0 and b1 > 0:
+        c = ((b1 / b0) ** (1.0 / n) - 1) * 100
+    elif b1 <= 0:
+        c = -100.0   # termina con perdida: no hay crecimiento que proyectar
+    else:
+        c = None     # parte de perdida y termina con utilidad: la tasa no es comparable
+    return {"cagr": c, "desde": y0, "hasta": y1, "bpa_desde": b0, "bpa_hasta": b1}
+
+
+def g_con_bpa(g_sost, g_bruto, cb):
+    """g usado = el menor entre el crecimiento sostenible (ya con tope) y el CAGR real del BPA (piso 0%)."""
+    if g_sost is None:
+        return None, None, None
+    if not cb or cb.get("cagr") is None:
+        return g_sost, None, "sostenible"
+    g_bpa = max(0.0, cb["cagr"])
+    if g_bpa < g_sost:
+        return g_bpa, g_bpa, "bpa"
+    return g_sost, g_bpa, "sostenible"
+
+
+def texto_g(g, g_sost, g_bruto, cb, usado):
+    if g is None:
+        return ""
+    base = "sostenible %s%%" % _num(g_sost)
+    if g_bruto is not None and g_bruto > G_TOPE:
+        base += " (%s%% con tope %s%%)" % (_num(g_bruto), _num(G_TOPE, 0))
+    if not cb or cb.get("cagr") is None:
+        return " Se usa el sostenible: el BPA no tiene dos a\u00f1os comparables."
+    real = "BPA real %s%% al a\u00f1o (%s a %s)" % (_num(cb["cagr"]) if cb["cagr"] > -100 else "con p\u00e9rdida", cb["desde"], cb["hasta"])
+    if usado == "bpa":
+        return " Se usa el menor entre %s y %s: %s%%, porque la utilidad por acci\u00f3n no ha crecido a ese ritmo." % (base, real, _num(g))
+    return " Se usa el sostenible (%s), porque el BPA real (%s) creci\u00f3 igual o m\u00e1s." % (base, real)
+
+
 def tipo_negocio(sector):
     s = (sector or "").upper()
     for k, (cat, txt) in TIPO_SECTOR.items():
@@ -362,12 +407,14 @@ def lente_chile(a, cmf_extra=None, ajustado=False):
     bpa_prom = _media(bpas)
     dps = (a.get("dy") or {}).get("promedio_anual")
     payout = (dps / bpa_prom) if (_ok(dps) and _ok(bpa_prom) and bpa_prom > 0) else None
-    g, g_bruto = g_sostenible(roe_prom, payout)
+    g_sost, g_bruto = g_sostenible(roe_prom, payout)
+    cb = cagr_bpa([(b.get("ano"), b.get("bpa")) for b in (a.get("bpa_5y") or [])])
+    g, g_bpa, g_usado = g_con_bpa(g_sost, g_bruto, cb)
     det_g = None
     if g is not None:
-        det_g = "Crecimiento = ROE promedio %s%% x (1 - payout %s%%) = %s%%%s." % (
+        det_g = "Crecimiento sostenible = ROE promedio %s%% x (1 - payout %s%%) = %s%%%s." % (
             _num(roe_prom), _num(payout * 100, 0), _num(g_bruto),
-            (", con tope %s%%" % _num(G_TOPE, 0)) if g_bruto > G_TOPE else "")
+            (", con tope %s%%" % _num(G_TOPE, 0)) if g_bruto > G_TOPE else "") + texto_g(g, g_sost, g_bruto, cb, g_usado)
         if es_afp:
             det_g += " Casanegra ve a las AFP con crecimiento vegetativo (cercano a 0%): con g = 0 el retorno ser\u00eda el puro dividendo."
     crit["retorno_esperado"] = c_retorno_esperado((a.get("dy") or {}).get("dy_pct"), g, det_g)
@@ -397,7 +444,8 @@ def lente_chile(a, cmf_extra=None, ajustado=False):
         "calc": {"div_tot": div_tot, "fcf_tot_div": fcf_tot, "anos_div": anos_div, "op_tot": op_tot, "inv_tot": inv_tot,
                  "roe_prom": _r(roe_prom, 2), "pb": _r(pb, 3), "capitalizacion": cap, "patrimonio": pat, "precio": precio,
                  "n_acciones": n, "dy": (a.get("dy") or {}).get("dy_pct"), "dps_prom": dps, "bpa_prom": _r(bpa_prom, 2),
-                 "payout": _r(payout, 4) if payout is not None else None, "g_bruto": _r(g_bruto, 2), "g": _r(g, 2)},
+                 "payout": _r(payout, 4) if payout is not None else None, "g_bruto": _r(g_bruto, 2), "g": _r(g, 2),
+                 "g_sost": _r(g_sost, 2), "g_bpa": _r(g_bpa, 2), "g_usado": g_usado, "cagr_bpa": cb},
         "tipo": tipo_negocio(a.get("sector")),
         "fuente": "CMF (flujos %s) y precio de cierre%s" % (
             ("%s-%s" % (anos[0], anos[-1])) if anos else "s/d",
@@ -1021,6 +1069,7 @@ def analisis_etf(e, mercado):
     etiq = ("Renta de opciones, %s%% sin crecimiento" % _n(r) if opciones else
             ("Retorno esperado %s%%" % _n(r)) if r is not None else "Sin datos")
     return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "retorno": _r(r), "etiqueta": etiq,
+            "dy_pct": _r(dy, 2), "g_pct": _r(gr, 2),
             "opciones": opciones,
             "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."}
 
@@ -1171,7 +1220,9 @@ def oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado):
             senal = (b.get("margen") or {}).get("senal")
             if r is None or r < R_EXIGIDO or not nota or nota == "No califica" or not senal or senal in ("Sin margen", "Sin owner earnings"):
                 continue
+            k = l.get("calc") or {}
             out.append({"mercado": mer, "ticker": t, "nombre": a.get("nombre"), "retorno": _r(r),
+                        "dy_pct": _r(k.get("dy"), 2), "g_pct": _r(k.get("g"), 2), "g_usado": k.get("g_usado"),
                         "razones": ["Lente Casanegra: pasa el filtro, %s%% esperado al a\u00f1o" % _n(r),
                                     "Lente Buffett: %s, precio %s" % (nota, senal.lower()),
                                     "Retorno que compras: %s" % (_cr(l, "retorno_compras").get("detalle") or "s/d")]})
@@ -1181,6 +1232,7 @@ def oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado):
             if r is None or x.get("opciones") or x.get("tono") == "neg" or r < tasa + 3:
                 continue
             out.append({"mercado": "etf", "ticker": t, "nombre": None, "retorno": r,
+                        "dy_pct": x.get("dy_pct"), "g_pct": x.get("g_pct"), "g_usado": "dividendo" if x.get("opciones") else "crecimiento del dividendo 3 a\u00f1os",
                         "razones": ["Retorno esperado %s%%, %s puntos sobre el bono de EE. UU. (%s%%)" % (_n(r), _n(r - tasa), _n(tasa, 2)),
                                     x.get("conclusion", "")]})
     out.sort(key=lambda x: -(x["retorno"] or 0))
@@ -1283,11 +1335,15 @@ def lente_usa(a, est):
     crit["retorno_compras"] = c_retorno_compras(roe, a.get("pb"), nota)
 
     payout = (a.get("payout_pct") or 0.0) / 100.0
-    g, g_bruto = g_sostenible(roe, payout)
+    g_sost, g_bruto = g_sostenible(roe, payout)
+    _sh = _f(bs, "Ordinary Shares Number", "Share Issued")
+    cb = cagr_bpa([(y, ni[y] / _sh[y]) for y in ni if _sh.get(y)])
+    g, g_bpa, g_usado = g_con_bpa(g_sost, g_bruto, cb)
     det_g = None
     if g is not None:
-        det_g = "Crecimiento = ROE %s%% x (1 - payout %s%%) = %s%%, con tope %s%%: el m\u00e9todo no proyecta crecimientos altos para siempre." % (
-            _num(roe), _num(payout * 100, 0), _num(g_bruto), _num(G_TOPE, 0))
+        det_g = "Crecimiento sostenible = ROE %s%% x (1 - payout %s%%) = %s%%%s." % (
+            _num(roe), _num(payout * 100, 0), _num(g_bruto),
+            (", con tope %s%%" % _num(G_TOPE, 0)) if g_bruto > G_TOPE else "") + texto_g(g, g_sost, g_bruto, cb, g_usado)
     crit["retorno_esperado"] = c_retorno_esperado((a.get("dy") or {}).get("dy_pct") or 0.0, g, det_g)
 
     sh = _f(bs, "Ordinary Shares Number", "Share Issued")
@@ -1320,6 +1376,7 @@ def lente_usa(a, est):
                  "cxc_inv": {str(y): rec.get(y, 0) + invt.get(y, 0) for y in ys[-2:]} if len(ys) >= 2 else None,
                  "ventas": {str(y): ven.get(y) for y in ys[-2:]} if len(ys) >= 2 else None,
                  "roe": roe, "pb": a.get("pb"), "payout": payout, "g_bruto": _r(g_bruto, 2), "g": _r(g, 2),
+                 "g_sost": _r(g_sost, 2), "g_bpa": _r(g_bpa, 2), "g_usado": g_usado, "cagr_bpa": cb,
                  "dy": (a.get("dy") or {}).get("dy_pct"), "precio": precio, "ni_prom": ni_prom, "n_acciones": n_acc},
         "tipo": None,
         "fuente": "10-K anuales v\u00eda Yahoo Finance (%s)" % ("%s-%s" % (anos[0], anos[-1]) if anos else "s/d"),

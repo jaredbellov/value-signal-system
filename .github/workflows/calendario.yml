@@ -1,0 +1,67 @@
+name: Calendario de dividendos
+
+# Arma calendario_dividendos.json: dividendos anunciados (CMF, hechos
+# esenciales), pagados y probables (Yahoo Finance) de las acciones chilenas,
+# acciones y ETFs de EE. UU. que sigue la plataforma, mas las agregadas desde
+# el Radar, con el DY de cada pago y el DY anual al precio del dia.
+# No toca los otros archivos ni las evaluaciones.
+
+on:
+  schedule:
+    # Lunes a sabado 11:40 UTC (despues del cierre chileno que publica Yahoo)
+    - cron: '40 11 * * 1-6'
+    # Lunes a viernes 22:40 UTC: anuncios de la CMF del dia (las empresas
+    # suelen informar dividendos en la tarde, tras el directorio)
+    - cron: '40 22 * * 1-5'
+  workflow_run:
+    workflows:
+      - "Seleccion y agregadas del Radar"
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: value-signal-calendario
+  cancel-in-progress: false
+
+jobs:
+  calendario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas requests "yfinance>=0.2.61" curl_cffi pypdf cryptography
+          # para leer los hechos esenciales que vienen escaneados (PDF de imagen)
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa poppler-utils >/dev/null
+
+      - name: Calendario de dividendos
+        run: timeout 1500 python calendario_dividendos.py
+
+      - name: Publicar
+        run: |
+          python -c "import json; json.load(open('calendario_dividendos.json', encoding='utf-8'))"
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add calendario_dividendos.json
+          git diff --staged --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -m "data: calendario de dividendos [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "No se pudo publicar tras 3 intentos"; exit 1

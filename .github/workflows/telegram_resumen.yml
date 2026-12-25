@@ -1,0 +1,86 @@
+name: Resumen del grupo de Telegram (cifrado)
+
+# Lee con la cuenta de Telegram de Jared el grupo "El CLUB de los DIVIDENDOS"
+# (solo lectura: no escribe, no marca como leido, no se une a nada) y guarda el
+# resumen CIFRADO en telegram_resumen.enc.json. Solo el panel privado lo abre.
+# Si faltan los secretos, termina sin hacer nada. El log no muestra texto del grupo.
+#
+# Secretos: TELEGRAM_API_ID, TELEGRAM_API_HASH, TELEGRAM_SESION, TELEGRAM_GRUPO_ID, VS_RESUMEN_CLAVE
+
+on:
+  schedule:
+    # 23:40 UTC = 20:40 en Santiago (verano)
+    - cron: '40 23 * * *'
+  workflow_dispatch:
+    inputs:
+      horas:
+        description: "Horas hacia atras a leer (26 = un dia; para la primera vez puedes poner 72)"
+        required: false
+        default: "26"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: value-signal-telegram
+  cancel-in-progress: false
+
+jobs:
+  resumen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONIOENCODING: utf-8
+      TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+      TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+      TELEGRAM_SESION: ${{ secrets.TELEGRAM_SESION }}
+      TELEGRAM_GRUPO_ID: ${{ secrets.TELEGRAM_GRUPO_ID }}
+      VS_RESUMEN_CLAVE: ${{ secrets.VS_RESUMEN_CLAVE }}
+      VENTANA_HORAS: ${{ github.event.inputs.horas || '26' }}
+    steps:
+      - name: Revisar secretos
+        id: sec
+        run: |
+          if [ -z "$TELEGRAM_SESION" ] || [ -z "$TELEGRAM_API_ID" ] || [ -z "$TELEGRAM_API_HASH" ] || [ -z "$TELEGRAM_GRUPO_ID" ] || [ -z "$VS_RESUMEN_CLAVE" ]; then
+            echo "Resumen de Telegram aun no activado (faltan secretos). No se hace nada."
+            echo "listo=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "listo=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repo
+        if: steps.sec.outputs.listo == 'si'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: steps.sec.outputs.listo == 'si'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        if: steps.sec.outputs.listo == 'si'
+        run: |
+          python -m pip install --upgrade pip
+          pip install "telethon>=1.36,<2" cryptography
+
+      - name: Leer el grupo y cifrar el resumen
+        if: steps.sec.outputs.listo == 'si'
+        run: timeout 900 python telegram_resumen.py
+
+      - name: Publicar (cifrado)
+        if: always() && steps.sec.outputs.listo == 'si'
+        run: |
+          [ -f telegram_estado.json ] || exit 0
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add telegram_estado.json
+          [ -f telegram_resumen.enc.json ] && git add telegram_resumen.enc.json
+          git diff --staged --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -m "data: resumen Telegram cifrado [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 15
+          done
+          echo "No se pudo publicar tras 3 intentos"; exit 1
