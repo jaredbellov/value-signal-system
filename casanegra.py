@@ -1069,6 +1069,7 @@ def analisis_etf(e, mercado):
     etiq = ("Renta de opciones, %s%% sin crecimiento" % _n(r) if opciones else
             ("Retorno esperado %s%%" % _n(r)) if r is not None else "Sin datos")
     return {"tono": tono, "conclusion": concl, "fundamentos": fund, "conexiones": con, "retorno": _r(r), "etiqueta": etiq,
+            "dy_pct": _r(dy, 2), "g_pct": _r(gr, 2),
             "opciones": opciones,
             "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."}
 
@@ -1219,7 +1220,9 @@ def oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado):
             senal = (b.get("margen") or {}).get("senal")
             if r is None or r < R_EXIGIDO or not nota or nota == "No califica" or not senal or senal in ("Sin margen", "Sin owner earnings"):
                 continue
+            k = l.get("calc") or {}
             out.append({"mercado": mer, "ticker": t, "nombre": a.get("nombre"), "retorno": _r(r),
+                        "dy_pct": _r(k.get("dy"), 2), "g_pct": _r(k.get("g"), 2), "g_usado": k.get("g_usado"),
                         "razones": ["Lente Casanegra: pasa el filtro, %s%% esperado al a\u00f1o" % _n(r),
                                     "Lente Buffett: %s, precio %s" % (nota, senal.lower()),
                                     "Retorno que compras: %s" % (_cr(l, "retorno_compras").get("detalle") or "s/d")]})
@@ -1229,6 +1232,7 @@ def oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado):
             if r is None or x.get("opciones") or x.get("tono") == "neg" or r < tasa + 3:
                 continue
             out.append({"mercado": "etf", "ticker": t, "nombre": None, "retorno": r,
+                        "dy_pct": x.get("dy_pct"), "g_pct": x.get("g_pct"), "g_usado": "dividendo" if x.get("opciones") else "crecimiento del dividendo 3 a\u00f1os",
                         "razones": ["Retorno esperado %s%%, %s puntos sobre el bono de EE. UU. (%s%%)" % (_n(r), _n(r - tasa), _n(tasa, 2)),
                                     x.get("conclusion", "")]})
     out.sort(key=lambda x: -(x["retorno"] or 0))
