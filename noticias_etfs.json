@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-25T20:27:55.539449+00:00",
+  "updated_at_utc": "2026-12-26T01:19:50.536368+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "fed_tasas": {
@@ -28,31 +28,387 @@
     }
   },
   "noticias_por_categoria": {
-    "fed_tasas": [],
-    "mercado": [],
-    "tech_nasdaq": [],
-    "economia": [],
-    "earnings": [],
-    "sentimiento": []
+    "fed_tasas": [
+      {
+        "title": "Dollar Slips as Stocks Rally and Crude Prices Fall",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNnNtejNldDBXQzk2aDFHQnpBLWc2MjBTaGZXMHJfRGd5MF9Ic1BjUGJHMWFjNWl5VUVMRUlmU01IcG9hWnlIYlJBSDlYaTV3MUNEVnlGLXFqc1F6S2tGcUMwWGNHN3hKZXlBMkFKc05WaGp6SWQyZ09xQWtiNk5XTllfOTl0NWJ2enJDSjM4bkktSFBFS1RwX2VKS1l2bnY1c2pMdFRDWktXMGJx?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 19:57:30 GMT",
+        "pubdate_iso": "2026-12-24T19:57:30+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Rally accionario"
+        }
+      },
+      {
+        "title": "Dollar Falls on Stock Strength and Crude Oil Weakness",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdmFoM2pJdHdFMzFxaXJ0SVBxd2Q2UXpHOWJkWkNQcDJpZWdITGZHMUEwRjI1R1Y0OVNCbFRIRGdlNThkMFR5ZlNPQWQwcFVwZkowdE1vOTZ0ZTl3MDFEdmZiNVMwMThfcm5hLWxPNnFxbnloRWtyRFVjX3BwbTN6S004WjJFWVNleGVzb3VKYVhVX1QwOGp1eXlnMWlwbktNaHF0RXRwUDI2THNCcER4dQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 15:33:07 GMT",
+        "pubdate_iso": "2026-12-24T15:33:07+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Long-shot trade eyes $700M if 10-year U.S. Treasury yield falls below 4%",
+        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNTi1uWXNMdldYaWN5SlZZei1qVGo1VmRjSjlCMDktdWF2RDFSZVNJYnZhUkxYQWktaC1YcmhrMlJvdnZXRUJ6ZG1MeDU0VDljc2xucDJLbVdNUGdsQnl5V3gzTlZWNUdTZzBmbjdJNDhDYUtEaXZmRXVqS3VhaXhQenlRbHdEZXF3elBxWmRiMU5zanlZQVJzV05oTTFtU0Jld1ItUjA4ZzhTNHlCME5jOUxjQ3lMZzlXaGNwTU1SamlWdzl2UFVQMTNrSQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 15:01:38 GMT",
+        "pubdate_iso": "2026-12-24T15:01:38+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "USD/INR forecast: What next for the Indian rupee in 2027?",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVXR4SE1BcVpLNzdfbTcza0tVdlNTd0xtb1k0QmdLQzU1N09OenZQVHYzUWFKaTlyalVWeElQSkU1VE9NNUtwMDBlYmN0QWNNUzBOYVBCVTFGVUxoTFE2S1dKbnA5ZDRPLW9KWXNkYjV6ZU9uWV8zTTRtRGdyT0FDdE43NWFkbDRXcF9oaGI4LWw3eW93UF9mTHVNWS1jVkQ1NlNFM3F5ajRoM2h1c1NNQQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 01:47:00 GMT",
+        "pubdate_iso": "2026-12-24T01:47:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Dollar Gains on Stronger-Than-Expected US Economic News",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOUjYtTjFLbzgzUmtFWWNldV9mUVFnSHFta0s2Q1VhYmpoLTFMQVZqUEE4dHZqR1MwdFRORThjZjl2OVZ2VXlFYU1mQjVrX3dqbHBwVzZQaW41MU5lRVpyNXFvcmoxVlpEOER5NkRGUzdOVnpQcWJpTDJyYnRNd1JReE00UmhKaE9TYmwzczBHcVVCbHZYNEd2VGxXMXl0S0t0cmxQYkNsbVg3SC14VzhoVVYzcEprd1ZWcVh2RTBnQ0UwQTJlUFdqOWNLck0?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 23 Dec 2026 15:34:56 GMT",
+        "pubdate_iso": "2026-12-23T15:34:56+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "mercado": [
+      {
+        "title": "Gráficos, datos y noticias de S&P 500 (^GSPC)",
+        "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE81dWpfRmFwU1NBWUdSbzBwQzF6Q0dUeEVla3RxYlZKSS1vbkJIaWt5dzhYaWx4a29pQWlTbjZUcENtdGZOTWgxeFJ0c3R6RmJQTHFZR3ZR?oc=5",
+        "source": "Yahoo",
+        "pubdate": "Fri, 25 Dec 2026 17:08:46 GMT",
+        "pubdate_iso": "2026-12-25T17:08:46+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "¿Qué estará abierto y cerrado en EEUU por Navidad de 2026? Horarios de oficinas postales, bancos, supermercados y más",
+        "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQVXl2R29YUEhPTGs0a0twcC1NVTAtOTk1YjFfZzBGaDJrNTJuT01zcGhwX0t6YzRVSFgtc0Z2NXpwZDlnc1BIYzh5YXBzd1FkWXdWTVJBR3B2NjZnTUNxcmhQWXBuOE4wTXNfUVIyekh2NnVpSDhpUWZRazZWbENMakNWSG5GZnBKUndRU3h4Y1ZyRmhlRnVCOVpWTzhwTnQyV0tsMmJfZVgtT2J0NU1EYWEzMjJRVGZyWTVKa0MwaHRUOElSeGhHU3IzSF9JV0E2bzJRLXg2dW9LTzZ6TVVuY1JMV2szZkt3aEdnZ0UwOVh3Z2JzR1Zz0gGSAkFVX3lxTE9jWXZSRXlCVUhGZUpHU1p5U1N3ZDYzYVJaRWhZX1I5TGFtTnlWV2diRUtlSnY4MmJnM3lRdkVaVUpvb01pRlBEc1Z0UWlPeDR0cWZONGR3SUVSVmRwX3Vsck85Rjk4dXZjekQ5Z2pvajZucXhUOUZHUEgweGQ0bWtYeW5aeDRIVTYzOHBxNWgzbTQtR3VaZG1iWGdkdzlXb3VXZE0zaDFWakpMUGZ0NnV6ZTd3d2R6RnAyTlJWTnZiREptQTBnV0pRSHV0eVMtSUdsUWtiZFFlOEx2WkZtdXB6MUJlcS1YdDVsN3c3MXhnWDRyNHA1aDREZmlZS1d0QVpqSHdDMldld2ttVGQtRm1fc1E?oc=5",
+        "source": "Infobae",
+        "pubdate": "Fri, 25 Dec 2026 12:41:00 GMT",
+        "pubdate_iso": "2026-12-25T12:41:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "BMV y Wall Street hoy: así cierran las bolsas este 24 de diciembre de 2026",
+        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQWGNPV2N5YXM2alBMMlNYSkdFS0lyZjhTenFqTGd3ZHRxR0w3dmo3QVM5MFVsRWRrUEZHaEZ5X3lIUElBUFQ0dzdfTHBldlVJdFExZy1tRlFGc241VFZaZHdGNGNVdks2TjAwRUt2SnNuYUpGTEJtMWk3aEdnUW1ZOFlUY1ZjR1ZmUkE?oc=5",
+        "source": "EL CEO",
+        "pubdate": "Thu, 24 Dec 2026 20:47:05 GMT",
+        "pubdate_iso": "2026-12-24T20:47:05+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Santa Rally Lands on Wall Street, Bitcoin Jumps 6%: Stock Market Today",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMVVvS1llYWdGSE5iMzdRZDN6QXNmdGE1R2d2bVJaX2VqZU5PZVo3OFZuWUxBYUpkRzJkQ0p0UV81WUp2ZGViNjV0RTRXbzZ3a1ZMSGNIb25pNEZaLXFWQmdkUnFYc3NCY3ZyREx2RmNCdFhENTJyNEhoT09sbHlaYU82QUV1cVgzNjhNYnM3c1pmM05UOXplMUlpM2l6RTdIa1lEMlpBWllKWFpmeWNRU1lzUWtWbnZYcm9sbFhsc2NGOEE?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 17:08:33 GMT",
+        "pubdate_iso": "2026-12-24T17:08:33+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Stocks Climb on Tech Strength and Easing US-China Trade Tensions",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPejgyZkNqclpra1AtSXVlMXZ4alJjd2Z5dFQyNnZGMXVKcExmQkQtV3B6dXpPUjUxRnBTZXh2WGs2SlZnSzRibjJhQUF1M2VkdmVYOEpKemFEenltcGYyQmhyd21TMUNZVVdTaW9fRG9rUnE1Q0VPMXBZbmJ0YXA1QS0yQUhnQXgtTWRyRnJTaGRVM0RMX1V0U1NIbjc0UFRTRTJHcU1INVc5QzBHTUw0VmtOVlltQTctYmMwWG1kSEJuRzZHZGZXT2hfbTdlekNDNi1qVTdjUno?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 16:08:30 GMT",
+        "pubdate_iso": "2026-12-24T16:08:30+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Acciones al alza"
+        }
+      }
+    ],
+    "tech_nasdaq": [
+      {
+        "title": "Two Stocks Make Nasdaq's 142% Rally Look Small",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbGRocDZFNnBYQzhJelpCVjZOTThMUkI5bDNTQ2JUWUhsV3c3Ym8wcmFQNThKZThvZklVZ0hBamZPa0xrckNiNjNPZUZsY3dRSUVHNjFDVU5RWnozd3BaQ21YTVFZb042QUhBcldLRTlBWmZGN1FKRDJxalEzVzctRmgzTjlmTFZrSk1STVFvVF9YMDRWU2R5UEd2Y1V4cHNwZGlzTlU5QQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 17:11:25 GMT",
+        "pubdate_iso": "2026-12-24T17:11:25+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Stocks Climb on Tech Strength and Easing US-China Trade Tensions",
+        "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWnJsZnplNFQwTmNUbV9FU1p2TmRaTU0teEF4Mm82Vi1SZFBEclJiX01uUDFxcmZSWnI1UzBXY0VYYW5wSnZlandDNmVpMVJ4dHlkZmJVSGhhelJIRzNic2dINW5IQ1pxRTlZODFETGlzRVpGWm8xZjBfNjVveElyWE10Ung4NTNmdG9uazBKa3NRYjhlNS1BZDBjRGRHWjg5emFuMWxOckR5UVgtM2pINDBNMzRDYmVHM0RNMlZ4NA?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 16:08:30 GMT",
+        "pubdate_iso": "2026-12-24T16:08:30+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Acciones al alza"
+        }
+      },
+      {
+        "title": "Stocks Supported by US-China Trade Truce Extension",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUHZvTEYtYnpBcVhzLTZhVFoxMFVjUzllSks4dGN6UnJhSE9PWnk2eG5pQm9WNkNPRG5TeDhLNkxEMmpZRWFzWW9oLW9pelM1Z0Nfa2s3Zm1ySk9jQlR1SDF4MHNGaUhrZjhZeHJPZ2J1WGlRbXdhRHpnWjdTLVlWMFdYRFJSZHR2WGNKeTFLYVp6SzJ0NTZpeHpkbFZzZ3V6VmhLY2VQb1pQTW9r?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 15:05:29 GMT",
+        "pubdate_iso": "2026-12-24T15:05:29+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Santa Rally or Year-End Sell-Off? What Lies Ahead for US Stocks",
+        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSktoODVQQnkwTTQtMXdBSEQ2WWM3b1BNVi12dzFqbkxwX2dzVFcwbHd2bmc5X0RLUE9adThDUzVIU3BfMzhhaEQzNVRmSHZQbFBURVRzNkpWMzRPVm82YldtUGdCZG95ZnI3QllWempzSGQ3djBJXzNhM3pzZXQtdWo5ZFAzb3BYNlFjMnFQUDVKaUpxaFZkenZacmVOdHFhSDlmN2NUeHRqM3ZtU254eENuVE5wbWk0clpoWFNR?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 12:25:03 GMT",
+        "pubdate_iso": "2026-12-24T12:25:03+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🔴🔴",
+          "razonamiento": "Selloff: presion vendedora"
+        }
+      },
+      {
+        "title": "Arthur Hayes Says Anthropic’s Rally Proves The AI Trade Is ‘Alive And Well’ — And Here’s The Crypto Token He Is Watching",
+        "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNYkVNVHRKTTFCU0d6QzdmYzdhV2s5TFVXdURUdE5BY1h3RlRqcTBROFExN0JDOFVJMnUyUGZYVEo0d1Y0Y2JEbjNVd0tHWGxsVzBJOEN4M2NsZDhKbzhtSnVPUy1WVnNpSENPZkxGN1JCVkxKdWtWdnVINEI4UGVHNTB5cUstUDJuVTFpbVZKMWNqMjdaZ0R1YWQ1Z0Z6RkF4cVh5Wm04NHV4NTZ2WWY2cW9ZWE1DSmpfTGV3TndJbGp5eFd2VW5sMG5JTklNbGVTQmp4NHFfVVRBeVRfVlFCRkNpc0VpX3FMampxcFpCTC14MWcwSGd0aThtQ09CNHVwd19xdlVNOA?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 08:28:22 GMT",
+        "pubdate_iso": "2026-12-24T08:28:22+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "economia": [
+      {
+        "title": "Bank of Canada deliberations: Less economic slack and inflation risks prompted rate hike to 2.75%",
+        "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNUEoyWmY2MU5FSnhUZW5jSEVQUUQ4SVBuSlMxVV9tZjA0M25zdkQzVHI0NGI2RmpldDlpb2lVR3ZDTjh2emFCMFp0WTFZcFBtMnBtUktWTDdrdFZfN3FydENObkFXbkdGR1hZRzlWVXJTakcxcjBWbVI3THA1ZmxGSmJJOUZYTzVTaVROb1hvUUJLXzNIZ0p2aWl2bWlRc1VMNVhaaUNMUUdiQld3MDJYaHVRQWhXTjU4eEsyeVJlbGVFektvUVA0bTNOeDNxcjU2MTFvWWFxNEJlSWF2N3VmNnRrS0VGZnBsMEE?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 23 Dec 2026 18:44:05 GMT",
+        "pubdate_iso": "2026-12-23T18:44:05+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Fed hawkish: rate hike presiona equities"
+        }
+      },
+      {
+        "title": "US Initial jobless claims 181K vs 190K estimate",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPTDd0NjZtbWFvYzJCRkxFbkpkYUJJU0dvcUk0Ymoyb1Ftd3JCWWtVenNVazEtcENwZ195T2VaYlprVDBrOVRRVFpPb3NXSUNTZWhEajFJTEU3b0RxT205UHdBaTBYXzkwY3JVT2ZNb1duNURDUGJ2RnhsNkdneEhrQ0UxTHVVVG05MWVURWZFOVdUR2hPbXpsSHBHM0UwbHkwYWZmWHpwdXJvUQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 23 Dec 2026 13:30:14 GMT",
+        "pubdate_iso": "2026-12-23T13:30:14+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Grains Close Lower in Chicago, with Soybeans Dropping 2.2%",
+        "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNLWRaYURDVnZ3eTc4S3UyME1MX0FkRzJycG5HT29DNEN0bU1TS2VNZFEtZ3JLZEdfV3dOTmVnTEY0SG1TdVVsMnNCV0dKckhuRk1ZcjhzQU4xUnhKUnZBb0hwMXVrdmxhdE1MZmd2WFItTUgwQTdKZVNZcV95eG5yTDNudEFKUGhKODhlc0dvN2Q4UDE2Wnlqek9pTzhWV29mNThBQVdaSlpPWXExdU90Z3Vn?oc=5",
+        "source": "Data Portuaria",
+        "pubdate": "Wed, 23 Dec 2026 12:52:58 GMT",
+        "pubdate_iso": "2026-12-23T12:52:58+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "earnings": [
+      {
+        "title": "Takashimaya Company: Profit growth continued, but lower asset-sale gains cut parent earnings; guidance held",
+        "link": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPcmM0aVZ5bjJuaGVLVGRhVVV4QXdiYXBOVkZMTGtnOFh4QXF1LV9sNVg2aFc1WVM2XzcyTVZ5clFUaFBKa0ZzWEZLdHFsTDBjck5UWEJSWDNtbmNzRzZneWF6Nl9zQ2lXVGpqa2lseHVFd3RkSFY3NGRGbFVjMFFfOFFxVS1ObHZ2dGJ6dG9kSTNxaG5SSnhlUHpxQkVSazZUVG5DUzlUQmhsdHVYdHRPTG84OHJiNDJJWXowYmtyV0Y5NGNHNGR6eGQwdVBSY1ZyN3lUaENMWGppZWpLVlRxQTlmUGowNUlhVXdZQ2tmbEZhX2VFc1NZSmtMX29aTjhNRWdkb0xncnJldE5BSGpmOEFaQlU?oc=5",
+        "source": "TradingView",
+        "pubdate": "Fri, 25 Dec 2026 06:32:00 GMT",
+        "pubdate_iso": "2026-12-25T06:32:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Paychex's Growing Pains Could Pay Off for Dividend Investors in 2027",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVTJoYVVJR3pTbElMVHl0N2U3LWsxUkFrWWsxa1JFai13RTNLUmhwVmttcTFQb3oteU91R1ZzbXlid21QV083eGpxQUpPUnBodk92SEpqeFBKd2h4LW1ZR3ZqNGpDVUdrX1pnVkEtejNJMmFxd0Fkbm90NjBXWk5uVnpFRDJHMk5ka2RPRzVhT0lzSUs1dDBfVnd4YnQ2VWZsWGFsc0tyenU4M1lHWDRkRE5tbHNHaGozQmVHT3E5NFJZY3VUM1Zv?oc=5",
+        "source": "TradingView",
+        "pubdate": "Thu, 24 Dec 2026 15:30:00 GMT",
+        "pubdate_iso": "2026-12-24T15:30:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Baxter Stock Climbs 37.5% Year to Date: What's Driving the Rally?",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNa1FHLVNMQ3c2S0Z1UkQzWEZ5cTMzNU1HOF9pV3IxaTJlQW5lVWczWFRadWdCZndEZjZqQml6LUFEcjJUbTI0M3BjN0VwN0xUZ1VJT1hTMUxGbENHcHBBVnhCcnVCd29UbkQ1SmZ6M2NwYzdERnlxa3oxa29WUVRNcjUzcnVFN0tONTR5MnRkaU9oaTRqTEhlTnN6ejhCM0VvUnNJaWRQd0F4R2UyMmJxN05jZXc0eU9C?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 23 Dec 2026 14:16:00 GMT",
+        "pubdate_iso": "2026-12-23T14:16:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
+    "sentimiento": [
+      {
+        "title": "Las mejores predicciones sobre los precios de las criptomonedas: Zcash, XRP y Pi Network",
+        "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQzZWb0NqU2YzRnJMdkxQejUtT0VoUTFjbzkxQlY3Q2NDOWZSQnd3NFhPM0Z6RTJyTG1DcW9TSlhhcHRhQW1WaHVaLTlpUjRHUmp6NTlmZ1RGdXN0WGdDcEljcjRNNUs4d0h1SlZUdmoyQjJhZThmSG83WnlaYU9hN2t4V3hSb3ZaNGV4b1I0d1FZbGRPa0hkSm1WRGdaRi1DTFpKS0E1U3lidHR6SkIzWW9OdXFvR0hoa0laUQ?oc=5",
+        "source": "The Market Periodical",
+        "pubdate": "Fri, 25 Dec 2026 19:30:06 GMT",
+        "pubdate_iso": "2026-12-25T19:30:06+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Previsión del precio del bitcoin a medida que disminuyen las amenazas cuánticas y aumentan las entradas en los ETF",
+        "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxONzdMeml4dXVnd2s2MmhFWWRjSzhYMTUwUFJLWVZTVHJYOVlrbTlpSjZLcUxyYW9uUERZUUZFQkpGQU4tRnhGakY5QURsTF93N1JhS2JzNmFEQTd3SENZWTFBUlNJdHRqRXFBbElnTG5UQlBscGdRbVgyWTVEdUszVk1kVVpYZlY3N0U5R0lwUzN1S3dfbEFrNEhBV2dReS0zdlQ1c0xNc2ktV1R4Ujhla0ZEclNUWGZ6ZTNIUXh6TjFsUkQ0bnV1eVFKMGcwYkJaSWI0TW9najdEemJBYkEyTjc4Ry04MzhCU2w4V1hPbG9VSVk?oc=5",
+        "source": "The Market Periodical",
+        "pubdate": "Thu, 24 Dec 2026 21:30:02 GMT",
+        "pubdate_iso": "2026-12-24T21:30:02+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "audius SE: Revision of Earnings Forecast / Total Operating Performance Confirmed",
+        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNT0lfSUJQMkNvS19CQnp0QnFVd0NZNUFVYkQwQlVYNG05bFRHVDFHMjRIY1BkMkstQnhLdVJINlgxbmJlSWk2anVVMnRSZmtLMXdSZnppQnNNbjZxR2gwRWthdjBNRnBYdVVGUFROdGlWYUJkX3pBSDZBa2ZZQXVxYmwxZy03UFpKMnlWV0VSOUtLX0gwNUJQQzFmeFhzUkxJWENZWm5LaVRzRjJqOUNmYXdDc0F4UjdRWlFlUGR4YWVUbkdrOXJXYndR?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 23 Dec 2026 12:36:33 GMT",
+        "pubdate_iso": "2026-12-23T12:36:33+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "Noticias de CNBC TV18 en TradingView, de fecha 2026-12-23 — cnbctv:1fde5047f094b:0",
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBaaGotZkFJMVJ5Xy05XzBvUTd4NWRleTNYTGREOXZFd1hOcTRIVFlzUU9NLTlyN0U0X0RlTWNJdGtKRTJhbnEtcmg5Z3lGUDdiYWp0TFZEa0FWM2xreXlYcmhobjdNUQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 23 Dec 2026 07:16:00 GMT",
+        "pubdate_iso": "2026-12-23T07:16:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ]
   },
   "stats": {
-    "total_noticias": 0,
+    "total_noticias": 25,
     "por_categoria": {
-      "fed_tasas": 0,
-      "mercado": 0,
-      "tech_nasdaq": 0,
-      "economia": 0,
-      "earnings": 0,
-      "sentimiento": 0
+      "fed_tasas": 5,
+      "mercado": 5,
+      "tech_nasdaq": 5,
+      "economia": 3,
+      "earnings": 3,
+      "sentimiento": 4
     }
   },
   "resumen_ejecutivo": {
     "sentimiento": "neutral",
-    "score_neto": 0,
-    "n_positivas": 0,
-    "n_negativas": 0,
-    "n_neutrales": 0,
-    "narrativa": "Sin senales direccionales claras en las noticias de las ultimas 72 horas.",
+    "score_neto": 1,
+    "n_positivas": 3,
+    "n_negativas": 2,
+    "n_neutrales": 20,
+    "narrativa": "El feed muestra 3 senales positivas y 2 negativas (neto +1). Factores dominantes: Selloff: presion vendedora; Rally accionario.",
     "narrativa_fuente": "plantilla",
     "veredicto": "NEUTRAL - sin sesgo dominante"
   }
