@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-26T17:33:52.962549+00:00",
+  "updated_at_utc": "2026-12-26T20:32:05.756350+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "bcch_tpm": {
@@ -184,7 +184,22 @@
       }
     ],
     "politica_regulacion": [],
-    "pensiones_afp": [],
+    "pensiones_afp": [
+      {
+        "title": "PDG concreta ingreso de nuevo retiro de pensiones y oficialismo lo deriva a Comisión de Hacienda para ponerle atajo",
+        "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPM1I0X05kVkVXbzQ3cWhpZElMWUZ0d3lER3kzQmVoSFJKNTZPV2p0LTZHVVlLQk8tTHdkWnJGX09RVlkwV2h3QlR6MkJ6ZjMyQXNpa3c5SHBWeWY4cHh4WTVyb2hVMGdEeFR0U0wzX0tTeWNJbWhEakxsSzEtZmVKVDhuempyc0g4M1BvREtYNEdnb3VqREZlbXJaRTlKR0p1OVhlLVZTSDBsUE1GaWYycnVqS2pwR2laQ0FKc1BIM1JKcTJya1I3eVl1NFREVUNKbk01amU1S2lNX09Dc3ctMlB6N2s3LVZUb05GeS1SUzfSAZICQVVfeXFMUHlLUjFTSEFxT0JaQUxjQW1CX2ZOU1pOaWJlZ19yTDQyQWtaS2F0d21jLWRUT0pMUkJHSTdseVdZel95RHF6YW9kTkliZk1qV25jV0E0bzJXWDkzcGZOMEU2ckJxYjUyTzV0NzFvQzU5d1ptOEx6LXc4ZkxQeHpJUUNPdDR3Q25SeW1oaFZYd0dVY0pwNTcxa2c1bFJ2Qy11ZmNZRmplaHZqMVFtUXB1dThFZmFJNmg5T29mVEJsWjJfdWMteDJqSWNVTjlfQk1VZkE5eThaUTdRV2VydkRtUGhiR0RRSWlCM0xDYmZ0RkdUR2xuM3FWcV9nNVJtV2R3WHpmMG9NSEFHelpUMUVtakpwUQ?oc=5",
+        "source": "La Tercera",
+        "pubdate": "Thu, 24 Dec 2026 16:30:00 GMT",
+        "pubdate_iso": "2026-12-24T16:30:00+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Nuevo retiro en discusion: riesgo de AUM para AFPs"
+        }
+      }
+    ],
     "energia_tarifas": [],
     "sectores_watchlist": [
       {
@@ -230,25 +245,11 @@
         }
       },
       {
-        "title": "Navidad 2026 en Chile: a qué hora cierran los supermercados y los centros comerciales este jueves",
-        "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPTTI1dTRTSHBkSkprb1pLTmx5T01lQWxucGdobW1qX1hXRkdXWHRTR1pabGVva0Y2ZkxBdW15YnYteU5WeFhuaHd3ZXVkV2VtWDJMYWhkVXFUWVpqcjRSWjRXTjFnSDhsZnBlMEZ5b2p3dnJaWktuRzFkWEo3bVo1cTFJbjd0UFFpWWRiRmhDMEZTM0hWREJSRjVoVm1VQ2pBT3lRYmE4YU5fNU9LcUROTjJtQjg5SzM5a1lDRnltajA1a2pxdXV3d0ZYTlVRX2dxSGlz0gHnAUFVX3lxTE85dktsZDc5Nng4LV91Q2ZUQ2ZBWGpUT3lsQmdZdnZnYkRMYXJ0aVVXWEJ0eVZCc005Uk9zNWdCRm5fcFRYbU9JSGd2UzFsUmdvLUFlTDR3QjNWWE96Zk5WblhIY3k0NER3RTFsVXZBVDlDS2c4WThrcGMwUExLdkt0b00yLWZHSXBDazlaLXpiejVDZnNuTlFpVTdzQ1dIT3hvZzE5ekswS29SaEFGLS03emtyT0dnMENZMUlqVENhal9hN2U5ZjdFVElEeGdXVkpoNTVrSU11VnJHRVBRbEdQYjNhaF80dw?oc=5",
-        "source": "EL PAÍS",
-        "pubdate": "Thu, 24 Dec 2026 15:15:00 GMT",
-        "pubdate_iso": "2026-12-24T15:15:00+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "Navidad 2026: ¿Hasta qué hora abrirán supermercados y malls el 24 de diciembre y qué pasará el 25?",
-        "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZDl2THZ0VFdjSnZwRFZHSHY3TllYTnNkVmhhcVRNR2w2WkQ1STdUOXpQbWJpMng3SEVCMk1RZzdTTWl3LWZfYjRCMmJhUTIxcmFyWEs4V0hwdVYtb2x4MFhRSlVRemlRVWtsVzZ3bWlZaXZjRUNDMlVFaGZlR0hsdWRIWVpoVXE5Sk1KeFFHV2xjS2RsbGZBMVYyemVqU0VnNHNKUXB6UEl2QWN0M0E3cUtCajlBQUw4bUNtZWUxQXZ6YTFCcnZ5bDJCM0s2ak1xaTlFQVdveGYzcVNFMGlZbg?oc=5",
-        "source": "El Mostrador",
-        "pubdate": "Thu, 24 Dec 2026 13:25:54 GMT",
-        "pubdate_iso": "2026-12-24T13:25:54+00:00",
+        "title": "Sindicatos de Zofri presentaron proyecto de negociación laboral y piden 400 nuevos empleos para cubrir domingos de verano",
+        "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPeC1nbk15Si1iejc0aW8yeGlYMnlBYXlXYktDa3JMTFJIenA5czNnWHI0TmVnQnhnbDlvQThyMlY4QnVERnhEMFF6QXp4Q3VBUU9pVENZLUtCajJDT1VZLVMyZkZSTnVxVk56NHkxY0JGNGxOZVNBVmtaWEMyQ1RMTHZuVnZMN1cxeEF6eEtQaG1oejRDMmNRV3FfNldiRURrOVN5cmdrNnZKYzJSTFlYNGVYWXhTcGRqVHNraWZzYWF6eF8yazdMQVBNNm1MWXVFSGVrMFlTVlVJeVU0MlNKaVBOeG9XV3hlQktJ?oc=5",
+        "source": "El Reportero de Iquique",
+        "pubdate": "Thu, 24 Dec 2026 12:14:02 GMT",
+        "pubdate_iso": "2026-12-24T12:14:02+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -268,20 +269,20 @@
       "dolar_cobre": 5,
       "economia_chile": 4,
       "politica_regulacion": 0,
-      "pensiones_afp": 0,
+      "pensiones_afp": 1,
       "energia_tarifas": 0,
-      "sectores_watchlist": 5
+      "sectores_watchlist": 4
     },
     "hechos_esenciales": 0
   },
   "resumen_ejecutivo": {
-    "sentimiento": "neutral",
-    "score_neto": 0,
+    "sentimiento": "levemente bajista",
+    "score_neto": -2,
     "n_positivas": 0,
-    "n_negativas": 0,
-    "n_neutrales": 15,
-    "narrativa": "Sin senales direccionales claras en las noticias de las ultimas 72 horas.",
+    "n_negativas": 1,
+    "n_neutrales": 14,
+    "narrativa": "El feed muestra 0 senales positivas y 1 negativas (neto -2). Factores dominantes: Nuevo retiro en discusion: riesgo de AUM para AFPs.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "NEUTRAL - sin sesgo dominante"
+    "veredicto": "Levemente BAJISTA"
   }
 }
