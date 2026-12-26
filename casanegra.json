@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T02:36:53+00:00",
+ "actualizado": "2026-12-26T16:55:43+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -709,34 +709,34 @@
     "retorno_compras": {
      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
      "estado": "mid",
-     "detalle": "ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas",
-     "valor": 7.7632,
+     "detalle": "ROE 92,1% a 11,78x libro = 7,8% sobre lo que pagas",
+     "valor": 7.8215,
      "nota": null,
      "critico": false
     },
     "retorno_esperado": {
      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
      "estado": "ok",
-     "detalle": "DY 7,31% + crecimiento 4,7% = 12,1% al año (vara 10%)",
-     "valor": 12.0564,
+     "detalle": "DY 7,36% + crecimiento 4,7% = 12,1% al año (vara 10%)",
+     "valor": 12.1064,
      "nota": "Crecimiento sostenible = ROE promedio 92,1% x (1 - payout 82%) = 16,2%, con tope 6%. Se usa el menor entre sostenible 6,0% (16,2% con tope 6%) y BPA real 4,7% al año (2021 a 2025): 4,7%, porque la utilidad por acción no ha crecido a ese ritmo.",
      "critico": false
     }
    },
    "datos": {
     "roe_prom_pct": 92.1,
-    "pb": 11.87,
+    "pb": 11.78,
     "payout_pct": 82.4,
     "g_pct": 4.7,
-    "per_1_ano": 13.0,
+    "per_1_ano": 12.9,
     "per_bpa_ano": 2025,
-    "per_normalizado": 11.3,
+    "per_normalizado": 11.2,
     "bpa_prom": 237.57,
-    "capitalizacion_clp": 1641836717880,
+    "capitalizacion_clp": 1629584205060.0,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 188.74,
-    "per_actual": 14.2,
+    "bpa_12m": 188.64,
+    "per_actual": 14.1,
     "per_actual_base": "12 meses a 09/2026"
    },
    "grafico_amigo": [
@@ -851,12 +851,12 @@
     "op_tot": 1037989378.6275635,
     "inv_tot": 56481671.55303955,
     "roe_prom": 92.13,
-    "pb": 11.867,
-    "capitalizacion": 1641836717880,
+    "pb": 11.779,
+    "capitalizacion": 1629584205060.0,
     "patrimonio": 138349576.45532227,
-    "precio": 2680,
+    "precio": 2660.0,
     "n_acciones": 612625641,
-    "dy": 7.31,
+    "dy": 7.36,
     "dps_prom": 195.84,
     "bpa_prom": 237.57,
     "payout": 0.8244,
@@ -1015,13 +1015,13 @@
     },
     "margen": {
      "oe_por_accion": 237.5675,
-     "oe_yield_pct": 8.86,
+     "oe_yield_pct": 8.93,
      "r_pct": 10.0,
      "g_base_pct": 4.7,
      "valor_conservador": 2375.68,
      "valor_base": 4693.08,
      "precio_con_margen": 1900.54,
-     "margen_pct": -12.8,
+     "margen_pct": -12.0,
      "senal": "Razonable"
     },
     "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
@@ -1097,7 +1097,7 @@
     "per_bpa_ano": 2025,
     "per_normalizado": 12.3,
     "bpa_prom": 114.05,
-    "capitalizacion_clp": 46749050600,
+    "capitalizacion_clp": 46749050600.0,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
     "bpa_12m": 64.51,
@@ -1216,9 +1216,9 @@
     "inv_tot": 4412.0,
     "roe_prom": 13.34,
     "pb": 1.177,
-    "capitalizacion": 46749050600,
+    "capitalizacion": 46749050600.0,
     "patrimonio": 39711679.0,
-    "precio": 1400,
+    "precio": 1400.0,
     "n_acciones": 33392179,
     "dy": 5.67,
     "dps_prom": 79.35,
@@ -1813,7 +1813,7 @@
     "capitalizacion_clp": 5085908015058.0,
     "intereses_pagados_pct_fcf": 5.3,
     "flujo": "tras intereses",
-    "bpa_12m": 66.08,
+    "bpa_12m": 66.05,
     "per_actual": 9.4,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -2153,34 +2153,34 @@
     "retorno_compras": {
      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
      "estado": "falla",
-     "detalle": "ROE 25,4% a 4,73x libro = 5,4% sobre lo que pagas",
-     "valor": 5.38,
+     "detalle": "ROE 25,4% a 4,59x libro = 5,5% sobre lo que pagas",
+     "valor": 5.5367,
      "nota": null,
      "critico": false
     },
     "retorno_esperado": {
      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
      "estado": "mid",
-     "detalle": "DY 2,83% + crecimiento 6,0% = 8,8% al año (vara 10%)",
-     "valor": 8.83,
+     "detalle": "DY 2,92% + crecimiento 6,0% = 8,9% al año (vara 10%)",
+     "valor": 8.92,
      "nota": "Crecimiento sostenible = ROE promedio 25,4% x (1 - payout 65%) = 9,0%, con tope 6%. Se usa el sostenible (sostenible 6,0% (9,0% con tope 6%)), porque el BPA real (BPA real 14,5% al año (2021 a 2025)) creció igual o más.",
      "critico": false
     }
    },
    "datos": {
     "roe_prom_pct": 25.4,
-    "pb": 4.73,
+    "pb": 4.59,
     "payout_pct": 64.6,
     "g_pct": 6.0,
-    "per_1_ano": 15.3,
+    "per_1_ano": 14.8,
     "per_bpa_ano": 2025,
-    "per_normalizado": 22.8,
+    "per_normalizado": 22.1,
     "bpa_prom": 465.14,
-    "capitalizacion_clp": 1203889859000,
+    "capitalizacion_clp": 1169817504500.0,
     "intereses_pagados_pct_fcf": 14.1,
     "flujo": "tras intereses",
     "bpa_12m": 756.88,
-    "per_actual": 14.0,
+    "per_actual": 13.6,
     "per_actual_base": "12 meses a 09/2026"
    },
    "grafico_amigo": [
@@ -2294,12 +2294,12 @@
     "op_tot": 674194256.0,
     "inv_tot": 227152225.0,
     "roe_prom": 25.43,
-    "pb": 4.727,
-    "capitalizacion": 1203889859000,
+    "pb": 4.593,
+    "capitalizacion": 1169817504500.0,
     "patrimonio": 254699206.0,
-    "precio": 10600,
+    "precio": 10300.0,
     "n_acciones": 113574515,
-    "dy": 2.83,
+    "dy": 2.92,
     "dps_prom": 300.5,
     "bpa_prom": 465.14,
     "payout": 0.646,
@@ -2459,13 +2459,13 @@
     },
     "margen": {
      "oe_por_accion": 465.143,
-     "oe_yield_pct": 4.39,
+     "oe_yield_pct": 4.52,
      "r_pct": 10.0,
      "g_base_pct": 5.0,
      "valor_conservador": 4651.43,
      "valor_base": 9768.0,
      "precio_con_margen": 3721.14,
-     "margen_pct": -127.9,
+     "margen_pct": -121.4,
      "senal": "Sin margen"
     },
     "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
@@ -2884,34 +2884,34 @@
     "retorno_compras": {
      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
      "estado": "mid",
-     "detalle": "ROE 16,6% a 1,77x libro = 9,4% sobre lo que pagas",
-     "valor": 9.4071,
+     "detalle": "ROE 16,6% a 1,78x libro = 9,3% sobre lo que pagas",
+     "valor": 9.313,
      "nota": null,
      "critico": false
     },
     "retorno_esperado": {
      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
      "estado": "falla",
-     "detalle": "DY 6,98% + crecimiento 0,0% = 7,0% al año (vara 10%)",
-     "valor": 6.98,
+     "detalle": "DY 6,91% + crecimiento 0,0% = 6,9% al año (vara 10%)",
+     "valor": 6.91,
      "nota": "Crecimiento sostenible = ROE promedio 16,6% x (1 - payout 75%) = 4,1%. Se usa el menor entre sostenible 4,1% y BPA real -14,3% al año (2021 a 2025): 0,0%, porque la utilidad por acción no ha crecido a ese ritmo.",
      "critico": false
     }
    },
    "datos": {
     "roe_prom_pct": 16.6,
-    "pb": 1.77,
+    "pb": 1.78,
     "payout_pct": 75.3,
     "g_pct": 0.0,
-    "per_1_ano": 15.4,
+    "per_1_ano": 15.5,
     "per_bpa_ano": 2025,
-    "per_normalizado": 10.8,
+    "per_normalizado": 10.9,
     "bpa_prom": 36.15,
-    "capitalizacion_clp": 106152721159.1,
+    "capitalizacion_clp": 107224860921.64,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 33.83,
-    "per_actual": 11.5,
+    "bpa_12m": 33.82,
+    "per_actual": 11.7,
     "per_actual_base": "12 meses a 09/2026"
    },
    "grafico_amigo": [
@@ -3026,12 +3026,12 @@
     "op_tot": 41129095.22076416,
     "inv_tot": -1847755.910949707,
     "roe_prom": 16.62,
-    "pb": 1.767,
-    "capitalizacion": 106152721159.1,
+    "pb": 1.785,
+    "capitalizacion": 107224860921.64,
     "patrimonio": 60080894.50299072,
-    "precio": 390.1,
+    "precio": 394.04,
     "n_acciones": 272116691,
-    "dy": 6.98,
+    "dy": 6.91,
     "dps_prom": 27.22,
     "bpa_prom": 36.15,
     "payout": 0.7531,
@@ -3190,13 +3190,13 @@
     },
     "margen": {
      "oe_por_accion": 31.1179,
-     "oe_yield_pct": 7.98,
+     "oe_yield_pct": 7.9,
      "r_pct": 10.0,
      "g_base_pct": 0.0,
      "valor_conservador": 311.18,
      "valor_base": 311.18,
      "precio_con_margen": 248.94,
-     "margen_pct": -25.4,
+     "margen_pct": -26.6,
      "senal": "Sin margen"
     },
     "fuente": "CMF (flujos de 5 años) y precio de cierre; flujo de caja libre tras intereses",
@@ -5833,7 +5833,7 @@
     "per_bpa_ano": 2025,
     "per_normalizado": 15.9,
     "bpa_prom": 1013.1,
-    "capitalizacion_clp": 401920285750,
+    "capitalizacion_clp": 401920285750.0,
     "intereses_pagados_pct_fcf": 4.4,
     "flujo": "tras intereses",
     "bpa_12m": 1054.54,
@@ -5953,9 +5953,9 @@
     "inv_tot": 68176198.0,
     "roe_prom": 23.98,
     "pb": 3.287,
-    "capitalizacion": 401920285750,
+    "capitalizacion": 401920285750.0,
     "patrimonio": 122293652.0,
-    "precio": 16150,
+    "precio": 16150.0,
     "n_acciones": 24886705,
     "dy": 3.24,
     "dps_prom": 523.0,
@@ -7438,7 +7438,7 @@
  "mercado": {
   "termometro": {
    "empresas": 17,
-   "precio_12m_pct": 4.4,
+   "precio_12m_pct": 4.3,
    "utilidad_anual": {
     "ano": 2025,
     "var_pct": -12.6,
@@ -7459,7 +7459,7 @@
    "bolsa_libro": 0.9,
    "roe_pct": 9.2,
    "per_normalizado": 10.2,
-   "brecha_pp": -1.5,
+   "brecha_pp": -1.4,
    "brecha_base": "mediana de las utilidades contra precio ponderado de 12 meses",
    "lectura": "Precio y utilidades se mueven parecido."
   },
@@ -7479,9 +7479,9 @@
   },
   "dolar": {
    "nombre": "Dólar en pesos",
-   "valor": 1013.43,
-   "fecha": "2026-12-24",
-   "var_12m_pct": 11.7,
+   "valor": 1012.93,
+   "fecha": "2026-12-26",
+   "var_12m_pct": 12.1,
    "var_ano_pct": 12.6
   },
   "megacaps_usa": {
@@ -7610,17 +7610,17 @@
     "fundamentos": [
      "Caja: FCF acumulado 1,35x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 1,84x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
-     "Precio: ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas.",
-     "PER actual 14,2 contra 11,3 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
-     "Retorno esperado: DY 7,31% + crecimiento 4,7% = 12,1% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 7,0 puntos de premio."
+     "Precio: ROE 92,1% a 11,78x libro = 7,8% sobre lo que pagas.",
+     "PER actual 14,1 contra 11,2 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 7,36% + crecimiento 4,7% = 12,1% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 7,1 puntos de premio."
     ],
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas.",
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 92,1% a 11,78x libro = 7,8% sobre lo que pagas.",
     "etiqueta": "Pasa el filtro · 12,1% esperado",
-    "retorno": 12.0564
+    "retorno": 12.1064
    },
    "TRICAHUE": {
     "tono": "neu",
@@ -7678,22 +7678,22 @@
    },
    "LIPIGAS": {
     "tono": "neu",
-    "conclusion": "LIPIGAS tiene reparos (precio alto para su rentabilidad) y rinde 8,8% esperado al precio de hoy.",
+    "conclusion": "LIPIGAS tiene reparos (precio alto para su rentabilidad) y rinde 8,9% esperado al precio de hoy.",
     "fundamentos": [
      "Caja: FCF acumulado 1,41x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 2,63x los dividendos pagados (2024 a 2025, aprox.). Se paga con caja que la empresa genera.",
-     "Precio: ROE 25,4% a 4,73x libro = 5,4% sobre lo que pagas.",
-     "PER actual 14,0 contra 22,8 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
-     "Retorno esperado: DY 2,83% + crecimiento 6,0% = 8,8% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 3,8 puntos de premio.",
+     "Precio: ROE 25,4% a 4,59x libro = 5,5% sobre lo que pagas.",
+     "PER actual 13,6 contra 22,1 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 2,92% + crecimiento 6,0% = 8,9% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 3,9 puntos de premio.",
      "Cuentas por cobrar e inventario acompañan a las ventas (a medias): cobrar + inventario +23% contra ventas +6% (09/2026 contra 09/2025)."
     ],
     "conexiones": [
      "Vende un combustible que se compra en dólares: un dólar alto sube sus costos si no logra traspasarlo al precio (inferido).",
      "Los intereses pagados equivalen a 14% de su caja libre antes de intereses: la deuda no le pesa mucho."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 25,4% a 4,73x libro = 5,4% sobre lo que pagas.",
-    "etiqueta": "Con reparos · 8,8% esperado",
-    "retorno": 8.83
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 25,4% a 4,59x libro = 5,5% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 8,9% esperado",
+    "retorno": 8.92
    },
    "NTGCLGAS": {
     "tono": "neu",
@@ -7715,21 +7715,21 @@
    },
    "SOQUICOM": {
     "tono": "neu",
-    "conclusion": "SOQUICOM tiene reparos (retorno esperado bajo el 10%) y rinde 7,0% esperado al precio de hoy.",
+    "conclusion": "SOQUICOM tiene reparos (retorno esperado bajo el 10%) y rinde 6,9% esperado al precio de hoy.",
     "fundamentos": [
      "Caja: FCF acumulado 0,86x la utilidad acumulada de 5 años (2021 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 1,28x los dividendos pagados (2023 a 2025, aprox.). Se paga con caja que la empresa genera.",
-     "Precio: ROE 16,6% a 1,77x libro = 9,4% sobre lo que pagas.",
-     "PER actual 11,5 y PER con utilidad de 5 años 10,8: la utilidad de hoy está en línea con su historia.",
-     "Retorno esperado: DY 6,98% + crecimiento 0,0% = 7,0% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 2,0 puntos de premio."
+     "Precio: ROE 16,6% a 1,78x libro = 9,3% sobre lo que pagas.",
+     "PER actual 11,7 y PER con utilidad de 5 años 10,9: la utilidad de hoy está en línea con su historia.",
+     "Retorno esperado: DY 6,91% + crecimiento 0,0% = 6,9% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 1,9 puntos de premio."
     ],
     "conexiones": [
      "Su utilidad sigue el precio de los fertilizantes y del ciclo agrícola, que la empresa no controla (inferido).",
      "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 6,98% + crecimiento 0,0% = 7,0% al año (vara 10%).",
-    "etiqueta": "Con reparos · 7,0% esperado",
-    "retorno": 6.98
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 6,91% + crecimiento 0,0% = 6,9% al año (vara 10%).",
+    "etiqueta": "Con reparos · 6,9% esperado",
+    "retorno": 6.91
    },
    "QUINENCO": {
     "tono": "neu",
@@ -8222,13 +8222,13 @@
    "ticker": "PEHUENCHE",
    "nombre": "Empresa Electrica Pehuenche",
    "retorno": 12.1,
-   "dy_pct": 7.31,
+   "dy_pct": 7.36,
    "g_pct": 4.75,
    "g_usado": "bpa",
    "razones": [
     "Lente Casanegra: pasa el filtro, 12,1% esperado al año",
     "Lente Buffett: Negocio Buffett, precio razonable",
-    "Retorno que compras: ROE 92,1% a 11,87x libro = 7,8% sobre lo que pagas"
+    "Retorno que compras: ROE 92,1% a 11,78x libro = 7,8% sobre lo que pagas"
    ]
   },
   {
