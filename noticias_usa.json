@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-26T06:33:26.020444+00:00",
+  "updated_at_utc": "2026-12-26T06:49:17.306482+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -210,20 +210,6 @@
     ],
     "macro_tech": [
       {
-        "title": "US stocks close higher as the Santa Claus rally gets off to a positive start",
-        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbFpFMzkzb0s1Sl93WWFnMmR0cDdZLXVrMHMzVVd5ZW81YXRqNEhQellDUFBhZXpRRFBCWG5GdnFtck1IWnRlUmNyQ2tPMVR2YWNJM0RkWXRORWFLaTctbHMteWoxNmh4WkQyemxlcHZBZHQyWV9RdWd0UkJBQXB5MWltaVdqWV9IelhJLWxibWdvVUxrbXZZVzd5NWlYR3F2MV9tbklvMXNQYTY4VFczUXJyNVV6Wkx3cmRnUGNkUmUyQXA2eTRza1BFNHNYa0V5?oc=5",
-        "source": "TradingView",
-        "pubdate": "Thu, 24 Dec 2026 18:10:05 GMT",
-        "pubdate_iso": "2026-12-24T18:10:05+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
         "title": "Stocks Climb on Tech Strength and Easing US-China Trade Tensions",
         "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWnJsZnplNFQwTmNUbV9FU1p2TmRaTU0teEF4Mm82Vi1SZFBEclJiX01uUDFxcmZSWnI1UzBXY0VYYW5wSnZlandDNmVpMVJ4dHlkZmJVSGhhelJIRzNic2dINW5IQ1pxRTlZODFETGlzRVpGWm8xZjBfNjVveElyWE10Ung4NTNmdG9uazBKa3NRYjhlNS1BZDBjRGRHWjg5emFuMWxOckR5UVgtM2pINDBNMzRDYmVHM0RNMlZ4NA?oc=5",
         "source": "TradingView",
@@ -278,6 +264,20 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
+      },
+      {
+        "title": "Nasdaq rises 1.1% as Nvidia leads Wall Street rebound amid rate hike bets",
+        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNl9BUk5tVFA4Q0Q5SUdZaG16TFZuVTV2WVc2c1Brall5YmVRNkZ6eFJ3VzdkU0s5Yk9VX0Y2dWs5OVZtckJPSGtrcHdsd1VGWGhZeklTVm81SkRnM01CaG5JckYxWGNlYVFTTXlqRXhCeHU0U2VpZFpjWGRoc2ZXNjlHYWl0X0JaMW1rejlsbWxHSFU5WmN3dzFBQ1Q2Ml96WlhzUU5wZ2hUZXhUQm10OXA0RlRXMzI0UEdZZnFNbkswb0Z6cG9v?oc=5",
+        "source": "TradingView",
+        "pubdate": "Wed, 23 Dec 2026 21:21:21 GMT",
+        "pubdate_iso": "2026-12-23T21:21:21+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Fed hawkish: rate hike presiona equities"
+        }
       }
     ]
   },
@@ -292,11 +292,11 @@
   },
   "resumen_ejecutivo": {
     "sentimiento": "bajista",
-    "score_neto": -5,
+    "score_neto": -7,
     "n_positivas": 1,
-    "n_negativas": 3,
-    "n_neutrales": 14,
-    "narrativa": "El feed muestra 1 senales positivas y 3 negativas (neto -5). Factores dominantes: Selloff: presion vendedora; Controles de exportacion: riesgo China.",
+    "n_negativas": 4,
+    "n_neutrales": 13,
+    "narrativa": "El feed muestra 1 senales positivas y 4 negativas (neto -7). Factores dominantes: Selloff: presion vendedora; Controles de exportacion: riesgo China.",
     "narrativa_fuente": "plantilla",
     "veredicto": "BAJISTA a corto plazo"
   }
