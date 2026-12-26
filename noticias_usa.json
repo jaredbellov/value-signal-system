@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-26T08:03:24.531750+00:00",
+  "updated_at_utc": "2026-12-26T08:33:26.079885+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -138,6 +138,20 @@
     ],
     "ia_semis": [
       {
+        "title": "Trump Says He Will Sign AI Chip Export Bill; China Vows Countermeasures",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQdXp1VVduNXI0c0ZrNnA5SWRvWklMVzZlb1pFMUU3b3JkQTFsRXhQZFg4TXk0VFNLT2ZmNzFFeGI2QmF0ZVNWZ3FFVW1uM05aSzd4bVplbjhmV0ZNUDdqNlVLcHk1OTdIZkZGdjBFSFFScEdFcXRWc3pGNDlHWkUwVFdKSVhXWHZYTDExeTZPUjRFRG1SbEFBc18tak1EVWF2YmdGS1BYMzFUejkwZ190RVE5Y1RvU0JvOHN2cWgzbHJQR09SMS1MNFhPZnQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Fri, 25 Dec 2026 02:23:00 GMT",
+        "pubdate_iso": "2026-12-25T02:23:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
         "title": "Dan Ives Calls Chip Selloff Overdone Relative To AI Buildout Strength — Says Hyperscaler Capex Is The Next Catalyst",
         "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxObFM0ZGNhU1dHTldBNWJ5MHd1VTlVT1BQY2Vla01QS25KQWl0MmVNRzhLYm1SUmFQdVdEdGtHR2JOeXRJR00tTENzSnl5ajhoOXRDWmRwYlo1STE4SzJHWkhrcFB5Z1hsODMwWU5mcGFPUXBpUUswQU15cjlBSXFTZlpaQkZYdUpzWi1WZUlZa3E4eEtDbkk0WTMwckZxdGJWUGUydEt1TUN6SHRHd2oxYUlpZTBwbXhidVota0o1X2FsRjFOQU9hU3VGS3NXUjY1UlNoLXVwSFZDZzhUVUhqMmpESHlJLVNiZkdfQnJkZ0lmRmFaQzlxUXVYVGZEbWZjZ29R?oc=5",
         "source": "TradingView",
@@ -191,20 +205,6 @@
           "intensidad_label": "moderado",
           "emoji": "🔴",
           "razonamiento": "Controles de exportacion: riesgo China"
-        }
-      },
-      {
-        "title": "US lawmakers prepare tougher chip export restrictions for next year: report",
-        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxObGZxYXNMX0U5akN1NGFCbFloOEc2blZ0dEF1YWFXNzlrTTc1b2FicE12QzRZekN3X2hBN3VKQU0zVnZjMFZZQlpVdW5xRzBpczVGYm95MEVKOFkyOE9UaGh6dU4zRUx5WnFIN0JHcWxNUVdfQ2FQd1g4NzRINmhXMTRBdjVMZVkzaDBEb1o5Y0RJYWY4ak04VXVyTmZ2NWx3SDJJbVhEelc2QTBHOFpQRzl3cFctR3BXd1FHMHBnZVowUjdQTlpzLVhzOVNpV1otcXc?oc=5",
-        "source": "TradingView",
-        "pubdate": "Thu, 24 Dec 2026 14:50:28 GMT",
-        "pubdate_iso": "2026-12-24T14:50:28+00:00",
-        "impacto": {
-          "direccion": "negativo",
-          "intensidad": 2,
-          "intensidad_label": "moderado",
-          "emoji": "🔴",
-          "razonamiento": "Restricciones de exportacion: riesgo China"
         }
       }
     ],
@@ -291,13 +291,13 @@
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "bajista",
-    "score_neto": -5,
+    "sentimiento": "levemente bajista",
+    "score_neto": -3,
     "n_positivas": 1,
-    "n_negativas": 3,
-    "n_neutrales": 14,
-    "narrativa": "El feed muestra 1 senales positivas y 3 negativas (neto -5). Factores dominantes: Selloff: presion vendedora; Controles de exportacion: riesgo China.",
+    "n_negativas": 2,
+    "n_neutrales": 15,
+    "narrativa": "El feed muestra 1 senales positivas y 2 negativas (neto -3). Factores dominantes: Selloff: presion vendedora; Controles de exportacion: riesgo China.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "BAJISTA a corto plazo"
+    "veredicto": "Levemente BAJISTA"
   }
 }
