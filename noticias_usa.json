@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-27T20:03:25.153299+00:00",
+  "updated_at_utc": "2026-12-27T20:33:26.600140+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -151,26 +151,40 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
+      },
+      {
+        "title": "Citi Predicts Fed Could Pivot to Rate Cuts by End of 2027",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZF8yVGlUM243Z0gwYWF4T2ZjUnlPd0VoRXg2SzFLWjRPOC1RUHNKb3hXaUJIMldRNm1IMHJiU3dRcElGOWJFSTUyMjZmWHJfbUVhYjlOcGh5U3hLOU9WbWhwUUM0dFlUdlJFOVVSdHJXdmVhY1JLME1OUDk2T3VVb3BLaGZtSC1uYndRRjNvOEl1OFJtSlVnRlFOY1lGb293eDJYUjBScnhVWjM4N0txWTNYYzRSbzNRN0xr?oc=5",
+        "source": "TradingView",
+        "pubdate": "Fri, 25 Dec 2026 09:35:49 GMT",
+        "pubdate_iso": "2026-12-25T09:35:49+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 3,
+          "intensidad_label": "fuerte",
+          "emoji": "🟢🟢",
+          "razonamiento": "Fed dovish: rate cut impulsa acciones"
+        }
       }
     ]
   },
   "stats": {
-    "total_noticias": 9,
+    "total_noticias": 10,
     "por_categoria": {
       "tesla": 3,
       "nvidia": 0,
       "ia_semis": 5,
-      "macro_tech": 1
+      "macro_tech": 2
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "levemente bajista",
-    "score_neto": -3,
-    "n_positivas": 0,
+    "sentimiento": "neutral",
+    "score_neto": 0,
+    "n_positivas": 1,
     "n_negativas": 1,
     "n_neutrales": 8,
-    "narrativa": "El feed muestra 0 senales positivas y 1 negativas (neto -3). Factores dominantes: Selloff: presion vendedora.",
+    "narrativa": "El feed muestra 1 senales positivas y 1 negativas (neto +0). Factores dominantes: Selloff: presion vendedora; Fed dovish: rate cut impulsa acciones.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "Levemente BAJISTA"
+    "veredicto": "NEUTRAL - sin sesgo dominante"
   }
 }
