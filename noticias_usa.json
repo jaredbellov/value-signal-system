@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-28T08:03:24.964707+00:00",
+  "updated_at_utc": "2026-12-28T08:33:27.664087+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "tesla": {
@@ -52,6 +52,34 @@
     ],
     "nvidia": [],
     "ia_semis": [
+      {
+        "title": "Dow, S&P 500, Nasdaq Futures Slip Overnight After Trump Lets Tighter Chip Export Controls Move Forward Without His Signature — INTC, USAR, ANT, IREN Stocks In Focus",
+        "link": "https://news.google.com/rss/articles/CBMivgJBVV95cUxOT1RZVVdLcHQ4YU1DWkNsUzR2aTdhOUpDMjRHSER5LWkxUUNhcEVTQngyYjhpMDhRamY1QVd4SUtLUTZfNzlYUkxjdlZNMkZOT1RlMEJHcTJUM3FaSXlPVmd2d3BISTJ0S1o5Rl9XeXVGU2REZ3JES201emxhN1lLRjFPcmtxMERFYjh2N0c1ekNtWldubmZtRjhObzNRakVLVHlSdnJiYkwtWXQwMzhVd3J5eW8yZ3hqVmU2OWJPVjlhNWFGdnlPclpYQnQyMnZhZjZWX0xqWlNCRlJRNHpEYlVKc0dkc0Riak5LZlVUR2VMVUpYM1BISFR3UlZBaDl2d3dqVUdVcUFWVzg3N2dlZ3QzVTY3NnpkekFZOXFXRkcwYVQ3UFBaV0NpcmhiTjAzWk8wQTByMUh3OFJrN1E?oc=5",
+        "source": "TradingView",
+        "pubdate": "Mon, 28 Dec 2026 03:26:35 GMT",
+        "pubdate_iso": "2026-12-28T03:26:35+00:00",
+        "impacto": {
+          "direccion": "negativo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🔴",
+          "razonamiento": "Controles de exportacion: riesgo China"
+        }
+      },
+      {
+        "title": "Trump Says China Chip Bill Is ‘Bad And Dangerous’ But Will Let It Pass – NVDA, AMD, INTC Stocks Slip, While USAR, UUUU, MP Shares Gain",
+        "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPWDJIMUdtaFdTME5MWDFCWUFhMXQ5ZW1JWXZJbDFHdFRtLUx6MDZTcVZEM1Y2M3FuVmFoZm9TTXkyMzlHNlViNXoteTZsaW5mSW9ZS3hGSU11dWNLUllyVWFqRk1LQllhUmktMHp3NTVpblNZbnhWTlhBUkY4c1lJRGIwU1hFd0VTM1RLWVdmQ3hoYXhBZmVBVHhEdkpwZzd3YTl2aFIwSE0yN1NSV3RNZVR6eEVyUVp5WDlCMWpCQjFBNTgydnNKbDJWcHNXOGhCUTltTE5mc3FVLTQ2NjVCWnBLX2pwRF9YTUNrOXRVQVlHaENRMmJRblRaVkU2cXdaZkVMTWRhQ05La3NtVU9qTW96SQ?oc=5",
+        "source": "TradingView",
+        "pubdate": "Mon, 28 Dec 2026 01:52:00 GMT",
+        "pubdate_iso": "2026-12-28T01:52:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
       {
         "title": "China pledges retaliatory measures if U.S. enacts chip export bill",
         "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNWXVrSXFEZXRpeGljQkRUaElnZEJMMVFUNGhlXzMtYVpYY0hKbFM4UGJNallfdXoxRWtFUm1xbWNOMVJjV2pwRTJmQnpvLTNJMS0ycXNGWDNyVWxGWjVVdmZGend4SXJ4dUxVX19aanRjaWFreVRjZENlR0FtS2VLbVNQM3pxMFkxSXZGUXZEOFlmY295U0tRdGU3d2UtOVgwQTlldjJwWGlMQ3RWLUpuRHBuMndyemh4RlN5akZOQW5yNzBsdlE?oc=5",
@@ -141,22 +169,22 @@
     ]
   },
   "stats": {
-    "total_noticias": 8,
+    "total_noticias": 10,
     "por_categoria": {
       "tesla": 2,
       "nvidia": 0,
-      "ia_semis": 3,
+      "ia_semis": 5,
       "macro_tech": 3
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "neutral",
-    "score_neto": 0,
+    "sentimiento": "levemente bajista",
+    "score_neto": -2,
     "n_positivas": 0,
-    "n_negativas": 0,
-    "n_neutrales": 8,
-    "narrativa": "Sin senales direccionales claras en las noticias de las ultimas 72 horas.",
+    "n_negativas": 1,
+    "n_neutrales": 9,
+    "narrativa": "El feed muestra 0 senales positivas y 1 negativas (neto -2). Factores dominantes: Controles de exportacion: riesgo China.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "NEUTRAL - sin sesgo dominante"
+    "veredicto": "Levemente BAJISTA"
   }
 }
