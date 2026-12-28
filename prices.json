@@ -1,6 +1,6 @@
 {
-  "updated_at_utc": "2026-12-28T09:58:11.883701+00:00",
-  "updated_at_local": "2026-12-28T09:58:11.883710",
+  "updated_at_utc": "2026-12-28T20:56:01.074880+00:00",
+  "updated_at_local": "2026-12-28T20:56:01.074886",
   "tickers_solicitados": [
     "CFISPETF",
     "CFINASDAQ",
@@ -10,40 +10,40 @@
   "prices": {
     "CFISPETF": {
       "ticker": "CFISPETF",
-      "precio_cierre": 1913.4,
-      "precio_actual": 1913.4,
+      "precio_cierre": 1911.4,
+      "precio_actual": 1911.4,
       "razon_social": "FI ETF SINGULAR SP 500",
       "moneda": "CLP",
       "variacion_pct": null,
       "monto_transado": null,
-      "fecha_dato": "2026-12-25T10:04:50.015957",
-      "fuente": "bcs_api",
+      "fecha_dato": "2026-12-28T16:00:00",
+      "fuente": "yahoo_sn",
       "error": null,
       "stale": false
     },
     "CFINASDAQ": {
       "ticker": "CFINASDAQ",
-      "precio_cierre": 2281.4,
-      "precio_actual": 2281.4,
+      "precio_cierre": 2261.7,
+      "precio_actual": 2261.7,
       "razon_social": "FI ETF SINGULAR NASDAQ 100",
       "moneda": "CLP",
       "variacion_pct": null,
       "monto_transado": null,
-      "fecha_dato": "2026-12-25T10:06:42.952918",
-      "fuente": "bcs_api",
+      "fecha_dato": "2026-12-28T16:00:00",
+      "fuente": "yahoo_sn",
       "error": null,
       "stale": false
     },
     "CFIETFBTC": {
       "ticker": "CFIETFBTC",
-      "precio_cierre": 863.41,
-      "precio_actual": 863.41,
+      "precio_cierre": 857.2,
+      "precio_actual": 857.2,
       "razon_social": null,
       "moneda": "CLP",
       "variacion_pct": null,
       "monto_transado": null,
-      "fecha_dato": "2026-12-25T10:08:20.223012",
-      "fuente": "bcs_api",
+      "fecha_dato": "2026-12-28T16:00:00",
+      "fuente": "yahoo_sn",
       "error": null,
       "stale": false
     }
