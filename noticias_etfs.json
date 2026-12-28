@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-27T23:26:56.018062+00:00",
+  "updated_at_utc": "2026-12-28T01:26:56.011483+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "fed_tasas": {
@@ -28,7 +28,22 @@
     }
   },
   "noticias_por_categoria": {
-    "fed_tasas": [],
+    "fed_tasas": [
+      {
+        "title": "Euro moves little as Fed outlook, chip tensions weigh on sentiment",
+        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNU3pvcE1veF9KUkV0VEhrWEZQdURabF80WXdQb2ZmYzVQclJacGRncjFiZEFxZFB6QlYyQ0g1Qi1wYlpGNnBUbFVGeXlOZ0xfVnd3R3FJU0tKNVhOaDlvWkpTQUVYcjBSZjBXOGVyaWlHZDI4UDdHTHU1M3d3a0dVSDJsRkJSM1draFBHTkJsZ3o4SVJMbFIyczZXb0ZCNDc4TGFKNmVOOWdhaGlyZThjWXBWTVRidmtsR1VoX0IwLUY0MXFCWWFPQXpWWQ?oc=5",
+        "source": "tmgm.com",
+        "pubdate": "Mon, 28 Dec 2026 01:22:08 GMT",
+        "pubdate_iso": "2026-12-28T01:22:08+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
     "mercado": [
       {
         "title": "¿Qué estará abierto y cerrado en EEUU por Navidad de 2026? Horarios de oficinas postales, bancos, supermercados y más",
@@ -153,9 +168,9 @@
     ]
   },
   "stats": {
-    "total_noticias": 8,
+    "total_noticias": 9,
     "por_categoria": {
-      "fed_tasas": 0,
+      "fed_tasas": 1,
       "mercado": 1,
       "tech_nasdaq": 2,
       "economia": 1,
@@ -168,7 +183,7 @@
     "score_neto": -3,
     "n_positivas": 0,
     "n_negativas": 1,
-    "n_neutrales": 7,
+    "n_neutrales": 8,
     "narrativa": "El feed muestra 0 senales positivas y 1 negativas (neto -3). Factores dominantes: Crash: muy negativo.",
     "narrativa_fuente": "plantilla",
     "veredicto": "Levemente BAJISTA"
