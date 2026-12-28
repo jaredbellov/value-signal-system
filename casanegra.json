@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T08:10:18+00:00",
+ "actualizado": "2026-12-28T08:37:46+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -7472,10 +7472,10 @@
   },
   "cobre": {
    "nombre": "Cobre (USD/lb)",
-   "valor": 5.46,
+   "valor": 5.48,
    "fecha": "2026-12-28",
-   "var_12m_pct": -5.4,
-   "var_ano_pct": -3.2
+   "var_12m_pct": -5.0,
+   "var_ano_pct": -2.9
   },
   "dolar": {
    "nombre": "Dólar en pesos",
@@ -7506,7 +7506,7 @@
   }
  },
  "lectura_hoy": {
-  "titular": "En Chile, tu lista se compra a cerca de 10,2% de retorno anual con utilidades que acompañan al precio; en EE. UU. tus acciones ofrecen 6,2% esperado, caras para el método.",
+  "titular": "En Chile, tu lista se compra a cerca de 10,2% de retorno anual con utilidades que acompañan al precio; en EE. UU. tus dividenderas ofrecen 5,7% esperado, caras para el método; tus growth del Pozo rinden 4,1% en utilidades, bajo el bono.",
   "puntos": [
    {
     "tema": "Empresas contra precio",
@@ -7539,15 +7539,15 @@
    {
     "tema": "Tasas",
     "tono": "neg",
-    "conclusion": "Tus acciones de EE. UU. ofrecen apenas 1,2 puntos más que un bono sin riesgo: no compensan el riesgo de la acción. Tu lista chilena ofrece 3,1 puntos más.",
-    "datos": "Bono del Tesoro a 10 años: 5,03% (+0,89 puntos en 12 meses). Retorno esperado mediano: Chile 8,1%, EE. UU. 6,2%.",
-    "metodo": "Comparar el retorno esperado de la acción con lo que paga una alternativa sin riesgo."
+    "conclusion": "Tus dividenderas de EE. UU. ofrecen apenas 0,6 puntos más que un bono sin riesgo: no compensan el riesgo de la acción. Tus growth (las de tu Pozo, como referencia) rinden 0,9 puntos bajo el bono en utilidades. Tu lista chilena ofrece 3,1 puntos más.",
+    "datos": "Bono del Tesoro a 10 años: 5,03% (+0,89 puntos en 12 meses). Retorno esperado mediano: Chile 8,1%, dividenderas de EE. UU. 5,7% (7 acciones). Growth de EE. UU. (las de tu Pozo, como referencia): sus utilidades rinden 4,1% sobre el precio (1/PER).",
+    "metodo": "Comparar lo que rinde la acción con lo que paga una alternativa sin riesgo: las dividenderas con su retorno esperado y las growth con sus utilidades."
    },
    {
     "tema": "Inteligencia artificial",
     "tono": "neg",
     "conclusion": "Las 7 grandes de EE. UU. que sigues gastan 50% de su flujo operacional en inversión, 63% más que el año anterior: esa caja no vuelve al accionista.",
-    "datos": "Retorno esperado mediano al precio de hoy: 6,2%, bajo el 10% exigido.",
+    "datos": "Como son growth, se miden por sus utilidades: rinden 4,1% mediano sobre su precio (1/PER), bajo el bono de 5,03%.",
     "metodo": "Cuando todos invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar."
    },
    {
@@ -7561,7 +7561,7 @@
     "tema": "Cobre",
     "tono": "neu",
     "conclusion": "El cobre está plano en el año: no empuja ni frena a las empresas chilenas.",
-    "datos": "Cobre 5,46 USD/lb (-5% en 12 meses).",
+    "datos": "Cobre 5,48 USD/lb (-5% en 12 meses).",
     "metodo": "No pagar por un precio de materia prima que la empresa no controla: los cíclicos se compran en el fondo, no en el auge."
    }
   ],
@@ -8140,7 +8140,7 @@
    },
    "CFINASDAQ": {
     "tono": "neg",
-    "conclusion": "CFINASDAQ depende sobre todo de las grandes tecnológicas: las 7 que sigues rinden 6,2% esperado mediano al precio de hoy, bajo el 10% del método (inferido para el índice completo).",
+    "conclusion": "CFINASDAQ depende sobre todo de las grandes tecnológicas: las utilidades de las 7 growth que sigues (hoy en tu Pozo, como referencia) rinden 4,1% mediano sobre su precio (1/PER), bajo el bono de 5,03% (inferido para el índice completo).",
     "fundamentos": [
      "Es un fondo indexado: compras todo el índice, sin elegir empresas. Para el inversionista pasivo es una buena forma de estar en la bolsa."
     ],
@@ -10200,6 +10200,17 @@
      ],
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    },
+    "per": 16.0,
+    "dy": {
+     "dy_pct": 5.17,
+     "anos_usados": 3,
+     "anos_detalle": {
+      "2023": 3.84,
+      "2024": 4.0,
+      "2025": 4.16
+     },
+     "promedio_anual": 4.0
     }
    },
    "BBWI": {
@@ -10258,6 +10269,17 @@
      ],
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    },
+    "per": 3.7,
+    "dy": {
+     "dy_pct": 5.9,
+     "anos_usados": 3,
+     "anos_detalle": {
+      "2023": 0.8,
+      "2024": 0.8,
+      "2025": 0.8
+     },
+     "promedio_anual": 0.8
     }
    },
    "NKE": {
@@ -10316,6 +10338,17 @@
      ],
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    },
+    "per": 17.4,
+    "dy": {
+     "dy_pct": 4.52,
+     "anos_usados": 3,
+     "anos_detalle": {
+      "2023": 1.39,
+      "2024": 1.51,
+      "2025": 1.61
+     },
+     "promedio_anual": 1.5033
     }
    },
    "UPS": {
@@ -10374,6 +10407,17 @@
      ],
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    },
+    "per": 22.2,
+    "dy": {
+     "dy_pct": 5.66,
+     "anos_usados": 3,
+     "anos_detalle": {
+      "2023": 6.48,
+      "2024": 6.52,
+      "2025": 6.56
+     },
+     "promedio_anual": 6.52
     }
    },
    "KMB": {
@@ -10432,6 +10476,17 @@
      ],
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    },
+    "per": 19.7,
+    "dy": {
+     "dy_pct": 4.72,
+     "anos_usados": 3,
+     "anos_detalle": {
+      "2023": 4.72,
+      "2024": 4.88,
+      "2025": 5.04
+     },
+     "promedio_anual": 4.88
     }
    },
    "OZK": {
@@ -10490,6 +10545,17 @@
      ],
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    },
+    "per": 7.4,
+    "dy": {
+     "dy_pct": 3.57,
+     "anos_usados": 3,
+     "anos_detalle": {
+      "2023": 1.42,
+      "2024": 1.58,
+      "2025": 1.74
+     },
+     "promedio_anual": 1.58
     }
    },
    "MZTI": {
@@ -10548,6 +10614,17 @@
      ],
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    },
+    "per": 17.8,
+    "dy": {
+     "dy_pct": 3.23,
+     "anos_usados": 3,
+     "anos_detalle": {
+      "2023": 3.45,
+      "2024": 3.65,
+      "2025": 3.85
+     },
+     "promedio_anual": 3.65
     }
    },
    "WSO": {
@@ -10606,6 +10683,17 @@
      ],
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    },
+    "per": 24.8,
+    "dy": {
+     "dy_pct": 3.8,
+     "anos_usados": 3,
+     "anos_detalle": {
+      "2023": 9.8,
+      "2024": 10.55,
+      "2025": 11.7
+     },
+     "promedio_anual": 10.6833
     }
    },
    "FNF": {
@@ -10664,6 +10752,17 @@
      ],
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    },
+    "per": 11.1,
+    "dy": {
+     "dy_pct": 4.3,
+     "anos_usados": 3,
+     "anos_detalle": {
+      "2023": 1.7647,
+      "2024": 1.8708,
+      "2025": 1.9665
+     },
+     "promedio_anual": 1.8673
     }
    }
   }
