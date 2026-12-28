@@ -28,6 +28,8 @@ concurrency:
 
 jobs:
   casanegra:
+    # No repetir cuando el flujo que la dispara se cancelo (respaldo que sobraba).
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
