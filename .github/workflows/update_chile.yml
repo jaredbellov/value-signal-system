@@ -20,6 +20,21 @@ on:
     - cron: '20 11 * * 2-6'
     # Dia 20 de cada mes, 12:20 UTC: revisa cierres anuales nuevos en la CMF.
     - cron: '20 12 20 * *'
+    # Respaldos (28-12-2026, Jared: "Haz que esto no vuelva a ocurrir"): GitHub atrasa
+    # horas los cron de este repo y a veces no los corre. Se reintenta en minutos poco
+    # congestionados y el paso "decidir" los salta si ya hubo una corrida buena despues
+    # del cierre.
+    - cron: '7 22 * * 1-5'
+    - cron: '43 23 * * 1-5'
+    - cron: '13 1 * * 2-6'
+  # Tambien se engancha a flujos que corren seguido: si la corrida programada no
+  # partio, el primero de estos que termine despues del cierre la reemplaza.
+  workflow_run:
+    workflows:
+      - "Update BCS Prices"
+      - "Calculos en la nube (scores)"
+      - "Calendario de dividendos"
+    types: [completed]
   workflow_dispatch:
     inputs:
       flujos:
@@ -29,13 +44,73 @@ on:
 
 permissions:
   contents: write
+  actions: write   # solo para que "decidir" cancele su propia corrida repetida
 
 concurrency:
   group: value-signal-chile
   cancel-in-progress: false
 
 jobs:
+  # Decide si hace falta correr: la corrida de la manana (Yahoo publica el cierre
+  # chileno al dia siguiente), la mensual y las manuales corren siempre. Las demas
+  # corren solo si desde el ultimo cierre habil (20:15 UTC, despues de las 17:00 de
+  # Santiago) no hubo ya una corrida exitosa. Si sobra, se cancela sola, asi la Lente
+  # Casanegra y el vigilante no se repiten.
+  decidir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      correr: ${{ steps.d.outputs.correr }}
+    steps:
+      - id: d
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENTO: ${{ github.event_name }}
+          HORARIO: ${{ github.event.schedule }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, subprocess
+          ahora = dt.datetime.now(dt.timezone.utc)
+          def salida(v, por):
+              print(por)
+              with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                  f.write("correr=%s\n" % v)
+          ev, hor = os.environ["EVENTO"], os.environ.get("HORARIO", "")
+          if ev == "workflow_dispatch" or hor in ("20 11 * * 2-6", "20 12 20 * *"):
+              salida("si", "Corrida manual, de la manana o mensual: corre siempre.")
+              raise SystemExit
+          corte = ahora.replace(hour=20, minute=15, second=0, microsecond=0)
+          if corte > ahora:
+              corte -= dt.timedelta(days=1)
+          while corte.weekday() >= 5:
+              corte -= dt.timedelta(days=1)
+          if ahora - corte > dt.timedelta(hours=15):
+              salida("no", "Fuera de la ventana del cierre (%s): la corrida de la manana se encarga." % corte.isoformat())
+              raise SystemExit
+          r = subprocess.run(["gh", "api", "repos/%s/actions/workflows/update_chile.yml/runs?per_page=40&status=success" % os.environ["GITHUB_REPOSITORY"]],
+                             capture_output=True, text=True)
+          if r.returncode != 0:
+              salida("si", "No pude leer las corridas anteriores: corre por si acaso.")
+              raise SystemExit
+          hechas = [x for x in json.loads(r.stdout).get("workflow_runs", [])
+                    if str(x["id"]) != os.environ["GITHUB_RUN_ID"] and x.get("run_started_at")
+                    and dt.datetime.fromisoformat(x["run_started_at"].replace("Z", "+00:00")) >= corte]
+          if hechas:
+              salida("no", "Ya corrio despues del cierre del %s (corrida %s)." % (corte.date(), hechas[0]["id"]))
+          else:
+              salida("si", "Aun no hay corrida despues del cierre del %s: corre ahora." % corte.date())
+          PY
+      - name: Cancelar si sobra
+        if: steps.d.outputs.correr == 'no'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run cancel "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY"
+          sleep 60
+
   chile:
+    needs: decidir
+    if: needs.decidir.outputs.correr == 'si'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     env:
