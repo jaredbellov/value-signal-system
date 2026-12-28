@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-28T01:26:56.011483+00:00",
+  "updated_at_utc": "2026-12-28T03:26:57.278049+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "fed_tasas": {
@@ -29,6 +29,20 @@
   },
   "noticias_por_categoria": {
     "fed_tasas": [
+      {
+        "title": "Gold Price Forecast: XAU/USD begins year-end trading on a bearish note",
+        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcW1TWm5jSzhyaDhyUW03QXA1RXhyWjV2cHZGRVJVdV9DeTdhajBFbWl2SVpUdER1eEZ5U2JlejRMajFmYXN2cnFjNDhHT0hYRWltTWV6ZGJ4enBxV1BOZUw1dGhycFVGTlNYa2tscHhCbUR5VzJJQUt1YkpnZWpwOVdlZml5WlpsTDJ3QUZWdDNPdjdCZ0FzM2VLQVdxN0lNdmFLbWpkaVZzVjRnOC0yb2lJeWZaMkpMSThpR0JwYlVyZFV2US04R05BeVFicFZK?oc=5",
+        "source": "tmgm.com",
+        "pubdate": "Mon, 28 Dec 2026 03:14:27 GMT",
+        "pubdate_iso": "2026-12-28T03:14:27+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
       {
         "title": "Euro moves little as Fed outlook, chip tensions weigh on sentiment",
         "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNU3pvcE1veF9KUkV0VEhrWEZQdURabF80WXdQb2ZmYzVQclJacGRncjFiZEFxZFB6QlYyQ0g1Qi1wYlpGNnBUbFVGeXlOZ0xfVnd3R3FJU0tKNVhOaDlvWkpTQUVYcjBSZjBXOGVyaWlHZDI4UDdHTHU1M3d3a0dVSDJsRkJSM1draFBHTkJsZ3o4SVJMbFIyczZXb0ZCNDc4TGFKNmVOOWdhaGlyZThjWXBWTVRidmtsR1VoX0IwLUY0MXFCWWFPQXpWWQ?oc=5",
@@ -73,20 +87,6 @@
           "intensidad_label": "neutral",
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "Arthur Hayes Warns of Market Crash, Sees Potential Bitcoin Rally Before AI Bubble Peaks",
-        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNa0RSVEoxRFB4dlhkRXFjV3lXWFREbTVTOTZZYldjVGRWWU1CZnpaajFCX2RMZVhfM2VNaEw0Uzd6YzMzM3RCUnA3ZEpLZzU4VWYxZ2dyc1htMGV4Y0ZKVzQxWFBRMjR0OGgxLTA2WWVISUd3OFNMNi04azl1X2VSc0FfZVhHNUY2a1RqUTRKWmQ3elRydlJtbDNZd2o4bVZ5RTZyUjJpbVB1NXlpRlV3eUF5UjN4dVVIVFVod3JRRGZzOWRTdmVYQ3A0Z0kxRnNQTkt6dG1POFM0blVJMWRxa1lB?oc=5",
-        "source": "TradingView",
-        "pubdate": "Fri, 25 Dec 2026 02:54:00 GMT",
-        "pubdate_iso": "2026-12-25T02:54:00+00:00",
-        "impacto": {
-          "direccion": "negativo",
-          "intensidad": 3,
-          "intensidad_label": "fuerte",
-          "emoji": "🔴🔴",
-          "razonamiento": "Crash: muy negativo"
         }
       }
     ],
@@ -170,22 +170,22 @@
   "stats": {
     "total_noticias": 9,
     "por_categoria": {
-      "fed_tasas": 1,
+      "fed_tasas": 2,
       "mercado": 1,
-      "tech_nasdaq": 2,
+      "tech_nasdaq": 1,
       "economia": 1,
       "earnings": 1,
       "sentimiento": 3
     }
   },
   "resumen_ejecutivo": {
-    "sentimiento": "levemente bajista",
-    "score_neto": -3,
+    "sentimiento": "neutral",
+    "score_neto": 0,
     "n_positivas": 0,
-    "n_negativas": 1,
-    "n_neutrales": 8,
-    "narrativa": "El feed muestra 0 senales positivas y 1 negativas (neto -3). Factores dominantes: Crash: muy negativo.",
+    "n_negativas": 0,
+    "n_neutrales": 9,
+    "narrativa": "Sin senales direccionales claras en las noticias de las ultimas 72 horas.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "Levemente BAJISTA"
+    "veredicto": "NEUTRAL - sin sesgo dominante"
   }
 }
