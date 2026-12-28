@@ -12,6 +12,7 @@ on:
       - "Acciones chilenas en la nube (precio, dividendos y CMF)"
       - "Estados CMF en la nube"
       - "Calculos en la nube (scores)"
+      - "Seleccion y agregadas del Radar"
     types: [completed]
   schedule:
     # todos los dias 12:50 UTC, por si no corrio tras los otros flujos

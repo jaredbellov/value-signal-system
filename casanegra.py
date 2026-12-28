@@ -1238,6 +1238,153 @@ def oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado):
     out.sort(key=lambda x: -(x["retorno"] or 0))
     return out
 
+
+# ---------------------------------------------------------------- agregadas del Radar
+# 28-12-2026, Jared: "Sí, evalúalas". Las acciones y ETFs que agrega desde el Radar
+# (seleccion.json) pasan por las mismas lentes y cortes que la lista base. Se calculan
+# aparte para no mover nada de la lista base (mediana USA de los growth, lectura de hoy,
+# CAPEX de las grandes). Precio, dividendo, P/B, payout y Lente Buffett vienen de la
+# evaluacion diaria del Radar (seguidas.json); los estados anuales, de Yahoo, igual que
+# la lista base. Chile queda sin datos: su lente usa los estados de la CMF que se bajan
+# solo para la lista base.
+def _seg_buffett(s):
+    b = (s or {}).get("buffett") or {}
+    if not b:
+        return {}
+    return {"calidad": {"nota": b.get("nota")}, "margen": {"senal": b.get("senal"), "margen_pct": b.get("margen_pct")}}
+
+
+def _roe_agregada(tk, est):
+    """Igual que roe_robusto de la lista base: returnOnEquity de Yahoo y, si no viene,
+    utilidad / patrimonio del ultimo balance (patrimonio <= 0: ROE distorsionado)."""
+    try:
+        import yfinance as yf
+        r = (yf.Ticker(tk).info or {}).get("returnOnEquity")
+        if r is not None and r == r:
+            return round(float(r) * 100, 2), False
+    except Exception as e:
+        print("  %s info fallo (%s)" % (tk, type(e).__name__))
+    ni = _f((est or {}).get("inc", {}), "Net Income", "Net Income Common Stockholders")
+    eq = _f((est or {}).get("bs", {}), "Stockholders Equity", "Common Stock Equity")
+    if not ni or not eq:
+        return None, False
+    v_ni, v_eq = ni[max(ni)], eq[max(eq)]
+    if v_eq <= 0:
+        return None, True
+    return round(v_ni / v_eq * 100, 2), False
+
+
+def agregadas_radar(chile, usa, mercado, anterior, sin_red):
+    sel = _leer("seleccion.json") or {}
+    seg = {(x.get("mercado"), x.get("ticker")): x for x in ((_leer("seguidas.json") or {}).get("items") or [])}
+    base_us = {a["ticker"] for a in usa}
+    base_cl = {a["ticker"] for a in chile}
+    etf_base = set(((_leer("dividend_etfs_data.json") or {}).get("etfs") or {}).keys()) | set(
+        ((_leer("sp_nq_data.json") or {}).get("etfs") or {}).keys())
+    out = {"usa": {}, "etf": {}, "chile": {}, "analisis": {}, "registros": {}}
+    ant_us = (anterior or {}).get("usa") or {}
+    # registros completos de agregadas_datos.py (mismo proceso que la lista base); si faltan, la evaluacion del Radar
+    datos = _leer("agregadas_data.json") or {}
+    reg_us = {a.get("ticker"): a for a in (datos.get("usa") or []) if a.get("ticker")}
+    reg_etf = datos.get("etf") or {}
+    ag_us = []
+    for x in sel.get("agregadas") or []:
+        m, t = x.get("mercado"), x.get("ticker")
+        if not t:
+            continue
+        s = seg.get((m, t)) or {}
+        if m == "usa" and t not in base_us:
+            ag_us.append((t, s))
+        elif m == "etf" and t not in etf_base and t in reg_etf:
+            e = dict(reg_etf[t]); e.setdefault("ticker", t)
+            out["etf"][t] = analisis_etf(e, mercado)
+            out["etf"][t]["agregada"] = True
+        elif m == "etf" and t not in etf_base:
+            if s.get("dy_pct") is None:
+                out["etf"][t] = {"sin_datos": "la evaluaci\u00f3n diaria del Radar a\u00fan no trae su dividendo"}
+                continue
+            e = {"ticker": t, "dy_actual_pct": s.get("dy_pct"), "dy_historico_3y_pct": s.get("dy_hist_3y_pct"),
+                 "dgr_3y_pct": s.get("dgr_3y_pct"), "type": s.get("sector") or "", "zona": s.get("zona"),
+                 "score": s.get("score")}
+            out["etf"][t] = analisis_etf(e, mercado)
+            out["etf"][t]["agregada"] = True
+        elif m == "chile" and t not in base_cl:
+            out["chile"][t] = {"sin_datos": "la Lente Casanegra de Chile usa los estados de la CMF, que se bajan solo para tu lista base"}
+    est = {}
+    if ag_us and not sin_red:
+        try:
+            est = estados_usa([t for t, _ in ag_us])
+        except Exception as e:
+            print("Yahoo agregadas fallo: %s" % type(e).__name__)
+    for t, s in ag_us:
+        completo = t in reg_us
+        if completo:
+            a = reg_us[t]
+        else:
+            a = {"ticker": t, "nombre": s.get("nombre"), "precio_actual_usd": s.get("precio"),
+                 "dy": {"dy_pct": s.get("dy_pct")}, "pb": s.get("pb"), "payout_pct": s.get("payout_pct"),
+                 "per": s.get("per"), "buffett": _seg_buffett(s), "fund": {}}
+        out["registros"][t] = {"nombre": a.get("nombre"), "buffett": a.get("buffett") or {}}
+        if not s and not completo:
+            out["usa"][t] = {"veredicto": "Sin datos", "agregada": True, "criterios": {},
+                             "sin_datos": "a\u00fan no tiene evaluaci\u00f3n diaria del Radar (se suma en la pr\u00f3xima)"}
+            continue
+        e = est.get(t)
+        if e and (e.get("inc") or e.get("cf")):
+            if not completo:
+                roe, dist = _roe_agregada(t, e)
+                a["fund"] = {"roe_pct": roe, "roe_distorsionado": dist}
+            try:
+                l = lente_usa(a, e)
+                l["agregada"] = True
+                out["usa"][t] = l
+                out["analisis"][t] = analisis_usa(a, l, mercado)
+                continue
+            except Exception as ex:
+                print("  %s: lente agregada fallo (%s: %s)" % (t, type(ex).__name__, ex))
+        if t in ant_us and ant_us[t].get("criterios"):
+            out["usa"][t] = ant_us[t]
+            try:
+                out["analisis"][t] = analisis_usa(a, ant_us[t], mercado)
+            except Exception:
+                pass
+        else:
+            out["usa"][t] = {"veredicto": "Sin datos", "agregada": True, "criterios": {},
+                             "sin_datos": "no se pudieron bajar sus estados anuales de Yahoo"}
+    return out
+
+
+def oportunidades_agregadas(ag, mercado):
+    """Mismos cortes que oportunidades_valor, aplicados a las agregadas del Radar."""
+    tasa = (mercado.get("tasa_usa") or {}).get("valor")
+    regs = ag.get("registros") or {}
+    out = []
+    for t, l in (ag.get("usa") or {}).items():
+        if not l or l.get("veredicto") != "Pasa el filtro":
+            continue
+        r = _cr(l, "retorno_esperado").get("valor")
+        b = (regs.get(t) or {}).get("buffett") or {}
+        nota = (b.get("calidad") or {}).get("nota")
+        senal = (b.get("margen") or {}).get("senal")
+        if r is None or r < R_EXIGIDO or not nota or nota == "No califica" or not senal or senal in ("Sin margen", "Sin owner earnings"):
+            continue
+        k = l.get("calc") or {}
+        out.append({"mercado": "usa", "ticker": t, "nombre": (regs.get(t) or {}).get("nombre"), "retorno": _r(r),
+                    "dy_pct": _r(k.get("dy"), 2), "g_pct": _r(k.get("g"), 2), "g_usado": k.get("g_usado"), "agregada": True,
+                    "razones": ["Lente Casanegra: pasa el filtro, %s%% esperado al a\u00f1o" % _n(r),
+                                "Lente Buffett: %s, precio %s" % (nota, senal.lower()),
+                                "Retorno que compras: %s" % (_cr(l, "retorno_compras").get("detalle") or "s/d")]})
+    if tasa:
+        for t, x in (ag.get("etf") or {}).items():
+            r = x.get("retorno")
+            if r is None or x.get("opciones") or x.get("tono") == "neg" or r < tasa + 3:
+                continue
+            out.append({"mercado": "etf", "ticker": t, "nombre": None, "retorno": r, "agregada": True,
+                        "dy_pct": x.get("dy_pct"), "g_pct": x.get("g_pct"), "g_usado": "crecimiento del dividendo 3 a\u00f1os",
+                        "razones": ["Retorno esperado %s%%, %s puntos sobre el bono de EE. UU. (%s%%)" % (_n(r), _n(r - tasa), _n(tasa, 2)),
+                                    x.get("conclusion", "")]})
+    return out
+
 # ---------------------------------------------------------------- USA
 def estados_usa(tickers):
     import yfinance as yf
@@ -1665,6 +1812,16 @@ def main():
     }
 
     analisis = analisis_todos(chile, usa, res_cl, res_us, mercado)
+    try:
+        agregadas = agregadas_radar(chile, usa, mercado, anterior.get("agregadas") or {}, sin_red)
+    except Exception as e:
+        print("Agregadas del Radar fallo: %s %s" % (type(e).__name__, e))
+        agregadas = anterior.get("agregadas") or {}
+    oport = oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado)
+    try:
+        oport = sorted(oport + oportunidades_agregadas(agregadas, mercado), key=lambda x: -(x["retorno"] or 0))
+    except Exception as e:
+        print("Oportunidades agregadas fallo: %s" % type(e).__name__)
     salida = {
         "actualizado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "version": 1,
@@ -1678,7 +1835,8 @@ def main():
         "mercado": mercado,
         "lectura_hoy": lectura_hoy(res_cl, res_us, mercado),
         "analisis": analisis,
-        "oportunidades_valor": oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado),
+        "oportunidades_valor": oport,
+        "agregadas": agregadas,
     }
     tmp = SALIDA.with_suffix(".tmp")
     tmp.write_text(json.dumps(salida, ensure_ascii=False, indent=1, allow_nan=False), encoding="utf-8")
@@ -1688,6 +1846,8 @@ def main():
         print("  %-11s %-15s %s" % (t, l["veredicto"], " ".join("%s=%s" % (k, c["estado"]) for k, c in l["criterios"].items())))
     for t, l in res_us.items():
         print("  %-11s %-15s %s" % (t, l["veredicto"], " ".join("%s=%s" % (k, c["estado"]) for k, c in l["criterios"].items())))
+    for t, l in (agregadas.get("usa") or {}).items():
+        print("  agregada %-8s %-15s %s" % (t, l.get("veredicto"), l.get("sin_datos") or " ".join("%s=%s" % (k, c["estado"]) for k, c in (l.get("criterios") or {}).items())))
     print(json.dumps(mercado, ensure_ascii=False)[:1500])
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
