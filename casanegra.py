@@ -694,11 +694,38 @@ def _s(v, d=0):
     return ("+" if v is not None and v >= 0 else "") + _n(v, d)
 
 
-def lectura_hoy(res_cl, res_us, mercado):
+def _mediana(xs):
+    xs = sorted(x for x in xs if x is not None)
+    if not xs:
+        return None
+    n = len(xs)
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def lectura_hoy(res_cl, res_us, mercado, usa=None, agregadas=None):
     """Conclusiones de hoy aplicando los patrones de Casanegra a los datos de esta
-    corrida. Es la lectura de Value Signal con su metodo, no frases de el."""
+    corrida. Es la lectura de Value Signal con su metodo, no frases de el.
+    28-12-2026 (Jared, "Si, pasala"): usa la lista actual de cada pestana (sin el Pozo,
+    con las agregadas) y mide cada accion USA con el indicador de su tipo: dividenderas
+    con el retorno esperado Casanegra, growth con sus utilidades (1/PER) contra el bono."""
     t = mercado.get("termometro") or {}
     puntos = []
+    sel = _leer("seleccion.json") or {}
+    pozo = {tuple(x.split(":", 1)) for x in (sel.get("pozo") or []) if isinstance(x, str) and ":" in x}
+    res_cl = {k: l for k, l in res_cl.items() if ("chile", k) not in pozo}
+    ag = agregadas or {}
+    regs = ag.get("registros") or {}
+    tasa0 = (mercado.get("tasa_usa") or {}).get("valor")
+    us_items = [(a["ticker"], a, res_us.get(a["ticker"])) for a in (usa or [])]
+    us_act = [x for x in us_items if ("usa", x[0]) not in pozo]
+    us_act += [(k, dict(regs.get(k) or {}, ticker=k), l) for k, l in (ag.get("usa") or {}).items() if ("usa", k) not in pozo]
+    div_us = [_cr(l or {}, "retorno_esperado").get("valor") for k, a, l in us_act if tipo_usa(a) != "growth"]
+    div_us = [v for v in div_us if v is not None]
+    gro_act = [lente_growth(a, l, tasa0).get("rend_utilidades") for k, a, l in us_act if tipo_usa(a) == "growth"]
+    gro_ref = [lente_growth(a, l, tasa0).get("rend_utilidades") for k, a, l in us_items if tipo_usa(a) == "growth"]
+    gro_es_ref = not [v for v in gro_act if v is not None]
+    gro_vals = [v for v in (gro_ref if gro_es_ref else gro_act) if v is not None]
+    med_div_us, med_gro = _mediana(div_us), _mediana(gro_vals)
 
     def punto(tema, tono, conclusion, datos, metodo):
         puntos.append({"tema": tema, "tono": tono, "conclusion": conclusion, "datos": datos, "metodo": metodo})
@@ -786,35 +813,41 @@ def lectura_hoy(res_cl, res_us, mercado):
         punto("Calidad de las utilidades", "pos", "Todas tus acciones chilenas convierten su utilidad en caja.",
               datos, "Gr\u00e1fico amigo: la caja debe acompa\u00f1ar a la utilidad.")
 
-    # 5. tasas: acciones contra bono
-    re_us = [val(l, "retorno_esperado") for l in res_us.values() if val(l, "retorno_esperado") is not None]
+    # 5. tasas: acciones contra bono, cada una con el indicador de su tipo
     if tasa:
-        med_cl = sorted(re_cl.values())[len(re_cl) // 2] if re_cl else None
-        med_us = sorted(re_us)[len(re_us) // 2] if re_us else None
+        med_cl = _mediana(re_cl.values()) if re_cl else None
         ch = (mercado.get("tasa_usa") or {}).get("var_12m_pp")
-        datos = "Bono del Tesoro a 10 a\u00f1os: %s%% (%s puntos en 12 meses). Retorno esperado mediano: Chile %s%%, EE. UU. %s%%." % (
-            _n(tasa, 2), _s(ch, 2) if ch is not None else "s/d", _n(med_cl), _n(med_us))
-        if med_us is not None and med_us - tasa < 3:
-            concl = ("Tus acciones de EE. UU. ofrecen apenas %s puntos m\u00e1s que un bono sin riesgo: no compensan el riesgo de la acci\u00f3n. "
-                     "Tu lista chilena ofrece %s puntos m\u00e1s." % (_n(med_us - tasa), _n((med_cl or 0) - tasa)))
-            tono = "neg"
-        else:
-            concl = "Las acciones pagan una prima razonable sobre el bono: Chile %s puntos y EE. UU. %s puntos." % (
-                _n((med_cl or 0) - tasa), _n((med_us or 0) - tasa))
-            tono = "neu"
-        punto("Tasas", tono, concl, datos, "Comparar el retorno esperado de la acci\u00f3n con lo que paga una alternativa sin riesgo.")
+        ref = " (las de tu Pozo, como referencia)" if gro_es_ref else ""
+        datos = "Bono del Tesoro a 10 a\u00f1os: %s%% (%s puntos en 12 meses). Retorno esperado mediano: Chile %s%%, dividenderas de EE. UU. %s%% (%s acciones). Growth de EE. UU.%s: sus utilidades rinden %s%% sobre el precio (1/PER)." % (
+            _n(tasa, 2), _s(ch, 2) if ch is not None else "s/d", _n(med_cl), _n(med_div_us), len(div_us), ref, _n(med_gro))
+        partes_c = []
+        tono = "neu"
+        if med_div_us is not None:
+            if med_div_us - tasa < 3:
+                partes_c.append("Tus dividenderas de EE. UU. ofrecen apenas %s puntos m\u00e1s que un bono sin riesgo: no compensan el riesgo de la acci\u00f3n." % _n(med_div_us - tasa))
+                tono = "neg"
+            else:
+                partes_c.append("Tus dividenderas de EE. UU. pagan %s puntos sobre el bono." % _n(med_div_us - tasa))
+        if med_gro is not None:
+            partes_c.append("Tus growth%s rinden %s puntos %s el bono en utilidades." % (
+                ref, _n(abs(med_gro - tasa)), "bajo" if med_gro < tasa else "sobre"))
+            if med_gro < tasa:
+                tono = "neg"
+        if med_cl is not None:
+            partes_c.append("Tu lista chilena ofrece %s puntos m\u00e1s." % _n(med_cl - tasa))
+        punto("Tasas", tono, " ".join(partes_c), datos,
+              "Comparar lo que rinde la acci\u00f3n con lo que paga una alternativa sin riesgo: las dividenderas con su retorno esperado y las growth con sus utilidades.")
 
     # 6. IA y CAPEX
     mg = mercado.get("megacaps_usa") or {}
     if mg.get("capex_var_pct") is not None:
-        med_us = sorted(re_us)[len(re_us) // 2] if re_us else None
         tono = "neg" if mg["capex_var_pct"] > 20 else "neu"
         punto("Inteligencia artificial", tono,
               "Las %s grandes de EE. UU. que sigues gastan %s%% de su flujo operacional en inversi\u00f3n, %s%% %s que el a\u00f1o anterior: esa caja no vuelve al accionista." % (
                   mg.get("empresas"), _n(mg.get("capex_sobre_flujo_op_pct"), 0), _n(abs(mg["capex_var_pct"]), 0),
                   "m\u00e1s" if mg["capex_var_pct"] >= 0 else "menos"),
-              "Retorno esperado mediano al precio de hoy: %s%%, %s el %s%% exigido." % (
-                  _n(med_us), "bajo" if (med_us or 0) < R_EXIGIDO else "sobre", _n(R_EXIGIDO, 0)),
+              ("Como son growth, se miden por sus utilidades: rinden %s%% mediano sobre su precio (1/PER), %s el bono de %s%%." % (
+                  _n(_mediana(gro_ref)), "bajo" if (_mediana(gro_ref) or 0) < (tasa or 0) else "sobre", _n(tasa, 2))) if gro_ref and tasa else "",
               "Cuando todos invierten a la vez para no quedarse atr\u00e1s, el retorno de ese capital tiende a bajar.")
 
     # 7. dolar
@@ -854,10 +887,12 @@ def lectura_hoy(res_cl, res_us, mercado):
         rc = roe / pb
         partes.append("En Chile, tu lista se compra a cerca de %s%% de retorno anual%s" % (
             _n(rc), " con utilidades que acompa\u00f1an al precio" if (m is not None and p12 is not None and abs(m - p12) < 5) else ""))
-    if re_us:
-        mu = sorted(re_us)[len(re_us) // 2]
-        partes.append("en EE. UU. tus acciones ofrecen %s%% esperado, %s" % (
-            _n(mu), "caras para el m\u00e9todo" if mu < R_EXIGIDO else "en precio razonable"))
+    if med_div_us is not None:
+        partes.append("en EE. UU. tus dividenderas ofrecen %s%% esperado, %s" % (
+            _n(med_div_us), "caras para el m\u00e9todo" if med_div_us < R_EXIGIDO else "en precio razonable"))
+    if med_gro is not None and tasa:
+        partes.append("tus growth%s rinden %s%% en utilidades, %s el bono" % (
+            " del Pozo" if gro_es_ref else "", _n(med_gro), "bajo" if med_gro < tasa else "sobre"))
     titular = (("; ".join(partes)) + ".") if partes else ""
     if titular:
         titular = titular[0].upper() + titular[1:]
@@ -1906,7 +1941,7 @@ def main():
         "chile": res_cl,
         "usa": res_us,
         "mercado": mercado,
-        "lectura_hoy": lectura_hoy(res_cl, res_us, mercado),
+        "lectura_hoy": lectura_hoy(res_cl, res_us, mercado, usa=usa, agregadas=agregadas),
         "analisis": analisis,
         "oportunidades_valor": oport,
         "agregadas": agregadas,
