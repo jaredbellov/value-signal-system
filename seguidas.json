@@ -1,6 +1,43 @@
 {
- "fecha": "2026-12-28T07:33:48.807195+00:00",
+ "fecha": "2026-12-28T07:36:51.553503+00:00",
  "items": [
+  {
+   "mercado": "etf",
+   "ticker": "DIVO",
+   "nombre": "Amplify CWP Enhanced Dividend Income",
+   "sector": "Renta con opciones",
+   "moneda": "USD",
+   "precio": 45.5,
+   "dy_pct": 6.58,
+   "dy_hist_3y_pct": 5.38,
+   "drawdown_pct": -6.78,
+   "cagr_3y_pct": 7.53,
+   "dgr_3y_pct": 20.61,
+   "dgr_confiable": true,
+   "momentum_pct": -1.91,
+   "score": 63.2,
+   "zona": "ATRACTIVO",
+   "componentes": {
+    "dy_vs_historico": 72.3,
+    "drawdown": 17.0,
+    "balance_cagr": 94.1,
+    "momentum": 45.2,
+    "dgr": 100.0
+   },
+   "anos_historia": 5.1,
+   "nivel": "Candidata",
+   "puntaje": 63.2,
+   "motivos": [
+    "Score 63,2 de 100, zona ATRACTIVO (misma fórmula que tus ETFs)",
+    "DY 12 meses 6,58% contra 5,38% de su promedio de 3 años",
+    "Dividendo +20,6% anual en 3 años"
+   ],
+   "alertas": [
+    "Renta con opciones: dividendo alto a cambio de limitar la subida"
+   ],
+   "pestana": "etfs",
+   "agregada_desde": "2026-12-28"
+  },
   {
    "mercado": "usa",
    "ticker": "BBWI",
@@ -66,6 +103,71 @@
   },
   {
    "mercado": "usa",
+   "ticker": "UPS",
+   "nombre": "United Parcel Service, Inc.",
+   "sector": "Industrials",
+   "indice": null,
+   "moneda": "USD",
+   "precio": 115.13,
+   "dy_pct": 5.66,
+   "dy_umbral_pct": 3.04,
+   "dy_detalle": {
+    "2023": 6.48,
+    "2024": 6.52,
+    "2025": 6.56
+   },
+   "dividendo_12m": 6.56,
+   "racha_sin_recorte": 9,
+   "anos_pagando": 10,
+   "clasificacion": "VACA LECHERA",
+   "g_pct": -7.56,
+   "payout_pct": 126.4,
+   "per": 22.2,
+   "pb": 6.53,
+   "valoracion": "Cara",
+   "buffett": {
+    "nota": "Buena",
+    "puntos": 3,
+    "criterios": {
+     "retorno": {
+      "estado": "ok",
+      "detalle": "ROIC promedio 18,8% en 4 años (mínimo 15%)"
+     },
+     "estabilidad": {
+      "estado": "ok",
+      "detalle": "peor año 13,8% contra promedio 18,8% (mínimo: la mitad del promedio)"
+     },
+     "caja": {
+      "estado": "ok",
+      "detalle": "flujo de caja libre 0,86x la utilidad de 4 años (mínimo 0,7x)"
+     },
+     "deuda": {
+      "estado": "falla",
+      "detalle": "la deuda total se paga con 4,5 años de flujo de caja libre (máximo 3)"
+     }
+    },
+    "senal": "Sin margen",
+    "margen_pct": -54.0,
+    "valor_conservador": 74.78,
+    "valor_base": 74.78,
+    "oe_yield_pct": 6.5
+   },
+   "nivel": "Candidata",
+   "puntaje": 71.5,
+   "motivos": [
+    "DY 5,66% (promedio 3 años) contra 3,04% de SCHD",
+    "9+ años sin recortar el dividendo",
+    "Lente Buffett: Buena (3 de 4)",
+    "Owner earnings: sin margen (precio 54% sobre el valor conservador)"
+   ],
+   "alertas": [
+    "Payout 126%: reparte casi toda la utilidad"
+   ],
+   "pestana": "usa",
+   "agregada_desde": "2026-12-28"
+  },
+  {
+   "mercado": "usa",
    "ticker": "MO",
    "nombre": "Altria Group, Inc.",
    "sector": "Consumer Defensive",
@@ -122,6 +224,388 @@
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
     "Owner earnings: razonable (precio 62% sobre el valor conservador)"
+   ],
+   "alertas": [],
+   "pestana": "usa",
+   "agregada_desde": "2026-12-28"
+  },
+  {
+   "mercado": "usa",
+   "ticker": "KMB",
+   "nombre": "Kimberly-Clark Corporation",
+   "sector": "Consumer Defensive",
+   "indice": null,
+   "moneda": "USD",
+   "precio": 103.35,
+   "dy_pct": 4.72,
+   "dy_umbral_pct": 3.04,
+   "dy_detalle": {
+    "2023": 4.72,
+    "2024": 4.88,
+    "2025": 5.04
+   },
+   "dividendo_12m": 5.12,
+   "racha_sin_recorte": 9,
+   "anos_pagando": 10,
+   "clasificacion": "VACA LECHERA",
+   "g_pct": 2.09,
+   "payout_pct": 97.3,
+   "per": 19.7,
+   "pb": 11.72,
+   "valoracion": "Cara",
+   "buffett": {
+    "nota": "Buena",
+    "puntos": 3,
+    "criterios": {
+     "retorno": {
+      "estado": "ok",
+      "detalle": "ROIC promedio 23,9% en 4 años (mínimo 15%)"
+     },
+     "estabilidad": {
+      "estado": "ok",
+      "detalle": "peor año 19,8% contra promedio 23,9% (mínimo: la mitad del promedio)"
+     },
+     "caja": {
+      "estado": "ok",
+      "detalle": "flujo de caja libre 1,06x la utilidad de 4 años (mínimo 0,7x)"
+     },
+     "deuda": {
+      "estado": "falla",
+      "detalle": "la deuda total se paga con 3,3 años de flujo de caja libre (máximo 3)"
+     }
+    },
+    "senal": "Sin margen",
+    "margen_pct": -66.0,
+    "valor_conservador": 62.25,
+    "valor_base": 74.12,
+    "oe_yield_pct": 6.02
+   },
+   "nivel": "Candidata",
+   "puntaje": 69.1,
+   "motivos": [
+    "DY 4,72% (promedio 3 años) contra 3,04% de SCHD",
+    "9+ años sin recortar el dividendo",
+    "Lente Buffett: Buena (3 de 4)",
+    "Owner earnings: sin margen (precio 66% sobre el valor conservador)"
+   ],
+   "alertas": [
+    "Payout 97%: reparte casi toda la utilidad"
+   ],
+   "pestana": "usa",
+   "agregada_desde": "2026-12-28"
+  },
+  {
+   "mercado": "usa",
+   "ticker": "NKE",
+   "nombre": "NIKE, Inc.",
+   "sector": "Consumer Cyclical",
+   "indice": null,
+   "moneda": "USD",
+   "precio": 33.29,
+   "dy_pct": 4.52,
+   "dy_umbral_pct": 3.04,
+   "dy_detalle": {
+    "2023": 1.39,
+    "2024": 1.51,
+    "2025": 1.61
+   },
+   "dividendo_12m": 1.64,
+   "racha_sin_recorte": 9,
+   "anos_pagando": 10,
+   "clasificacion": "DGI",
+   "g_pct": 4.06,
+   "payout_pct": 78.8,
+   "per": 17.4,
+   "pb": 3.18,
+   "valoracion": "Cara",
+   "buffett": {
+    "nota": "Negocio Buffett",
+    "puntos": 4,
+    "criterios": {
+     "retorno": {
+      "estado": "ok",
+      "detalle": "ROIC promedio 18,8% en 4 años (mínimo 15%)"
+     },
+     "estabilidad": {
+      "estado": "ok",
+      "detalle": "peor año 13,6% contra promedio 18,8% (mínimo: la mitad del promedio)"
+     },
+     "caja": {
+      "estado": "ok",
+      "detalle": "flujo de caja libre 0,99x la utilidad de 4 años (mínimo 0,7x)"
+     },
+     "deuda": {
+      "estado": "ok",
+      "detalle": "la deuda total se paga con 2,6 años de flujo de caja libre (máximo 3)"
+     }
+    },
+    "senal": "Sin margen",
+    "margen_pct": -16.6,
+    "valor_conservador": 28.55,
+    "valor_base": 28.55,
+    "oe_yield_pct": 8.58
+   },
+   "nivel": "Candidata",
+   "puntaje": 73.3,
+   "motivos": [
+    "DY 4,52% (promedio 3 años) contra 3,04% de SCHD",
+    "9+ años sin recortar el dividendo",
+    "Lente Buffett: Negocio Buffett (4 de 4)",
+    "Owner earnings: sin margen (precio 17% sobre el valor conservador)"
+   ],
+   "alertas": [],
+   "pestana": "usa",
+   "agregada_desde": "2026-12-28"
+  },
+  {
+   "mercado": "usa",
+   "ticker": "FNF",
+   "nombre": "Fidelity National Financial, Inc.",
+   "sector": "Financial Services",
+   "indice": null,
+   "moneda": "USD",
+   "precio": 43.44,
+   "dy_pct": 4.3,
+   "dy_umbral_pct": 3.04,
+   "dy_detalle": {
+    "2023": 1.7647,
+    "2024": 1.8708,
+    "2025": 1.9665
+   },
+   "dividendo_12m": 2.1,
+   "racha_sin_recorte": 9,
+   "anos_pagando": 10,
+   "clasificacion": "DGI",
+   "g_pct": 7.07,
+   "payout_pct": 53.2,
+   "per": 11.1,
+   "pb": 1.58,
+   "valoracion": "Barata",
+   "buffett": {
+    "nota": "Buena",
+    "puntos": 3,
+    "criterios": {
+     "retorno": {
+      "estado": "falla",
+      "detalle": "ROIC promedio 8,6% en 4 años (mínimo 15%)"
+     },
+     "estabilidad": {
+      "estado": "ok",
+      "detalle": "peor año 4,8% contra promedio 8,6% (mínimo: la mitad del promedio)"
+     },
+     "caja": {
+      "estado": "ok",
+      "detalle": "flujo de caja libre 6,22x la utilidad de 4 años (mínimo 0,7x)"
+     },
+     "deuda": {
+      "estado": "ok",
+      "detalle": "la deuda total se paga con 0,8 años de flujo de caja libre (máximo 3)"
+     }
+    },
+    "senal": "Sin margen",
+    "margen_pct": -28.0,
+    "valor_conservador": 33.93,
+    "valor_base": 33.93,
+    "oe_yield_pct": 7.81
+   },
+   "nivel": "Candidata",
+   "puntaje": 62.2,
+   "motivos": [
+    "DY 4,30% (promedio 3 años) contra 3,04% de SCHD",
+    "9+ años sin recortar el dividendo",
+    "Lente Buffett: Buena (3 de 4)",
+    "Owner earnings: sin margen (precio 28% sobre el valor conservador)"
+   ],
+   "alertas": [],
+   "pestana": "usa",
+   "agregada_desde": "2026-12-28"
+  },
+  {
+   "mercado": "usa",
+   "ticker": "WSO",
+   "nombre": "Watsco, Inc.",
+   "sector": "Industrials",
+   "indice": null,
+   "moneda": "USD",
+   "precio": 281.39,
+   "dy_pct": 3.8,
+   "dy_umbral_pct": 3.04,
+   "dy_detalle": {
+    "2023": 9.8,
+    "2024": 10.55,
+    "2025": 11.7
+   },
+   "dividendo_12m": 12.9,
+   "racha_sin_recorte": 9,
+   "anos_pagando": 10,
+   "clasificacion": "VACA LECHERA",
+   "g_pct": -1.57,
+   "payout_pct": 109.7,
+   "per": 24.8,
+   "pb": 3.59,
+   "valoracion": "Cara",
+   "buffett": {
+    "nota": "Negocio Buffett",
+    "puntos": 4,
+    "criterios": {
+     "retorno": {
+      "estado": "ok",
+      "detalle": "ROIC promedio 23,2% en 4 años (mínimo 15%)"
+     },
+     "estabilidad": {
+      "estado": "ok",
+      "detalle": "peor año 17,9% contra promedio 23,2% (mínimo: la mitad del promedio)"
+     },
+     "caja": {
+      "estado": "ok",
+      "detalle": "flujo de caja libre 1,08x la utilidad de 4 años (mínimo 0,7x)"
+     },
+     "deuda": {
+      "estado": "ok",
+      "detalle": "la deuda total se paga con 0,8 años de flujo de caja libre (máximo 3)"
+     }
+    },
+    "senal": "Sin margen",
+    "margen_pct": -110.4,
+    "valor_conservador": 133.75,
+    "valor_base": 133.75,
+    "oe_yield_pct": 4.75
+   },
+   "nivel": "Candidata",
+   "puntaje": 61.5,
+   "motivos": [
+    "DY 3,80% (promedio 3 años) contra 3,04% de SCHD",
+    "9+ años sin recortar el dividendo",
+    "Lente Buffett: Negocio Buffett (4 de 4)",
+    "Owner earnings: sin margen (precio 110% sobre el valor conservador)"
+   ],
+   "alertas": [
+    "Payout 110%: reparte casi toda la utilidad"
+   ],
+   "pestana": "usa",
+   "agregada_desde": "2026-12-28"
+  },
+  {
+   "mercado": "usa",
+   "ticker": "OZK",
+   "nombre": "Bank OZK",
+   "sector": "Financial Services",
+   "indice": null,
+   "moneda": "USD",
+   "precio": 44.21,
+   "dy_pct": 3.57,
+   "dy_umbral_pct": 3.04,
+   "dy_detalle": {
+    "2023": 1.42,
+    "2024": 1.58,
+    "2025": 1.74
+   },
+   "dividendo_12m": 1.9,
+   "racha_sin_recorte": 9,
+   "anos_pagando": 10,
+   "clasificacion": "DGI",
+   "g_pct": 7.59,
+   "payout_pct": 31.2,
+   "per": 7.4,
+   "pb": 0.82,
+   "valoracion": "Barata",
+   "buffett": {
+    "nota": "Buena",
+    "puntos": 3,
+    "criterios": {
+     "retorno": {
+      "estado": "falla",
+      "detalle": "ROIC promedio 11,2% en 4 años (mínimo 15%)"
+     },
+     "estabilidad": {
+      "estado": "ok",
+      "detalle": "peor año 10,4% contra promedio 11,2% (mínimo: la mitad del promedio)"
+     },
+     "caja": {
+      "estado": "ok",
+      "detalle": "flujo de caja libre 1,14x la utilidad de 4 años (mínimo 0,7x)"
+     },
+     "deuda": {
+      "estado": "ok",
+      "detalle": "la deuda total se paga con 0,6 años de flujo de caja libre (máximo 3)"
+     }
+    },
+    "senal": "Con margen",
+    "margen_pct": 27.3,
+    "valor_conservador": 60.85,
+    "valor_base": 127.79,
+    "oe_yield_pct": 13.76
+   },
+   "nivel": "Candidata",
+   "puntaje": 65.2,
+   "motivos": [
+    "DY 3,57% (promedio 3 años) contra 3,04% de SCHD",
+    "9+ años sin recortar el dividendo",
+    "Lente Buffett: Buena (3 de 4)",
+    "Owner earnings: con margen (precio 27% bajo el valor conservador)"
+   ],
+   "alertas": [],
+   "pestana": "usa",
+   "agregada_desde": "2026-12-28"
+  },
+  {
+   "mercado": "usa",
+   "ticker": "MZTI",
+   "nombre": "The Marzetti Company",
+   "sector": "Consumer Defensive",
+   "indice": null,
+   "moneda": "USD",
+   "precio": 113.09,
+   "dy_pct": 3.23,
+   "dy_umbral_pct": 3.04,
+   "dy_detalle": {
+    "2023": 3.45,
+    "2024": 3.65,
+    "2025": 3.85
+   },
+   "dividendo_12m": 4.05,
+   "racha_sin_recorte": 9,
+   "anos_pagando": 10,
+   "clasificacion": "DGI",
+   "g_pct": 6.19,
+   "payout_pct": 63.1,
+   "per": 17.8,
+   "pb": 2.93,
+   "valoracion": "Cara",
+   "buffett": {
+    "nota": "Negocio Buffett",
+    "puntos": 4,
+    "criterios": {
+     "retorno": {
+      "estado": "ok",
+      "detalle": "ROIC promedio 15,5% en 4 años (mínimo 15%)"
+     },
+     "estabilidad": {
+      "estado": "ok",
+      "detalle": "peor año 12,9% contra promedio 15,5% (mínimo: la mitad del promedio)"
+     },
+     "caja": {
+      "estado": "ok",
+      "detalle": "flujo de caja libre 1,16x la utilidad de 4 años (mínimo 0,7x)"
+     },
+     "deuda": {
+      "estado": "ok",
+      "detalle": "la deuda total se paga con 1,4 años de flujo de caja libre (máximo 3)"
+     }
+    },
+    "senal": "Razonable",
+    "margen_pct": -96.3,
+    "valor_conservador": 57.61,
+    "valor_base": 120.97,
+    "oe_yield_pct": 5.09
+   },
+   "nivel": "Candidata",
+   "puntaje": 60.1,
+   "motivos": [
+    "DY 3,23% (promedio 3 años) contra 3,04% de SCHD",
+    "9+ años sin recortar el dividendo",
+    "Lente Buffett: Negocio Buffett (4 de 4)",
+    "Owner earnings: razonable (precio 96% sobre el valor conservador)"
    ],
    "alertas": [],
    "pestana": "usa",
