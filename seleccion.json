@@ -1,5 +1,27 @@
 {
- "pozo": [],
- "agregadas": [],
- "actualizado": null
+ "pozo": [
+  "usa:TSLA",
+  "usa:AMZN",
+  "usa:NVDA",
+  "usa:GOOGL",
+  "usa:MSFT",
+  "usa:META",
+  "usa:AAPL"
+ ],
+ "agregadas": [
+  {
+   "mercado": "usa",
+   "ticker": "MO",
+   "pestana": "usa",
+   "desde": "2026-12-28"
+  },
+  {
+   "mercado": "usa",
+   "ticker": "BBWI",
+   "pestana": "usa",
+   "desde": "2026-12-28"
+  }
+ ],
+ "actualizado": "2026-12-28T07:33:47.740307+00:00",
+ "issue": 2
 }

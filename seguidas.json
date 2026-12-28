@@ -1,5 +1,132 @@
 {
- "fecha": "2026-12-28T02:26:11.967269+00:00",
- "items": [],
+ "fecha": "2026-12-28T07:33:48.807195+00:00",
+ "items": [
+  {
+   "mercado": "usa",
+   "ticker": "BBWI",
+   "nombre": "Bath & Body Works, Inc.",
+   "sector": "Consumer Cyclical",
+   "indice": null,
+   "moneda": "USD",
+   "precio": 13.55,
+   "dy_pct": 5.9,
+   "dy_umbral_pct": 3.04,
+   "dy_detalle": {
+    "2023": 0.8,
+    "2024": 0.8,
+    "2025": 0.8
+   },
+   "dividendo_12m": 0.8,
+   "racha_sin_recorte": 5,
+   "anos_pagando": 10,
+   "clasificacion": "CRECIMIENTO",
+   "g_pct": null,
+   "payout_pct": 22.1,
+   "per": 3.7,
+   "pb": -2.43,
+   "valoracion": "Barata",
+   "buffett": {
+    "nota": "Buena",
+    "puntos": 3,
+    "criterios": {
+     "retorno": {
+      "estado": "ok",
+      "detalle": "ROIC promedio 29,7% en 4 años (mínimo 15%)"
+     },
+     "estabilidad": {
+      "estado": "ok",
+      "detalle": "peor año 24,9% contra promedio 29,7% (mínimo: la mitad del promedio)"
+     },
+     "caja": {
+      "estado": "ok",
+      "detalle": "flujo de caja libre 0,96x la utilidad de 4 años (mínimo 0,7x)"
+     },
+     "deuda": {
+      "estado": "falla",
+      "detalle": "la deuda total se paga con 6,6 años de flujo de caja libre (máximo 3)"
+     }
+    },
+    "senal": "Con margen",
+    "margen_pct": 63.6,
+    "valor_conservador": 37.28,
+    "valor_base": 37.28,
+    "oe_yield_pct": 27.51
+   },
+   "nivel": "Candidata",
+   "puntaje": 82.5,
+   "motivos": [
+    "DY 5,90% (promedio 3 años) contra 3,04% de SCHD",
+    "5 años sin recortar el dividendo",
+    "Lente Buffett: Buena (3 de 4)",
+    "Owner earnings: con margen (precio 64% bajo el valor conservador)"
+   ],
+   "alertas": [],
+   "pestana": "usa",
+   "agregada_desde": "2026-12-28"
+  },
+  {
+   "mercado": "usa",
+   "ticker": "MO",
+   "nombre": "Altria Group, Inc.",
+   "sector": "Consumer Defensive",
+   "indice": null,
+   "moneda": "USD",
+   "precio": 77.42,
+   "dy_pct": 5.17,
+   "dy_umbral_pct": 3.04,
+   "dy_detalle": {
+    "2023": 3.84,
+    "2024": 4.0,
+    "2025": 4.16
+   },
+   "dividendo_12m": 4.29,
+   "racha_sin_recorte": 9,
+   "anos_pagando": 10,
+   "clasificacion": "CRECIMIENTO",
+   "g_pct": null,
+   "payout_pct": 88.4,
+   "per": 16.0,
+   "pb": -57.91,
+   "valoracion": "Razonable",
+   "buffett": {
+    "nota": "Negocio Buffett",
+    "puntos": 4,
+    "criterios": {
+     "retorno": {
+      "estado": "ok",
+      "detalle": "ROIC promedio 35,5% en 4 años (mínimo 15%)"
+     },
+     "estabilidad": {
+      "estado": "ok",
+      "detalle": "peor año 25,4% contra promedio 35,5% (mínimo: la mitad del promedio)"
+     },
+     "caja": {
+      "estado": "ok",
+      "detalle": "flujo de caja libre 1,08x la utilidad de 4 años (mínimo 0,7x)"
+     },
+     "deuda": {
+      "estado": "ok",
+      "detalle": "la deuda total se paga con 3,0 años de flujo de caja libre (máximo 3)"
+     }
+    },
+    "senal": "Razonable",
+    "margen_pct": -61.5,
+    "valor_conservador": 47.94,
+    "valor_base": 100.67,
+    "oe_yield_pct": 6.19
+   },
+   "nivel": "Candidata",
+   "puntaje": 87.0,
+   "motivos": [
+    "DY 5,17% (promedio 3 años) contra 3,04% de SCHD",
+    "9+ años sin recortar el dividendo",
+    "Lente Buffett: Negocio Buffett (4 de 4)",
+    "Owner earnings: razonable (precio 62% sobre el valor conservador)"
+   ],
+   "alertas": [],
+   "pestana": "usa",
+   "agregada_desde": "2026-12-28"
+  }
+ ],
  "sin_datos": []
 }
