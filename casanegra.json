@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T02:23:50+00:00",
+ "actualizado": "2026-12-28T08:10:18+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -6197,7 +6197,7 @@
     "pb": 17.42,
     "payout_pct": 0.0,
     "g_pct": 0.0,
-    "per_1_ano": 437.2,
+    "per_1_ano": 432.4,
     "per_normalizado": 153.3,
     "dilucion": {
      "desde": 2022,
@@ -6746,7 +6746,7 @@
      "estado": "falla",
      "detalle": "DY 0,66% + crecimiento 6,0% = 6,7% al año (vara 10%)",
      "valor": 6.66,
-     "nota": "Crecimiento sostenible = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%. Se usa el sostenible (sostenible 6,0% (27,7% con tope 6%)), porque el BPA real (BPA real 22,7% al año (2023 a 2026)) creció igual o más.",
+     "nota": "Crecimiento sostenible = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%. Se usa el sostenible (sostenible 6,0% (27,7% con tope 6%)), porque el BPA real (BPA real 22,8% al año (2023 a 2026)) creció igual o más.",
      "critico": false
     }
    },
@@ -6760,7 +6760,7 @@
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
-     "variacion_pct": -0.0
+     "variacion_pct": -0.1
     },
     "capex_ultimo": {
      "ano": 2026,
@@ -6834,7 +6834,7 @@
      "capex": -115948000000.0,
      "fcf": 66987000000.0,
      "dividendos": -26445000000.0,
-     "acciones": 7428434704.0,
+     "acciones": 7427000000.0,
      "patrimonio": 442387000000.0,
      "ventas": 331839000000.0
     }
@@ -6859,19 +6859,19 @@
     "g_bruto": 27.72,
     "g": 6.0,
     "g_sost": 6.0,
-    "g_bpa": 22.74,
+    "g_bpa": 22.75,
     "g_usado": "sostenible",
     "cagr_bpa": {
-     "cagr": 22.74339312702487,
+     "cagr": 22.751296232763487,
      "desde": 2023,
      "hasta": 2026,
      "bpa_desde": 9.736410118406889,
-     "bpa_hasta": 18.005004463185223
+     "bpa_hasta": 18.00848256361923
     },
     "dy": 0.66,
     "precio": 466.63,
     "ni_prom": 99019500000.0,
-    "n_acciones": 7428434704.0
+    "n_acciones": 7427000000.0
    },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
@@ -7472,10 +7472,10 @@
   },
   "cobre": {
    "nombre": "Cobre (USD/lb)",
-   "valor": 5.47,
-   "fecha": "2026-12-27",
-   "var_12m_pct": -5.1,
-   "var_ano_pct": -3.0
+   "valor": 5.46,
+   "fecha": "2026-12-28",
+   "var_12m_pct": -5.4,
+   "var_ano_pct": -3.2
   },
   "dolar": {
    "nombre": "Dólar en pesos",
@@ -7561,7 +7561,7 @@
     "tema": "Cobre",
     "tono": "neu",
     "conclusion": "El cobre está plano en el año: no empuja ni frena a las empresas chilenas.",
-    "datos": "Cobre 5,47 USD/lb (-5% en 12 meses).",
+    "datos": "Cobre 5,46 USD/lb (-5% en 12 meses).",
     "metodo": "No pagar por un precio de materia prima que la empresa no controla: los cíclicos se compran en el fondo, no en el auge."
    }
   ],
@@ -7889,7 +7889,7 @@
     "fundamentos": [
      "Caja: FCF acumulado 0,56x la utilidad acumulada de 4 años (2022 a 2025). Parte de la utilidad no llega a caja.",
      "Precio: ROE 3,8% a 17,42x libro = 0,2% sobre lo que pagas.",
-     "PER actual 437,2 contra 153,3 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "PER actual 432,4 contra 153,3 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
      "Retorno esperado: DY 0,00% + crecimiento 0,0% = 0,0% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son -5,0 puntos de premio.",
      "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 62% del flujo operacional."
     ],
@@ -7954,7 +7954,7 @@
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 48% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
-     "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
+     "Acciones en circulación 2023-2026: 0,1% menos; sin cambio relevante.",
      "Con el bono del Tesoro en 5,03%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,37x libro = 4,6% sobre lo que pagas.",
@@ -8258,5 +8258,2414 @@
     "SCHD rinde 9,0% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método."
    ]
   }
- ]
+ ],
+ "agregadas": {
+  "usa": {
+   "MO": {
+    "veredicto": "Pasa el filtro",
+    "criterios": {
+     "caja": {
+      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
+      "estado": "ok",
+      "detalle": "FCF acumulado 1,08x la utilidad acumulada de 4 años (2022 a 2025)",
+      "valor": 1.0848,
+      "nota": null,
+      "critico": true
+     },
+     "dividendo": {
+      "titulo": "Dividendo pagado con caja libre, no con deuda",
+      "estado": "ok",
+      "detalle": "el FCF cubre 1,28x los dividendos pagados (2022 a 2025)",
+      "valor": 1.2812,
+      "nota": null,
+      "critico": true
+     },
+     "capex": {
+      "titulo": "Negocio liviano: poco CAPEX",
+      "estado": "ok",
+      "detalle": "el CAPEX se lleva el 2% del flujo operacional",
+      "valor": 2.1329,
+      "nota": null,
+      "critico": false
+     },
+     "papel": {
+      "titulo": "Activos de papel bajo control",
+      "estado": "sin_datos",
+      "detalle": "sin patrimonio positivo",
+      "valor": null,
+      "nota": null,
+      "critico": true
+     },
+     "capital_trabajo": {
+      "titulo": "Cuentas por cobrar e inventario acompañan a las ventas",
+      "estado": "ok",
+      "detalle": "cobrar + inventario +6% contra ventas -3% (2025 contra 2024)",
+      "valor": 9.123,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_compras": {
+      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
+      "estado": "sin_datos",
+      "detalle": "sin ROE o sin bolsa/libro",
+      "valor": null,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_esperado": {
+      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
+      "estado": "sin_datos",
+      "detalle": "sin dividend yield o sin crecimiento estimable",
+      "valor": null,
+      "nota": null,
+      "critico": false
+     }
+    },
+    "datos": {
+     "roe_pct": null,
+     "pb": -57.91,
+     "payout_pct": 88.45,
+     "g_pct": null,
+     "per_1_ano": 16.0,
+     "per_normalizado": 16.2,
+     "dilucion": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": -6.2
+     },
+     "capex_ultimo": {
+      "ano": 2025,
+      "capex": 216000000.0,
+      "capex_ant": 142000000.0,
+      "var_pct": 52.1,
+      "sobre_ocf_pct": 2.3
+     }
+    },
+    "grafico_amigo": [
+     {
+      "ano": 2022,
+      "u": 5.76,
+      "f": 8.05
+     },
+     {
+      "ano": 2023,
+      "u": 13.89,
+      "f": 17.14
+     },
+     {
+      "ano": 2024,
+      "u": 25.16,
+      "f": 25.75
+     },
+     {
+      "ano": 2025,
+      "u": 32.1,
+      "f": 34.83
+     }
+    ],
+    "grafico_unidad": "miles de millones de USD, acumulado",
+    "tabla": [
+     {
+      "ano": 2022,
+      "utilidad": 5764000000.0,
+      "flujo_op": 8256000000.0,
+      "capex": -205000000.0,
+      "fcf": 8051000000.0,
+      "dividendos": -6599000000.0,
+      "acciones": 1785534122.0,
+      "patrimonio": -3973000000.0,
+      "ventas": 25096000000.0
+     },
+     {
+      "ano": 2023,
+      "utilidad": 8130000000.0,
+      "flujo_op": 9287000000.0,
+      "capex": -196000000.0,
+      "fcf": 9091000000.0,
+      "dividendos": -6779000000.0,
+      "acciones": 1763461775.0,
+      "patrimonio": -3540000000.0,
+      "ventas": 24483000000.0
+     },
+     {
+      "ano": 2024,
+      "utilidad": 11264000000.0,
+      "flujo_op": 8753000000.0,
+      "capex": -142000000.0,
+      "fcf": 8611000000.0,
+      "dividendos": -6845000000.0,
+      "acciones": 1690651867.0,
+      "patrimonio": -2238000000.0,
+      "ventas": 24018000000.0
+     },
+     {
+      "ano": 2025,
+      "utilidad": 6947000000.0,
+      "flujo_op": 9290000000.0,
+      "capex": -216000000.0,
+      "fcf": 9074000000.0,
+      "dividendos": -6960000000.0,
+      "acciones": 1674318297.0,
+      "patrimonio": -3502000000.0,
+      "ventas": 23279000000.0
+     }
+    ],
+    "tabla_unidad": "USD",
+    "calc": {
+     "plusvalia": 5787000000.0,
+     "imp_diferidos": null,
+     "patrimonio": -3502000000.0,
+     "ano_balance": 2025,
+     "cxc_inv": {
+      "2024": 1257000000.0,
+      "2025": 1333000000.0
+     },
+     "ventas": {
+      "2024": 24018000000.0,
+      "2025": 23279000000.0
+     },
+     "roe": null,
+     "pb": -57.91,
+     "payout": 0.8845000000000001,
+     "g_bruto": null,
+     "g": null,
+     "g_sost": null,
+     "g_bpa": null,
+     "g_usado": null,
+     "cagr_bpa": {
+      "cagr": 8.72626915433039,
+      "desde": 2022,
+      "hasta": 2025,
+      "bpa_desde": 3.228165695060293,
+      "bpa_hasta": 4.149151336664871
+     },
+     "dy": 5.17,
+     "precio": 77.42,
+     "ni_prom": 8026250000.0,
+     "n_acciones": 1674318297.0
+    },
+    "tipo": null,
+    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)",
+    "agregada": true
+   },
+   "BBWI": {
+    "veredicto": "Pasa el filtro",
+    "criterios": {
+     "caja": {
+      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
+      "estado": "ok",
+      "detalle": "FCF acumulado 0,96x la utilidad acumulada de 4 años (2023 a 2026)",
+      "valor": 0.959,
+      "nota": null,
+      "critico": true
+     },
+     "dividendo": {
+      "titulo": "Dividendo pagado con caja libre, no con deuda",
+      "estado": "ok",
+      "detalle": "el FCF cubre 4,21x los dividendos pagados (2023 a 2026)",
+      "valor": 4.2093,
+      "nota": null,
+      "critico": true
+     },
+     "capex": {
+      "titulo": "Negocio liviano: poco CAPEX",
+      "estado": "ok",
+      "detalle": "el CAPEX se lleva el 27% del flujo operacional",
+      "valor": 26.652,
+      "nota": null,
+      "critico": false
+     },
+     "papel": {
+      "titulo": "Activos de papel bajo control",
+      "estado": "sin_datos",
+      "detalle": "sin patrimonio positivo",
+      "valor": null,
+      "nota": null,
+      "critico": true
+     },
+     "capital_trabajo": {
+      "titulo": "Cuentas por cobrar e inventario acompañan a las ventas",
+      "estado": "ok",
+      "detalle": "cobrar + inventario -6% contra ventas -0% (2026 contra 2025)",
+      "valor": -6.1708,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_compras": {
+      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
+      "estado": "sin_datos",
+      "detalle": "sin ROE o sin bolsa/libro",
+      "valor": null,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_esperado": {
+      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
+      "estado": "sin_datos",
+      "detalle": "sin dividend yield o sin crecimiento estimable",
+      "valor": null,
+      "nota": null,
+      "critico": false
+     }
+    },
+    "datos": {
+     "roe_pct": null,
+     "pb": -2.43,
+     "payout_pct": 22.1,
+     "g_pct": null,
+     "per_1_ano": 3.7,
+     "per_normalizado": 3.5,
+     "dilucion": {
+      "desde": 2023,
+      "hasta": 2026,
+      "variacion_pct": -12.2
+     },
+     "capex_ultimo": {
+      "ano": 2026,
+      "capex": 237000000.0,
+      "capex_ant": 226000000.0,
+      "var_pct": 4.9,
+      "sobre_ocf_pct": 21.5
+     }
+    },
+    "grafico_amigo": [
+     {
+      "ano": 2023,
+      "u": 0.8,
+      "f": 0.82
+     },
+     {
+      "ano": 2024,
+      "u": 1.68,
+      "f": 1.47
+     },
+     {
+      "ano": 2025,
+      "u": 2.48,
+      "f": 2.13
+     },
+     {
+      "ano": 2026,
+      "u": 3.12,
+      "f": 3.0
+     }
+    ],
+    "grafico_unidad": "miles de millones de USD, acumulado",
+    "tabla": [
+     {
+      "ano": 2023,
+      "utilidad": 800000000.0,
+      "flujo_op": 1144000000.0,
+      "capex": -328000000.0,
+      "fcf": 816000000.0,
+      "dividendos": -186000000.0,
+      "acciones": 229000000.0,
+      "patrimonio": -2206000000.0,
+      "ventas": 7560000000.0
+     },
+     {
+      "ano": 2024,
+      "utilidad": 878000000.0,
+      "flujo_op": 954000000.0,
+      "capex": -298000000.0,
+      "fcf": 656000000.0,
+      "dividendos": -182000000.0,
+      "acciones": 225940592.0,
+      "patrimonio": -1627000000.0,
+      "ventas": 7429000000.0
+     },
+     {
+      "ano": 2025,
+      "utilidad": 798000000.0,
+      "flujo_op": 886000000.0,
+      "capex": -226000000.0,
+      "fcf": 660000000.0,
+      "dividendos": -177000000.0,
+      "acciones": 216000000.0,
+      "patrimonio": -1385000000.0,
+      "ventas": 7307000000.0
+     },
+     {
+      "ano": 2026,
+      "utilidad": 649000000.0,
+      "flujo_op": 1102000000.0,
+      "capex": -237000000.0,
+      "fcf": 865000000.0,
+      "dividendos": -167000000.0,
+      "acciones": 201000000.0,
+      "patrimonio": -1281000000.0,
+      "ventas": 7291000000.0
+     }
+    ],
+    "tabla_unidad": "USD",
+    "calc": {
+     "plusvalia": 628000000.0,
+     "imp_diferidos": 112000000.0,
+     "patrimonio": -1281000000.0,
+     "ano_balance": 2026,
+     "cxc_inv": {
+      "2025": 939000000.0,
+      "2026": 879000000.0
+     },
+     "ventas": {
+      "2025": 7307000000.0,
+      "2026": 7291000000.0
+     },
+     "roe": null,
+     "pb": -2.43,
+     "payout": 0.221,
+     "g_bruto": null,
+     "g": null,
+     "g_sost": null,
+     "g_bpa": null,
+     "g_usado": null,
+     "cagr_bpa": {
+      "cagr": -2.5912332629597024,
+      "desde": 2023,
+      "hasta": 2026,
+      "bpa_desde": 3.493449781659389,
+      "bpa_hasta": 3.228855721393035
+     },
+     "dy": 5.9,
+     "precio": 13.55,
+     "ni_prom": 781250000.0,
+     "n_acciones": 201000000.0
+    },
+    "tipo": null,
+    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)",
+    "agregada": true
+   },
+   "NKE": {
+    "veredicto": "Con reparos",
+    "criterios": {
+     "caja": {
+      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
+      "estado": "ok",
+      "detalle": "FCF acumulado 0,99x la utilidad acumulada de 4 años (2023 a 2026)",
+      "valor": 0.9909,
+      "nota": null,
+      "critico": true
+     },
+     "dividendo": {
+      "titulo": "Dividendo pagado con caja libre, no con deuda",
+      "estado": "ok",
+      "detalle": "el FCF cubre 1,91x los dividendos pagados (2023 a 2026)",
+      "valor": 1.9061,
+      "nota": null,
+      "critico": true
+     },
+     "capex": {
+      "titulo": "Negocio liviano: poco CAPEX",
+      "estado": "ok",
+      "detalle": "el CAPEX se lleva el 15% del flujo operacional",
+      "valor": 14.5947,
+      "nota": null,
+      "critico": false
+     },
+     "papel": {
+      "titulo": "Activos de papel bajo control",
+      "estado": "ok",
+      "detalle": "plusvalía + impuestos diferidos = 2% del patrimonio (12/2026)",
+      "valor": 1.6145,
+      "nota": null,
+      "critico": true
+     },
+     "capital_trabajo": {
+      "titulo": "Cuentas por cobrar e inventario acompañan a las ventas",
+      "estado": "ok",
+      "detalle": "cobrar + inventario +10% contra ventas +0% (2026 contra 2025)",
+      "valor": 9.8521,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_compras": {
+      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
+      "estado": "falla",
+      "detalle": "ROE 19,2% a 3,18x libro = 6,0% sobre lo que pagas",
+      "valor": 6.0346,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_esperado": {
+      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
+      "estado": "falla",
+      "detalle": "DY 4,52% + crecimiento 0,0% = 4,5% al año (vara 10%)",
+      "valor": 4.52,
+      "nota": "Crecimiento sostenible = ROE 19,2% x (1 - payout 79%) = 4,1%. Se usa el menor entre sostenible 4,1% y BPA real -14,1% al año (2023 a 2026): 0,0%, porque la utilidad por acción no ha crecido a ese ritmo.",
+      "critico": false
+     }
+    },
+    "datos": {
+     "roe_pct": 19.19,
+     "pb": 3.18,
+     "payout_pct": 78.85,
+     "g_pct": 0.0,
+     "per_1_ano": 17.4,
+     "per_normalizado": 11.6,
+     "dilucion": {
+      "desde": 2023,
+      "hasta": 2026,
+      "variacion_pct": -3.2
+     },
+     "capex_ultimo": {
+      "ano": 2026,
+      "capex": 684000000.0,
+      "capex_ant": 430000000.0,
+      "var_pct": 59.1,
+      "sobre_ocf_pct": 23.8
+     }
+    },
+    "grafico_amigo": [
+     {
+      "ano": 2023,
+      "u": 5.07,
+      "f": 4.87
+     },
+     {
+      "ano": 2024,
+      "u": 10.77,
+      "f": 11.49
+     },
+     {
+      "ano": 2025,
+      "u": 13.99,
+      "f": 14.76
+     },
+     {
+      "ano": 2026,
+      "u": 17.1,
+      "f": 16.94
+     }
+    ],
+    "grafico_unidad": "miles de millones de USD, acumulado",
+    "tabla": [
+     {
+      "ano": 2023,
+      "utilidad": 5070000000.0,
+      "flujo_op": 5841000000.0,
+      "capex": -969000000.0,
+      "fcf": 4872000000.0,
+      "dividendos": -2012000000.0,
+      "acciones": 1532000000.0,
+      "patrimonio": 14004000000.0,
+      "ventas": 51217000000.0
+     },
+     {
+      "ano": 2024,
+      "utilidad": 5700000000.0,
+      "flujo_op": 7429000000.0,
+      "capex": -812000000.0,
+      "fcf": 6617000000.0,
+      "dividendos": -2169000000.0,
+      "acciones": 1503000000.0,
+      "patrimonio": 14430000000.0,
+      "ventas": 51362000000.0
+     },
+     {
+      "ano": 2025,
+      "utilidad": 3219000000.0,
+      "flujo_op": 3698000000.0,
+      "capex": -430000000.0,
+      "fcf": 3268000000.0,
+      "dividendos": -2300000000.0,
+      "acciones": 1476000000.0,
+      "patrimonio": 13213000000.0,
+      "ventas": 46309000000.0
+     },
+     {
+      "ano": 2026,
+      "utilidad": 3108000000.0,
+      "flujo_op": 2868000000.0,
+      "capex": -684000000.0,
+      "fcf": 2184000000.0,
+      "dividendos": -2407000000.0,
+      "acciones": 1483498703.0,
+      "patrimonio": 14865000000.0,
+      "ventas": 46398000000.0
+     }
+    ],
+    "tabla_unidad": "USD",
+    "calc": {
+     "plusvalia": 240000000.0,
+     "imp_diferidos": null,
+     "patrimonio": 14865000000.0,
+     "ano_balance": 2026,
+     "cxc_inv": {
+      "2025": 12206000000.0,
+      "2026": 13432000000.0
+     },
+     "ventas": {
+      "2025": 46309000000.0,
+      "2026": 46398000000.0
+     },
+     "roe": 19.19,
+     "pb": 3.18,
+     "payout": 0.7885,
+     "g_bruto": 4.06,
+     "g": 0.0,
+     "g_sost": 4.06,
+     "g_bpa": 0.0,
+     "g_usado": "bpa",
+     "cagr_bpa": {
+      "cagr": -14.135255550662418,
+      "desde": 2023,
+      "hasta": 2026,
+      "bpa_desde": 3.3093994778067883,
+      "bpa_hasta": 2.0950473321714793
+     },
+     "dy": 4.52,
+     "precio": 33.29,
+     "ni_prom": 4274250000.0,
+     "n_acciones": 1483498703.0
+    },
+    "tipo": null,
+    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)",
+    "agregada": true
+   },
+   "UPS": {
+    "veredicto": "Con reparos",
+    "criterios": {
+     "caja": {
+      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
+      "estado": "ok",
+      "detalle": "FCF acumulado 0,86x la utilidad acumulada de 4 años (2022 a 2025)",
+      "valor": 0.8576,
+      "nota": null,
+      "critico": true
+     },
+     "dividendo": {
+      "titulo": "Dividendo pagado con caja libre, no con deuda",
+      "estado": "ok",
+      "detalle": "el FCF cubre 1,19x los dividendos pagados (2022 a 2025)",
+      "valor": 1.1931,
+      "nota": null,
+      "critico": true
+     },
+     "capex": {
+      "titulo": "Negocio liviano: poco CAPEX",
+      "estado": "mid",
+      "detalle": "el CAPEX se lleva el 41% del flujo operacional",
+      "valor": 40.8282,
+      "nota": null,
+      "critico": false
+     },
+     "papel": {
+      "titulo": "Activos de papel bajo control",
+      "estado": "mid",
+      "detalle": "plusvalía + impuestos diferidos = 37% del patrimonio (12/2025)",
+      "valor": 36.8337,
+      "nota": "Casanegra descarta cuando los activos que no se pueden cobrar se comen el patrimonio.",
+      "critico": true
+     },
+     "capital_trabajo": {
+      "titulo": "Cuentas por cobrar e inventario acompañan a las ventas",
+      "estado": "ok",
+      "detalle": "cobrar + inventario +2% contra ventas -3% (2025 contra 2024)",
+      "valor": 4.7911,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_compras": {
+      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
+      "estado": "falla",
+      "detalle": "ROE 28,6% a 6,53x libro = 4,4% sobre lo que pagas",
+      "valor": 4.3859,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_esperado": {
+      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
+      "estado": "falla",
+      "detalle": "DY 5,66% + crecimiento 0,0% = 5,7% al año (vara 10%)",
+      "valor": 5.66,
+      "nota": "Crecimiento sostenible = ROE 28,6% x (1 - payout 126%) = 0,0%. Se usa el sostenible (sostenible 0,0%), porque el BPA real (BPA real -21,3% al año (2022 a 2025)) creció igual o más.",
+      "critico": false
+     }
+    },
+    "datos": {
+     "roe_pct": 28.64,
+     "pb": 6.53,
+     "payout_pct": 126.4,
+     "g_pct": 0.0,
+     "per_1_ano": 22.2,
+     "per_normalizado": 13.2,
+     "dilucion": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": -1.2
+     },
+     "capex_ultimo": {
+      "ano": 2025,
+      "capex": 3685000000.0,
+      "capex_ant": 3909000000.0,
+      "var_pct": -5.7,
+      "sobre_ocf_pct": 43.6
+     }
+    },
+    "grafico_amigo": [
+     {
+      "ano": 2022,
+      "u": 11.55,
+      "f": 9.34
+     },
+     {
+      "ano": 2023,
+      "u": 18.26,
+      "f": 14.41
+     },
+     {
+      "ano": 2024,
+      "u": 24.04,
+      "f": 20.63
+     },
+     {
+      "ano": 2025,
+      "u": 29.61,
+      "f": 25.39
+     }
+    ],
+    "grafico_unidad": "miles de millones de USD, acumulado",
+    "tabla": [
+     {
+      "ano": 2022,
+      "utilidad": 11548000000.0,
+      "flujo_op": 14104000000.0,
+      "capex": -4769000000.0,
+      "fcf": 9335000000.0,
+      "dividendos": -5114000000.0,
+      "acciones": 858800000.0,
+      "patrimonio": 19786000000.0,
+      "ventas": 100338000000.0
+     },
+     {
+      "ano": 2023,
+      "utilidad": 6708000000.0,
+      "flujo_op": 10238000000.0,
+      "capex": -5158000000.0,
+      "fcf": 5080000000.0,
+      "dividendos": -5372000000.0,
+      "acciones": 853616677.0,
+      "patrimonio": 17306000000.0,
+      "ventas": 90958000000.0
+     },
+     {
+      "ano": 2024,
+      "utilidad": 5782000000.0,
+      "flujo_op": 10122000000.0,
+      "capex": -3909000000.0,
+      "fcf": 6213000000.0,
+      "dividendos": -5399000000.0,
+      "acciones": 853900000.0,
+      "patrimonio": 16718000000.0,
+      "ventas": 91070000000.0
+     },
+     {
+      "ano": 2025,
+      "utilidad": 5572000000.0,
+      "flujo_op": 8450000000.0,
+      "capex": -3685000000.0,
+      "fcf": 4765000000.0,
+      "dividendos": -5398000000.0,
+      "acciones": 848900000.0,
+      "patrimonio": 16227000000.0,
+      "ventas": 88661000000.0
+     }
+    ],
+    "tabla_unidad": "USD",
+    "calc": {
+     "plusvalia": 5837000000.0,
+     "imp_diferidos": 140000000.0,
+     "patrimonio": 16227000000.0,
+     "ano_balance": 2025,
+     "cxc_inv": {
+      "2024": 11697000000.0,
+      "2025": 11948000000.0
+     },
+     "ventas": {
+      "2024": 91070000000.0,
+      "2025": 88661000000.0
+     },
+     "roe": 28.64,
+     "pb": 6.53,
+     "payout": 1.264,
+     "g_bruto": 0.0,
+     "g": 0.0,
+     "g_sost": 0.0,
+     "g_bpa": 0.0,
+     "g_usado": "sostenible",
+     "cagr_bpa": {
+      "cagr": -21.262803939346487,
+      "desde": 2022,
+      "hasta": 2025,
+      "bpa_desde": 13.44666977177457,
+      "bpa_hasta": 6.563788432088585
+     },
+     "dy": 5.66,
+     "precio": 115.13,
+     "ni_prom": 7402500000.0,
+     "n_acciones": 848900000.0
+    },
+    "tipo": null,
+    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)",
+    "agregada": true
+   },
+   "KMB": {
+    "veredicto": "Descartada",
+    "criterios": {
+     "caja": {
+      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
+      "estado": "ok",
+      "detalle": "FCF acumulado 1,06x la utilidad acumulada de 4 años (2022 a 2025)",
+      "valor": 1.063,
+      "nota": null,
+      "critico": true
+     },
+     "dividendo": {
+      "titulo": "Dividendo pagado con caja libre, no con deuda",
+      "estado": "ok",
+      "detalle": "el FCF cubre 1,37x los dividendos pagados (2022 a 2025)",
+      "valor": 1.3654,
+      "nota": null,
+      "critico": true
+     },
+     "capex": {
+      "titulo": "Negocio liviano: poco CAPEX",
+      "estado": "ok",
+      "detalle": "el CAPEX se lleva el 28% del flujo operacional",
+      "valor": 28.4958,
+      "nota": null,
+      "critico": false
+     },
+     "papel": {
+      "titulo": "Activos de papel bajo control",
+      "estado": "falla",
+      "detalle": "plusvalía + impuestos diferidos = 122% del patrimonio (12/2025)",
+      "valor": 122.4368,
+      "nota": "Casanegra descarta cuando los activos que no se pueden cobrar se comen el patrimonio.",
+      "critico": true
+     },
+     "capital_trabajo": {
+      "titulo": "Cuentas por cobrar e inventario acompañan a las ventas",
+      "estado": "ok",
+      "detalle": "cobrar + inventario +5% contra ventas -2% (2025 contra 2024)",
+      "valor": 7.1593,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_compras": {
+      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
+      "estado": "falla",
+      "detalle": "ROE 78,4% a 11,72x libro = 6,7% sobre lo que pagas",
+      "valor": 6.6877,
+      "nota": "ROE inflado por recompras (patrimonio chico): el libro no refleja el negocio, como dice la Lente Buffett.",
+      "critico": false
+     },
+     "retorno_esperado": {
+      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
+      "estado": "falla",
+      "detalle": "DY 4,72% + crecimiento 2,0% = 6,8% al año (vara 10%)",
+      "valor": 6.7653,
+      "nota": "Crecimiento sostenible = ROE 78,4% x (1 - payout 97%) = 2,1%. Se usa el menor entre sostenible 2,1% y BPA real 2,0% al año (2022 a 2025): 2,0%, porque la utilidad por acción no ha crecido a ese ritmo.",
+      "critico": false
+     }
+    },
+    "datos": {
+     "roe_pct": 78.38,
+     "pb": 11.72,
+     "payout_pct": 97.33,
+     "g_pct": 2.0,
+     "per_1_ano": 19.7,
+     "per_normalizado": 16.6,
+     "dilucion": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": -1.7
+     },
+     "capex_ultimo": {
+      "ano": 2025,
+      "capex": 1138000000.0,
+      "capex_ant": 721000000.0,
+      "var_pct": 57.8,
+      "sobre_ocf_pct": 41.0
+     }
+    },
+    "grafico_amigo": [
+     {
+      "ano": 2022,
+      "u": 1.93,
+      "f": 1.86
+     },
+     {
+      "ano": 2023,
+      "u": 3.7,
+      "f": 4.63
+     },
+     {
+      "ano": 2024,
+      "u": 6.24,
+      "f": 7.15
+     },
+     {
+      "ano": 2025,
+      "u": 8.26,
+      "f": 8.79
+     }
+    ],
+    "grafico_unidad": "miles de millones de USD, acumulado",
+    "tabla": [
+     {
+      "ano": 2022,
+      "utilidad": 1934000000.0,
+      "flujo_op": 2733000000.0,
+      "capex": -876000000.0,
+      "fcf": 1857000000.0,
+      "dividendos": -1558000000.0,
+      "acciones": 337500000.0,
+      "patrimonio": 547000000.0,
+      "ventas": 20175000000.0
+     },
+     {
+      "ano": 2023,
+      "utilidad": 1764000000.0,
+      "flujo_op": 3542000000.0,
+      "capex": -766000000.0,
+      "fcf": 2776000000.0,
+      "dividendos": -1588000000.0,
+      "acciones": 336998000.0,
+      "patrimonio": 915000000.0,
+      "ventas": 17146000000.0
+     },
+     {
+      "ano": 2024,
+      "utilidad": 2545000000.0,
+      "flujo_op": 3234000000.0,
+      "capex": -721000000.0,
+      "fcf": 2513000000.0,
+      "dividendos": -1628000000.0,
+      "acciones": 331799000.0,
+      "patrimonio": 840000000.0,
+      "ventas": 16805000000.0
+     },
+     {
+      "ano": 2025,
+      "utilidad": 2021000000.0,
+      "flujo_op": 2777000000.0,
+      "capex": -1138000000.0,
+      "fcf": 1639000000.0,
+      "dividendos": -1660000000.0,
+      "acciones": 331898000.0,
+      "patrimonio": 1502000000.0,
+      "ventas": 16447000000.0
+     }
+    ],
+    "tabla_unidad": "USD",
+    "calc": {
+     "plusvalia": 1839000000.0,
+     "imp_diferidos": null,
+     "patrimonio": 1502000000.0,
+     "ano_balance": 2025,
+     "cxc_inv": {
+      "2024": 3102000000.0,
+      "2025": 3258000000.0
+     },
+     "ventas": {
+      "2024": 16805000000.0,
+      "2025": 16447000000.0
+     },
+     "roe": 78.38,
+     "pb": 11.72,
+     "payout": 0.9732999999999999,
+     "g_bruto": 2.09,
+     "g": 2.05,
+     "g_sost": 2.09,
+     "g_bpa": 2.05,
+     "g_usado": "bpa",
+     "cagr_bpa": {
+      "cagr": 2.045297273691604,
+      "desde": 2022,
+      "hasta": 2025,
+      "bpa_desde": 5.730370370370371,
+      "bpa_hasta": 6.089220182104141
+     },
+     "dy": 4.72,
+     "precio": 103.35,
+     "ni_prom": 2066000000.0,
+     "n_acciones": 331898000.0
+    },
+    "tipo": null,
+    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)",
+    "agregada": true
+   },
+   "OZK": {
+    "veredicto": "Pasa el filtro",
+    "criterios": {
+     "caja": {
+      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
+      "estado": "ok",
+      "detalle": "FCF acumulado 1,14x la utilidad acumulada de 4 años (2022 a 2025)",
+      "valor": 1.1382,
+      "nota": null,
+      "critico": true
+     },
+     "dividendo": {
+      "titulo": "Dividendo pagado con caja libre, no con deuda",
+      "estado": "ok",
+      "detalle": "el FCF cubre 4,04x los dividendos pagados (2022 a 2025)",
+      "valor": 4.0417,
+      "nota": null,
+      "critico": true
+     },
+     "capex": {
+      "titulo": "Negocio liviano: poco CAPEX",
+      "estado": "ok",
+      "detalle": "el CAPEX se lleva el 8% del flujo operacional",
+      "valor": 7.8528,
+      "nota": null,
+      "critico": false
+     },
+     "papel": {
+      "titulo": "Activos de papel bajo control",
+      "estado": "ok",
+      "detalle": "plusvalía + impuestos diferidos = 11% del patrimonio (12/2025)",
+      "valor": 10.7799,
+      "nota": null,
+      "critico": true
+     },
+     "capital_trabajo": {
+      "titulo": "Cuentas por cobrar e inventario acompañan a las ventas",
+      "estado": "ok",
+      "detalle": "cobrar + inventario -1% contra ventas +4% (2025 contra 2024)",
+      "valor": -5.608,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_compras": {
+      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
+      "estado": "ok",
+      "detalle": "ROE 11,0% a 0,82x libro = 13,5% sobre lo que pagas",
+      "valor": 13.4512,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_esperado": {
+      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
+      "estado": "mid",
+      "detalle": "DY 3,57% + crecimiento 6,0% = 9,6% al año (vara 10%)",
+      "valor": 9.57,
+      "nota": "Crecimiento sostenible = ROE 11,0% x (1 - payout 31%) = 7,6%, con tope 6%. Se usa el sostenible (sostenible 6,0% (7,6% con tope 6%)), porque el BPA real (BPA real 10,4% al año (2022 a 2025)) creció igual o más.",
+      "critico": false
+     }
+    },
+    "datos": {
+     "roe_pct": 11.03,
+     "pb": 0.82,
+     "payout_pct": 31.16,
+     "g_pct": 6.0,
+     "per_1_ano": 7.4,
+     "per_normalizado": 7.3,
+     "dilucion": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": -5.8
+     },
+     "capex_ultimo": {
+      "ano": 2025,
+      "capex": 106001000.0,
+      "capex_ant": 95617000.0,
+      "var_pct": 10.9,
+      "sobre_ocf_pct": 12.7
+     }
+    },
+    "grafico_amigo": [
+     {
+      "ano": 2022,
+      "u": 0.56,
+      "f": 0.74
+     },
+     {
+      "ano": 2023,
+      "u": 1.25,
+      "f": 1.59
+     },
+     {
+      "ano": 2024,
+      "u": 1.97,
+      "f": 2.33
+     },
+     {
+      "ano": 2025,
+      "u": 2.69,
+      "f": 3.06
+     }
+    ],
+    "grafico_unidad": "miles de millones de USD, acumulado",
+    "tabla": [
+     {
+      "ano": 2022,
+      "utilidad": 564141000.0,
+      "flujo_op": 764946000.0,
+      "capex": -29852000.0,
+      "fcf": 735094000.0,
+      "dividendos": -168856000.0,
+      "acciones": 117176928.0,
+      "patrimonio": 4689579000.0,
+      "ventas": 1256745000.0
+     },
+     {
+      "ano": 2023,
+      "utilidad": 690783000.0,
+      "flujo_op": 881551000.0,
+      "capex": -29139000.0,
+      "fcf": 852412000.0,
+      "dividendos": -179171000.0,
+      "acciones": 113148672.0,
+      "patrimonio": 5139001000.0,
+      "ventas": 1562034000.0
+     },
+     {
+      "ano": 2024,
+      "utilidad": 716456000.0,
+      "flujo_op": 834465000.0,
+      "capex": -95617000.0,
+      "fcf": 738848000.0,
+      "dividendos": -195643000.0,
+      "acciones": 113457726.0,
+      "patrimonio": 5705623000.0,
+      "ventas": 1658137000.0
+     },
+     {
+      "ano": 2025,
+      "utilidad": 715480000.0,
+      "flujo_op": 837730000.0,
+      "capex": -106001000.0,
+      "fcf": 731729000.0,
+      "dividendos": -212965000.0,
+      "acciones": 110382626.0,
+      "patrimonio": 6129851000.0,
+      "ventas": 1727857000.0
+     }
+    ],
+    "tabla_unidad": "USD",
+    "calc": {
+     "plusvalia": 660789000.0,
+     "imp_diferidos": null,
+     "patrimonio": 6129851000.0,
+     "ano_balance": 2025,
+     "cxc_inv": {
+      "2024": 174025000.0,
+      "2025": 171583000.0
+     },
+     "ventas": {
+      "2024": 1658137000.0,
+      "2025": 1727857000.0
+     },
+     "roe": 11.03,
+     "pb": 0.82,
+     "payout": 0.3116,
+     "g_bruto": 7.59,
+     "g": 6.0,
+     "g_sost": 6.0,
+     "g_bpa": 10.42,
+     "g_usado": "sostenible",
+     "cagr_bpa": {
+      "cagr": 10.420677343879014,
+      "desde": 2022,
+      "hasta": 2025,
+      "bpa_desde": 4.81443753159325,
+      "bpa_hasta": 6.481817165683302
+     },
+     "dy": 3.57,
+     "precio": 44.21,
+     "ni_prom": 671715000.0,
+     "n_acciones": 110382626.0
+    },
+    "tipo": null,
+    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)",
+    "agregada": true
+   },
+   "MZTI": {
+    "veredicto": "Con reparos",
+    "criterios": {
+     "caja": {
+      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
+      "estado": "ok",
+      "detalle": "FCF acumulado 1,16x la utilidad acumulada de 4 años (2023 a 2026)",
+      "valor": 1.1598,
+      "nota": null,
+      "critico": true
+     },
+     "dividendo": {
+      "titulo": "Dividendo pagado con caja libre, no con deuda",
+      "estado": "ok",
+      "detalle": "el FCF cubre 1,81x los dividendos pagados (2023 a 2026)",
+      "valor": 1.8117,
+      "nota": null,
+      "critico": true
+     },
+     "capex": {
+      "titulo": "Negocio liviano: poco CAPEX",
+      "estado": "ok",
+      "detalle": "el CAPEX se lleva el 29% del flujo operacional",
+      "valor": 28.6904,
+      "nota": null,
+      "critico": false
+     },
+     "papel": {
+      "titulo": "Activos de papel bajo control",
+      "estado": "mid",
+      "detalle": "plusvalía + impuestos diferidos = 48% del patrimonio (12/2026)",
+      "valor": 47.5214,
+      "nota": "Casanegra descarta cuando los activos que no se pueden cobrar se comen el patrimonio.",
+      "critico": true
+     },
+     "capital_trabajo": {
+      "titulo": "Cuentas por cobrar e inventario acompañan a las ventas",
+      "estado": "mid",
+      "detalle": "cobrar + inventario +17% contra ventas +1% (2026 contra 2025)",
+      "valor": 16.0522,
+      "nota": "Si lo que falta cobrar crece mucho más que lo que se vende, parte de la utilidad puede no llegar a caja.",
+      "critico": false
+     },
+     "retorno_compras": {
+      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
+      "estado": "falla",
+      "detalle": "ROE 16,8% a 2,93x libro = 5,7% sobre lo que pagas",
+      "valor": 5.727,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_esperado": {
+      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
+      "estado": "mid",
+      "detalle": "DY 3,23% + crecimiento 6,0% = 9,2% al año (vara 10%)",
+      "valor": 9.23,
+      "nota": "Crecimiento sostenible = ROE 16,8% x (1 - payout 63%) = 6,2%, con tope 6%. Se usa el sostenible (sostenible 6,0% (6,2% con tope 6%)), porque el BPA real (BPA real 20,2% al año (2023 a 2026)) creció igual o más.",
+      "critico": false
+     }
+    },
+    "datos": {
+     "roe_pct": 16.78,
+     "pb": 2.93,
+     "payout_pct": 63.09,
+     "g_pct": 6.0,
+     "per_1_ano": 17.8,
+     "per_normalizado": 19.6,
+     "dilucion": {
+      "desde": 2023,
+      "hasta": 2026,
+      "variacion_pct": -0.9
+     },
+     "capex_ultimo": {
+      "ano": 2026,
+      "capex": 77679000.0,
+      "capex_ant": 58000000.0,
+      "var_pct": 33.9,
+      "sobre_ocf_pct": 27.4
+     }
+    },
+    "grafico_amigo": [
+     {
+      "ano": 2023,
+      "u": 0.11,
+      "f": 0.14
+     },
+     {
+      "ano": 2024,
+      "u": 0.27,
+      "f": 0.32
+     },
+     {
+      "ano": 2025,
+      "u": 0.44,
+      "f": 0.52
+     },
+     {
+      "ano": 2026,
+      "u": 0.63,
+      "f": 0.73
+     }
+    ],
+    "grafico_unidad": "miles de millones de USD, acumulado",
+    "tabla": [
+     {
+      "ano": 2023,
+      "utilidad": 111286000.0,
+      "flujo_op": 225901000.0,
+      "capex": -90181000.0,
+      "fcf": 135720000.0,
+      "dividendos": -92368000.0,
+      "acciones": 27527550.0,
+      "patrimonio": 862267000.0,
+      "ventas": 1822527000.0
+     },
+     {
+      "ano": 2024,
+      "utilidad": 158613000.0,
+      "flujo_op": 251553000.0,
+      "capex": -67576000.0,
+      "fcf": 183977000.0,
+      "dividendos": -97934000.0,
+      "acciones": 27527090.0,
+      "patrimonio": 925772000.0,
+      "ventas": 1871759000.0
+     },
+     {
+      "ano": 2025,
+      "utilidad": 167347000.0,
+      "flujo_op": 261496000.0,
+      "capex": -58000000.0,
+      "fcf": 203496000.0,
+      "dividendos": -103502000.0,
+      "acciones": 27533599.0,
+      "patrimonio": 998495000.0,
+      "ventas": 1909122000.0
+     },
+     {
+      "ano": 2026,
+      "utilidad": 191606000.0,
+      "flujo_op": 283816000.0,
+      "capex": -77679000.0,
+      "fcf": 206137000.0,
+      "dividendos": -108763000.0,
+      "acciones": 27291221.0,
+      "patrimonio": 1053150000.0,
+      "ventas": 1929823000.0
+     }
+    ],
+    "tabla_unidad": "USD",
+    "calc": {
+     "plusvalia": 500472000.0,
+     "imp_diferidos": null,
+     "patrimonio": 1053150000.0,
+     "ano_balance": 2026,
+     "cxc_inv": {
+      "2025": 265118000.0,
+      "2026": 310550000.0
+     },
+     "ventas": {
+      "2025": 1909122000.0,
+      "2026": 1929823000.0
+     },
+     "roe": 16.78,
+     "pb": 2.93,
+     "payout": 0.6309,
+     "g_bruto": 6.19,
+     "g": 6.0,
+     "g_sost": 6.0,
+     "g_bpa": 20.2,
+     "g_usado": "sostenible",
+     "cagr_bpa": {
+      "cagr": 20.199978112691053,
+      "desde": 2023,
+      "hasta": 2026,
+      "bpa_desde": 4.04271357240292,
+      "bpa_hasta": 7.020792510529302
+     },
+     "dy": 3.23,
+     "precio": 113.09,
+     "ni_prom": 157213000.0,
+     "n_acciones": 27291221.0
+    },
+    "tipo": null,
+    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)",
+    "agregada": true
+   },
+   "WSO": {
+    "veredicto": "Con reparos",
+    "criterios": {
+     "caja": {
+      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
+      "estado": "ok",
+      "detalle": "FCF acumulado 1,08x la utilidad acumulada de 4 años (2022 a 2025)",
+      "valor": 1.0783,
+      "nota": null,
+      "critico": true
+     },
+     "dividendo": {
+      "titulo": "Dividendo pagado con caja libre, no con deuda",
+      "estado": "ok",
+      "detalle": "el FCF cubre 1,45x los dividendos pagados (2022 a 2025)",
+      "valor": 1.4518,
+      "nota": null,
+      "critico": true
+     },
+     "capex": {
+      "titulo": "Negocio liviano: poco CAPEX",
+      "estado": "ok",
+      "detalle": "el CAPEX se lleva el 5% del flujo operacional",
+      "valor": 5.482,
+      "nota": null,
+      "critico": false
+     },
+     "papel": {
+      "titulo": "Activos de papel bajo control",
+      "estado": "ok",
+      "detalle": "plusvalía + impuestos diferidos = 17% del patrimonio (12/2025)",
+      "valor": 16.6288,
+      "nota": null,
+      "critico": true
+     },
+     "capital_trabajo": {
+      "titulo": "Cuentas por cobrar e inventario acompañan a las ventas",
+      "estado": "ok",
+      "detalle": "cobrar + inventario -4% contra ventas -5% (2025 contra 2024)",
+      "valor": 1.4021,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_compras": {
+      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
+      "estado": "falla",
+      "detalle": "ROE 16,2% a 3,59x libro = 4,5% sobre lo que pagas",
+      "valor": 4.5153,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_esperado": {
+      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
+      "estado": "falla",
+      "detalle": "DY 3,80% + crecimiento 0,0% = 3,8% al año (vara 10%)",
+      "valor": 3.8,
+      "nota": "Crecimiento sostenible = ROE 16,2% x (1 - payout 110%) = 0,0%. Se usa el sostenible (sostenible 0,0%), porque el BPA real (BPA real -7,5% al año (2022 a 2025)) creció igual o más.",
+      "critico": false
+     }
+    },
+    "datos": {
+     "roe_pct": 16.21,
+     "pb": 3.59,
+     "payout_pct": 109.66,
+     "g_pct": 0.0,
+     "per_1_ano": 24.8,
+     "per_normalizado": 21.0,
+     "dilucion": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": 4.6
+     },
+     "capex_ultimo": {
+      "ano": 2025,
+      "capex": 34550000.0,
+      "capex_ant": 30090000.0,
+      "var_pct": 14.8,
+      "sobre_ocf_pct": 6.1
+     }
+    },
+    "grafico_amigo": [
+     {
+      "ano": 2022,
+      "u": 0.6,
+      "f": 0.54
+     },
+     {
+      "ano": 2023,
+      "u": 1.14,
+      "f": 1.06
+     },
+     {
+      "ano": 2024,
+      "u": 1.67,
+      "f": 1.81
+     },
+     {
+      "ano": 2025,
+      "u": 2.17,
+      "f": 2.34
+     }
+    ],
+    "grafico_unidad": "miles de millones de USD, acumulado",
+    "tabla": [
+     {
+      "ano": 2022,
+      "utilidad": 601167000.0,
+      "flujo_op": 571964000.0,
+      "capex": -35652000.0,
+      "fcf": 536312000.0,
+      "dividendos": -332447000.0,
+      "acciones": 38798150.0,
+      "patrimonio": 1889237000.0,
+      "ventas": 7274344000.0
+     },
+     {
+      "ano": 2023,
+      "utilidad": 536337000.0,
+      "flujo_op": 561954000.0,
+      "capex": -35478000.0,
+      "fcf": 526476000.0,
+      "dividendos": -382646000.0,
+      "acciones": 39489543.0,
+      "patrimonio": 2229839000.0,
+      "ventas": 7283767000.0
+     },
+     {
+      "ano": 2024,
+      "utilidad": 536286000.0,
+      "flujo_op": 773102000.0,
+      "capex": -30090000.0,
+      "fcf": 743012000.0,
+      "dividendos": -423521000.0,
+      "acciones": 40352263.0,
+      "patrimonio": 2656990000.0,
+      "ventas": 7618317000.0
+     },
+     {
+      "ano": 2025,
+      "utilidad": 496994000.0,
+      "flujo_op": 569613000.0,
+      "capex": -34550000.0,
+      "fcf": 535063000.0,
+      "dividendos": -473765000.0,
+      "acciones": 40575912.0,
+      "patrimonio": 2781376000.0,
+      "ventas": 7239290000.0
+     }
+    ],
+    "tabla_unidad": "USD",
+    "calc": {
+     "plusvalia": 462509000.0,
+     "imp_diferidos": null,
+     "patrimonio": 2781376000.0,
+     "ano_balance": 2025,
+     "cxc_inv": {
+      "2024": 2263371000.0,
+      "2025": 2182498000.0
+     },
+     "ventas": {
+      "2024": 7618317000.0,
+      "2025": 7239290000.0
+     },
+     "roe": 16.21,
+     "pb": 3.59,
+     "payout": 1.0966,
+     "g_bruto": 0.0,
+     "g": 0.0,
+     "g_sost": 0.0,
+     "g_bpa": 0.0,
+     "g_usado": "sostenible",
+     "cagr_bpa": {
+      "cagr": -7.537369020730589,
+      "desde": 2022,
+      "hasta": 2025,
+      "bpa_desde": 15.494733640650391,
+      "bpa_hasta": 12.248498567327335
+     },
+     "dy": 3.8,
+     "precio": 281.39,
+     "ni_prom": 542696000.0,
+     "n_acciones": 40575912.0
+    },
+    "tipo": null,
+    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)",
+    "agregada": true
+   },
+   "FNF": {
+    "veredicto": "Descartada",
+    "criterios": {
+     "caja": {
+      "titulo": "Gráfico amigo: la caja acompaña a la utilidad",
+      "estado": "ok",
+      "detalle": "FCF acumulado 6,22x la utilidad acumulada de 4 años (2022 a 2025)",
+      "valor": 6.2213,
+      "nota": null,
+      "critico": true
+     },
+     "dividendo": {
+      "titulo": "Dividendo pagado con caja libre, no con deuda",
+      "estado": "ok",
+      "detalle": "el FCF cubre 11,09x los dividendos pagados (2022 a 2025)",
+      "valor": 11.0851,
+      "nota": null,
+      "critico": true
+     },
+     "capex": {
+      "titulo": "Negocio liviano: poco CAPEX",
+      "estado": "ok",
+      "detalle": "el CAPEX se lleva el 2% del flujo operacional",
+      "valor": 2.3982,
+      "nota": null,
+      "critico": false
+     },
+     "papel": {
+      "titulo": "Activos de papel bajo control",
+      "estado": "falla",
+      "detalle": "plusvalía + impuestos diferidos = 73% del patrimonio (12/2025)",
+      "valor": 72.8987,
+      "nota": "Casanegra descarta cuando los activos que no se pueden cobrar se comen el patrimonio.",
+      "critico": true
+     },
+     "capital_trabajo": {
+      "titulo": "Cuentas por cobrar e inventario acompañan a las ventas",
+      "estado": "mid",
+      "detalle": "cobrar + inventario +30% contra ventas +6% (2025 contra 2024)",
+      "valor": 24.5434,
+      "nota": "Si lo que falta cobrar crece mucho más que lo que se vende, parte de la utilidad puede no llegar a caja.",
+      "critico": false
+     },
+     "retorno_compras": {
+      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
+      "estado": "mid",
+      "detalle": "ROE 15,1% a 1,58x libro = 9,6% sobre lo que pagas",
+      "valor": 9.557,
+      "nota": null,
+      "critico": false
+     },
+     "retorno_esperado": {
+      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
+      "estado": "falla",
+      "detalle": "DY 4,30% + crecimiento 0,0% = 4,3% al año (vara 10%)",
+      "valor": 4.3,
+      "nota": "Crecimiento sostenible = ROE 15,1% x (1 - payout 53%) = 7,1%, con tope 6%. Se usa el menor entre sostenible 6,0% (7,1% con tope 6%) y BPA real -22,4% al año (2022 a 2025): 0,0%, porque la utilidad por acción no ha crecido a ese ritmo.",
+      "critico": false
+     }
+    },
+    "datos": {
+     "roe_pct": 15.1,
+     "pb": 1.58,
+     "payout_pct": 53.2,
+     "g_pct": 0.0,
+     "per_1_ano": 11.1,
+     "per_normalizado": 12.8,
+     "dilucion": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": -0.4
+     },
+     "capex_ultimo": {
+      "ano": 2025,
+      "capex": 147000000.0,
+      "capex_ant": 146000000.0,
+      "var_pct": 0.7,
+      "sobre_ocf_pct": 2.5
+     }
+    },
+    "grafico_amigo": [
+     {
+      "ano": 2022,
+      "u": 1.29,
+      "f": 4.22
+     },
+     {
+      "ano": 2023,
+      "u": 1.81,
+      "f": 10.56
+     },
+     {
+      "ano": 2024,
+      "u": 3.08,
+      "f": 17.23
+     },
+     {
+      "ano": 2025,
+      "u": 3.68,
+      "f": 22.91
+     }
+    ],
+    "grafico_unidad": "miles de millones de USD, acumulado",
+    "tabla": [
+     {
+      "ano": 2022,
+      "utilidad": 1294000000.0,
+      "flujo_op": 4355000000.0,
+      "capex": -138000000.0,
+      "fcf": 4217000000.0,
+      "dividendos": -489000000.0,
+      "acciones": 272309890.0,
+      "patrimonio": 6116000000.0,
+      "ventas": 11565000000.0
+     },
+     {
+      "ano": 2023,
+      "utilidad": 517000000.0,
+      "flujo_op": 6478000000.0,
+      "capex": -132000000.0,
+      "fcf": 6346000000.0,
+      "dividendos": -500000000.0,
+      "acciones": 273251449.0,
+      "patrimonio": 6908000000.0,
+      "ventas": 11752000000.0
+     },
+     {
+      "ano": 2024,
+      "utilidad": 1270000000.0,
+      "flujo_op": 6815000000.0,
+      "capex": -146000000.0,
+      "fcf": 6669000000.0,
+      "dividendos": -532000000.0,
+      "acciones": 275000000.0,
+      "patrimonio": 7754000000.0,
+      "ventas": 13681000000.0
+     },
+     {
+      "ano": 2025,
+      "utilidad": 602000000.0,
+      "flujo_op": 5828000000.0,
+      "capex": -147000000.0,
+      "fcf": 5681000000.0,
+      "dividendos": -546000000.0,
+      "acciones": 271336723.0,
+      "patrimonio": 7424000000.0,
+      "ventas": 14445000000.0
+     }
+    ],
+    "tabla_unidad": "USD",
+    "calc": {
+     "plusvalia": 5412000000.0,
+     "imp_diferidos": null,
+     "patrimonio": 7424000000.0,
+     "ano_balance": 2025,
+     "cxc_inv": {
+      "2024": 13851000000.0,
+      "2025": 18024000000.0
+     },
+     "ventas": {
+      "2024": 13681000000.0,
+      "2025": 14445000000.0
+     },
+     "roe": 15.1,
+     "pb": 1.58,
+     "payout": 0.532,
+     "g_bruto": 7.07,
+     "g": 0.0,
+     "g_sost": 6.0,
+     "g_bpa": 0.0,
+     "g_usado": "bpa",
+     "cagr_bpa": {
+      "cagr": -22.421921592806914,
+      "desde": 2022,
+      "hasta": 2025,
+      "bpa_desde": 4.751939050028628,
+      "bpa_hasta": 2.2186455019580964
+     },
+     "dy": 4.3,
+     "precio": 43.44,
+     "ni_prom": 920750000.0,
+     "n_acciones": 271336723.0
+    },
+    "tipo": null,
+    "fuente": "10-K anuales vía Yahoo Finance (2022-2025)",
+    "agregada": true
+   }
+  },
+  "etf": {
+   "DIVO": {
+    "tono": "neg",
+    "conclusion": "DIVO rinde 6,6% esperado: apenas sobre un bono sin riesgo, no compensa ser renta variable.",
+    "fundamentos": [
+     "Retorno esperado: el dividendo de 6,58%, sin sumar crecimiento, porque gran parte de lo que paga es prima por vender opciones y no utilidad que crece.",
+     "Dividendo de hoy 6,58% contra su promedio de 3 años 5,38%: rinde más que lo normal, o sea, está más barato que su historia."
+    ],
+    "conexiones": [
+     "Contra el bono del Tesoro a 10 años (5,03%) el premio es 1,5 puntos.",
+     "La señal de compra de Value Signal hoy: Atractivo (puntaje 63)."
+    ],
+    "retorno": 6.6,
+    "etiqueta": "Renta de opciones, 6,6% sin crecimiento",
+    "dy_pct": 6.58,
+    "g_pct": 0.0,
+    "opciones": true,
+    "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo.",
+    "agregada": true
+   }
+  },
+  "chile": {},
+  "analisis": {
+   "MO": {
+    "tono": "neu",
+    "conclusion": "MO es buena empresa para el método, pero al precio de hoy rinde s/d% esperado: conviene esperar mejor precio.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,08x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,28x los dividendos pagados (2022 a 2025). Se paga con caja que la empresa genera.",
+     "PER actual 16,0 y PER con utilidad de 5 años 16,2: la utilidad de hoy está en línea con su historia."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 2% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2022-2025: 6,2% menos; la empresa recompra y aumenta tu parte.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde s/d% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero.",
+    "etiqueta": "Pasa el filtro · s/d% esperado",
+    "retorno": null
+   },
+   "BBWI": {
+    "tono": "neu",
+    "conclusion": "BBWI es buena empresa para el método, pero al precio de hoy rinde s/d% esperado: conviene esperar mejor precio.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,96x la utilidad acumulada de 4 años (2023 a 2026). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 4,21x los dividendos pagados (2023 a 2026). Se paga con caja que la empresa genera.",
+     "PER actual 3,7 y PER con utilidad de 5 años 3,5: la utilidad de hoy está en línea con su historia."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 27% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2023-2026: 12,2% menos; la empresa recompra y aumenta tu parte.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde s/d% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Que la caja siga acompañando a la utilidad en el próximo estado financiero.",
+    "etiqueta": "Pasa el filtro · s/d% esperado",
+    "retorno": null
+   },
+   "NKE": {
+    "tono": "neu",
+    "conclusion": "NKE tiene reparos (precio alto para su rentabilidad) y rinde 4,5% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,99x la utilidad acumulada de 4 años (2023 a 2026). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,91x los dividendos pagados (2023 a 2026). Se paga con caja que la empresa genera.",
+     "Precio: ROE 19,2% a 3,18x libro = 6,0% sobre lo que pagas.",
+     "PER actual 17,4 contra 11,6 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 4,52% + crecimiento 0,0% = 4,5% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son -0,5 puntos de premio."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 15% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2023-2026: 3,2% menos; la empresa recompra y aumenta tu parte.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 4,5% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 19,2% a 3,18x libro = 6,0% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 4,5% esperado",
+    "retorno": 4.52
+   },
+   "UPS": {
+    "tono": "neu",
+    "conclusion": "UPS tiene reparos (precio alto para su rentabilidad) y rinde 5,7% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 0,86x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,19x los dividendos pagados (2022 a 2025). Se paga con caja que la empresa genera.",
+     "Precio: ROE 28,6% a 6,53x libro = 4,4% sobre lo que pagas.",
+     "PER actual 22,2 contra 13,2 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 5,66% + crecimiento 0,0% = 5,7% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 0,6 puntos de premio.",
+     "Activos de papel bajo control (a medias): plusvalía + impuestos diferidos = 37% del patrimonio (12/2025).",
+     "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 41% del flujo operacional."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 41% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2022-2025: 1,2% menos; la empresa recompra y aumenta tu parte.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 5,7% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 28,6% a 6,53x libro = 4,4% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 5,7% esperado",
+    "retorno": 5.66
+   },
+   "KMB": {
+    "tono": "neg",
+    "conclusion": "KMB queda fuera para el método: no pasa la prueba de activos de papel.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,06x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,37x los dividendos pagados (2022 a 2025). Se paga con caja que la empresa genera.",
+     "Precio: ROE 78,4% a 11,72x libro = 6,7% sobre lo que pagas.",
+     "PER actual 19,7 contra 16,6 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 4,72% + crecimiento 2,0% = 6,8% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 1,7 puntos de premio.",
+     "Activos de papel bajo control (no cumple): plusvalía + impuestos diferidos = 122% del patrimonio (12/2025)."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 28% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2022-2025: 1,7% menos; la empresa recompra y aumenta tu parte.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 6,8% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Activos de papel bajo control: plusvalía + impuestos diferidos = 122% del patrimonio (12/2025).",
+    "etiqueta": "Descartada · 6,8% esperado",
+    "retorno": 6.7653
+   },
+   "OZK": {
+    "tono": "neu",
+    "conclusion": "OZK es buena empresa para el método, pero al precio de hoy rinde 9,6% esperado: conviene esperar mejor precio.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,14x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 4,04x los dividendos pagados (2022 a 2025). Se paga con caja que la empresa genera.",
+     "Precio: ROE 11,0% a 0,82x libro = 13,5% sobre lo que pagas.",
+     "PER actual 7,4 y PER con utilidad de 5 años 7,3: la utilidad de hoy está en línea con su historia.",
+     "Retorno esperado: DY 3,57% + crecimiento 6,0% = 9,6% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 4,5 puntos de premio."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 8% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2022-2025: 5,8% menos; la empresa recompra y aumenta tu parte.",
+     "Con el bono del Tesoro en 5,03%, el retorno esperado deja un premio razonable por el riesgo."
+    ],
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 3,57% + crecimiento 6,0% = 9,6% al año (vara 10%).",
+    "etiqueta": "Pasa el filtro · 9,6% esperado",
+    "retorno": 9.57
+   },
+   "MZTI": {
+    "tono": "neu",
+    "conclusion": "MZTI tiene reparos (precio alto para su rentabilidad) y rinde 9,2% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,16x la utilidad acumulada de 4 años (2023 a 2026). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,81x los dividendos pagados (2023 a 2026). Se paga con caja que la empresa genera.",
+     "Precio: ROE 16,8% a 2,93x libro = 5,7% sobre lo que pagas.",
+     "PER actual 17,8 y PER con utilidad de 5 años 19,6: la utilidad de hoy está en línea con su historia.",
+     "Retorno esperado: DY 3,23% + crecimiento 6,0% = 9,2% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son 4,2 puntos de premio.",
+     "Activos de papel bajo control (a medias): plusvalía + impuestos diferidos = 48% del patrimonio (12/2026).",
+     "Cuentas por cobrar e inventario acompañan a las ventas (a medias): cobrar + inventario +17% contra ventas +1% (2026 contra 2025)."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 29% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2023-2026: 0,9% menos; sin cambio relevante.",
+     "Con el bono del Tesoro en 5,03%, el retorno esperado deja un premio razonable por el riesgo."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 16,8% a 2,93x libro = 5,7% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 9,2% esperado",
+    "retorno": 9.23
+   },
+   "WSO": {
+    "tono": "neu",
+    "conclusion": "WSO tiene reparos (precio alto para su rentabilidad) y rinde 3,8% esperado al precio de hoy.",
+    "fundamentos": [
+     "Caja: FCF acumulado 1,08x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 1,45x los dividendos pagados (2022 a 2025). Se paga con caja que la empresa genera.",
+     "Precio: ROE 16,2% a 3,59x libro = 4,5% sobre lo que pagas.",
+     "PER actual 24,8 contra 21,0 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Retorno esperado: DY 3,80% + crecimiento 0,0% = 3,8% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son -1,2 puntos de premio."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 5% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2022-2025: 4,6% más; diluye al accionista.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 3,8% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 16,2% a 3,59x libro = 4,5% sobre lo que pagas.",
+    "etiqueta": "Con reparos · 3,8% esperado",
+    "retorno": 3.8
+   },
+   "FNF": {
+    "tono": "neg",
+    "conclusion": "FNF queda fuera para el método: no pasa la prueba de activos de papel.",
+    "fundamentos": [
+     "Caja: FCF acumulado 6,22x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
+     "Dividendo: el FCF cubre 11,09x los dividendos pagados (2022 a 2025). Se paga con caja que la empresa genera.",
+     "Precio: ROE 15,1% a 1,58x libro = 9,6% sobre lo que pagas.",
+     "PER actual 11,1 y PER con utilidad de 5 años 12,8: la utilidad de hoy está en línea con su historia.",
+     "Retorno esperado: DY 4,30% + crecimiento 0,0% = 4,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,03%) son -0,7 puntos de premio.",
+     "Activos de papel bajo control (no cumple): plusvalía + impuestos diferidos = 73% del patrimonio (12/2025).",
+     "Cuentas por cobrar e inventario acompañan a las ventas (a medias): cobrar + inventario +30% contra ventas +6% (2025 contra 2024)."
+    ],
+    "conexiones": [
+     "Inversión: el CAPEX se lleva el 2% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
+     "Acciones en circulación 2022-2025: 0,4% menos; sin cambio relevante.",
+     "Con el bono del Tesoro en 5,03%, una acción que rinde 4,3% esperado entrega poco premio por su riesgo."
+    ],
+    "vigilar": "Activos de papel bajo control: plusvalía + impuestos diferidos = 73% del patrimonio (12/2025).",
+    "etiqueta": "Descartada · 4,3% esperado",
+    "retorno": 4.3
+   }
+  },
+  "registros": {
+   "MO": {
+    "nombre": "Altria Group, Inc.",
+    "buffett": {
+     "calidad": {
+      "nota": "Negocio Buffett",
+      "puntos": 4,
+      "de": 4,
+      "criterios": {
+       "retorno": {
+        "titulo": "ROIC promedio alto",
+        "estado": "ok",
+        "detalle": "ROIC promedio 35,5% en 4 años (mínimo 15%)",
+        "valor": 35.5
+       },
+       "estabilidad": {
+        "titulo": "Retorno estable (señal de foso)",
+        "estado": "ok",
+        "detalle": "peor año 25,4% contra promedio 35,5% (mínimo: la mitad del promedio)",
+        "valor": 25.4
+       },
+       "caja": {
+        "titulo": "La caja acompaña a la utilidad",
+        "estado": "ok",
+        "detalle": "flujo de caja libre 1,08x la utilidad de 4 años (mínimo 0,7x)",
+        "valor": 1.08
+       },
+       "deuda": {
+        "titulo": "Poca deuda",
+        "estado": "ok",
+        "detalle": "la deuda total se paga con 3,0 años de flujo de caja libre (máximo 3)",
+        "valor": null
+       }
+      }
+     },
+     "margen": {
+      "oe_por_accion": 4.7937,
+      "oe_yield_pct": 6.19,
+      "r_pct": 10.0,
+      "g_base_pct": 5.0,
+      "valor_conservador": 47.94,
+      "valor_base": 100.67,
+      "precio_con_margen": 38.35,
+      "margen_pct": -61.5,
+      "senal": "Razonable"
+     },
+     "recompras": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": -6.2
+     },
+     "anos": [
+      2022,
+      2025
+     ],
+     "fuente": "10-K anuales vía Yahoo Finance",
+     "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    }
+   },
+   "BBWI": {
+    "nombre": "Bath & Body Works, Inc.",
+    "buffett": {
+     "calidad": {
+      "nota": "Buena",
+      "puntos": 3,
+      "de": 4,
+      "criterios": {
+       "retorno": {
+        "titulo": "ROIC promedio alto",
+        "estado": "ok",
+        "detalle": "ROIC promedio 29,7% en 4 años (mínimo 15%)",
+        "valor": 29.7
+       },
+       "estabilidad": {
+        "titulo": "Retorno estable (señal de foso)",
+        "estado": "ok",
+        "detalle": "peor año 24,9% contra promedio 29,7% (mínimo: la mitad del promedio)",
+        "valor": 24.9
+       },
+       "caja": {
+        "titulo": "La caja acompaña a la utilidad",
+        "estado": "ok",
+        "detalle": "flujo de caja libre 0,96x la utilidad de 4 años (mínimo 0,7x)",
+        "valor": 0.96
+       },
+       "deuda": {
+        "titulo": "Poca deuda",
+        "estado": "falla",
+        "detalle": "la deuda total se paga con 6,6 años de flujo de caja libre (máximo 3)",
+        "valor": null
+       }
+      }
+     },
+     "margen": {
+      "oe_por_accion": 3.7276,
+      "oe_yield_pct": 27.51,
+      "r_pct": 10.0,
+      "g_base_pct": 0.0,
+      "valor_conservador": 37.28,
+      "valor_base": 37.28,
+      "precio_con_margen": 29.82,
+      "margen_pct": 63.6,
+      "senal": "Con margen"
+     },
+     "recompras": {
+      "desde": 2023,
+      "hasta": 2026,
+      "variacion_pct": -12.2
+     },
+     "anos": [
+      2023,
+      2026
+     ],
+     "fuente": "10-K anuales vía Yahoo Finance",
+     "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    }
+   },
+   "NKE": {
+    "nombre": "NIKE, Inc.",
+    "buffett": {
+     "calidad": {
+      "nota": "Negocio Buffett",
+      "puntos": 4,
+      "de": 4,
+      "criterios": {
+       "retorno": {
+        "titulo": "ROIC promedio alto",
+        "estado": "ok",
+        "detalle": "ROIC promedio 18,8% en 4 años (mínimo 15%)",
+        "valor": 18.8
+       },
+       "estabilidad": {
+        "titulo": "Retorno estable (señal de foso)",
+        "estado": "ok",
+        "detalle": "peor año 13,6% contra promedio 18,8% (mínimo: la mitad del promedio)",
+        "valor": 13.6
+       },
+       "caja": {
+        "titulo": "La caja acompaña a la utilidad",
+        "estado": "ok",
+        "detalle": "flujo de caja libre 0,99x la utilidad de 4 años (mínimo 0,7x)",
+        "valor": 0.99
+       },
+       "deuda": {
+        "titulo": "Poca deuda",
+        "estado": "ok",
+        "detalle": "la deuda total se paga con 2,6 años de flujo de caja libre (máximo 3)",
+        "valor": null
+       }
+      }
+     },
+     "margen": {
+      "oe_por_accion": 2.8549,
+      "oe_yield_pct": 8.58,
+      "r_pct": 10.0,
+      "g_base_pct": 0.0,
+      "valor_conservador": 28.55,
+      "valor_base": 28.55,
+      "precio_con_margen": 22.84,
+      "margen_pct": -16.6,
+      "senal": "Sin margen"
+     },
+     "recompras": {
+      "desde": 2023,
+      "hasta": 2026,
+      "variacion_pct": -3.2
+     },
+     "anos": [
+      2023,
+      2026
+     ],
+     "fuente": "10-K anuales vía Yahoo Finance",
+     "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    }
+   },
+   "UPS": {
+    "nombre": "United Parcel Service, Inc.",
+    "buffett": {
+     "calidad": {
+      "nota": "Buena",
+      "puntos": 3,
+      "de": 4,
+      "criterios": {
+       "retorno": {
+        "titulo": "ROIC promedio alto",
+        "estado": "ok",
+        "detalle": "ROIC promedio 18,8% en 4 años (mínimo 15%)",
+        "valor": 18.8
+       },
+       "estabilidad": {
+        "titulo": "Retorno estable (señal de foso)",
+        "estado": "ok",
+        "detalle": "peor año 13,8% contra promedio 18,8% (mínimo: la mitad del promedio)",
+        "valor": 13.8
+       },
+       "caja": {
+        "titulo": "La caja acompaña a la utilidad",
+        "estado": "ok",
+        "detalle": "flujo de caja libre 0,86x la utilidad de 4 años (mínimo 0,7x)",
+        "valor": 0.86
+       },
+       "deuda": {
+        "titulo": "Poca deuda",
+        "estado": "falla",
+        "detalle": "la deuda total se paga con 4,5 años de flujo de caja libre (máximo 3)",
+        "valor": null
+       }
+      }
+     },
+     "margen": {
+      "oe_por_accion": 7.4782,
+      "oe_yield_pct": 6.5,
+      "r_pct": 10.0,
+      "g_base_pct": 0.0,
+      "valor_conservador": 74.78,
+      "valor_base": 74.78,
+      "precio_con_margen": 59.83,
+      "margen_pct": -54.0,
+      "senal": "Sin margen"
+     },
+     "recompras": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": -1.2
+     },
+     "anos": [
+      2022,
+      2025
+     ],
+     "fuente": "10-K anuales vía Yahoo Finance",
+     "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    }
+   },
+   "KMB": {
+    "nombre": "Kimberly-Clark Corporation",
+    "buffett": {
+     "calidad": {
+      "nota": "Buena",
+      "puntos": 3,
+      "de": 4,
+      "criterios": {
+       "retorno": {
+        "titulo": "ROIC promedio alto",
+        "estado": "ok",
+        "detalle": "ROIC promedio 23,9% en 4 años (mínimo 15%)",
+        "valor": 23.9
+       },
+       "estabilidad": {
+        "titulo": "Retorno estable (señal de foso)",
+        "estado": "ok",
+        "detalle": "peor año 19,8% contra promedio 23,9% (mínimo: la mitad del promedio)",
+        "valor": 19.8
+       },
+       "caja": {
+        "titulo": "La caja acompaña a la utilidad",
+        "estado": "ok",
+        "detalle": "flujo de caja libre 1,06x la utilidad de 4 años (mínimo 0,7x)",
+        "valor": 1.06
+       },
+       "deuda": {
+        "titulo": "Poca deuda",
+        "estado": "falla",
+        "detalle": "la deuda total se paga con 3,3 años de flujo de caja libre (máximo 3)",
+        "valor": null
+       }
+      }
+     },
+     "margen": {
+      "oe_por_accion": 6.2248,
+      "oe_yield_pct": 6.02,
+      "r_pct": 10.0,
+      "g_base_pct": 1.5,
+      "valor_conservador": 62.25,
+      "valor_base": 74.12,
+      "precio_con_margen": 49.8,
+      "margen_pct": -66.0,
+      "senal": "Sin margen"
+     },
+     "recompras": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": -1.7
+     },
+     "anos": [
+      2022,
+      2025
+     ],
+     "fuente": "10-K anuales vía Yahoo Finance",
+     "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    }
+   },
+   "OZK": {
+    "nombre": "Bank OZK",
+    "buffett": {
+     "calidad": {
+      "nota": "Buena",
+      "puntos": 3,
+      "de": 4,
+      "criterios": {
+       "retorno": {
+        "titulo": "ROIC promedio alto",
+        "estado": "falla",
+        "detalle": "ROIC promedio 11,2% en 4 años (mínimo 15%)",
+        "valor": 11.2
+       },
+       "estabilidad": {
+        "titulo": "Retorno estable (señal de foso)",
+        "estado": "ok",
+        "detalle": "peor año 10,4% contra promedio 11,2% (mínimo: la mitad del promedio)",
+        "valor": 10.4
+       },
+       "caja": {
+        "titulo": "La caja acompaña a la utilidad",
+        "estado": "ok",
+        "detalle": "flujo de caja libre 1,14x la utilidad de 4 años (mínimo 0,7x)",
+        "valor": 1.14
+       },
+       "deuda": {
+        "titulo": "Poca deuda",
+        "estado": "ok",
+        "detalle": "la deuda total se paga con 0,6 años de flujo de caja libre (máximo 3)",
+        "valor": null
+       }
+      }
+     },
+     "margen": {
+      "oe_por_accion": 6.0853,
+      "oe_yield_pct": 13.76,
+      "r_pct": 10.0,
+      "g_base_pct": 5.0,
+      "valor_conservador": 60.85,
+      "valor_base": 127.79,
+      "precio_con_margen": 48.68,
+      "margen_pct": 27.3,
+      "senal": "Con margen"
+     },
+     "recompras": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": -5.8
+     },
+     "anos": [
+      2022,
+      2025
+     ],
+     "fuente": "10-K anuales vía Yahoo Finance",
+     "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    }
+   },
+   "MZTI": {
+    "nombre": "The Marzetti Company",
+    "buffett": {
+     "calidad": {
+      "nota": "Negocio Buffett",
+      "puntos": 4,
+      "de": 4,
+      "criterios": {
+       "retorno": {
+        "titulo": "ROIC promedio alto",
+        "estado": "ok",
+        "detalle": "ROIC promedio 15,5% en 4 años (mínimo 15%)",
+        "valor": 15.5
+       },
+       "estabilidad": {
+        "titulo": "Retorno estable (señal de foso)",
+        "estado": "ok",
+        "detalle": "peor año 12,9% contra promedio 15,5% (mínimo: la mitad del promedio)",
+        "valor": 12.9
+       },
+       "caja": {
+        "titulo": "La caja acompaña a la utilidad",
+        "estado": "ok",
+        "detalle": "flujo de caja libre 1,16x la utilidad de 4 años (mínimo 0,7x)",
+        "valor": 1.16
+       },
+       "deuda": {
+        "titulo": "Poca deuda",
+        "estado": "ok",
+        "detalle": "la deuda total se paga con 1,4 años de flujo de caja libre (máximo 3)",
+        "valor": null
+       }
+      }
+     },
+     "margen": {
+      "oe_por_accion": 5.7606,
+      "oe_yield_pct": 5.09,
+      "r_pct": 10.0,
+      "g_base_pct": 5.0,
+      "valor_conservador": 57.61,
+      "valor_base": 120.97,
+      "precio_con_margen": 46.08,
+      "margen_pct": -96.3,
+      "senal": "Razonable"
+     },
+     "recompras": {
+      "desde": 2023,
+      "hasta": 2026,
+      "variacion_pct": -0.9
+     },
+     "anos": [
+      2023,
+      2026
+     ],
+     "fuente": "10-K anuales vía Yahoo Finance",
+     "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    }
+   },
+   "WSO": {
+    "nombre": "Watsco, Inc.",
+    "buffett": {
+     "calidad": {
+      "nota": "Negocio Buffett",
+      "puntos": 4,
+      "de": 4,
+      "criterios": {
+       "retorno": {
+        "titulo": "ROIC promedio alto",
+        "estado": "ok",
+        "detalle": "ROIC promedio 23,2% en 4 años (mínimo 15%)",
+        "valor": 23.2
+       },
+       "estabilidad": {
+        "titulo": "Retorno estable (señal de foso)",
+        "estado": "ok",
+        "detalle": "peor año 17,9% contra promedio 23,2% (mínimo: la mitad del promedio)",
+        "valor": 17.9
+       },
+       "caja": {
+        "titulo": "La caja acompaña a la utilidad",
+        "estado": "ok",
+        "detalle": "flujo de caja libre 1,08x la utilidad de 4 años (mínimo 0,7x)",
+        "valor": 1.08
+       },
+       "deuda": {
+        "titulo": "Poca deuda",
+        "estado": "ok",
+        "detalle": "la deuda total se paga con 0,8 años de flujo de caja libre (máximo 3)",
+        "valor": null
+       }
+      }
+     },
+     "margen": {
+      "oe_por_accion": 13.3748,
+      "oe_yield_pct": 4.75,
+      "r_pct": 10.0,
+      "g_base_pct": 0.0,
+      "valor_conservador": 133.75,
+      "valor_base": 133.75,
+      "precio_con_margen": 107.0,
+      "margen_pct": -110.4,
+      "senal": "Sin margen"
+     },
+     "recompras": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": 4.6
+     },
+     "anos": [
+      2022,
+      2025
+     ],
+     "fuente": "10-K anuales vía Yahoo Finance",
+     "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    }
+   },
+   "FNF": {
+    "nombre": "Fidelity National Financial, Inc.",
+    "buffett": {
+     "calidad": {
+      "nota": "Buena",
+      "puntos": 3,
+      "de": 4,
+      "criterios": {
+       "retorno": {
+        "titulo": "ROIC promedio alto",
+        "estado": "falla",
+        "detalle": "ROIC promedio 8,6% en 4 años (mínimo 15%)",
+        "valor": 8.6
+       },
+       "estabilidad": {
+        "titulo": "Retorno estable (señal de foso)",
+        "estado": "ok",
+        "detalle": "peor año 4,8% contra promedio 8,6% (mínimo: la mitad del promedio)",
+        "valor": 4.8
+       },
+       "caja": {
+        "titulo": "La caja acompaña a la utilidad",
+        "estado": "ok",
+        "detalle": "flujo de caja libre 6,22x la utilidad de 4 años (mínimo 0,7x)",
+        "valor": 6.22
+       },
+       "deuda": {
+        "titulo": "Poca deuda",
+        "estado": "ok",
+        "detalle": "la deuda total se paga con 0,8 años de flujo de caja libre (máximo 3)",
+        "valor": null
+       }
+      }
+     },
+     "margen": {
+      "oe_por_accion": 3.3934,
+      "oe_yield_pct": 7.81,
+      "r_pct": 10.0,
+      "g_base_pct": 0.0,
+      "valor_conservador": 33.93,
+      "valor_base": 33.93,
+      "precio_con_margen": 27.15,
+      "margen_pct": -28.0,
+      "senal": "Sin margen"
+     },
+     "recompras": {
+      "desde": 2022,
+      "hasta": 2025,
+      "variacion_pct": -0.4
+     },
+     "anos": [
+      2022,
+      2025
+     ],
+     "fuente": "10-K anuales vía Yahoo Finance",
+     "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
+    }
+   }
+  }
+ }
 }
