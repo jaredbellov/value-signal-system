@@ -4,7 +4,8 @@ name: Seleccion y agregadas del Radar
 #    pagina (boton "Guardar en todos tus equipos"), aplica su seleccion
 #    (fijar / desfijar / agregar desde el Radar) a seleccion.json.
 # 2) Cada dia evalua las acciones y ETFs que agrego desde el Radar con los
-#    mismos umbrales (radar.py --seguidas -> seguidas.json).
+#    mismos umbrales (radar.py --seguidas -> seguidas.json) y con el mismo
+#    proceso que la lista base (agregadas_datos.py -> agregadas_data.json).
 # Solo se aceptan issues creados por el dueno del repo.
 
 on:
@@ -58,11 +59,18 @@ jobs:
       - name: Evaluar agregadas desde el Radar
         run: timeout 1800 python radar.py --seguidas
 
+      # 28-12-2026 (Jared): las agregadas pasan por el mismo proceso que la lista base
+      # (update_acciones_usa.procesar / analyze_dividend_etf) en un archivo aparte.
+      - name: Agregadas con el proceso de la lista base
+        run: timeout 1500 python agregadas_datos.py
+        continue-on-error: true
+
       - name: Publicar
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add seleccion.json seguidas.json
+          [ -f agregadas_data.json ] && git add agregadas_data.json
           git diff --staged --quiet && { echo "Sin cambios"; exit 0; }
           git commit -m "data: seleccion y agregadas [skip ci]"
           for i in 1 2 3; do
