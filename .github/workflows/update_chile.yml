@@ -53,7 +53,7 @@ concurrency:
 jobs:
   # Decide si hace falta correr: la corrida de la manana (Yahoo publica el cierre
   # chileno al dia siguiente), la mensual y las manuales corren siempre. Las demas
-  # corren solo si desde el ultimo cierre habil (20:15 UTC, despues de las 17:00 de
+  # corren solo si desde el ultimo cierre habil (21:15 UTC, la hora de la corrida original, despues del cierre de
   # Santiago) no hubo ya una corrida exitosa. Si sobra, se cancela sola, asi la Lente
   # Casanegra y el vigilante no se repiten.
   decidir:
@@ -79,7 +79,7 @@ jobs:
           if ev == "workflow_dispatch" or hor in ("20 11 * * 2-6", "20 12 20 * *"):
               salida("si", "Corrida manual, de la manana o mensual: corre siempre.")
               raise SystemExit
-          corte = ahora.replace(hour=20, minute=15, second=0, microsecond=0)
+          corte = ahora.replace(hour=21, minute=15, second=0, microsecond=0)
           if corte > ahora:
               corte -= dt.timedelta(days=1)
           while corte.weekday() >= 5:
