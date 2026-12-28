@@ -1100,10 +1100,11 @@ def analisis_growth(e, mercado, med_us=None):
         tono, concl = "neu", ("%s compra las acciones que m\u00e1s subieron: el m\u00e9todo no compra por impulso de precio sino por caja y retorno esperado, "
                               "as\u00ed que aqu\u00ed no tiene una lectura de valor." % t)
         fund.append("Una estrategia de impulso cambia de empresas seg\u00fan el precio: no hay utilidades estables que medir para el fondo completo (inferido).")
-    elif ey is None and "NASDAQ" in idx.upper() and med_us is not None:
-        tono = "neg" if med_us < R_EXIGIDO else "neu"
-        concl = ("%s depende sobre todo de las grandes tecnol\u00f3gicas: las 7 que sigues rinden %s%% esperado mediano al precio de hoy, %s el 10%% del m\u00e9todo (inferido para el \u00edndice completo)." % (
-            t, _n(med_us), "bajo" if med_us < R_EXIGIDO else "sobre"))
+    elif ey is None and "NASDAQ" in idx.upper() and med_us is not None and tasa:
+        mv = med_us["valor"]
+        tono = "neg" if mv < tasa else "neu"
+        concl = ("%s depende sobre todo de las grandes tecnol\u00f3gicas: las utilidades de las %s growth que sigues%s rinden %s%% mediano sobre su precio (1/PER), %s el bono de %s%% (inferido para el \u00edndice completo)." % (
+            t, med_us["n"], " (hoy en tu Pozo, como referencia)" if med_us.get("referencia") else "", _n(mv), "bajo" if mv < tasa else "sobre", _n(tasa, 2)))
     elif ey is None:
         tono, concl = "neu", "%s: sin PER de Shiller para medir su precio con el m\u00e9todo." % t
     elif tasa and ey < tasa:
@@ -1184,8 +1185,19 @@ def analisis_todos(chile, usa, res_cl, res_us, mercado):
             out["etf"][k] = analisis_etf(e, mercado)
         except Exception as ex:
             print("  analisis %s fallo (%s)" % (k, type(ex).__name__))
-    rus = sorted(v for v in (_cr(l, "retorno_esperado").get("valor") for l in res_us.values()) if v is not None)
-    med_us = rus[len(rus) // 2] if rus else None
+    # Nasdaq inferido (28-12): mediana del rendimiento de utilidades (1/PER) de las growth
+    # USA de tus pestanas; si todas estan en el Pozo, las growth de la lista como referencia.
+    tasa = (mercado.get("tasa_usa") or {}).get("valor")
+    pozo = {tuple(x.split(":", 1)) for x in ((_leer("seleccion.json") or {}).get("pozo") or []) if isinstance(x, str) and ":" in x}
+    gro_us = [a for a in usa if tipo_usa(a) == "growth"]
+    gro_act = [a for a in gro_us if ("usa", a["ticker"]) not in pozo]
+    base_g = gro_act or gro_us
+    eys = sorted(v for v in (lente_growth(a, res_us.get(a["ticker"]), tasa).get("rend_utilidades") for a in base_g) if v is not None)
+    med_us = None
+    if eys:
+        n = len(eys)
+        med_us = {"valor": _r(eys[n // 2] if n % 2 else (eys[n // 2 - 1] + eys[n // 2]) / 2, 2), "n": n,
+                  "referencia": not gro_act}
     gro = ((_leer("sp_nq_data.json") or {}).get("etfs") or {})
     for k, e in (gro.items() if isinstance(gro, dict) else []):
         try:
@@ -1201,6 +1213,56 @@ def analisis_todos(chile, usa, res_cl, res_us, mercado):
     return out
 
 
+# ---------------------------------------------------------------- lente por tipo de activo
+# 28-12-2026, Jared: "Evalua cada tipo de accion segun el comportamiento que tenga" y
+# "los indicadores [...] se mantienen; lo importante es saber cual aplicar a cada accion".
+# Accion USA con dividendo bajo 1% = growth: se le aplica el indicador de los indices
+# growth del sistema (rendimiento de utilidades 1/PER contra el bono de EE. UU. a 10 anos;
+# atractivo con 3 puntos o mas sobre el bono, neutro entre 0 y 3). Con dividendo de 1% o
+# mas sigue con la Lente Casanegra. El PEG (Peter Lynch) va solo como dato informativo
+# ("Asi, PEG informativo"): no cambia veredictos ni Oportunidades.
+DY_GROWTH = 1.0
+GROWTH_PRIMA = (3.0, 0.0)
+
+
+def tipo_usa(a):
+    dy = ((a or {}).get("dy") or {}).get("dy_pct")
+    return "growth" if dy is not None and dy < DY_GROWTH else "dividendera"
+
+
+def lente_growth(a, l, tasa):
+    per = (a or {}).get("per")
+    ey = (100.0 / per) if per and per > 0 else None
+    cb = ((l or {}).get("calc") or {}).get("cagr_bpa") or {}
+    g = cb.get("cagr") if isinstance(cb, dict) else None
+    peg = (per / g) if (per and per > 0 and g and g > 0) else None
+    prima = (ey - tasa) if (ey is not None and tasa) else None
+    if prima is not None:
+        v = "Atractivo" if prima >= GROWTH_PRIMA[0] else "Neutro" if prima >= GROWTH_PRIMA[1] else "Caro"
+    elif per is not None and per <= 0:
+        v = "Caro"
+    else:
+        v = None
+    return {"tipo": "growth", "per": per, "rend_utilidades": _r(ey, 2), "bono": tasa,
+            "prima": _r(prima, 2), "veredicto": v,
+            "peg": _r(peg, 2), "peg_crecimiento_bpa": _r(g, 1),
+            "peg_desde": cb.get("desde") if isinstance(cb, dict) else None,
+            "peg_hasta": cb.get("hasta") if isinstance(cb, dict) else None}
+
+
+def _opp_growth(a, l, tasa, mer, extra=None):
+    lg = lente_growth(a, l, tasa)
+    if lg.get("veredicto") != "Atractivo":
+        return None
+    o = {"mercado": mer, "ticker": a.get("ticker"), "nombre": a.get("nombre"), "retorno": lg["rend_utilidades"],
+         "dy_pct": _r(((a.get("dy") or {}).get("dy_pct")), 2), "g_pct": None, "g_usado": "growth: utilidades contra el bono",
+         "tipo": "growth",
+         "razones": ["Growth: sus utilidades rinden %s%% (1/PER), %s puntos sobre el bono de EE. UU. (%s%%)" % (
+             _n(lg["rend_utilidades"]), _n(lg["prima"]), _n(tasa, 2))]}
+    o.update(extra or {})
+    return o
+
+
 def oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado):
     """Nivel 1 de Oportunidades (decision de Jared, 24-dic-2026): pasa la Lente
     Casanegra con retorno esperado >= 10% (ETFs: >= bono 10 anos + 3 puntos),
@@ -1212,6 +1274,11 @@ def oportunidades_valor(chile, usa, res_cl, res_us, analisis, mercado):
         for a in lista:
             t = a["ticker"]
             l = res.get(t)
+            if mer == "usa" and tipo_usa(a) == "growth":
+                o = _opp_growth(a, l, tasa, mer)
+                if o:
+                    out.append(o)
+                continue
             if not l or l.get("veredicto") != "Pasa el filtro":
                 continue
             r = _cr(l, "retorno_esperado").get("valor")
@@ -1324,7 +1391,7 @@ def agregadas_radar(chile, usa, mercado, anterior, sin_red):
             a = {"ticker": t, "nombre": s.get("nombre"), "precio_actual_usd": s.get("precio"),
                  "dy": {"dy_pct": s.get("dy_pct")}, "pb": s.get("pb"), "payout_pct": s.get("payout_pct"),
                  "per": s.get("per"), "buffett": _seg_buffett(s), "fund": {}}
-        out["registros"][t] = {"nombre": a.get("nombre"), "buffett": a.get("buffett") or {}}
+        out["registros"][t] = {"nombre": a.get("nombre"), "buffett": a.get("buffett") or {}, "per": a.get("per"), "dy": a.get("dy") or {}}
         if not s and not completo:
             out["usa"][t] = {"veredicto": "Sin datos", "agregada": True, "criterios": {},
                              "sin_datos": "a\u00fan no tiene evaluaci\u00f3n diaria del Radar (se suma en la pr\u00f3xima)"}
@@ -1360,6 +1427,12 @@ def oportunidades_agregadas(ag, mercado):
     regs = ag.get("registros") or {}
     out = []
     for t, l in (ag.get("usa") or {}).items():
+        rg = regs.get(t) or {}
+        if tipo_usa(rg) == "growth":
+            o = _opp_growth(dict(rg, ticker=t), l, tasa, "usa", {"agregada": True})
+            if o:
+                out.append(o)
+            continue
         if not l or l.get("veredicto") != "Pasa el filtro":
             continue
         r = _cr(l, "retorno_esperado").get("valor")
