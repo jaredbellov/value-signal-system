@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-28T23:33:52.531211+00:00",
+  "updated_at_utc": "2026-12-29T01:33:51.683831+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "bcch_tpm": {
@@ -37,7 +37,22 @@
   },
   "noticias_por_categoria": {
     "bcch_tpm": [],
-    "ipsa": [],
+    "ipsa": [
+      {
+        "title": "MSCI IPSA: La Bolsa de Santiago este lunes tuvo caída marginal de 0,06%",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPVi1vSEdldG5XVDVybFd2S1VKS2diMmhUVjdQVU9Gbm9rSkoyTVpUZTR1eG1CRXZ2bVQ5VHBLUzlubzFmUERyTHNpSmVNaUo4NFhjUFZ3MG1NaUdPNTJheWpEVVRGeHBhb081TkY5RGpvZ2JuT2p3RElnSDZKRm9DZ2NpS3RpbDZEODFyUzktXzU5N213OU5tQnd4Y09nX1I2ZnNoY1oyVzA4T2toTTNFWnZmWXdndw?oc=5",
+        "source": "Diario Estrategia",
+        "pubdate": "Mon, 28 Dec 2026 23:56:57 GMT",
+        "pubdate_iso": "2026-12-28T23:56:57+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      }
+    ],
     "dolar_cobre": [
       {
         "title": "Peso chileno hoy: a cuánto cotiza este lunes 28 de diciembre para viajar a Chile desde Neuquén",
@@ -112,6 +127,20 @@
     ],
     "economia_chile": [
       {
+        "title": "La inflación anual en Chile sube a 4,8%",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5YWlZ1djdBeG0xcEV5NnJhMjhQeHVjTDZJZko4ZG95UkFYQjBMeFVyZjc1R01YSWsyQlRtbDBfN0VQb2dOd2R4RU5qZXI2XzJRQzU4aDRsQzZlaWlRMVVOYnpCMHg4QVBjaVRhbk5WVXg?oc=5",
+        "source": "Periódico El Insular",
+        "pubdate": "Mon, 28 Dec 2026 23:01:42 GMT",
+        "pubdate_iso": "2026-12-28T23:01:42+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
         "title": "“Hemos tenido un mal año”: Exministro Felipe Larraín advierte que Chile atraviesa una “estanflación”",
         "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOYnZ6dTRBa2FkV3NKVWNSbHl1X2s2Q2FrR1ZXaVpzUWxndFJHZkRISTZDTG1RQWNMV2N6SEpkWEQyc3JsYTdLQUJHYWZLSUh6dHJmVnlPc01CcVB0clpCR2lHRFgyeDNjaUhQTW1kZWJNSkh1Q0NKWkFZU08wSllLeEU2T0xZLWtTWWFVUHFXQVFOc0tNVjU3ZEpyajVwWDJ0UzVmdG1HYVhyeDNTckdjbkRiMFVqRU1TNG82RGNlMWRrZzZlbW5YQ014S3pYR1dVVWc4Rw?oc=5",
         "source": "Atacama Noticias",
@@ -152,34 +181,6 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
-      },
-      {
-        "title": "La inflación anual en Chile sube a 4,8%",
-        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5YWlZ1djdBeG0xcEV5NnJhMjhQeHVjTDZJZko4ZG95UkFYQjBMeFVyZjc1R01YSWsyQlRtbDBfN0VQb2dOd2R4RU5qZXI2XzJRQzU4aDRsQzZlaWlRMVVOYnpCMHg4QVBjaVRhbk5WVXg?oc=5",
-        "source": "Periódico El Insular",
-        "pubdate": "Sun, 27 Dec 2026 10:54:02 GMT",
-        "pubdate_iso": "2026-12-27T10:54:02+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "La responsabilidad del ministro Quiroz",
-        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMG81V2h4LXE3OFQzTkRUYXIwWGJtVkd6R2t1V1FJTDZ1ZWdLVllQLW03QnFIZU53VlFHQl9rOFRleVdhOWwxTzY5TEsyWFNQb3BPYlpXcFA5RGRZQmdCWGswTjhkZUNNX2NCR2RXSVA2U1NlVlpoWlRRZHhIRXJzRHRsMDViQUd6RE1fVVlLT3U4SzF5RWJz0gG4AUFVX3lxTE1UWEVVYlZ0WnlQQjV1X0c3LTRxSzMtRWNfRC1JdVpwb0ZWT2Zid0ljUFVka2llMzl0RlE0aDhja3VOZ0ZaQVp6bGVEeGFZQUhFVUU5MTg0UEM0WUwtMElRSVR3WTA3SGpYcW5QTS1sMDR6bXBFZnhZNERZQXZEU25xaldUWjdsX1NBRm5LZnBoZHpqR0ktY2pHeHc2dXY3aENFMkx3aUlZTHRIdWtGMFd2ZnJOLTBWel8?oc=5",
-        "source": "La Tercera",
-        "pubdate": "Fri, 25 Dec 2026 23:58:00 GMT",
-        "pubdate_iso": "2026-12-25T23:58:00+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
       }
     ],
     "politica_regulacion": [],
@@ -207,9 +208,9 @@
     "total_noticias": 11,
     "por_categoria": {
       "bcch_tpm": 0,
-      "ipsa": 0,
+      "ipsa": 1,
       "dolar_cobre": 5,
-      "economia_chile": 5,
+      "economia_chile": 4,
       "politica_regulacion": 0,
       "pensiones_afp": 1,
       "energia_tarifas": 0,
