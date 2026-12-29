@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T23:04:09+00:00",
+ "actualizado": "2026-12-29T04:27:00+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -735,7 +735,7 @@
     "capitalizacion_clp": 1654089230700.0,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 189.43,
+    "bpa_12m": 188.71,
     "per_actual": 14.3,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -1448,7 +1448,7 @@
     "capitalizacion_clp": 2629372987936.8,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 9.56,
+    "bpa_12m": 9.52,
     "per_actual": 15.7,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -1813,7 +1813,7 @@
     "capitalizacion_clp": 5264214159627.2,
     "intereses_pagados_pct_fcf": 5.3,
     "flujo": "tras intereses",
-    "bpa_12m": 66.33,
+    "bpa_12m": 66.07,
     "per_actual": 9.7,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -2910,7 +2910,7 @@
     "capitalizacion_clp": 107224860921.64,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 33.96,
+    "bpa_12m": 33.83,
     "per_actual": 11.6,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -4007,7 +4007,7 @@
     "capitalizacion_clp": 8393578556843.5,
     "intereses_pagados_pct_fcf": 32.6,
     "flujo": "tras intereses",
-    "bpa_12m": 12.06,
+    "bpa_12m": 12.01,
     "per_actual": 6.8,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -6197,7 +6197,7 @@
     "pb": 17.08,
     "payout_pct": 0.0,
     "g_pct": 0.0,
-    "per_1_ano": 424.0,
+    "per_1_ano": 428.7,
     "per_normalizado": 150.3,
     "dilucion": {
      "desde": 2022,
@@ -7472,17 +7472,17 @@
   },
   "cobre": {
    "nombre": "Cobre (USD/lb)",
-   "valor": 5.48,
+   "valor": 5.49,
    "fecha": "2026-12-28",
-   "var_12m_pct": -5.0,
-   "var_ano_pct": -2.9
+   "var_12m_pct": -4.8,
+   "var_ano_pct": -2.6
   },
   "dolar": {
    "nombre": "Dólar en pesos",
-   "valor": 1017.18,
+   "valor": 1013.29,
    "fecha": "2026-12-28",
-   "var_12m_pct": 12.5,
-   "var_ano_pct": 13.1
+   "var_12m_pct": 12.1,
+   "var_ano_pct": 12.6
   },
   "megacaps_usa": {
    "empresas": 7,
@@ -7554,14 +7554,14 @@
     "tema": "Peso y dólar",
     "tono": "neu",
     "conclusion": "El peso se debilitó 12% en un año: lo que ganaste en tus inversiones en dólares vino en parte del tipo de cambio, no de las empresas.",
-    "datos": "Dólar 1017 pesos (+12% en 12 meses). ETF de Chile en dólares (ECH): -13%. Tu lista en pesos: +4%.",
+    "datos": "Dólar 1013 pesos (+12% en 12 meses). ETF de Chile en dólares (ECH): -13%. Tu lista en pesos: +4%.",
     "metodo": "Separar lo que gana la empresa de lo que mueve la moneda."
    },
    {
     "tema": "Cobre",
     "tono": "neu",
     "conclusion": "El cobre está plano en el año: no empuja ni frena a las empresas chilenas.",
-    "datos": "Cobre 5,48 USD/lb (-5% en 12 meses).",
+    "datos": "Cobre 5,49 USD/lb (-5% en 12 meses).",
     "metodo": "No pagar por un precio de materia prima que la empresa no controla: los cíclicos se compran en el fondo, no en el auge."
    }
   ],
@@ -7616,7 +7616,7 @@
     ],
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
-     "Reporta en dólares: con el dólar a 1017 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 92,1% a 11,96x libro = 7,7% sobre lo que pagas.",
     "etiqueta": "Pasa el filtro · 12,0% esperado",
@@ -7651,7 +7651,7 @@
     ],
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
-     "Reporta en dólares: con el dólar a 1017 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.).",
     "etiqueta": "Descartada · 5,3% esperado",
@@ -7670,7 +7670,7 @@
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Los intereses pagados equivalen a 5% de su caja libre antes de intereses: la deuda no le pesa mucho.",
-     "Reporta en dólares: con el dólar a 1017 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 19,0% a 2,10x libro = 9,1% sobre lo que pagas.",
     "etiqueta": "Pasa el filtro · 11,2% esperado",
@@ -7725,7 +7725,7 @@
     ],
     "conexiones": [
      "Su utilidad sigue el precio de los fertilizantes y del ciclo agrícola, que la empresa no controla (inferido).",
-     "Reporta en dólares: con el dólar a 1017 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 6,91% + crecimiento 0,0% = 6,9% al año (vara 10%).",
     "etiqueta": "Con reparos · 6,9% esperado",
@@ -7781,7 +7781,7 @@
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Los intereses pagados equivalen a 33% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro.",
-     "Reporta en dólares: con el dólar a 1017 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1013 pesos (+12% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 4,04% + crecimiento 4,0% = 8,0% al año (vara 10%).",
     "etiqueta": "Pasa el filtro · 8,0% esperado",
@@ -7889,7 +7889,7 @@
     "fundamentos": [
      "Caja: FCF acumulado 0,56x la utilidad acumulada de 4 años (2022 a 2025). Parte de la utilidad no llega a caja.",
      "Precio: ROE 3,8% a 17,08x libro = 0,2% sobre lo que pagas.",
-     "PER actual 424,0 contra 150,3 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "PER actual 428,7 contra 150,3 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
      "Retorno esperado: DY 0,00% + crecimiento 0,0% = 0,0% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,04%) son -5,0 puntos de premio.",
      "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 62% del flujo operacional."
     ],
@@ -8027,8 +8027,8 @@
     "tono": "neu",
     "conclusion": "SCHD rinde 9,0% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método.",
     "fundamentos": [
-     "Retorno esperado: dividendo 3,04% + crecimiento del dividendo 6,0% (3 años, con tope 6%) = 9,0% al año, contra 10% que exige el método.",
-     "Dividendo de hoy 3,04% contra su promedio de 3 años 3,60%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Retorno esperado: dividendo 3,03% + crecimiento del dividendo 6,0% (3 años, con tope 6%) = 9,0% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,03% contra su promedio de 3 años 3,60%: rinde menos que lo normal, o sea, está más caro que su historia.",
      "Costo anual 0,06%: bajo, adecuado para un inversionista pasivo."
     ],
     "conexiones": [
@@ -8037,7 +8037,7 @@
     ],
     "retorno": 9.0,
     "etiqueta": "Retorno esperado 9,0%",
-    "dy_pct": 3.04,
+    "dy_pct": 3.03,
     "g_pct": 6.0,
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
@@ -8047,13 +8047,13 @@
     "conclusion": "JEPQ paga 12,7% al año, pero es renta de opciones que no crece con las empresas: sirve para flujo, no para que el capital crezca.",
     "fundamentos": [
      "Retorno esperado: el dividendo de 12,66%, sin sumar crecimiento, porque gran parte de lo que paga es prima por vender opciones y no utilidad que crece.",
-     "Dividendo de hoy 12,66% contra su promedio de 3 años 10,97%: rinde más que lo normal, o sea, está más barato que su historia.",
+     "Dividendo de hoy 12,66% contra su promedio de 3 años 10,73%: rinde más que lo normal, o sea, está más barato que su historia.",
      "Costo anual 0,35%: alto para un fondo pasivo; resta directo al retorno."
     ],
     "conexiones": [
      "Gran parte de su dividendo viene de vender opciones sobre el Nasdaq: es renta que cambia con la volatilidad, no utilidades de empresas que crecen (inferido).",
      "Contra el bono del Tesoro a 10 años (5,04%) el premio es 7,6 puntos.",
-     "La señal de compra de Value Signal hoy: Atractivo (puntaje 61)."
+     "La señal de compra de Value Signal hoy: Atractivo (puntaje 62)."
     ],
     "retorno": 12.7,
     "etiqueta": "Renta de opciones, 12,7% sin crecimiento",
@@ -8072,7 +8072,7 @@
     ],
     "conexiones": [
      "Contra el bono del Tesoro a 10 años (5,04%) el premio es 2,9 puntos.",
-     "La señal de compra de Value Signal hoy: Atractivo (puntaje 50)."
+     "La señal de compra de Value Signal hoy: Atractivo (puntaje 51)."
     ],
     "retorno": 8.0,
     "etiqueta": "Retorno esperado 8,0%",
@@ -8105,8 +8105,8 @@
     "tono": "neg",
     "conclusion": "VNQI rinde 3,7% esperado, menos que un bono sin riesgo (5,04%): hoy no compensa ser renta variable.",
     "fundamentos": [
-     "Retorno esperado: dividendo 3,72% + crecimiento del dividendo -0,4% (3 años) = 3,7% al año, contra 10% que exige el método.",
-     "Dividendo de hoy 3,72% contra su promedio de 3 años 4,38%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Retorno esperado: dividendo 3,74% + crecimiento del dividendo -0,4% (3 años) = 3,7% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,74% contra su promedio de 3 años 4,38%: rinde menos que lo normal, o sea, está más caro que su historia.",
      "Costo anual 0,12%: bajo, adecuado para un inversionista pasivo."
     ],
     "conexiones": [
@@ -8116,7 +8116,7 @@
     ],
     "retorno": 3.7,
     "etiqueta": "Retorno esperado 3,7%",
-    "dy_pct": 3.72,
+    "dy_pct": 3.74,
     "g_pct": 0.0,
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
@@ -8195,9 +8195,9 @@
    ],
    "conexiones": [
     "Está 61% bajo su máximo histórico.",
-    "Índice de miedo y codicia: 13 (Extreme Fear).",
+    "Índice de miedo y codicia: 12 (Extreme Fear).",
     "Con el bono del Tesoro en 5,04%, el dinero sin riesgo rinde bien: eso le quita atractivo a los activos que no pagan nada (inferido).",
-    "La señal de compra de Value Signal hoy: Oportunidad (puntaje 85). Ese puntaje mide ciclo y sentimiento, no valor."
+    "La señal de compra de Value Signal hoy: Oportunidad (puntaje 86). Ese puntaje mide ciclo y sentimiento, no valor."
    ],
    "vigilar": "Que su peso en tu cartera no crezca por encima de lo que aceptarías perder."
   }
@@ -8250,7 +8250,7 @@
    "ticker": "SCHD",
    "nombre": null,
    "retorno": 9.0,
-   "dy_pct": 3.04,
+   "dy_pct": 3.03,
    "g_pct": 6.0,
    "g_usado": "crecimiento del dividendo 3 años",
    "razones": [
