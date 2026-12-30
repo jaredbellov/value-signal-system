@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-30T15:01:12.328082+00:00",
+  "updated_at_utc": "2026-12-30T15:33:02.646070+00:00",
   "ventana_dias": 7,
   "medios": [
     "Diario Financiero",
@@ -7,7 +7,15 @@
     "El Mercurio"
   ],
   "noticias_por_ticker": {
-    "HABITAT": [],
+    "HABITAT": [
+      {
+        "title": "Ximena Lincolao: “Yo le dije al Presidente: ‘allá voy a chocar', a mí me desespera la lentitud y la burocracia”",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSUpEVTlSM1dNLThiZ19WTURLRU51UWFjNVVxcjExSkpFOHFIOTZNNXo4aUt5QVhxOE82Z2w0eURfOW45aFNoVlphZENXb01KMkh0VzY2X1ZNUU5VMk9JVTU2TmxsVmxyRTZabHE5MHludFoxY2ljOEpfVzVxXzNNYVJ0Slk1N1ZXeHVkRW1pdjhBX3dwUzRrMHpVV1dyb0VuU09TXw?oc=5",
+        "pubdate": "Sun, 27 Dec 2026 00:00:00 GMT",
+        "source": "Diario Financiero",
+        "matched_keyword": "AFP Habitat"
+      }
+    ],
     "ZOFRI": [],
     "PEHUENCHE": [],
     "TRICAHUE": [],
@@ -79,10 +87,10 @@
   },
   "stats": {
     "total_queries": 51,
-    "queries_exitosas": 23,
-    "queries_falladas": 28,
-    "total_noticias_brutas": 979,
-    "total_noticias_filtradas": 8,
-    "total_hechos_esenciales_brutos": 94
+    "queries_exitosas": 51,
+    "queries_falladas": 0,
+    "total_noticias_brutas": 2110,
+    "total_noticias_filtradas": 9,
+    "total_hechos_esenciales_brutos": 97
   }
 }
