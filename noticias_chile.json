@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-30T15:33:51.975815+00:00",
+  "updated_at_utc": "2026-12-30T16:40:49.869933+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "bcch_tpm": {
@@ -38,6 +38,20 @@
   "noticias_por_categoria": {
     "bcch_tpm": [],
     "ipsa": [
+      {
+        "title": "Bolsa chilena sube junto con acciones globales y el IPSA ronda los 10.600 puntos en su última sesión de 2026",
+        "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ncUUtOC1DZ3AwNFcyMnJRVXNYSUYtTUdXODljT0w2QlFMNnBleFI5RGRCMkVxSlljVmxEa0w4Z193bmpuT1dLUkNualQ0VDQ3RW5meXQ4RkNkZzdIbFVzUXBWaFQ0ZlBZ?oc=5",
+        "source": "Diario Financiero",
+        "pubdate": "Wed, 30 Dec 2026 14:49:00 GMT",
+        "pubdate_iso": "2026-12-30T14:49:00+00:00",
+        "impacto": {
+          "direccion": "positivo",
+          "intensidad": 2,
+          "intensidad_label": "moderado",
+          "emoji": "🟢",
+          "razonamiento": "Bolsa local al alza"
+        }
+      },
       {
         "title": "MSCI IPSA: La Bolsa de Santiago este martes cierra con baja marginal de 0,06%",
         "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSEtsZFlrY250VXZ5TXFaeU1mM2Q2OE9QaXpLdG8yNHpyYVJ2R3otVDNiRjZ6V0VpMm9waFZMUmhxbmw0dkxUeE96Um1BelpXOHVtNzMxMC1PTnYzVW5kMWRfYWRyR1dNcnFhS2gwYXFIaFJGTE1vbW5jQkpBVXhPX3N1NFpycTZYX1A5QnRacVliSW1yd2xXc1V4c2VMMnVyNVo0eWVaMlFFY2hPNG85cl9Sd3dJU1Zn?oc=5",
@@ -219,10 +233,10 @@
   },
   "hechos_esenciales_por_ticker": {},
   "stats": {
-    "total_noticias": 12,
+    "total_noticias": 13,
     "por_categoria": {
       "bcch_tpm": 0,
-      "ipsa": 1,
+      "ipsa": 2,
       "dolar_cobre": 5,
       "economia_chile": 5,
       "politica_regulacion": 0,
@@ -233,13 +247,13 @@
     "hechos_esenciales": 0
   },
   "resumen_ejecutivo": {
-    "sentimiento": "neutral",
-    "score_neto": 0,
-    "n_positivas": 1,
+    "sentimiento": "levemente alcista",
+    "score_neto": 2,
+    "n_positivas": 2,
     "n_negativas": 1,
     "n_neutrales": 10,
-    "narrativa": "El feed muestra 1 senales positivas y 1 negativas (neto +0). Factores dominantes: Demanda de cobre: viento a favor; Riesgo de recesion: muy negativo.",
+    "narrativa": "El feed muestra 2 senales positivas y 1 negativas (neto +2). Factores dominantes: Bolsa local al alza; Demanda de cobre: viento a favor.",
     "narrativa_fuente": "plantilla",
-    "veredicto": "NEUTRAL - sin sesgo dominante"
+    "veredicto": "Levemente ALCISTA"
   }
 }
