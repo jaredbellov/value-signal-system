@@ -1,5 +1,5 @@
 {
-  "fecha_actualizacion": "2026-12-30T01:55:36.354907",
+  "fecha_actualizacion": "2026-12-30T18:33:41.391692",
   "duracion_segundos": 652.526308,
   "n_acciones": 17,
   "acciones": [
@@ -11,11 +11,11 @@
       "benchmark_min_pct": 6.0,
       "benchmark_max_pct": 7.0,
       "descripcion": "Administradora de Fondos de Pensiones. Top 1 por AUM en Chile. ROE consistentemente alto (~45%), G=20% (tecnicamente Crecimiento pero paga dividendos altos).",
-      "precio_actual_clp": 1308.3,
+      "precio_actual_clp": 1310.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 6.24,
+        "dy_pct": 6.23,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 110.0,
@@ -25,13 +25,13 @@
         "promedio_anual": 81.67,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.1661506247122515,
-      "cagr_5y": 0.2294395250881085,
-      "cagr_10y": 0.050416988582857813,
+      "cagr_3y": 0.1666554887980798,
+      "cagr_5y": 0.22975885577255029,
+      "cagr_10y": 0.050553395698049064,
       "evaluacion": {
         "status": "En rango",
         "emoji": "🟡",
-        "vs_benchmark_pp": -0.26
+        "vs_benchmark_pp": -0.27
       },
       "cmf": {
         "periodo": "09/2026",
@@ -374,7 +374,7 @@
         },
         {
           "f": "2026-12",
-          "p": 1308.3
+          "p": 1310.0
         }
       ],
       "flujos_5y": [
@@ -467,7 +467,7 @@
           "bpa": 168.95
         }
       ],
-      "per": 7.7,
+      "per": 7.8,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -515,8 +515,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [],
       "buffett": {
@@ -553,13 +553,13 @@
         },
         "margen": {
           "oe_por_accion": 116.7573,
-          "oe_yield_pct": 8.92,
+          "oe_yield_pct": 8.91,
           "r_pct": 10.0,
           "g_base_pct": 5.0,
           "valor_conservador": 1167.57,
           "valor_base": 2451.9,
           "precio_con_margen": 934.06,
-          "margen_pct": -12.1,
+          "margen_pct": -12.2,
           "senal": "Razonable"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -574,11 +574,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operadora de la zona franca de Iquique. Negocio estable y predecible. ROE 35%, payout 74%, G=9%.",
-      "precio_actual_clp": 967.62,
+      "precio_actual_clp": 970.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 7.15,
+        "dy_pct": 7.14,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 67.12,
@@ -588,13 +588,13 @@
         "promedio_anual": 69.21,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.15951586348052338,
-      "cagr_5y": 0.2003056016993432,
-      "cagr_10y": 0.05908503924171615,
+      "cagr_3y": 0.16046575218515224,
+      "cagr_5y": 0.2008954875480209,
+      "cagr_10y": 0.05934524903274796,
       "evaluacion": {
         "status": "Cerca",
         "emoji": "🟠",
-        "vs_benchmark_pp": -1.35
+        "vs_benchmark_pp": -1.36
       },
       "cmf": {
         "periodo": "09/2026",
@@ -938,7 +938,7 @@
         },
         {
           "f": "2026-12",
-          "p": 967.62
+          "p": 970.0
         }
       ],
       "flujos_5y": [
@@ -1079,8 +1079,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [
         {
@@ -1122,13 +1122,13 @@
         },
         "margen": {
           "oe_por_accion": 80.5366,
-          "oe_yield_pct": 8.32,
+          "oe_yield_pct": 8.3,
           "r_pct": 10.0,
           "g_base_pct": 5.0,
           "valor_conservador": 805.37,
           "valor_base": 1691.27,
           "precio_con_margen": 644.29,
-          "margen_pct": -20.1,
+          "margen_pct": -20.4,
           "senal": "Razonable"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -1143,11 +1143,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Generadora hidroelectrica del Maule. Filial de Enel Generacion. ROE 72%, payout >100% (paga mas que lo que gana, usa caja acumulada).",
-      "precio_actual_clp": 2704.0,
+      "precio_actual_clp": 2660.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 7.24,
+        "dy_pct": 7.36,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 234.9,
@@ -1157,13 +1157,13 @@
         "promedio_anual": 195.84,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.02567209542921245,
-      "cagr_5y": 0.16873755766124887,
-      "cagr_10y": -0.015391495408229816,
+      "cagr_3y": 0.02007833371437817,
+      "cagr_5y": 0.1649089723410071,
+      "cagr_10y": -0.01700552325318727,
       "evaluacion": {
         "status": "Cerca",
         "emoji": "🟠",
-        "vs_benchmark_pp": -1.26
+        "vs_benchmark_pp": -1.14
       },
       "cmf": {
         "periodo": "09/2026",
@@ -1507,7 +1507,7 @@
         },
         {
           "f": "2026-12",
-          "p": 2704.0
+          "p": 2660.0
         }
       ],
       "flujos_5y": [
@@ -1600,7 +1600,7 @@
           "bpa": 206.26
         }
       ],
-      "per": 13.1,
+      "per": 12.9,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -1648,7 +1648,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
       "yahoo_divs_nuevos": [],
       "buffett": {
         "calidad": {
@@ -1684,13 +1684,13 @@
         },
         "margen": {
           "oe_por_accion": 237.5675,
-          "oe_yield_pct": 8.79,
+          "oe_yield_pct": 8.93,
           "r_pct": 10.0,
           "g_base_pct": 4.7,
           "valor_conservador": 2375.68,
           "valor_base": 4693.08,
           "precio_con_margen": 1900.54,
-          "margen_pct": -13.8,
+          "margen_pct": -12.0,
           "senal": "Razonable"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -2213,7 +2213,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
       "yahoo_divs_nuevos": [
         {
           "fecha": "2026-10-26",
@@ -2266,7 +2266,7 @@
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
         "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
       },
-      "precio_fecha": "2026-12-28",
+      "precio_fecha": "2026-12-29",
       "stale": false
     },
     {
@@ -2277,11 +2277,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Segunda mayor generadora electrica de Chile. Diversificada en hidro, gas, eolica, solar. ROE 4%, payout 79%, G=1%.",
-      "precio_actual_clp": 150.0,
+      "precio_actual_clp": 151.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 5.29,
+        "dy_pct": 5.26,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 5.54,
@@ -2291,13 +2291,13 @@
         "promedio_anual": 7.94,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.023751833848997927,
-      "cagr_5y": 0.1670020019531988,
-      "cagr_10y": 0.013034360044319238,
+      "cagr_3y": 0.026021801001105516,
+      "cagr_5y": 0.16855387180231607,
+      "cagr_10y": 0.013707698729008122,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -3.21
+        "vs_benchmark_pp": -3.24
       },
       "cmf": {
         "periodo": "09/2026",
@@ -2641,7 +2641,7 @@
         },
         {
           "f": "2026-12",
-          "p": 150.0
+          "p": 151.0
         }
       ],
       "flujos_5y": [
@@ -2734,7 +2734,7 @@
           "bpa": 9.61
         }
       ],
-      "per": 15.6,
+      "per": 15.7,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": false,
@@ -2784,8 +2784,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [
         {
@@ -2827,13 +2827,13 @@
         },
         "margen": {
           "oe_por_accion": 16.9367,
-          "oe_yield_pct": 11.29,
+          "oe_yield_pct": 11.22,
           "r_pct": 10.0,
           "g_base_pct": 0.0,
           "valor_conservador": 169.37,
           "valor_base": 169.37,
           "precio_con_margen": 135.49,
-          "margen_pct": 11.4,
+          "margen_pct": 10.8,
           "senal": "Razonable"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -2848,11 +2848,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Filial chilena de Enel. Principal generadora hidroelectrica del pais. ROE 19%, payout 62%, G=7%.",
-      "precio_actual_clp": 639.96,
+      "precio_actual_clp": 643.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 5.25,
+        "dy_pct": 5.22,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 41.9,
@@ -2862,13 +2862,13 @@
         "promedio_anual": 33.59,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.2626497105955057,
-      "cagr_5y": 0.3405709589824337,
-      "cagr_10y": 0.03771940211247693,
+      "cagr_3y": 0.2646458589944396,
+      "cagr_5y": 0.3418421586221645,
+      "cagr_10y": 0.03821129549119351,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -3.25
+        "vs_benchmark_pp": -3.28
       },
       "cmf": {
         "periodo": "09/2026",
@@ -3212,7 +3212,7 @@
         },
         {
           "f": "2026-12",
-          "p": 639.96
+          "p": 643.0
         }
       ],
       "flujos_5y": [
@@ -3355,8 +3355,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [],
       "buffett": {
@@ -3393,13 +3393,13 @@
         },
         "margen": {
           "oe_por_accion": 53.5987,
-          "oe_yield_pct": 8.38,
+          "oe_yield_pct": 8.34,
           "r_pct": 10.0,
           "g_base_pct": 5.0,
           "valor_conservador": 535.99,
           "valor_base": 1125.57,
           "precio_con_margen": 428.79,
-          "margen_pct": -19.4,
+          "margen_pct": -20.0,
           "senal": "Razonable"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -3414,11 +3414,11 @@
       "benchmark_min_pct": 6.0,
       "benchmark_max_pct": 7.0,
       "descripcion": "Distribuidora de GLP en Chile, Colombia y Peru. Crecimiento moderado por expansion regional. ROE 33%, payout 63%, G=12%.",
-      "precio_actual_clp": 10355.0,
+      "precio_actual_clp": 10500.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 2.9,
+        "dy_pct": 2.86,
         "anos_usados": 2,
         "anos_detalle": {
           "2025": 437.0,
@@ -3427,13 +3427,13 @@
         "promedio_anual": 300.5,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.49111840834115394,
-      "cagr_5y": 0.3631557646101875,
-      "cagr_10y": 0.07902243386885144,
+      "cagr_3y": 0.4980461646163774,
+      "cagr_5y": 0.3669521853880895,
+      "cagr_10y": 0.08052394055654521,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -3.6
+        "vs_benchmark_pp": -3.64
       },
       "cmf": {
         "periodo": "09/2026",
@@ -3777,7 +3777,7 @@
         },
         {
           "f": "2026-12",
-          "p": 10355.0
+          "p": 10500.0
         }
       ],
       "flujos_5y": [
@@ -3870,7 +3870,7 @@
           "bpa": 694.96
         }
       ],
-      "per": 14.9,
+      "per": 15.1,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": false,
@@ -3920,7 +3920,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
       "yahoo_divs_nuevos": [
         {
           "fecha": "2026-12-16",
@@ -3961,19 +3961,19 @@
         },
         "margen": {
           "oe_por_accion": 465.143,
-          "oe_yield_pct": 4.49,
+          "oe_yield_pct": 4.43,
           "r_pct": 10.0,
           "g_base_pct": 5.0,
           "valor_conservador": 4651.43,
           "valor_base": 9768.0,
           "precio_con_margen": 3721.14,
-          "margen_pct": -122.6,
+          "margen_pct": -125.7,
           "senal": "Sin margen"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
         "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
       },
-      "precio_fecha": "2026-12-29",
+      "precio_fecha": "2026-12-30",
       "stale": false
     },
     {
@@ -3984,11 +3984,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Distribucion de gas natural por redes en Chile. Negocio regulado, payout alto. ROE 13%, payout 68%, G=4%.",
-      "precio_actual_clp": 733.0,
+      "precio_actual_clp": 725.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 5.5,
+        "dy_pct": 5.56,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 44.0,
@@ -3998,13 +3998,13 @@
         "promedio_anual": 40.33,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.4310211779709954,
-      "cagr_5y": 0.2511684253974882,
-      "cagr_10y": -0.0009499968981105944,
+      "cagr_3y": 0.42579604270724203,
+      "cagr_5y": 0.24842536052189135,
+      "cagr_10y": -0.0020457577137393823,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -3.0
+        "vs_benchmark_pp": -2.94
       },
       "cmf": {
         "periodo": "09/2026",
@@ -4348,7 +4348,7 @@
         },
         {
           "f": "2026-12",
-          "p": 733.0
+          "p": 725.0
         }
       ],
       "flujos_5y": [
@@ -4441,7 +4441,7 @@
           "bpa": 69.95
         }
       ],
-      "per": 10.5,
+      "per": 10.4,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": true,
@@ -4489,8 +4489,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [
         {
@@ -4532,13 +4532,13 @@
         },
         "margen": {
           "oe_por_accion": 45.959,
-          "oe_yield_pct": 6.27,
+          "oe_yield_pct": 6.34,
           "r_pct": 10.0,
           "g_base_pct": 5.0,
           "valor_conservador": 459.59,
           "valor_base": 965.14,
           "precio_con_margen": 367.67,
-          "margen_pct": -59.5,
+          "margen_pct": -57.7,
           "senal": "Razonable"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -5060,7 +5060,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
       "yahoo_divs_nuevos": [],
       "buffett": {
         "calidad": {
@@ -5108,7 +5108,7 @@
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
         "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
       },
-      "precio_fecha": "2026-12-28",
+      "precio_fecha": "2026-12-29",
       "stale": false
     },
     {
@@ -5119,11 +5119,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Holding del grupo Luksic. Participaciones en CCU, Banco de Chile, Madeco, Enex, Vapores. ROE 10%, payout 73%, G=3%.",
-      "precio_actual_clp": 4642.0,
+      "precio_actual_clp": 4720.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 8.69,
+        "dy_pct": 8.55,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 300.7,
@@ -5133,13 +5133,13 @@
         "promedio_anual": 403.58,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.17451933334329306,
-      "cagr_5y": 0.22982760864439244,
-      "cagr_10y": 0.11413983203699907,
+      "cagr_3y": 0.1810613497348159,
+      "cagr_5y": 0.23393309045162747,
+      "cagr_10y": 0.11599792571289691,
       "evaluacion": {
         "status": "En rango",
         "emoji": "🟡",
-        "vs_benchmark_pp": 0.19
+        "vs_benchmark_pp": 0.05
       },
       "cmf": {
         "periodo": "09/2026",
@@ -5483,7 +5483,7 @@
         },
         {
           "f": "2026-12",
-          "p": 4642.0
+          "p": 4720.0
         }
       ],
       "flujos_5y": [
@@ -5576,7 +5576,7 @@
           "bpa": 409.18
         }
       ],
-      "per": 11.3,
+      "per": 11.5,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": false,
@@ -5628,8 +5628,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [
         {
@@ -5671,13 +5671,13 @@
         },
         "margen": {
           "oe_por_accion": 426.4159,
-          "oe_yield_pct": 9.19,
+          "oe_yield_pct": 9.03,
           "r_pct": 10.0,
           "g_base_pct": 0.0,
           "valor_conservador": 4264.16,
           "valor_base": 4264.16,
           "precio_con_margen": 3411.33,
-          "margen_pct": -8.9,
+          "margen_pct": -10.7,
           "senal": "Sin margen"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -5692,11 +5692,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Filial inmobiliaria de Cencosud. Operadora de centros comerciales en Chile, Peru y Colombia. ROE 11%, payout 46%, G=6%.",
-      "precio_actual_clp": 2140.0,
+      "precio_actual_clp": 2130.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 4.75,
+        "dy_pct": 4.77,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 91.0,
@@ -5706,13 +5706,13 @@
         "promedio_anual": 101.67,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.14920688766453183,
-      "cagr_5y": 0.16180308019472056,
+      "cagr_3y": 0.14741405029518995,
+      "cagr_5y": 0.16071524768695733,
       "cagr_10y": null,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -3.75
+        "vs_benchmark_pp": -3.73
       },
       "cmf": {
         "periodo": "09/2026",
@@ -6056,7 +6056,7 @@
         },
         {
           "f": "2026-12",
-          "p": 2140.0
+          "p": 2130.0
         }
       ],
       "flujos_5y": [
@@ -6199,8 +6199,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [
         {
@@ -6242,13 +6242,13 @@
         },
         "margen": {
           "oe_por_accion": 119.7282,
-          "oe_yield_pct": 5.59,
+          "oe_yield_pct": 5.62,
           "r_pct": 10.0,
           "g_base_pct": 5.0,
           "valor_conservador": 1197.28,
           "valor_base": 2514.29,
           "precio_con_margen": 957.83,
-          "margen_pct": -78.7,
+          "margen_pct": -77.9,
           "senal": "Razonable"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -6263,11 +6263,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Mayor electrica privada de Latam. Par regional de Enel Generacion Chile.",
-      "precio_actual_clp": 82.0,
+      "precio_actual_clp": 81.9,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 4.01,
+        "dy_pct": 4.02,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 6.99,
@@ -6277,13 +6277,13 @@
         "promedio_anual": 3.29,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": -0.056077339453310504,
-      "cagr_5y": -0.024861775366624927,
-      "cagr_10y": -0.026402779542604504,
+      "cagr_3y": -0.056461198077002894,
+      "cagr_5y": -0.025099726429114955,
+      "cagr_10y": -0.026521574305093054,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -4.49
+        "vs_benchmark_pp": -4.48
       },
       "cmf": {
         "periodo": "09/2026",
@@ -6619,7 +6619,7 @@
         },
         {
           "f": "2026-12",
-          "p": 82.0
+          "p": 81.9
         }
       ],
       "flujos_5y": [
@@ -6762,8 +6762,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [],
       "buffett": {
@@ -6800,13 +6800,13 @@
         },
         "margen": {
           "oe_por_accion": 9.3089,
-          "oe_yield_pct": 11.35,
+          "oe_yield_pct": 11.37,
           "r_pct": 10.0,
           "g_base_pct": 5.0,
           "valor_conservador": 93.09,
           "valor_base": 195.49,
           "precio_con_margen": 74.47,
-          "margen_pct": 11.9,
+          "margen_pct": 12.0,
           "senal": "Razonable"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -7326,8 +7326,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [
         {
@@ -7390,11 +7390,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operador de centros comerciales en Chile, Peru y Colombia. Dividendos estables. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 3474.7,
+      "precio_actual_clp": 3500.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 0.64,
+        "dy_pct": 0.63,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 36.17,
@@ -7404,13 +7404,13 @@
         "promedio_anual": 22.19,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.3475441031777253,
-      "cagr_5y": 0.29887431698147293,
-      "cagr_10y": 0.08551738358926397,
+      "cagr_3y": 0.3508067847677183,
+      "cagr_5y": 0.30076030950821764,
+      "cagr_10y": 0.08630519462415953,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -7.86
+        "vs_benchmark_pp": -7.87
       },
       "cmf": {
         "periodo": "09/2026",
@@ -7746,7 +7746,7 @@
         },
         {
           "f": "2026-12",
-          "p": 3474.7
+          "p": 3500.0
         }
       ],
       "flujos_5y": [
@@ -7839,7 +7839,7 @@
           "bpa": 163.33
         }
       ],
-      "per": 21.3,
+      "per": 21.4,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": false,
@@ -7889,8 +7889,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [],
       "buffett": {
@@ -7927,13 +7927,13 @@
         },
         "margen": {
           "oe_por_accion": 73.1112,
-          "oe_yield_pct": 2.1,
+          "oe_yield_pct": 2.09,
           "r_pct": 10.0,
           "g_base_pct": 5.0,
           "valor_conservador": 731.11,
           "valor_base": 1535.34,
           "precio_con_margen": 584.89,
-          "margen_pct": -375.3,
+          "margen_pct": -378.7,
           "senal": "Sin margen"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -7948,11 +7948,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Operador de malls (grupo Falabella). Negocio inmobiliario de renta estable. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 3297.3,
+      "precio_actual_clp": 3324.9,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 1.36,
+        "dy_pct": 1.35,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 49.53,
@@ -7962,13 +7962,13 @@
         "promedio_anual": 44.92,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": 0.3836659875470929,
-      "cagr_5y": 0.28557568417735557,
+      "cagr_3y": 0.38751589685666277,
+      "cagr_5y": 0.2877206812492079,
       "cagr_10y": null,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -7.14
+        "vs_benchmark_pp": -7.15
       },
       "cmf": {
         "periodo": "09/2026",
@@ -8304,7 +8304,7 @@
         },
         {
           "f": "2026-12",
-          "p": 3297.3
+          "p": 3324.9
         }
       ],
       "flujos_5y": [
@@ -8397,7 +8397,7 @@
           "bpa": 653.43
         }
       ],
-      "per": 5.0,
+      "per": 5.1,
       "per_bpa_ano": 2025,
       "calidad": {
         "aprobado": false,
@@ -8448,8 +8448,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [],
       "buffett": {
@@ -8486,13 +8486,13 @@
         },
         "margen": {
           "oe_por_accion": 79.7374,
-          "oe_yield_pct": 2.42,
+          "oe_yield_pct": 2.4,
           "r_pct": 10.0,
           "g_base_pct": 5.0,
           "valor_conservador": 797.37,
           "valor_base": 1674.49,
           "precio_con_margen": 637.9,
-          "margen_pct": -313.5,
+          "margen_pct": -317.0,
           "senal": "Sin margen"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -8507,11 +8507,11 @@
       "benchmark_min_pct": 8.0,
       "benchmark_max_pct": 9.0,
       "descripcion": "Mayor cervecera y embotelladora de Chile. Marcas lider, expansion regional. Precio via Yahoo (.SN) por bloqueo captcha BCS.",
-      "precio_actual_clp": 4749.0,
+      "precio_actual_clp": 4740.0,
       "razon_social": null,
       "variacion_pct": null,
       "dy": {
-        "dy_pct": 2.71,
+        "dy_pct": 2.72,
         "anos_usados": 3,
         "anos_detalle": {
           "2025": 97.17,
@@ -8521,13 +8521,13 @@
         "promedio_anual": 128.74,
         "advertencia": "Dividendos del respaldo al 2026-10-21"
       },
-      "cagr_3y": -0.05402475970507392,
-      "cagr_5y": -0.07279922279316164,
-      "cagr_10y": -0.03798588306456907,
+      "cagr_3y": -0.05462272145751401,
+      "cagr_5y": -0.07315092378345178,
+      "cagr_10y": -0.03816835347252845,
       "evaluacion": {
         "status": "Bajo benchmark",
         "emoji": "🔴",
-        "vs_benchmark_pp": -5.79
+        "vs_benchmark_pp": -5.78
       },
       "cmf": {
         "periodo": "09/2026",
@@ -8871,7 +8871,7 @@
         },
         {
           "f": "2026-12",
-          "p": 4749.0
+          "p": 4740.0
         }
       ],
       "flujos_5y": [
@@ -9014,8 +9014,8 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
-      "precio_fecha": "2026-12-29",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
+      "precio_fecha": "2026-12-30",
       "stale": false,
       "yahoo_divs_nuevos": [
         {
@@ -9057,13 +9057,13 @@
         },
         "margen": {
           "oe_por_accion": 366.8876,
-          "oe_yield_pct": 7.73,
+          "oe_yield_pct": 7.74,
           "r_pct": 10.0,
           "g_base_pct": 0.0,
           "valor_conservador": 3668.88,
           "valor_base": 3668.88,
           "precio_con_margen": 2935.1,
-          "margen_pct": -29.4,
+          "margen_pct": -29.2,
           "senal": "Sin margen"
         },
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
@@ -9583,7 +9583,7 @@
       },
       "dividendos_fuente": "respaldo",
       "dividendos_al": "2026-10-21",
-      "_fecha_dato": "2026-12-30T01:55:36.354907",
+      "_fecha_dato": "2026-12-30T18:33:41.391692",
       "yahoo_divs_nuevos": [],
       "buffett": {
         "calidad": {
@@ -9631,7 +9631,7 @@
         "fuente": "CMF (flujos de 5 años) y precio de cierre",
         "metodo": "Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento del BPA entre 0% y 5%."
       },
-      "precio_fecha": "2026-12-28",
+      "precio_fecha": "2026-12-29",
       "stale": false
     }
   ],
