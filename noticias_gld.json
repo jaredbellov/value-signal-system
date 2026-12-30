@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-30T00:39:34.160399+00:00",
+  "updated_at_utc": "2026-12-30T02:39:32.904848+00:00",
   "ventana_dias": 3,
   "categorias_meta": {
     "precio": {
@@ -29,6 +29,20 @@
   },
   "noticias_por_categoria": {
     "precio": [
+      {
+        "title": "Precio del oro hoy (30 de diciembre): El oro se dispara antes de la reunión de la Reserva Federal.",
+        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOQzB3R2hVUmFJZXI2RDZqNjNSQnB0N2VnNV9LNDdnZUYzN20tX1ZDRnVaVDZzUkF1Y3hoNnBrX21nRzVsSW9WOEF4TUNwLVBtSHljNy1ZcTJtWXh2ZTBBQnExT2haeTNDZEM0UmZYSFBnSGVkb2w3RkxibEloREFRSTY5bXc0bkN3TXc?oc=5",
+        "source": "Vietnam.vn",
+        "pubdate": "Wed, 30 Dec 2026 01:04:03 GMT",
+        "pubdate_iso": "2026-12-30T01:04:03+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
       {
         "title": "Precio del oro hoy (30 de diciembre): Estable",
         "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5RWGVHeDJCZnpKTkxCNzFZNnZZb2pYNlJtTXA2U3RTY3R5dDAzbkpfai1sMXkyazBLLTVQYkJCbXVENXdrdTJCN1FxNlBWVlBuNFBFcXdEakxNRkxxYmlMUTJRdGlId3kt?oc=5",
@@ -84,23 +98,37 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
-      },
+      }
+    ],
+    "fed_macro": [
       {
-        "title": "Precio del oro sube mientras el mercado centra su atención en las minutas de la FED",
-        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNYTlCc05yd2JXTGtidVVNdllILThWQzMzUGtfanZXSGI4eGVkbDZfZkxfdl91aWNITUs3OU5uTDVta2F1NlVoY3AyUnQwNGxfdXNsZTBxcnRIczkwaTl1cjFLaUQ5WkVtU3BXWHQxT1NjVU83TnFzMmFrRWljMFprVDgxVknSAYQBQVVfeXFMTTZYb1FyYVBkTUFqaDN5bGhPbHhPdXh6OGNCRXgyMHhXdFZLMk9hWWljeUdFWkY1bEVwdHJOTDAtUVpacmF6ZlNvRUFLdHhUR2MtY0VpTGpKOFNVeC1NSkt0a1NlNUxVT05hZ3BfZndmb01Cc1hObUQzbi1NUUNBaHNId0Ra?oc=5",
-        "source": "LaRepublica.co",
-        "pubdate": "Tue, 29 Dec 2026 12:14:26 GMT",
-        "pubdate_iso": "2026-12-29T12:14:26+00:00",
+        "title": "La inflación de EE. UU. se modera y Goldman Sachs prevé cuatro recortes de tasas de interés",
+        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOYWlyQjRUSExZZVMwODRQV2hFU3lUbXlSVUNLQXoyQnQ4Ny1zSFFuaHJlT1lWYTA2amNqRXpKMlRWYkNrbmhOV0dPOHJOcjdFak1tcmlWVWo2LUFiRDVPOFRsMUlRNHM2R0hZWXRfRVVQYzYwcjV6WnJ0Yi1GelNqN0JsRm53Y1RNYWNKZTUxdGJZVDhsVGlrV20zSjN5NEoxOERTY09oeXNzOHNWUW1MWVBzOUVRTldhcmUzeEFOeEVzQW5HWTF4OEdqYUQ2Tkp5SnVxeGtkR25XeDlQaGpFRnVn?oc=5",
+        "source": "IDNFinancials",
+        "pubdate": "Wed, 30 Dec 2026 01:00:00 GMT",
+        "pubdate_iso": "2026-12-30T01:00:00+00:00",
         "impacto": {
           "direccion": "positivo",
           "intensidad": 2,
           "intensidad_label": "moderado",
           "emoji": "🟢",
-          "razonamiento": "Oro al alza"
+          "razonamiento": "Fed dovish: recortes de tasas favorecen oro"
         }
-      }
-    ],
-    "fed_macro": [
+      },
+      {
+        "title": "10-year U.S. Treasury yield set for first year-end above 5% since 2001",
+        "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTkR6QkloUmQyYW1PM19kWDA2RDNxT2Fxc2xHTmtvRGFjdm9sTXh2XzZZV0pNaEg2NzI2bTdIRkZuU2l1eU5Hd0VJYWZQTVVqZzJXSVFxRzUwN2VBX2x3TWY5aGIyNmM0UXhzdVIzUXExRVpRaVFIOVlUNzBlZkxaVHlUMzl0QzE1aG5ldkd1eVN2VG9lTGhiblE5QmFGekJMVWwtRFlkWnpJVVg1Tm9CUVJ2TDhEUkhxeUkyTk1aaEp2d0hYVFE5WS1B?oc=5",
+        "source": "TradingView",
+        "pubdate": "Tue, 29 Dec 2026 14:02:37 GMT",
+        "pubdate_iso": "2026-12-29T14:02:37+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
       {
         "title": "Gold struggles near $3,600 amid strong US Dollar, rising yields",
         "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUmVUNG15d1VpZ3RfMHJfbGxlYVZVQU9yM181VUJTdzlWOUFNVllpWWRvTnBCRnJOSVhHOUVPQ3NhYkQ4dXNKVlJsUDd5dHBJcVhoS0kxUTRHZmVqajJvNUJ3Z2xKUjUtR1Zjd0tnQm00dHJqaGhFTk9XLXVseTV0VVR1bkpOcnZCWnJPdDhFSzhEdEJaLW15MzdNdnoxM2Y0VlRKSS1vQlUwMUx6N3ZVb0NwWUMyNzAtTTdrd0U4Y25wOEVReHc?oc=5",
@@ -130,39 +158,11 @@
         }
       },
       {
-        "title": "Trump llama a la Reserva Federal el «enemigo más peligroso» de EE. UU. y exige tasas más bajas",
-        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNU0pTcDdjZkpUdk9NNGEtVzFvV1VJaTBkX3hzRDA4VTRiMmJ5WHJMcEdIQ0RlQ2NaZk9lVzRScFZjV0ZJdWJmeGVhZUk5SWtxS2ItSUZSdlRwUDNwOGRQSmRkQ1ZoSDlHdzRVR01Md1JsQlVEUjVjN0JwTnFnVWtmX01nZkU5Z1YxTE16WFVyMElnM19CQUg1ejNpTWczaURIdnYxMDVMVnFldmUzczlIV2dDY3RyR3EwQWM4bmZDVEo5S3dRLXhYQ2JUdHhNbUVtVFE?oc=5",
-        "source": "DiarioBitcoin",
-        "pubdate": "Mon, 28 Dec 2026 13:18:51 GMT",
-        "pubdate_iso": "2026-12-28T13:18:51+00:00",
-        "impacto": {
-          "direccion": "positivo",
-          "intensidad": 2,
-          "intensidad_label": "moderado",
-          "emoji": "🟢",
-          "razonamiento": "Expectativa de tasas bajas favorece oro"
-        }
-      },
-      {
-        "title": "Trump llama a la Reserva Federal el 'enemigo más peligroso de América' mientras exige tasas más bajas.",
-        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQQVpSMUNIdXJ3MElKdG5JNDcxNU5SUHE4U1EtZUh3c0ZTSzI2ZENIMXp5SHNFRUJDcERmSnpYXy1KVWd5X3RDdGNBaGF2Z21NSGdpRkdMbDBVWElnR001aHVUYk1IbVRvTVE4R0xuaHBKWTI5cUowUkxWMDRnZU1VQ1h6OA?oc=5",
-        "source": "Quartz",
-        "pubdate": "Mon, 28 Dec 2026 13:05:37 GMT",
-        "pubdate_iso": "2026-12-28T13:05:37+00:00",
-        "impacto": {
-          "direccion": "positivo",
-          "intensidad": 2,
-          "intensidad_label": "moderado",
-          "emoji": "🟢",
-          "razonamiento": "Expectativa de tasas bajas favorece oro"
-        }
-      },
-      {
-        "title": "U.S. Treasury Yields Edge Lower as Traders Return From Holiday",
-        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUm5yV2FQUWJXcjZRRW5RMWNqczdTaDU5UUlGbGhIem1iVXpMdi1YMUFJTkxXcWtrcEZNRGpVcnNDODRzdzZxd1VtNlRvRk9Eb0Y0LTdLYzVWUHExcmFkT2NQRjZLZ1FLWDljQ2ZpTTNxVmNZVnNVU2NYRFRQby1OVTdUOXF3eU5iWVB0V21UV3hsMENaY1lYT1doTWpPRjgzRi1WUjlKTnNZYThzSU85VGFjNVBKdk1TZzQ5R19sWmM?oc=5",
+        "title": "U.S. Treasury Auctions $69 Billion in Two-Year Notes at 4.864% Yield",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdkdhRjZyOFRuVW9mM3l4bG9lMGZFR3FYN09PUlhPV2s2dE5Ia3RyNkw5emlmLWJWNzVIaFBiSGg1eVBSS2xQWlV5d1otemdKTlZWTkxZeXdhamFDV214VXJORkpnaEE2TU41NUJkTlRLajc3WDhmMzM1OXFXRnpoS3BjWXhYZkpoRnNoWlVBUFljd1d1RV9DR2lMV1JKMW1pcEM3Zzlyak5yMVNyYkdHcUdDWnpNUno4dG1jRE5ZSzMtdS10RkE?oc=5",
         "source": "TradingView",
-        "pubdate": "Mon, 28 Dec 2026 10:25:53 GMT",
-        "pubdate_iso": "2026-12-28T10:25:53+00:00",
+        "pubdate": "Mon, 28 Dec 2026 16:34:35 GMT",
+        "pubdate_iso": "2026-12-28T16:34:35+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -173,6 +173,20 @@
       }
     ],
     "dolar": [
+      {
+        "title": "El Índice del Dólar de Estados Unidos se debilita por debajo de 107.00, foco en las Minutas de la Fed",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUElNaXphbHFxZF9aV3FNUy1qZ0tVdnZHSzY0YnhFSGhwdHRCZzVlNHBKR3hkY1FuS1dHSVFWRjRuZXNGU1UzUTE5dkhxODNZNUozZjc0OVMtdlRXekZGTm1mTFJFdFFabmF3X3c1SFRHNlZuaVdDTDE2OHJhck9yU29OczZGVVVobTN6MlFMYWdUeXN1RkRiSWZUcC1Ub08wT09jX1phMUh5Yk9sWWZSQURlVW8xS25PaUZSVkFIbXZ2OHZxYXc?oc=5",
+        "source": "FXStreet",
+        "pubdate": "Wed, 30 Dec 2026 02:33:29 GMT",
+        "pubdate_iso": "2026-12-30T02:33:29+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
       {
         "title": "El índice dólar pone a prueba su directriz bajista de 2022",
         "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNQ0FiWVpMQVZaSWtrcjhHZUZaV0x5RWxOYUxQempCX3ZSUEtNekhOUzB6ZktxV2s0NUM1MW1lRkpmdFhUU3QyNk53TFNqNFJxX2U3MGJ6czhwNHExXzdyNjdITk9CVWs1N2d5WFBVdHFzeXNGUzdGV3JHOUp6eXM3NzI5aDR1Y245UzhvUUljemx5ZjNPY2g5WjRxd2lpRUtDWnNzYkxwODhYY1RQcGU1Ykl1R29kWi1TWGFUWmVabw?oc=5",
@@ -228,20 +242,6 @@
           "emoji": "⚪",
           "razonamiento": "Sin senal direccional clara en el titular"
         }
-      },
-      {
-        "title": "El Índice del Dólar DXY se mantiene cerca del máximo de 21 meses en torno a 106.50 mientras los alcistas esperan las minutas del FOMC",
-        "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNMEVJZnh0NWJ0b3NwVEw4QVBqb2pnQzRFc28zRnBfODQtN3JfUi1HOE0wRzhlR19lZjBWVFJFNVI0a1dxQUMyNXJhZ3haT3J2dW1UQlpDWXluakl1LThIODk3SlhlTmVPaVhVUDRaSzc4ZUxtTVZkVmF0Szk0UTVRR1FXdFBEaEY4eXdGRzF4dzJDS3ltQ0drTXpwa3ZRWUlvQnlwVFVVdUVfcWNzQm9ucTN2MWNOOGZXdUNheDNDd3h0UGFOSjZyTElKUndhZGdQVmR3ZlFsU0FpbEVQRWdMOGxDX2VQcmFpdnZLUWlrLVBuczdDQlBMQUFENlV5Xzd4NU5jeQ?oc=5",
-        "source": "FXStreet",
-        "pubdate": "Tue, 29 Dec 2026 08:03:18 GMT",
-        "pubdate_iso": "2026-12-29T08:03:18+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
       }
     ],
     "bancos_centrales": [
@@ -260,11 +260,11 @@
         }
       },
       {
-        "title": "Gold price sinks below $3,600 as US Dollar hits fresh 2026 high",
-        "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPbDJkU3poLUZMM1Q5cDljOTAxRnNmUlVmNzhUVDlUVmUyMmFLT1dGTndHUHpJQjlMZXFzLTMycDhYR2FwS2t0TTZsOTR4RUVveTZ6Z2R1bHU2WURGMkJCRVp5UmJsbF9TQ3Y1cExXX3RyNHpHaUdUOXZhd3o4Y0F3cWl5Y0J4LXpFNlFFME9wN1AySDNodEthb0s2X1hfa05yX010dUZOa1N3dnc0aFJyc2puOWtmcm1OMHk0Slo2WFlqTTdVYWFN?oc=5",
-        "source": "tmgm.com",
-        "pubdate": "Tue, 29 Dec 2026 18:30:05 GMT",
-        "pubdate_iso": "2026-12-29T18:30:05+00:00",
+        "title": "Noticias de CNBC TV18 en TradingView, de fecha 2026-12-29 — cnbctv:375a5f9ea094b:0",
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1CSk9lci1hNnpsUzYwUGpFTURkTGdNcTljcFlmRjc5Qy1lSU5BNzY5a1hjUTJHdTlXWmNCc2RzVFdxU05vYWI0X3dqcy1GUUVaTC1qX01iU1hialBDc1MwLXJJdVRiZw?oc=5",
+        "source": "TradingView",
+        "pubdate": "Tue, 29 Dec 2026 07:03:00 GMT",
+        "pubdate_iso": "2026-12-29T07:03:00+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -318,17 +318,31 @@
     ],
     "geopolitica": [
       {
-        "title": "Europe markets extend gains in subdued trading as oil prices and yields rise",
-        "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQcUoyQ1ExakZURTNLd09lbUswSFNTQ1hpMnhYa2stS290R2p4YjJyWTE5X0huMG56UXZXWFVTOGFXOElGTTduV3pjMkY3OFp0bFdLX2FDRWp4V3BuN2F6eHNheE5oSVFSeVVMa1VqMDJyVFY5TUxOaFNicXM4UjdnbXhKZjRmVTRzRzZCb0tuVW9TWmNEbEstLXhCcmtEc1JmVkZHSEMwTG1YUlc4cm9rZHIxWDd3aThHY1djSHBNbzVtVzR1V1d2R2h4VUJ1b1o5UnZhMQ?oc=5",
+        "title": "Noticias de CNBC TV18 en TradingView, de fecha 2026-12-29 — cnbctv:a1f4acb71094b:0",
+        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB5VUx2azNqdzFfVml2Q2g3ZHFXZ0ZfQmlKR3AtcnFFRmhqSTRIUXJNVXdSMGhKQlR2MHNFbFBFa3JBWjFEWl9SWWNtbThaTXZuaVY0UWM3N050amczbU4xa05ycGFfZw?oc=5",
         "source": "TradingView",
-        "pubdate": "Tue, 29 Dec 2026 09:13:34 GMT",
-        "pubdate_iso": "2026-12-29T09:13:34+00:00",
+        "pubdate": "Tue, 29 Dec 2026 17:09:14 GMT",
+        "pubdate_iso": "2026-12-29T17:09:14+00:00",
         "impacto": {
-          "direccion": "negativo",
-          "intensidad": 2,
-          "intensidad_label": "moderado",
-          "emoji": "🔴",
-          "razonamiento": "Yields reales suben: presion para oro"
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
+        }
+      },
+      {
+        "title": "'Mysterious' Crypto Whale Scoops Up $4 Million in Tokenized Gold—Betting on a 2027 Bullion Comeback?",
+        "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNUkl1S0NwVWR4OGRVdXZwZmw5RzY4R09MclR6UUYtV1lyaDZSaWg3RUdMMDd3ajc4NlFzNDE4WUlya3hIamFWeENCNW9paDdiTkREVkMxV1EwUjZNd1RLbmU1OGsxeWV2aFFBbUNhaTJmRnJyRHRKUFNxWGZERmNDcHJnSklHTW4tM3NjUV9nT3hhbDBtUER0OWNRSlZjZmF4dzdTMTROS1EyYk9qNnI2ZHBQR0tidHpDbnFlTDF0OUVmTHVvZVlBUjhCMmlKV0VnR0hhc2FXSFc3d1F1ZzV3MGUxNFo5M1VGYXc?oc=5",
+        "source": "TradingView",
+        "pubdate": "Tue, 29 Dec 2026 06:36:00 GMT",
+        "pubdate_iso": "2026-12-29T06:36:00+00:00",
+        "impacto": {
+          "direccion": "neutral",
+          "intensidad": 0,
+          "intensidad_label": "neutral",
+          "emoji": "⚪",
+          "razonamiento": "Sin senal direccional clara en el titular"
         }
       },
       {
@@ -365,20 +379,6 @@
         "source": "TradingView",
         "pubdate": "Mon, 28 Dec 2026 10:42:33 GMT",
         "pubdate_iso": "2026-12-28T10:42:33+00:00",
-        "impacto": {
-          "direccion": "neutral",
-          "intensidad": 0,
-          "intensidad_label": "neutral",
-          "emoji": "⚪",
-          "razonamiento": "Sin senal direccional clara en el titular"
-        }
-      },
-      {
-        "title": "Noticias de CNBC TV18 en TradingView, de fecha 2026-12-28 — cnbctv:e3ac7fdd8094b:0",
-        "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBrSS04eGRkUGR4LVVqOXR6RWdGQVpaeGR3eDdkZ1docVdlOW11VXFMLUJNT1c3R1RGbU45YVpNNlF2Nnc1UEFsU1BDb2t0Yl9RV0dESml4eGMwUXFFU1lFVEQ1WlNrQQ?oc=5",
-        "source": "TradingView",
-        "pubdate": "Mon, 28 Dec 2026 06:13:00 GMT",
-        "pubdate_iso": "2026-12-28T06:13:00+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -432,11 +432,11 @@
         }
       },
       {
-        "title": "Gold Price Forecast: Could Gold Reach $5,000 in 2027?",
-        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVDB1bXV1UUl2RktwZ1NFQ2E1cEdmNVdkMWNqbEo3a2Q3M1RfREJXUHJxRndIYkJPaDFFLVFpbEw5aTR5MFZOdlA3LWtOZ0RScEQ4U0NpajBNdGZpV2s5ejJTV3JSUGFRQmMwbjZHNzRteWJlbm5fSXhLajByMWVDX2ZIdkFNN2ZMNmZYRkJKdURzNG9ISUE?oc=5",
-        "source": "CryptoRank",
-        "pubdate": "Mon, 28 Dec 2026 06:08:12 GMT",
-        "pubdate_iso": "2026-12-28T06:08:12+00:00",
+        "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+        "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOdHJlVFlfN25kT3ZyXzlmaGF3a2FNM3ZYSUlWWGQ5VDZuOEJzSFFqM0lKM1h2aVNuS1VOVGhleVM0ODg5djFuNnhmbGZhWXpWRG1SNTltaS02NTRCNUhSNmZtUjlHaTNCeWZZOU1YcklWYmlGZ3JfdGk1ZkxkRFp0bUJOb2YzbWVxa2Q5S01aSTdXbXF0WERURXFhZ05aUEVTdGt2ZnR5Vkc1Y0xuaTRjS1dYLUpBTzVIUXJLNFgtaEZPSVF0TlJDaDF0UTVnZHlQTHAyeDM0WGpVWnNIZkE?oc=5",
+        "source": "TradingView",
+        "pubdate": "Mon, 28 Dec 2026 07:34:00 GMT",
+        "pubdate_iso": "2026-12-28T07:34:00+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -446,11 +446,11 @@
         }
       },
       {
-        "title": "Precio del oro 2027: Wall Street falla y ya dispara su pronóstico a 5.000 dólares",
-        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOc0F4Q25HNk1kYjM5Y1U5UDFObGJCM3dlSEozYjVQbUtwYU1YMWFWWUlfZENjUnNxS1g4aWRtYmRKTVhmTU85eGtmX3VRa1YwclZickE4a3dYRE9FeTIyRC14S0dURVVrenpvcFBuQ1JrNDdseHVoTHBGTUNZLUR3Zw?oc=5",
-        "source": "Merca2.es",
-        "pubdate": "Sun, 27 Dec 2026 19:35:06 GMT",
-        "pubdate_iso": "2026-12-27T19:35:06+00:00",
+        "title": "Gold Price Forecast: Could Gold Reach $5,000 in 2027?",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVDB1bXV1UUl2RktwZ1NFQ2E1cEdmNVdkMWNqbEo3a2Q3M1RfREJXUHJxRndIYkJPaDFFLVFpbEw5aTR5MFZOdlA3LWtOZ0RScEQ4U0NpajBNdGZpV2s5ejJTV3JSUGFRQmMwbjZHNzRteWJlbm5fSXhLajByMWVDX2ZIdkFNN2ZMNmZYRkJKdURzNG9ISUE?oc=5",
+        "source": "CryptoRank",
+        "pubdate": "Mon, 28 Dec 2026 06:08:12 GMT",
+        "pubdate_iso": "2026-12-28T06:08:12+00:00",
         "impacto": {
           "direccion": "neutral",
           "intensidad": 0,
@@ -474,11 +474,11 @@
   },
   "resumen_ejecutivo": {
     "sentimiento": "alcista",
-    "score_neto": 8,
-    "n_positivas": 5,
-    "n_negativas": 1,
-    "n_neutrales": 24,
-    "narrativa": "El feed muestra 5 senales positivas y 1 negativas (neto +8). Factores dominantes: Oro al alza; Expectativa de tasas bajas favorece oro.",
+    "score_neto": 6,
+    "n_positivas": 3,
+    "n_negativas": 0,
+    "n_neutrales": 27,
+    "narrativa": "El feed muestra 3 senales positivas y 0 negativas (neto +6). Factores dominantes: Fed dovish: recortes de tasas favorecen oro; Tension geopolitica: flujo a safe haven.",
     "narrativa_fuente": "plantilla",
     "veredicto": "ALCISTA a corto plazo"
   }
