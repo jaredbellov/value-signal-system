@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-30T03:03:17.536210+00:00",
+ "fecha": "2026-12-31T03:08:25.452437+00:00",
  "items": [
   {
    "mercado": "etf",
@@ -7,30 +7,30 @@
    "nombre": "Amplify CWP Enhanced Dividend Income",
    "sector": "Renta con opciones",
    "moneda": "USD",
-   "precio": 45.34,
-   "dy_pct": 6.6,
-   "dy_hist_3y_pct": 5.25,
-   "drawdown_pct": -7.11,
-   "cagr_3y_pct": 7.37,
-   "dgr_3y_pct": 20.56,
+   "precio": 44.77,
+   "dy_pct": 4.96,
+   "dy_hist_3y_pct": 5.45,
+   "drawdown_pct": -8.28,
+   "cagr_3y_pct": 6.91,
+   "dgr_3y_pct": 9.17,
    "dgr_confiable": true,
-   "momentum_pct": -0.5,
-   "score": 64.8,
+   "momentum_pct": 1.96,
+   "score": 51.9,
    "zona": "ATRACTIVO",
    "componentes": {
-    "dy_vs_historico": 75.7,
-    "drawdown": 17.8,
-    "balance_cagr": 93.1,
-    "momentum": 48.7,
+    "dy_vs_historico": 41.0,
+    "drawdown": 20.7,
+    "balance_cagr": 79.2,
+    "momentum": 54.9,
     "dgr": 100.0
    },
    "anos_historia": 5.1,
    "nivel": "Candidata",
-   "puntaje": 64.8,
+   "puntaje": 51.9,
    "motivos": [
-    "Score 64,8 de 100, zona ATRACTIVO (misma fórmula que tus ETFs)",
-    "DY 12 meses 6,60% contra 5,25% de su promedio de 3 años",
-    "Dividendo +20,6% anual en 3 años"
+    "Score 51,9 de 100, zona ATRACTIVO (misma fórmula que tus ETFs)",
+    "DY 12 meses 4,96% contra 5,45% de su promedio de 3 años",
+    "Dividendo +9,2% anual en 3 años"
    ],
    "alertas": [
     "Renta con opciones: dividendo alto a cambio de limitar la subida"
@@ -45,9 +45,9 @@
    "sector": "Consumer Cyclical",
    "indice": null,
    "moneda": "USD",
-   "precio": 13.5,
-   "dy_pct": 5.93,
-   "dy_umbral_pct": 3.02,
+   "precio": 13.21,
+   "dy_pct": 6.06,
+   "dy_umbral_pct": 3.05,
    "dy_detalle": {
     "2023": 0.8,
     "2024": 0.8,
@@ -59,8 +59,8 @@
    "clasificacion": "CRECIMIENTO",
    "g_pct": null,
    "payout_pct": 22.1,
-   "per": 3.8,
-   "pb": -2.42,
+   "per": 3.6,
+   "pb": -2.37,
    "valoracion": "Barata",
    "buffett": {
     "nota": "Buena",
@@ -84,18 +84,18 @@
      }
     },
     "senal": "Con margen",
-    "margen_pct": 63.8,
+    "margen_pct": 64.6,
     "valor_conservador": 37.28,
     "valor_base": 37.28,
-    "oe_yield_pct": 27.61
+    "oe_yield_pct": 28.22
    },
    "nivel": "Candidata",
    "puntaje": 82.5,
    "motivos": [
-    "DY 5,93% (promedio 3 años) contra 3,02% de SCHD",
+    "DY 6,06% (promedio 3 años) contra 3,05% de SCHD",
     "5 años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: con margen (precio 64% bajo el valor conservador)"
+    "Owner earnings: con margen (precio 65% bajo el valor conservador)"
    ],
    "alertas": [],
    "pestana": "usa",
@@ -108,9 +108,9 @@
    "sector": "Industrials",
    "indice": null,
    "moneda": "USD",
-   "precio": 115.86,
-   "dy_pct": 5.63,
-   "dy_umbral_pct": 3.02,
+   "precio": 114.45,
+   "dy_pct": 5.7,
+   "dy_umbral_pct": 3.05,
    "dy_detalle": {
     "2023": 6.48,
     "2024": 6.52,
@@ -122,8 +122,8 @@
    "clasificacion": "VACA LECHERA",
    "g_pct": -7.56,
    "payout_pct": 126.4,
-   "per": 22.3,
-   "pb": 6.58,
+   "per": 22.1,
+   "pb": 6.5,
    "valoracion": "Cara",
    "buffett": {
     "nota": "Buena",
@@ -147,18 +147,18 @@
      }
     },
     "senal": "Sin margen",
-    "margen_pct": -54.9,
+    "margen_pct": -53.0,
     "valor_conservador": 74.78,
     "valor_base": 74.78,
-    "oe_yield_pct": 6.45
+    "oe_yield_pct": 6.53
    },
    "nivel": "Candidata",
    "puntaje": 71.5,
    "motivos": [
-    "DY 5,63% (promedio 3 años) contra 3,02% de SCHD",
+    "DY 5,70% (promedio 3 años) contra 3,05% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen (precio 55% sobre el valor conservador)"
+    "Owner earnings: sin margen (precio 53% sobre el valor conservador)"
    ],
    "alertas": [
     "Payout 126%: reparte casi toda la utilidad"
@@ -173,9 +173,9 @@
    "sector": "Consumer Defensive",
    "indice": null,
    "moneda": "USD",
-   "precio": 77.78,
-   "dy_pct": 5.14,
-   "dy_umbral_pct": 3.02,
+   "precio": 77.26,
+   "dy_pct": 5.18,
+   "dy_umbral_pct": 3.05,
    "dy_detalle": {
     "2023": 3.84,
     "2024": 4.0,
@@ -187,8 +187,8 @@
    "clasificacion": "CRECIMIENTO",
    "g_pct": null,
    "payout_pct": 88.4,
-   "per": 16.0,
-   "pb": -58.18,
+   "per": 15.9,
+   "pb": -57.79,
    "valoracion": "Razonable",
    "buffett": {
     "nota": "Negocio Buffett",
@@ -212,18 +212,18 @@
      }
     },
     "senal": "Razonable",
-    "margen_pct": -62.3,
+    "margen_pct": -61.2,
     "valor_conservador": 47.94,
     "valor_base": 100.67,
-    "oe_yield_pct": 6.16
+    "oe_yield_pct": 6.2
    },
    "nivel": "Candidata",
    "puntaje": 87.0,
    "motivos": [
-    "DY 5,14% (promedio 3 años) contra 3,02% de SCHD",
+    "DY 5,18% (promedio 3 años) contra 3,05% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: razonable (precio 62% sobre el valor conservador)"
+    "Owner earnings: razonable (precio 61% sobre el valor conservador)"
    ],
    "alertas": [],
    "pestana": "usa",
@@ -236,9 +236,9 @@
    "sector": "Consumer Defensive",
    "indice": null,
    "moneda": "USD",
-   "precio": 101.47,
-   "dy_pct": 4.81,
-   "dy_umbral_pct": 3.02,
+   "precio": 99.76,
+   "dy_pct": 4.89,
+   "dy_umbral_pct": 3.05,
    "dy_detalle": {
     "2023": 4.72,
     "2024": 4.88,
@@ -250,8 +250,8 @@
    "clasificacion": "VACA LECHERA",
    "g_pct": 2.09,
    "payout_pct": 97.3,
-   "per": 19.4,
-   "pb": 11.51,
+   "per": 19.0,
+   "pb": 11.32,
    "valoracion": "Cara",
    "buffett": {
     "nota": "Buena",
@@ -275,18 +275,18 @@
      }
     },
     "senal": "Sin margen",
-    "margen_pct": -63.0,
+    "margen_pct": -60.3,
     "valor_conservador": 62.25,
     "valor_base": 74.12,
-    "oe_yield_pct": 6.13
+    "oe_yield_pct": 6.24
    },
    "nivel": "Candidata",
-   "puntaje": 71.1,
+   "puntaje": 71.5,
    "motivos": [
-    "DY 4,81% (promedio 3 años) contra 3,02% de SCHD",
+    "DY 4,89% (promedio 3 años) contra 3,05% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen (precio 63% sobre el valor conservador)"
+    "Owner earnings: sin margen (precio 60% sobre el valor conservador)"
    ],
    "alertas": [
     "Payout 97%: reparte casi toda la utilidad"
@@ -301,9 +301,9 @@
    "sector": "Consumer Cyclical",
    "indice": null,
    "moneda": "USD",
-   "precio": 33.42,
-   "dy_pct": 4.5,
-   "dy_umbral_pct": 3.02,
+   "precio": 32.47,
+   "dy_pct": 4.63,
+   "dy_umbral_pct": 3.05,
    "dy_detalle": {
     "2023": 1.39,
     "2024": 1.51,
@@ -315,8 +315,8 @@
    "clasificacion": "DGI",
    "g_pct": 4.06,
    "payout_pct": 78.8,
-   "per": 18.8,
-   "pb": 3.19,
+   "per": 17.0,
+   "pb": 3.1,
    "valoracion": "Cara",
    "buffett": {
     "nota": "Negocio Buffett",
@@ -340,18 +340,18 @@
      }
     },
     "senal": "Sin margen",
-    "margen_pct": -17.1,
+    "margen_pct": -13.7,
     "valor_conservador": 28.55,
     "valor_base": 28.55,
-    "oe_yield_pct": 8.54
+    "oe_yield_pct": 8.79
    },
    "nivel": "Candidata",
-   "puntaje": 73.5,
+   "puntaje": 74.9,
    "motivos": [
-    "DY 4,50% (promedio 3 años) contra 3,02% de SCHD",
+    "DY 4,63% (promedio 3 años) contra 3,05% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: sin margen (precio 17% sobre el valor conservador)"
+    "Owner earnings: sin margen (precio 14% sobre el valor conservador)"
    ],
    "alertas": [],
    "pestana": "usa",
@@ -364,9 +364,9 @@
    "sector": "Financial Services",
    "indice": null,
    "moneda": "USD",
-   "precio": 43.4,
-   "dy_pct": 4.3,
-   "dy_umbral_pct": 3.02,
+   "precio": 42.23,
+   "dy_pct": 4.42,
+   "dy_umbral_pct": 3.05,
    "dy_detalle": {
     "2023": 1.7647,
     "2024": 1.8708,
@@ -378,8 +378,8 @@
    "clasificacion": "DGI",
    "g_pct": 7.07,
    "payout_pct": 53.2,
-   "per": 11.1,
-   "pb": 1.58,
+   "per": 10.8,
+   "pb": 1.54,
    "valoracion": "Barata",
    "buffett": {
     "nota": "Buena",
@@ -403,18 +403,18 @@
      }
     },
     "senal": "Sin margen",
-    "margen_pct": -27.9,
+    "margen_pct": -24.4,
     "valor_conservador": 33.93,
     "valor_base": 33.93,
-    "oe_yield_pct": 7.82
+    "oe_yield_pct": 8.04
    },
    "nivel": "Candidata",
-   "puntaje": 62.7,
+   "puntaje": 64.0,
    "motivos": [
-    "DY 4,30% (promedio 3 años) contra 3,02% de SCHD",
+    "DY 4,42% (promedio 3 años) contra 3,05% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: sin margen (precio 28% sobre el valor conservador)"
+    "Owner earnings: sin margen (precio 24% sobre el valor conservador)"
    ],
    "alertas": [],
    "pestana": "usa",
@@ -427,9 +427,9 @@
    "sector": "Industrials",
    "indice": null,
    "moneda": "USD",
-   "precio": 283.27,
-   "dy_pct": 3.77,
-   "dy_umbral_pct": 3.02,
+   "precio": 275.48,
+   "dy_pct": 3.88,
+   "dy_umbral_pct": 3.05,
    "dy_detalle": {
     "2023": 9.8,
     "2024": 10.55,
@@ -441,8 +441,8 @@
    "clasificacion": "VACA LECHERA",
    "g_pct": -1.57,
    "payout_pct": 109.7,
-   "per": 24.9,
-   "pb": 3.62,
+   "per": 24.3,
+   "pb": 3.52,
    "valoracion": "Cara",
    "buffett": {
     "nota": "Negocio Buffett",
@@ -466,18 +466,18 @@
      }
     },
     "senal": "Sin margen",
-    "margen_pct": -111.8,
+    "margen_pct": -106.0,
     "valor_conservador": 133.75,
     "valor_base": 133.75,
-    "oe_yield_pct": 4.72
+    "oe_yield_pct": 4.86
    },
    "nivel": "Candidata",
-   "puntaje": 61.4,
+   "puntaje": 62.6,
    "motivos": [
-    "DY 3,77% (promedio 3 años) contra 3,02% de SCHD",
+    "DY 3,88% (promedio 3 años) contra 3,05% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: sin margen (precio 112% sobre el valor conservador)"
+    "Owner earnings: sin margen (precio 106% sobre el valor conservador)"
    ],
    "alertas": [
     "Payout 110%: reparte casi toda la utilidad"
@@ -492,9 +492,9 @@
    "sector": "Financial Services",
    "indice": null,
    "moneda": "USD",
-   "precio": 44.17,
-   "dy_pct": 3.58,
-   "dy_umbral_pct": 3.02,
+   "precio": 43.37,
+   "dy_pct": 3.64,
+   "dy_umbral_pct": 3.05,
    "dy_detalle": {
     "2023": 1.42,
     "2024": 1.58,
@@ -506,8 +506,8 @@
    "clasificacion": "DGI",
    "g_pct": 7.59,
    "payout_pct": 31.2,
-   "per": 7.4,
-   "pb": 0.82,
+   "per": 7.3,
+   "pb": 0.81,
    "valoracion": "Barata",
    "buffett": {
     "nota": "Buena",
@@ -531,18 +531,18 @@
      }
     },
     "senal": "Con margen",
-    "margen_pct": 27.4,
+    "margen_pct": 28.7,
     "valor_conservador": 60.85,
     "valor_base": 127.79,
-    "oe_yield_pct": 13.78
+    "oe_yield_pct": 14.03
    },
    "nivel": "Candidata",
-   "puntaje": 65.8,
+   "puntaje": 66.2,
    "motivos": [
-    "DY 3,58% (promedio 3 años) contra 3,02% de SCHD",
+    "DY 3,64% (promedio 3 años) contra 3,05% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Buena (3 de 4)",
-    "Owner earnings: con margen (precio 27% bajo el valor conservador)"
+    "Owner earnings: con margen (precio 29% bajo el valor conservador)"
    ],
    "alertas": [],
    "pestana": "usa",
@@ -555,9 +555,9 @@
    "sector": "Consumer Defensive",
    "indice": null,
    "moneda": "USD",
-   "precio": 116.23,
-   "dy_pct": 3.14,
-   "dy_umbral_pct": 3.02,
+   "precio": 115.1,
+   "dy_pct": 3.17,
+   "dy_umbral_pct": 3.05,
    "dy_detalle": {
     "2023": 3.45,
     "2024": 3.65,
@@ -569,8 +569,8 @@
    "clasificacion": "DGI",
    "g_pct": 6.19,
    "payout_pct": 63.1,
-   "per": 18.3,
-   "pb": 3.01,
+   "per": 18.2,
+   "pb": 2.98,
    "valoracion": "Cara",
    "buffett": {
     "nota": "Negocio Buffett",
@@ -594,18 +594,18 @@
      }
     },
     "senal": "Razonable",
-    "margen_pct": -101.8,
+    "margen_pct": -99.8,
     "valor_conservador": 57.61,
     "valor_base": 120.97,
-    "oe_yield_pct": 4.96
+    "oe_yield_pct": 5.0
    },
    "nivel": "Candidata",
    "puntaje": 59.0,
    "motivos": [
-    "DY 3,14% (promedio 3 años) contra 3,02% de SCHD",
+    "DY 3,17% (promedio 3 años) contra 3,05% de SCHD",
     "9+ años sin recortar el dividendo",
     "Lente Buffett: Negocio Buffett (4 de 4)",
-    "Owner earnings: razonable (precio 102% sobre el valor conservador)"
+    "Owner earnings: razonable (precio 100% sobre el valor conservador)"
    ],
    "alertas": [],
    "pestana": "usa",
