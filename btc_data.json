@@ -1,18 +1,18 @@
 {
-  "updated_at_utc": "2027-01-01T03:05:01.067868+00:00",
-  "precio_btc": 49283.73,
+  "updated_at_utc": "2027-01-01T19:00:54.993136+00:00",
+  "precio_btc": 48920.99,
   "precio_ibit": 27.86,
   "score_final": 82.6,
   "zona": "OPORTUNIDAD",
   "multiplicador": 2.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2027-01-01T03:05:01.044769+00:00",
-    "fear_greed": "2027-01-01T03:05:01.044769+00:00",
-    "pi_cycle": "2027-01-01T03:05:01.044769+00:00",
-    "halving_cycle": "2027-01-01T03:05:01.044769+00:00",
-    "momentum": "2027-01-01T03:05:01.044769+00:00",
-    "mvrv": "2027-01-01T03:05:01.044769+00:00"
+    "drawdown": "2027-01-01T19:00:54.984276+00:00",
+    "fear_greed": "2027-01-01T19:00:54.984276+00:00",
+    "pi_cycle": "2027-01-01T19:00:54.984276+00:00",
+    "halving_cycle": "2027-01-01T19:00:54.984276+00:00",
+    "momentum": "2027-01-01T19:00:54.984276+00:00",
+    "mvrv": "2027-01-01T19:00:54.984276+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
@@ -20,23 +20,23 @@
     "fear_greed": 81,
     "pi_cycle": 100,
     "halving_cycle": 85,
-    "momentum": 32.6,
+    "momentum": 32.8,
     "mvrv": 89.8
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -60.49,
+      "drawdown_pct": -60.79,
       "ath": 124752.53,
-      "precio_actual": 49283.73
+      "precio_actual": 48920.99
     },
     "fear_greed": {
       "fg_value": 19,
       "classification": "Extreme Fear"
     },
     "pi_cycle": {
-      "ma_111": 68544.34,
-      "ma_350_x2": 140749.38,
-      "ratio": 0.487
+      "ma_111": 68289.29,
+      "ma_350_x2": 140483.3,
+      "ratio": 0.486
     },
     "halving_cycle": {
       "meses_desde_halving": 32.5,
@@ -45,7 +45,7 @@
       "fase": "Acumulacion pre-halving"
     },
     "momentum": {
-      "ret_12_1_pct": -39.41
+      "ret_12_1_pct": -38.67
     },
     "mvrv": {
       "z_score": 0.014,
@@ -7362,8 +7362,12 @@
       "precio": 49938.2
     },
     {
+      "fecha": "2026-12-31",
+      "precio": 49323.19
+    },
+    {
       "fecha": "2027-01-01",
-      "precio": 49283.73
+      "precio": 48920.99
     }
   ]
 }
