@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T03:21:04+00:00",
+ "actualizado": "2027-01-01T18:56:47+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -735,7 +735,7 @@
     "capitalizacion_clp": 1629584205060.0,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 190.39,
+    "bpa_12m": 190.43,
     "per_actual": 14.0,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -1813,7 +1813,7 @@
     "capitalizacion_clp": 5085908015058.0,
     "intereses_pagados_pct_fcf": 5.3,
     "flujo": "tras intereses",
-    "bpa_12m": 66.66,
+    "bpa_12m": 66.68,
     "per_actual": 9.3,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -2910,7 +2910,7 @@
     "capitalizacion_clp": 107224860921.64,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 34.13,
+    "bpa_12m": 34.14,
     "per_actual": 11.5,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -6746,7 +6746,7 @@
      "estado": "falla",
      "detalle": "DY 0,74% + crecimiento 6,0% = 6,7% al año (vara 10%)",
      "valor": 6.74,
-     "nota": "Crecimiento sostenible = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%. Se usa el sostenible (sostenible 6,0% (27,7% con tope 6%)), porque el BPA real (BPA real 22,8% al año (2023 a 2026)) creció igual o más.",
+     "nota": "Crecimiento sostenible = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%. Se usa el sostenible (sostenible 6,0% (27,7% con tope 6%)), porque el BPA real (BPA real 22,7% al año (2023 a 2026)) creció igual o más.",
      "critico": false
     }
    },
@@ -6760,7 +6760,7 @@
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
-     "variacion_pct": -0.1
+     "variacion_pct": -0.0
     },
     "capex_ultimo": {
      "ano": 2026,
@@ -6834,7 +6834,7 @@
      "capex": -115948000000.0,
      "fcf": 66987000000.0,
      "dividendos": -26445000000.0,
-     "acciones": 7427000000.0,
+     "acciones": 7428434704.0,
      "patrimonio": 442387000000.0,
      "ventas": 331839000000.0
     }
@@ -6859,19 +6859,19 @@
     "g_bruto": 27.72,
     "g": 6.0,
     "g_sost": 6.0,
-    "g_bpa": 22.75,
+    "g_bpa": 22.74,
     "g_usado": "sostenible",
     "cagr_bpa": {
-     "cagr": 22.751296232763487,
+     "cagr": 22.74339312702487,
      "desde": 2023,
      "hasta": 2026,
      "bpa_desde": 9.736410118406889,
-     "bpa_hasta": 18.00848256361923
+     "bpa_hasta": 18.005004463185223
     },
     "dy": 0.74,
     "precio": 457.31,
     "ni_prom": 99019500000.0,
-    "n_acciones": 7427000000.0
+    "n_acciones": 7428434704.0
    },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
@@ -7472,17 +7472,17 @@
   },
   "cobre": {
    "nombre": "Cobre (USD/lb)",
-   "valor": 6.03,
+   "valor": 5.98,
    "fecha": "2026-12-31",
-   "var_12m_pct": 7.0,
-   "var_ano_pct": 6.8
+   "var_12m_pct": 6.2,
+   "var_ano_pct": 6.1
   },
   "dolar": {
    "nombre": "Dólar en pesos",
-   "valor": 1022.33,
-   "fecha": "2026-12-31",
+   "valor": 1022.55,
+   "fecha": "2027-01-01",
    "var_12m_pct": 13.6,
-   "var_ano_pct": 13.6
+   "var_ano_pct": 0.0
   },
   "megacaps_usa": {
    "empresas": 7,
@@ -7554,14 +7554,14 @@
     "tema": "Peso y dólar",
     "tono": "neu",
     "conclusion": "El peso se debilitó 14% en un año: lo que ganaste en tus inversiones en dólares vino en parte del tipo de cambio, no de las empresas.",
-    "datos": "Dólar 1022 pesos (+14% en 12 meses). ETF de Chile en dólares (ECH): -14%. Tu lista en pesos: +4%.",
+    "datos": "Dólar 1023 pesos (+14% en 12 meses). ETF de Chile en dólares (ECH): -14%. Tu lista en pesos: +4%.",
     "metodo": "Separar lo que gana la empresa de lo que mueve la moneda."
    },
    {
     "tema": "Cobre",
     "tono": "neu",
     "conclusion": "El cobre está plano en el año: no empuja ni frena a las empresas chilenas.",
-    "datos": "Cobre 6,03 USD/lb (+7% en 12 meses).",
+    "datos": "Cobre 5,98 USD/lb (+6% en 12 meses).",
     "metodo": "No pagar por un precio de materia prima que la empresa no controla: los cíclicos se compran en el fondo, no en el auge."
    }
   ],
@@ -7616,7 +7616,7 @@
     ],
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
-     "Reporta en dólares: con el dólar a 1022 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1023 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 92,1% a 11,78x libro = 7,8% sobre lo que pagas.",
     "etiqueta": "Pasa el filtro · 12,1% esperado",
@@ -7651,7 +7651,7 @@
     ],
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
-     "Reporta en dólares: con el dólar a 1022 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1023 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.).",
     "etiqueta": "Descartada · 5,3% esperado",
@@ -7670,7 +7670,7 @@
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Los intereses pagados equivalen a 5% de su caja libre antes de intereses: la deuda no le pesa mucho.",
-     "Reporta en dólares: con el dólar a 1022 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1023 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 19,0% a 2,03x libro = 9,4% sobre lo que pagas.",
     "etiqueta": "Pasa el filtro · 11,4% esperado",
@@ -7725,7 +7725,7 @@
     ],
     "conexiones": [
      "Su utilidad sigue el precio de los fertilizantes y del ciclo agrícola, que la empresa no controla (inferido).",
-     "Reporta en dólares: con el dólar a 1022 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1023 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 6,91% + crecimiento 0,0% = 6,9% al año (vara 10%).",
     "etiqueta": "Con reparos · 6,9% esperado",
@@ -7781,7 +7781,7 @@
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Los intereses pagados equivalen a 33% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro.",
-     "Reporta en dólares: con el dólar a 1022 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1023 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 4,12% + crecimiento 4,0% = 8,1% al año (vara 10%).",
     "etiqueta": "Pasa el filtro · 8,1% esperado",
@@ -7954,7 +7954,7 @@
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 48% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
-     "Acciones en circulación 2023-2026: 0,1% menos; sin cambio relevante.",
+     "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
      "Con el bono del Tesoro en 5,20%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,22x libro = 4,7% sobre lo que pagas.",
