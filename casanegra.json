@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T22:00:28+00:00",
+ "actualizado": "2027-01-01T03:07:49+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -735,7 +735,7 @@
     "capitalizacion_clp": 1629584205060.0,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 190.43,
+    "bpa_12m": 190.39,
     "per_actual": 14.0,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -1813,7 +1813,7 @@
     "capitalizacion_clp": 5085908015058.0,
     "intereses_pagados_pct_fcf": 5.3,
     "flujo": "tras intereses",
-    "bpa_12m": 66.68,
+    "bpa_12m": 66.66,
     "per_actual": 9.3,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -2910,7 +2910,7 @@
     "capitalizacion_clp": 107224860921.64,
     "intereses_pagados_pct_fcf": null,
     "flujo": "tras intereses",
-    "bpa_12m": 34.14,
+    "bpa_12m": 34.13,
     "per_actual": 11.5,
     "per_actual_base": "12 meses a 09/2026"
    },
@@ -6178,8 +6178,8 @@
     "retorno_compras": {
      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
      "estado": "falla",
-     "detalle": "ROE 3,8% a 17,12x libro = 0,2% sobre lo que pagas",
-     "valor": 0.2243,
+     "detalle": "ROE 3,8% a 17,27x libro = 0,2% sobre lo que pagas",
+     "valor": 0.2224,
      "nota": null,
      "critico": false
     },
@@ -6194,11 +6194,11 @@
    },
    "datos": {
     "roe_pct": 3.84,
-    "pb": 17.12,
+    "pb": 17.27,
     "payout_pct": 0.0,
     "g_pct": 0.0,
-    "per_1_ano": 429.7,
-    "per_normalizado": 150.7,
+    "per_1_ano": 433.3,
+    "per_normalizado": 152.0,
     "dilucion": {
      "desde": 2022,
      "hasta": 2025,
@@ -6296,7 +6296,7 @@
      "2025": 94827000000.0
     },
     "roe": 3.84,
-    "pb": 17.12,
+    "pb": 17.27,
     "payout": 0.0,
     "g_bruto": 3.84,
     "g": 0.0,
@@ -6311,7 +6311,7 @@
      "bpa_hasta": 1.011463609704079
     },
     "dy": 0.0,
-    "precio": 386.75,
+    "precio": 389.99,
     "ni_prom": 9626500000.0,
     "n_acciones": 3751000000.0
    },
@@ -6364,27 +6364,27 @@
     "retorno_compras": {
      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
      "estado": "mid",
-     "detalle": "ROE 117,4% a 12,10x libro = 9,7% sobre lo que pagas",
-     "valor": 9.6992,
+     "detalle": "ROE 117,4% a 12,17x libro = 9,6% sobre lo que pagas",
+     "valor": 9.6434,
      "nota": "ROE inflado por recompras (patrimonio chico): el libro no refleja el negocio, como dice la Lente Buffett.",
      "critico": false
     },
     "retorno_esperado": {
      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
      "estado": "falla",
-     "detalle": "DY 0,02% + crecimiento 6,0% = 6,0% al año (vara 10%)",
-     "valor": 6.02,
+     "detalle": "DY 0,21% + crecimiento 6,0% = 6,2% al año (vara 10%)",
+     "valor": 6.21,
      "nota": "Crecimiento sostenible = ROE 117,4% x (1 - payout 6%) = 110,8%, con tope 6%. Se usa el sostenible (sostenible 6,0% (110,8% con tope 6%)), porque el BPA real (BPA real 203,3% al año (2023 a 2026)) creció igual o más.",
      "critico": false
     }
    },
    "datos": {
     "roe_pct": 117.36,
-    "pb": 12.1,
+    "pb": 12.17,
     "payout_pct": 5.59,
     "g_pct": 6.0,
-    "per_1_ano": 14.4,
-    "per_normalizado": 57.4,
+    "per_1_ano": 14.5,
+    "per_normalizado": 57.7,
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
@@ -6482,7 +6482,7 @@
      "2026": 215938000000.0
     },
     "roe": 117.36,
-    "pb": 12.1,
+    "pb": 12.17,
     "payout": 0.0559,
     "g_bruto": 110.8,
     "g": 6.0,
@@ -6496,8 +6496,8 @@
      "bpa_desde": 0.1771191445596874,
      "bpa_hasta": 4.94021560236998
     },
-    "dy": 0.02,
-    "precio": 134.08,
+    "dy": 0.21,
+    "precio": 134.85,
     "ni_prom": 56768750000.0,
     "n_acciones": 24304000000.0
    },
@@ -6550,8 +6550,8 @@
     "retorno_compras": {
      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
      "estado": "falla",
-     "detalle": "ROE 27,4% a 4,73x libro = 5,8% sobre lo que pagas",
-     "valor": 5.797,
+     "detalle": "ROE 27,4% a 4,76x libro = 5,8% sobre lo que pagas",
+     "valor": 5.7605,
      "nota": null,
      "critico": false
     },
@@ -6566,11 +6566,11 @@
    },
    "datos": {
     "roe_pct": 27.42,
-    "pb": 4.73,
+    "pb": 4.76,
     "payout_pct": 0.0,
     "g_pct": 6.0,
-    "per_1_ano": 21.7,
-    "per_normalizado": 70.0,
+    "per_1_ano": 21.8,
+    "per_normalizado": 70.4,
     "dilucion": {
      "desde": 2022,
      "hasta": 2025,
@@ -6668,7 +6668,7 @@
      "2025": 716924000000.0
     },
     "roe": 27.42,
-    "pb": 4.73,
+    "pb": 4.76,
     "payout": 0.0,
     "g_bruto": 27.42,
     "g": 6.0,
@@ -6683,7 +6683,7 @@
      "bpa_hasta": 7.237908862175007
     },
     "dy": 0.0,
-    "precio": 268.5,
+    "precio": 270.02,
     "ni_prom": 41155250000.0,
     "n_acciones": 10731000000.0
    },
@@ -6736,31 +6736,31 @@
     "retorno_compras": {
      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
      "estado": "falla",
-     "detalle": "ROE 34,2% a 7,18x libro = 4,8% sobre lo que pagas",
-     "valor": 4.766,
+     "detalle": "ROE 34,2% a 7,22x libro = 4,7% sobre lo que pagas",
+     "valor": 4.7396,
      "nota": null,
      "critico": false
     },
     "retorno_esperado": {
      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
      "estado": "falla",
-     "detalle": "DY 0,68% + crecimiento 6,0% = 6,7% al año (vara 10%)",
-     "valor": 6.68,
-     "nota": "Crecimiento sostenible = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%. Se usa el sostenible (sostenible 6,0% (27,7% con tope 6%)), porque el BPA real (BPA real 22,8% al año (2023 a 2026)) creció igual o más.",
+     "detalle": "DY 0,74% + crecimiento 6,0% = 6,7% al año (vara 10%)",
+     "valor": 6.74,
+     "nota": "Crecimiento sostenible = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%. Se usa el sostenible (sostenible 6,0% (27,7% con tope 6%)), porque el BPA real (BPA real 22,7% al año (2023 a 2026)) creció igual o más.",
      "critico": false
     }
    },
    "datos": {
     "roe_pct": 34.22,
-    "pb": 7.18,
+    "pb": 7.22,
     "payout_pct": 19.0,
     "g_pct": 6.0,
-    "per_1_ano": 23.8,
-    "per_normalizado": 34.1,
+    "per_1_ano": 23.9,
+    "per_normalizado": 34.3,
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
-     "variacion_pct": -0.1
+     "variacion_pct": -0.0
     },
     "capex_ultimo": {
      "ano": 2026,
@@ -6834,7 +6834,7 @@
      "capex": -115948000000.0,
      "fcf": 66987000000.0,
      "dividendos": -26445000000.0,
-     "acciones": 7427000000.0,
+     "acciones": 7428434704.0,
      "patrimonio": 442387000000.0,
      "ventas": 331839000000.0
     }
@@ -6854,24 +6854,24 @@
      "2026": 331839000000.0
     },
     "roe": 34.22,
-    "pb": 7.18,
+    "pb": 7.22,
     "payout": 0.19,
     "g_bruto": 27.72,
     "g": 6.0,
     "g_sost": 6.0,
-    "g_bpa": 22.75,
+    "g_bpa": 22.74,
     "g_usado": "sostenible",
     "cagr_bpa": {
-     "cagr": 22.751296232763487,
+     "cagr": 22.74339312702487,
      "desde": 2023,
      "hasta": 2026,
      "bpa_desde": 9.736410118406889,
-     "bpa_hasta": 18.00848256361923
+     "bpa_hasta": 18.005004463185223
     },
-    "dy": 0.68,
-    "precio": 455.13,
+    "dy": 0.74,
+    "precio": 457.31,
     "ni_prom": 99019500000.0,
-    "n_acciones": 7427000000.0
+    "n_acciones": 7428434704.0
    },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
@@ -6922,27 +6922,27 @@
     "retorno_compras": {
      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
      "estado": "mid",
-     "detalle": "ROE 44,3% a 5,20x libro = 8,5% sobre lo que pagas",
-     "valor": 8.5173,
+     "detalle": "ROE 44,3% a 5,24x libro = 8,5% sobre lo que pagas",
+     "valor": 8.4523,
      "nota": null,
      "critico": false
     },
     "retorno_esperado": {
      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
      "estado": "falla",
-     "detalle": "DY 0,26% + crecimiento 6,0% = 6,3% al año (vara 10%)",
-     "valor": 6.26,
+     "detalle": "DY 0,27% + crecimiento 6,0% = 6,3% al año (vara 10%)",
+     "valor": 6.27,
      "nota": "Crecimiento sostenible = ROE 44,3% x (1 - payout 4%) = 42,3%, con tope 6%. Se usa el sostenible (sostenible 6,0% (42,3% con tope 6%)), porque el BPA real (BPA real 32,8% al año (2022 a 2025)) creció igual o más.",
      "critico": false
     }
    },
    "datos": {
     "roe_pct": 44.29,
-    "pb": 5.2,
+    "pb": 5.24,
     "payout_pct": 4.49,
     "g_pct": 6.0,
-    "per_1_ano": 14.6,
-    "per_normalizado": 36.9,
+    "per_1_ano": 14.7,
+    "per_normalizado": 37.2,
     "dilucion": {
      "desde": 2022,
      "hasta": 2025,
@@ -7040,7 +7040,7 @@
      "2025": 402836000000.0
     },
     "roe": 44.29,
-    "pb": 5.2,
+    "pb": 5.24,
     "payout": 0.0449,
     "g_bruto": 42.3,
     "g": 6.0,
@@ -7054,8 +7054,8 @@
      "bpa_desde": 4.66744493734921,
      "bpa_hasta": 10.933984116479152
     },
-    "dy": 0.26,
-    "precio": 279.06,
+    "dy": 0.27,
+    "precio": 281.25,
     "ni_prom": 91513750000.0,
     "n_acciones": 12088000000.0
    },
@@ -7108,8 +7108,8 @@
     "retorno_compras": {
      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
      "estado": "falla",
-     "detalle": "ROE 32,3% a 6,54x libro = 4,9% sobre lo que pagas",
-     "valor": 4.9327,
+     "detalle": "ROE 32,3% a 6,60x libro = 4,9% sobre lo que pagas",
+     "valor": 4.8879,
      "nota": null,
      "critico": false
     },
@@ -7124,11 +7124,11 @@
    },
    "datos": {
     "roe_pct": 32.26,
-    "pb": 6.54,
+    "pb": 6.6,
     "payout_pct": 7.16,
     "g_pct": 6.0,
-    "per_1_ano": 23.8,
-    "per_normalizado": 38.1,
+    "per_1_ano": 24.0,
+    "per_normalizado": 38.4,
     "dilucion": {
      "desde": 2022,
      "hasta": 2025,
@@ -7226,7 +7226,7 @@
      "2025": 200966000000.0
     },
     "roe": 32.26,
-    "pb": 6.54,
+    "pb": 6.6,
     "payout": 0.0716,
     "g_bruto": 29.95,
     "g": 6.0,
@@ -7241,7 +7241,7 @@
      "bpa_hasta": 23.89985925292321
     },
     "dy": 0.29,
-    "precio": 696.83,
+    "precio": 703.13,
     "ni_prom": 46279000000.0,
     "n_acciones": 2529638328.0
    },
@@ -7294,27 +7294,27 @@
     "retorno_compras": {
      "titulo": "Retorno que compras (ROE ÷ bolsa/libro)",
      "estado": "falla",
-     "detalle": "ROE 142,3% a 43,62x libro = 3,3% sobre lo que pagas",
-     "valor": 3.2613,
+     "detalle": "ROE 142,3% a 43,74x libro = 3,3% sobre lo que pagas",
+     "valor": 3.2524,
      "nota": "ROE inflado por recompras (patrimonio chico): el libro no refleja el negocio, como dice la Lente Buffett.",
      "critico": false
     },
     "retorno_esperado": {
      "titulo": "Retorno esperado sin vender (dividendo + crecimiento)",
      "estado": "falla",
-     "detalle": "DY 0,29% + crecimiento 6,0% = 6,3% al año (vara 10%)",
-     "valor": 6.29,
+     "detalle": "DY 0,31% + crecimiento 6,0% = 6,3% al año (vara 10%)",
+     "valor": 6.31,
      "nota": "Crecimiento sostenible = ROE 142,3% x (1 - payout 12%) = 125,5%, con tope 6%. Se usa el sostenible (sostenible 6,0% (125,5% con tope 6%)), porque el BPA real (BPA real 13,4% al año (2023 a 2026)) creció igual o más.",
      "critico": false
     }
    },
    "datos": {
     "roe_pct": 142.26,
-    "pb": 43.62,
+    "pb": 43.74,
     "payout_pct": 11.8,
     "g_pct": 6.0,
-    "per_1_ano": 37.5,
-    "per_normalizado": 45.0,
+    "per_1_ano": 37.6,
+    "per_normalizado": 45.1,
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
@@ -7412,7 +7412,7 @@
      "2026": 478834000000.0
     },
     "roe": 142.26,
-    "pb": 43.62,
+    "pb": 43.74,
     "payout": 0.11800000000000001,
     "g_bruto": 125.47,
     "g": 6.0,
@@ -7426,8 +7426,8 @@
      "bpa_desde": 6.237596109751595,
      "bpa_hasta": 9.095282433378046
     },
-    "dy": 0.29,
-    "precio": 336.47,
+    "dy": 0.31,
+    "precio": 337.33,
     "ni_prom": 108729000000.0,
     "n_acciones": 14532259000.0
    },
@@ -7472,17 +7472,17 @@
   },
   "cobre": {
    "nombre": "Cobre (USD/lb)",
-   "valor": 6.02,
+   "valor": 6.03,
    "fecha": "2026-12-31",
    "var_12m_pct": 7.0,
    "var_ano_pct": 6.8
   },
   "dolar": {
    "nombre": "Dólar en pesos",
-   "valor": 1022.55,
+   "valor": 1022.33,
    "fecha": "2026-12-31",
    "var_12m_pct": 13.6,
-   "var_ano_pct": 13.7
+   "var_ano_pct": 13.6
   },
   "megacaps_usa": {
    "empresas": 7,
@@ -7554,14 +7554,14 @@
     "tema": "Peso y dólar",
     "tono": "neu",
     "conclusion": "El peso se debilitó 14% en un año: lo que ganaste en tus inversiones en dólares vino en parte del tipo de cambio, no de las empresas.",
-    "datos": "Dólar 1023 pesos (+14% en 12 meses). ETF de Chile en dólares (ECH): -14%. Tu lista en pesos: +4%.",
+    "datos": "Dólar 1022 pesos (+14% en 12 meses). ETF de Chile en dólares (ECH): -14%. Tu lista en pesos: +4%.",
     "metodo": "Separar lo que gana la empresa de lo que mueve la moneda."
    },
    {
     "tema": "Cobre",
     "tono": "neu",
     "conclusion": "El cobre está plano en el año: no empuja ni frena a las empresas chilenas.",
-    "datos": "Cobre 6,02 USD/lb (+7% en 12 meses).",
+    "datos": "Cobre 6,03 USD/lb (+7% en 12 meses).",
     "metodo": "No pagar por un precio de materia prima que la empresa no controla: los cíclicos se compran en el fondo, no en el auge."
    }
   ],
@@ -7616,7 +7616,7 @@
     ],
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
-     "Reporta en dólares: con el dólar a 1023 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1022 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 92,1% a 11,78x libro = 7,8% sobre lo que pagas.",
     "etiqueta": "Pasa el filtro · 12,1% esperado",
@@ -7651,7 +7651,7 @@
     ],
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
-     "Reporta en dólares: con el dólar a 1023 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1022 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Dividendo pagado con caja libre, no con deuda: el FCF cubre 0,74x los dividendos pagados (2023 a 2025, aprox.).",
     "etiqueta": "Descartada · 5,3% esperado",
@@ -7670,7 +7670,7 @@
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Los intereses pagados equivalen a 5% de su caja libre antes de intereses: la deuda no le pesa mucho.",
-     "Reporta en dólares: con el dólar a 1023 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1022 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 19,0% a 2,03x libro = 9,4% sobre lo que pagas.",
     "etiqueta": "Pasa el filtro · 11,4% esperado",
@@ -7725,7 +7725,7 @@
     ],
     "conexiones": [
      "Su utilidad sigue el precio de los fertilizantes y del ciclo agrícola, que la empresa no controla (inferido).",
-     "Reporta en dólares: con el dólar a 1023 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1022 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 6,91% + crecimiento 0,0% = 6,9% al año (vara 10%).",
     "etiqueta": "Con reparos · 6,9% esperado",
@@ -7781,7 +7781,7 @@
     "conexiones": [
      "Generar electricidad exige mucha inversión financiada con deuda, así que las tasas pesan en su caja (inferido).",
      "Los intereses pagados equivalen a 33% de su caja libre antes de intereses: con tasas altas, refinanciar le cuesta caro.",
-     "Reporta en dólares: con el dólar a 1023 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
+     "Reporta en dólares: con el dólar a 1022 pesos (+14% en 12 meses), la misma utilidad vale más en pesos y el PER en pesos baja."
     ],
     "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 4,12% + crecimiento 4,0% = 8,1% al año (vara 10%).",
     "etiqueta": "Pasa el filtro · 8,1% esperado",
@@ -7888,8 +7888,8 @@
     "conclusion": "TSLA tiene reparos (precio alto para su rentabilidad) y rinde 0,0% esperado al precio de hoy.",
     "fundamentos": [
      "Caja: FCF acumulado 0,56x la utilidad acumulada de 4 años (2022 a 2025). Parte de la utilidad no llega a caja.",
-     "Precio: ROE 3,8% a 17,12x libro = 0,2% sobre lo que pagas.",
-     "PER actual 429,7 contra 150,7 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "Precio: ROE 3,8% a 17,27x libro = 0,2% sobre lo que pagas.",
+     "PER actual 433,3 contra 152,0 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
      "Retorno esperado: DY 0,00% + crecimiento 0,0% = 0,0% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son -5,2 puntos de premio.",
      "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 62% del flujo operacional."
     ],
@@ -7898,37 +7898,37 @@
      "Acciones en circulación 2022-2025: 18,6% más; diluye al accionista.",
      "Con el bono del Tesoro en 5,20%, una acción que rinde 0,0% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 3,8% a 17,12x libro = 0,2% sobre lo que pagas.",
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 3,8% a 17,27x libro = 0,2% sobre lo que pagas.",
     "etiqueta": "Con reparos · 0,0% esperado",
     "retorno": 0.0
    },
    "NVDA": {
     "tono": "neu",
-    "conclusion": "NVDA tiene reparos (retorno esperado bajo el 10%) y rinde 6,0% esperado al precio de hoy.",
+    "conclusion": "NVDA tiene reparos (retorno esperado bajo el 10%) y rinde 6,2% esperado al precio de hoy.",
     "fundamentos": [
      "Caja: FCF acumulado 0,83x la utilidad acumulada de 4 años (2023 a 2026). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 72,42x los dividendos pagados (2023 a 2026). Se paga con caja que la empresa genera.",
-     "Precio: ROE 117,4% a 12,10x libro = 9,7% sobre lo que pagas.",
-     "PER actual 14,4 contra 57,4 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
-     "Retorno esperado: DY 0,02% + crecimiento 6,0% = 6,0% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son 0,8 puntos de premio.",
+     "Precio: ROE 117,4% a 12,17x libro = 9,6% sobre lo que pagas.",
+     "PER actual 14,5 contra 57,7 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,21% + crecimiento 6,0% = 6,2% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son 1,0 puntos de premio.",
      "Cuentas por cobrar e inventario acompañan a las ventas (a medias): cobrar + inventario +81% contra ventas +65% (2026 contra 2025)."
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 6% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
      "Acciones en circulación 2023-2026: 1,4% menos; la empresa recompra y aumenta tu parte.",
-     "Con el bono del Tesoro en 5,20%, una acción que rinde 6,0% esperado entrega poco premio por su riesgo."
+     "Con el bono del Tesoro en 5,20%, una acción que rinde 6,2% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,02% + crecimiento 6,0% = 6,0% al año (vara 10%).",
-    "etiqueta": "Con reparos · 6,0% esperado",
-    "retorno": 6.02
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,21% + crecimiento 6,0% = 6,2% al año (vara 10%).",
+    "etiqueta": "Con reparos · 6,2% esperado",
+    "retorno": 6.21
    },
    "AMZN": {
     "tono": "neu",
     "conclusion": "AMZN tiene reparos (mucha inversión) y rinde 6,0% esperado al precio de hoy.",
     "fundamentos": [
      "Caja: FCF acumulado 0,34x la utilidad acumulada de 4 años (2022 a 2025). La utilidad contable no se está transformando en caja.",
-     "Precio: ROE 27,4% a 4,73x libro = 5,8% sobre lo que pagas.",
-     "PER actual 21,7 contra 70,0 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Precio: ROE 27,4% a 4,76x libro = 5,8% sobre lo que pagas.",
+     "PER actual 21,8 contra 70,4 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
      "Retorno esperado: DY 0,00% + crecimiento 6,0% = 6,0% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son 0,8 puntos de premio.",
      "Negocio liviano: poco CAPEX (no cumple): el CAPEX se lleva el 86% del flujo operacional."
     ],
@@ -7947,19 +7947,19 @@
     "fundamentos": [
      "Caja: FCF acumulado 0,69x la utilidad acumulada de 4 años (2023 a 2026). Parte de la utilidad no llega a caja.",
      "Dividendo: el FCF cubre 2,95x los dividendos pagados (2023 a 2026). Se paga con caja que la empresa genera.",
-     "Precio: ROE 34,2% a 7,18x libro = 4,8% sobre lo que pagas.",
-     "PER actual 23,8 contra 34,1 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
-     "Retorno esperado: DY 0,68% + crecimiento 6,0% = 6,7% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son 1,5 puntos de premio.",
+     "Precio: ROE 34,2% a 7,22x libro = 4,7% sobre lo que pagas.",
+     "PER actual 23,9 contra 34,3 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,74% + crecimiento 6,0% = 6,7% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son 1,5 puntos de premio.",
      "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 48% del flujo operacional."
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 48% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
-     "Acciones en circulación 2023-2026: 0,1% menos; sin cambio relevante.",
+     "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
      "Con el bono del Tesoro en 5,20%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,18x libro = 4,8% sobre lo que pagas.",
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,22x libro = 4,7% sobre lo que pagas.",
     "etiqueta": "Con reparos · 6,7% esperado",
-    "retorno": 6.68
+    "retorno": 6.74
    },
    "GOOGL": {
     "tono": "neu",
@@ -7967,9 +7967,9 @@
     "fundamentos": [
      "Caja: FCF acumulado 0,75x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 8,39x los dividendos pagados (2024 a 2025). Se paga con caja que la empresa genera.",
-     "Precio: ROE 44,3% a 5,20x libro = 8,5% sobre lo que pagas.",
-     "PER actual 14,6 contra 36,9 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
-     "Retorno esperado: DY 0,26% + crecimiento 6,0% = 6,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son 1,1 puntos de premio.",
+     "Precio: ROE 44,3% a 5,24x libro = 8,5% sobre lo que pagas.",
+     "PER actual 14,7 contra 37,2 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,27% + crecimiento 6,0% = 6,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son 1,1 puntos de premio.",
      "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 43% del flujo operacional."
     ],
     "conexiones": [
@@ -7977,9 +7977,9 @@
      "Acciones en circulación 2022-2025: 5,9% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,20%, una acción que rinde 6,3% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,26% + crecimiento 6,0% = 6,3% al año (vara 10%).",
+    "vigilar": "Retorno esperado sin vender (dividendo + crecimiento): DY 0,27% + crecimiento 6,0% = 6,3% al año (vara 10%).",
     "etiqueta": "Con reparos · 6,3% esperado",
-    "retorno": 6.26
+    "retorno": 6.27
    },
    "META": {
     "tono": "neu",
@@ -7987,8 +7987,8 @@
     "fundamentos": [
      "Caja: FCF acumulado 0,88x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 9,64x los dividendos pagados (2024 a 2025). Se paga con caja que la empresa genera.",
-     "Precio: ROE 32,3% a 6,54x libro = 4,9% sobre lo que pagas.",
-     "PER actual 23,8 contra 38,1 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Precio: ROE 32,3% a 6,60x libro = 4,9% sobre lo que pagas.",
+     "PER actual 24,0 contra 38,4 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
      "Retorno esperado: DY 0,29% + crecimiento 6,0% = 6,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son 1,1 puntos de premio.",
      "Negocio liviano: poco CAPEX (a medias): el CAPEX se lleva el 50% del flujo operacional."
     ],
@@ -7997,7 +7997,7 @@
      "Acciones en circulación 2022-2025: 3,2% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,20%, una acción que rinde 6,3% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 32,3% a 6,54x libro = 4,9% sobre lo que pagas.",
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 32,3% a 6,60x libro = 4,9% sobre lo que pagas.",
     "etiqueta": "Con reparos · 6,3% esperado",
     "retorno": 6.29
    },
@@ -8007,9 +8007,9 @@
     "fundamentos": [
      "Caja: FCF acumulado 1,02x la utilidad acumulada de 4 años (2023 a 2026). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 7,22x los dividendos pagados (2023 a 2026). Se paga con caja que la empresa genera.",
-     "Precio: ROE 142,3% a 43,62x libro = 3,3% sobre lo que pagas.",
-     "PER actual 37,5 contra 45,0 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
-     "Retorno esperado: DY 0,29% + crecimiento 6,0% = 6,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son 1,1 puntos de premio.",
+     "Precio: ROE 142,3% a 43,74x libro = 3,3% sobre lo que pagas.",
+     "PER actual 37,6 contra 45,1 con la utilidad promedio de 5 años: la utilidad de hoy está sobre su promedio (por crecimiento o por un buen año); medida con la utilidad promedio, la acción se ve más cara.",
+     "Retorno esperado: DY 0,31% + crecimiento 6,0% = 6,3% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son 1,1 puntos de premio.",
      "Cuentas por cobrar e inventario acompañan a las ventas (a medias): cobrar + inventario +28% contra ventas +15% (2026 contra 2025)."
     ],
     "conexiones": [
@@ -8017,9 +8017,9 @@
      "Acciones en circulación 2023-2026: 6,5% menos; la empresa recompra y aumenta tu parte.",
      "Con el bono del Tesoro en 5,20%, una acción que rinde 6,3% esperado entrega poco premio por su riesgo."
     ],
-    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 142,3% a 43,62x libro = 3,3% sobre lo que pagas.",
+    "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 142,3% a 43,74x libro = 3,3% sobre lo que pagas.",
     "etiqueta": "Con reparos · 6,3% esperado",
-    "retorno": 6.29
+    "retorno": 6.31
    }
   },
   "etf": {
@@ -8027,37 +8027,37 @@
     "tono": "neu",
     "conclusion": "SCHD rinde 9,1% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método.",
     "fundamentos": [
-     "Retorno esperado: dividendo 3,05% + crecimiento del dividendo 6,0% (3 años, con tope 6%) = 9,1% al año, contra 10% que exige el método.",
-     "Dividendo de hoy 3,05% contra su promedio de 3 años 3,60%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Retorno esperado: dividendo 3,06% + crecimiento del dividendo 6,0% (3 años, con tope 6%) = 9,1% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,06% contra su promedio de 3 años 3,60%: rinde menos que lo normal, o sea, está más caro que su historia.",
      "Costo anual 0,06%: bajo, adecuado para un inversionista pasivo."
     ],
     "conexiones": [
      "Contra el bono del Tesoro a 10 años (5,20%) el premio es 3,9 puntos.",
-     "La señal de compra de Value Signal hoy: Neutral (puntaje 50)."
+     "La señal de compra de Value Signal hoy: Atractivo (puntaje 50)."
     ],
     "retorno": 9.1,
     "etiqueta": "Retorno esperado 9,1%",
-    "dy_pct": 3.05,
+    "dy_pct": 3.06,
     "g_pct": 6.0,
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "JEPQ": {
     "tono": "neu",
-    "conclusion": "JEPQ paga 12,8% al año, pero es renta de opciones que no crece con las empresas: sirve para flujo, no para que el capital crezca.",
+    "conclusion": "JEPQ paga 13,3% al año, pero es renta de opciones que no crece con las empresas: sirve para flujo, no para que el capital crezca.",
     "fundamentos": [
-     "Retorno esperado: el dividendo de 12,76%, sin sumar crecimiento, porque gran parte de lo que paga es prima por vender opciones y no utilidad que crece.",
-     "Dividendo de hoy 12,76% contra su promedio de 3 años 10,73%: rinde más que lo normal, o sea, está más barato que su historia.",
+     "Retorno esperado: el dividendo de 13,30%, sin sumar crecimiento, porque gran parte de lo que paga es prima por vender opciones y no utilidad que crece.",
+     "Dividendo de hoy 13,30% contra su promedio de 3 años 11,17%: rinde más que lo normal, o sea, está más barato que su historia.",
      "Costo anual 0,35%: alto para un fondo pasivo; resta directo al retorno."
     ],
     "conexiones": [
      "Gran parte de su dividendo viene de vender opciones sobre el Nasdaq: es renta que cambia con la volatilidad, no utilidades de empresas que crecen (inferido).",
-     "Contra el bono del Tesoro a 10 años (5,20%) el premio es 7,6 puntos.",
-     "La señal de compra de Value Signal hoy: Atractivo (puntaje 64)."
+     "Contra el bono del Tesoro a 10 años (5,20%) el premio es 8,1 puntos.",
+     "La señal de compra de Value Signal hoy: Atractivo (puntaje 65)."
     ],
-    "retorno": 12.8,
-    "etiqueta": "Renta de opciones, 12,8% sin crecimiento",
-    "dy_pct": 12.76,
+    "retorno": 13.3,
+    "etiqueta": "Renta de opciones, 13,3% sin crecimiento",
+    "dy_pct": 13.3,
     "g_pct": 0.0,
     "opciones": true,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
@@ -8066,8 +8066,8 @@
     "tono": "neu",
     "conclusion": "DGRO rinde 8,0% esperado: razonable para ahorro pasivo, bajo el 10% que exige el método.",
     "fundamentos": [
-     "Retorno esperado: dividendo 2,00% + crecimiento del dividendo 6,2% (3 años, con tope 6%) = 8,0% al año, contra 10% que exige el método.",
-     "Dividendo de hoy 2,00% contra su promedio de 3 años 2,22%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Retorno esperado: dividendo 2,01% + crecimiento del dividendo 6,2% (3 años, con tope 6%) = 8,0% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 2,01% contra su promedio de 3 años 2,22%: rinde menos que lo normal, o sea, está más caro que su historia.",
      "Costo anual 0,08%: bajo, adecuado para un inversionista pasivo."
     ],
     "conexiones": [
@@ -8076,27 +8076,27 @@
     ],
     "retorno": 8.0,
     "etiqueta": "Retorno esperado 8,0%",
-    "dy_pct": 2.0,
+    "dy_pct": 2.01,
     "g_pct": 6.0,
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
    },
    "VNQ": {
     "tono": "neg",
-    "conclusion": "VNQ rinde 3,5% esperado, menos que un bono sin riesgo (5,20%): hoy no compensa ser renta variable.",
+    "conclusion": "VNQ rinde 3,6% esperado, menos que un bono sin riesgo (5,20%): hoy no compensa ser renta variable.",
     "fundamentos": [
-     "Retorno esperado: dividendo 3,54% + crecimiento del dividendo -0,9% (3 años) = 3,5% al año, contra 10% que exige el método.",
-     "Dividendo de hoy 3,54% contra su promedio de 3 años 3,78%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Retorno esperado: dividendo 3,59% + crecimiento del dividendo -0,9% (3 años) = 3,6% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,59% contra su promedio de 3 años 3,78%: rinde menos que lo normal, o sea, está más caro que su historia.",
      "Costo anual 0,13%: bajo, adecuado para un inversionista pasivo."
     ],
     "conexiones": [
      "Es un fondo de bienes raíces: con tasas altas su deuda cuesta más y sus propiedades valen menos, por eso el dividendo no crece (inferido).",
-     "Contra el bono del Tesoro a 10 años (5,20%) el premio es -1,7 puntos.",
-     "La señal de compra de Value Signal hoy: Neutral (puntaje 31)."
+     "Contra el bono del Tesoro a 10 años (5,20%) el premio es -1,6 puntos.",
+     "La señal de compra de Value Signal hoy: Neutral (puntaje 32)."
     ],
-    "retorno": 3.5,
-    "etiqueta": "Retorno esperado 3,5%",
-    "dy_pct": 3.54,
+    "retorno": 3.6,
+    "etiqueta": "Retorno esperado 3,6%",
+    "dy_pct": 3.59,
     "g_pct": 0.0,
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
@@ -8105,8 +8105,8 @@
     "tono": "neg",
     "conclusion": "VNQI rinde 3,8% esperado, menos que un bono sin riesgo (5,20%): hoy no compensa ser renta variable.",
     "fundamentos": [
-     "Retorno esperado: dividendo 3,78% + crecimiento del dividendo -0,4% (3 años) = 3,8% al año, contra 10% que exige el método.",
-     "Dividendo de hoy 3,78% contra su promedio de 3 años 4,38%: rinde menos que lo normal, o sea, está más caro que su historia.",
+     "Retorno esperado: dividendo 3,80% + crecimiento del dividendo -0,4% (3 años) = 3,8% al año, contra 10% que exige el método.",
+     "Dividendo de hoy 3,80% contra su promedio de 3 años 4,38%: rinde menos que lo normal, o sea, está más caro que su historia.",
      "Costo anual 0,12%: bajo, adecuado para un inversionista pasivo."
     ],
     "conexiones": [
@@ -8116,7 +8116,7 @@
     ],
     "retorno": 3.8,
     "etiqueta": "Retorno esperado 3,8%",
-    "dy_pct": 3.78,
+    "dy_pct": 3.8,
     "g_pct": 0.0,
     "opciones": false,
     "vigilar": "Que el dividendo siga creciendo; si se estanca, el retorno esperado baja al puro dividendo."
@@ -8131,7 +8131,7 @@
     "conexiones": [
      "El bono del Tesoro a 10 años paga 5,20%: más de lo que rinden hoy las utilidades del índice; para que convenga, esas utilidades tienen que crecer bastante.",
      "Las 7 grandes tecnológicas pesan mucho en este índice y aumentaron su inversión 63% este año, sobre todo en IA (inferido el peso).",
-     "Está 6% bajo su máximo.",
+     "Está 5% bajo su máximo.",
      "La señal de compra de Value Signal hoy: Caro (puntaje 16)."
     ],
     "retorno": 2.6,
@@ -8146,8 +8146,8 @@
     ],
     "conexiones": [
      "Las 7 grandes tecnológicas pesan mucho en este índice y aumentaron su inversión 63% este año, sobre todo en IA (inferido el peso).",
-     "Está 11% bajo su máximo.",
-     "La señal de compra de Value Signal hoy: Neutral (puntaje 35)."
+     "Está 10% bajo su máximo.",
+     "La señal de compra de Value Signal hoy: Neutral (puntaje 33)."
     ],
     "retorno": null,
     "etiqueta": "Depende de las tecnológicas",
@@ -8162,7 +8162,7 @@
     ],
     "conexiones": [
      "Está 22% bajo su máximo.",
-     "La señal de compra de Value Signal hoy: Neutral (puntaje 35)."
+     "La señal de compra de Value Signal hoy: Neutral (puntaje 34)."
     ],
     "retorno": null,
     "etiqueta": "Sin lectura de valor",
@@ -8194,10 +8194,10 @@
     "Su precio depende solo de lo que el próximo comprador esté dispuesto a pagar."
    ],
    "conexiones": [
-    "Está 61% bajo su máximo histórico.",
+    "Está 60% bajo su máximo histórico.",
     "Índice de miedo y codicia: 19 (Extreme Fear).",
     "Con el bono del Tesoro en 5,20%, el dinero sin riesgo rinde bien: eso le quita atractivo a los activos que no pagan nada (inferido).",
-    "La señal de compra de Value Signal hoy: Oportunidad (puntaje 84). Ese puntaje mide ciclo y sentimiento, no valor."
+    "La señal de compra de Value Signal hoy: Oportunidad (puntaje 83). Ese puntaje mide ciclo y sentimiento, no valor."
    ],
    "vigilar": "Que su peso en tu cartera no crezca por encima de lo que aceptarías perder."
   }
@@ -8250,7 +8250,7 @@
    "ticker": "SCHD",
    "nombre": null,
    "retorno": 9.1,
-   "dy_pct": 3.05,
+   "dy_pct": 3.06,
    "g_pct": 6.0,
    "g_usado": "crecimiento del dividendo 3 años",
    "razones": [
