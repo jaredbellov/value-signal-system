@@ -1,41 +1,41 @@
 {
-  "updated_at_utc": "2027-01-01T19:00:54.993136+00:00",
-  "precio_btc": 48920.99,
+  "updated_at_utc": "2027-01-02T02:53:11.590056+00:00",
+  "precio_btc": 47170.4,
   "precio_ibit": 27.86,
-  "score_final": 82.6,
+  "score_final": 85.6,
   "zona": "OPORTUNIDAD",
   "multiplicador": 2.5,
   "peso_aplicado_pct": 100,
   "sub_fechas": {
-    "drawdown": "2027-01-01T19:00:54.984276+00:00",
-    "fear_greed": "2027-01-01T19:00:54.984276+00:00",
-    "pi_cycle": "2027-01-01T19:00:54.984276+00:00",
-    "halving_cycle": "2027-01-01T19:00:54.984276+00:00",
-    "momentum": "2027-01-01T19:00:54.984276+00:00",
-    "mvrv": "2027-01-01T19:00:54.984276+00:00"
+    "drawdown": "2027-01-02T02:53:11.579877+00:00",
+    "fear_greed": "2027-01-02T02:53:11.579877+00:00",
+    "pi_cycle": "2027-01-02T02:53:11.579877+00:00",
+    "halving_cycle": "2027-01-02T02:53:11.579877+00:00",
+    "momentum": "2027-01-02T02:53:11.579877+00:00",
+    "mvrv": "2027-01-02T02:53:11.579877+00:00"
   },
   "senales_reusadas": [],
   "sub_scores": {
     "drawdown": 100,
-    "fear_greed": 81,
+    "fear_greed": 88,
     "pi_cycle": 100,
     "halving_cycle": 85,
     "momentum": 32.8,
-    "mvrv": 89.8
+    "mvrv": 100
   },
   "sub_detalles": {
     "drawdown": {
-      "drawdown_pct": -60.79,
+      "drawdown_pct": -62.19,
       "ath": 124752.53,
-      "precio_actual": 48920.99
+      "precio_actual": 47170.4
     },
     "fear_greed": {
-      "fg_value": 19,
+      "fg_value": 12,
       "classification": "Extreme Fear"
     },
     "pi_cycle": {
-      "ma_111": 68289.29,
-      "ma_350_x2": 140483.3,
+      "ma_111": 68273.52,
+      "ma_350_x2": 140473.3,
       "ratio": 0.486
     },
     "halving_cycle": {
@@ -48,8 +48,8 @@
       "ret_12_1_pct": -38.67
     },
     "mvrv": {
-      "z_score": 0.014,
-      "fecha": "2026-12-25"
+      "z_score": -0.005,
+      "fecha": "2026-12-26"
     }
   },
   "pesos": {
@@ -61,10 +61,6 @@
     "mvrv": 15
   },
   "historico_btc": [
-    {
-      "fecha": "2022-01-01",
-      "precio": 47686.81
-    },
     {
       "fecha": "2022-01-02",
       "precio": 47345.22
@@ -7366,8 +7362,8 @@
       "precio": 49323.19
     },
     {
-      "fecha": "2027-01-01",
-      "precio": 48920.99
+      "fecha": "2027-01-02",
+      "precio": 47170.4
     }
   ]
 }
