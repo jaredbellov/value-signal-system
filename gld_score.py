@@ -138,13 +138,21 @@ def _tesoro_csv():
     """Tasa real a 10 anos del Tesoro de EE.UU. (curva de TIPS). FRED publica
     DFII10 copiando este mismo dato, asi que es la misma serie."""
     anio = datetime.now().year
+    ultimo_error = None
     for a in (anio, anio - 1):
         url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
                f"daily-treasury-rates.csv/{a}/all?type=daily_treasury_real_yield_curve"
                f"&field_tdr_date_value={a}&page&_format=csv")
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Value Signal GLD Score)"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            filas = resp.read().decode("utf-8-sig").strip().splitlines()
+        # 02-01-2027: a principio de ano el archivo del ano nuevo aun no existe (404).
+        # Antes ese error cortaba el ciclo sin probar el ano anterior.
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                filas = resp.read().decode("utf-8-sig").strip().splitlines()
+        except Exception as e:
+            ultimo_error = e
+            log.info(f"  Tesoro {a}: {e}; pruebo el ano anterior")
+            continue
         if len(filas) < 2:
             continue
         cab = [c.strip().strip('"').upper() for c in filas[0].split(",")]
@@ -158,6 +166,8 @@ def _tesoro_csv():
         if datos:
             f, v = max(datos)
             return v, f.strftime("%Y-%m-%d")
+    if ultimo_error is not None:
+        raise ultimo_error
     return None, None
 
 
@@ -210,11 +220,11 @@ def fetch_fred_real_yield():
                 valor = float(val)
                 log.info(f"  FRED DFII10 (TIPS 10y): {valor}% al {fecha}")
                 return valor
-        log.warning("  FRED: no se encontro valor reciente de DFII10")
-        return None
+        log.warning("  FRED: no se encontro valor reciente de DFII10; pruebo las descargas publicas")
+        return fetch_fred_real_yield_csv()
     except Exception as e:
-        log.error(f"  FRED error: {e}")
-        return None
+        log.error(f"  FRED error: {e}; pruebo las descargas publicas")
+        return fetch_fred_real_yield_csv()
 
 
 # ============================================================
