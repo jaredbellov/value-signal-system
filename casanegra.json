@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-02T02:56:02+00:00",
+ "actualizado": "2027-01-02T02:59:28+00:00",
  "version": 1,
  "parametros": {
   "r_exigido_pct": 10.0,
@@ -6746,7 +6746,7 @@
      "estado": "falla",
      "detalle": "DY 0,74% + crecimiento 6,0% = 6,7% al año (vara 10%)",
      "valor": 6.74,
-     "nota": "Crecimiento sostenible = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%. Se usa el sostenible (sostenible 6,0% (27,7% con tope 6%)), porque el BPA real (BPA real 22,8% al año (2023 a 2026)) creció igual o más.",
+     "nota": "Crecimiento sostenible = ROE 34,2% x (1 - payout 19%) = 27,7%, con tope 6%. Se usa el sostenible (sostenible 6,0% (27,7% con tope 6%)), porque el BPA real (BPA real 22,7% al año (2023 a 2026)) creció igual o más.",
      "critico": false
     }
    },
@@ -6760,7 +6760,7 @@
     "dilucion": {
      "desde": 2023,
      "hasta": 2026,
-     "variacion_pct": -0.1
+     "variacion_pct": -0.0
     },
     "capex_ultimo": {
      "ano": 2026,
@@ -6834,7 +6834,7 @@
      "capex": -115948000000.0,
      "fcf": 66987000000.0,
      "dividendos": -26445000000.0,
-     "acciones": 7427000000.0,
+     "acciones": 7428434704.0,
      "patrimonio": 442387000000.0,
      "ventas": 331839000000.0
     }
@@ -6859,19 +6859,19 @@
     "g_bruto": 27.72,
     "g": 6.0,
     "g_sost": 6.0,
-    "g_bpa": 22.75,
+    "g_bpa": 22.74,
     "g_usado": "sostenible",
     "cagr_bpa": {
-     "cagr": 22.751296232763487,
+     "cagr": 22.74339312702487,
      "desde": 2023,
      "hasta": 2026,
      "bpa_desde": 9.736410118406889,
-     "bpa_hasta": 18.00848256361923
+     "bpa_hasta": 18.005004463185223
     },
     "dy": 0.74,
     "precio": 457.31,
     "ni_prom": 99019500000.0,
-    "n_acciones": 7427000000.0
+    "n_acciones": 7428434704.0
    },
    "tipo": null,
    "fuente": "10-K anuales vía Yahoo Finance (2023-2026)"
@@ -7954,7 +7954,7 @@
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 48% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
-     "Acciones en circulación 2023-2026: 0,1% menos; sin cambio relevante.",
+     "Acciones en circulación 2023-2026: 0,0% menos; sin cambio relevante.",
      "Con el bono del Tesoro en 5,20%, una acción que rinde 6,7% esperado entrega poco premio por su riesgo."
     ],
     "vigilar": "Retorno que compras (ROE ÷ bolsa/libro): ROE 34,2% a 7,22x libro = 4,7% sobre lo que pagas.",
@@ -8341,7 +8341,7 @@
      "pb": -57.3,
      "payout_pct": 88.45,
      "g_pct": null,
-     "per_1_ano": 15.9,
+     "per_1_ano": 15.8,
      "per_normalizado": 16.0,
      "dilucion": {
       "desde": 2022,
@@ -8715,7 +8715,7 @@
      "pb": 3.1,
      "payout_pct": 85.86,
      "g_pct": 0.0,
-     "per_1_ano": 17.0,
+     "per_1_ano": 18.2,
      "per_normalizado": 11.3,
      "dilucion": {
       "desde": 2023,
@@ -9989,7 +9989,7 @@
     "fundamentos": [
      "Caja: FCF acumulado 1,08x la utilidad acumulada de 4 años (2022 a 2025). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 1,28x los dividendos pagados (2022 a 2025). Se paga con caja que la empresa genera.",
-     "PER actual 15,9 y PER con utilidad de 5 años 16,0: la utilidad de hoy está en línea con su historia."
+     "PER actual 15,8 y PER con utilidad de 5 años 16,0: la utilidad de hoy está en línea con su historia."
     ],
     "conexiones": [
      "Inversión: el CAPEX se lleva el 2% del flujo operacional. Las 7 grandes que sigues aumentaron su inversión 63% este año, sobre todo en IA: cuando todas invierten a la vez para no quedarse atrás, el retorno de ese capital tiende a bajar.",
@@ -10024,7 +10024,7 @@
      "Caja: FCF acumulado 0,99x la utilidad acumulada de 4 años (2023 a 2026). La utilidad está respaldada por caja.",
      "Dividendo: el FCF cubre 1,91x los dividendos pagados (2023 a 2026). Se paga con caja que la empresa genera.",
      "Precio: ROE 19,2% a 3,10x libro = 6,2% sobre lo que pagas.",
-     "PER actual 17,0 contra 11,3 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
+     "PER actual 18,2 contra 11,3 con la utilidad promedio de 5 años: la utilidad de hoy está bajo su promedio; si se recupera, la acción está más barata de lo que parece, y si no, el PER alto es el real.",
      "Retorno esperado: DY 4,89% + crecimiento 0,0% = 4,9% al año (vara 10%). Contra el bono del Tesoro a 10 años (5,20%) son -0,3 puntos de premio."
     ],
     "conexiones": [
@@ -10216,7 +10216,7 @@
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
     },
-    "per": 15.9,
+    "per": 15.8,
     "dy": {
      "dy_pct": 5.44,
      "anos_usados": 3,
@@ -10354,7 +10354,7 @@
      "fuente": "10-K anuales vía Yahoo Finance",
      "metodo": "ROIC = utilidad / capital invertido (patrimonio + deuda). Owner earnings = el menor entre el flujo de caja libre promedio y la utilidad promedio. Valor = OE x (1+g)/(r-g), r 10%; conservador g 0%, base g = crecimiento de la utilidad entre 0% y 5%."
     },
-    "per": 17.0,
+    "per": 18.2,
     "dy": {
      "dy_pct": 4.89,
      "anos_usados": 3,
